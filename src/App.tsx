@@ -90,6 +90,20 @@ const ecosystemFeaturedInitiatives: Initiative[] = [
 
 const featuredHistory = [
   {
+    "date": "20 a 28 de novembro de 2026",
+    "source": "Conselho Nacional de Educação · curadoria do Observatório UFG-IA",
+    "title": "IA na educação brasileira",
+    "summary": "A Resolução CNE/CP nº 1/2026 define regras por etapa, protege os dados dos estudantes e preserva a responsabilidade pedagógica humana. A edição reúne a norma, uma síntese, uma apresentação e o podcast.",
+    "links": [
+      { "label": "Ler a resolução no DOU", "href": "https://www.in.gov.br/web/dou/-/resolucao-cne/cp-n-1-de-11-de-novembro-de-2026-744136563" },
+      { "label": "Ler no MEC Normas", "href": "https://mecnormas.mec.gov.br/pesquisa/detalhar/15979" },
+      { "label": "Ver a síntese e o parecer", "href": "https://lapig-ufg.github.io/observatorio-ia/?item=documento-cne-cp-parecer-15-2026#item" },
+      { "label": "Ver a apresentação (PDF)", "href": "https://drive.google.com/file/d/1fnq7F2oIsrEtgSSmKknfFpWA80D3Udpo/view" },
+      { "label": "Ouvir o episódio (12 min)", "href": "https://drive.google.com/file/d/1tbsRLBdu299Yv8lXj0ytUO7dIyCwP4Nk/view" }
+    ],
+    "eventLabel": "ia-educacao-brasileira-20261120"
+  },
+  {
     "date": "15 a 20 de novembro de 2026",
     "source": "Curso prático do Observatório UFG-IA",
     "title": "Do chat ao agente",

@@ -1,11 +1,40 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
+import ts from "typescript";
 
-test("destaque bilíngue apresenta a resolução e preserva as edições anteriores", () => {
+test("o destaque do CNPq estreia no domingo pelo horário de Brasília", async () => {
+  const compilerOptions = { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 };
+  const compile = (name) => ts.transpileModule(fs.readFileSync(`src/${name}`, "utf8"), { compilerOptions }).outputText;
+  const moduleUrl = (source) => `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`;
+  const dependencies = {
+    "./analytics": moduleUrl("export function trackEvent() {}"),
+    "./catalog": moduleUrl("export const assetUrl = (path) => path;"),
+    "./radarPeriod": moduleUrl(compile("radarPeriod.ts")),
+  };
+  const feature = compile("FeaturedDebate.tsx").replace(/from "([^"]+)"/g, (_, specifier) => `from "${dependencies[specifier] ?? import.meta.resolve(specifier)}"`);
+  const { featuredEdition } = await import(moduleUrl(feature));
+  assert.equal(featuredEdition(new Date("2026-11-29T02:59:59.999Z")), "education");
+  assert.equal(featuredEdition(new Date("2026-11-29T03:00:00.000Z")), "cnpq");
+});
+
+test("destaque bilíngue apresenta a portaria e preserva as edições anteriores", () => {
   const feature = fs.readFileSync("src/FeaturedDebate.tsx", "utf8");
   const pt = fs.readFileSync("src/App.tsx", "utf8") + fs.readFileSync("src/PortalHome.tsx", "utf8");
   const en = fs.readFileSync("src/AppEnglish.tsx", "utf8") + fs.readFileSync("src/PortalHome.tsx", "utf8");
+
+  assert.match(feature, /29 nov a 5 dez 2026/);
+  assert.match(feature, /Nov 29–Dec 5, 2026/);
+  for (const link of ["1LWnSH0xonnHMDB1-XuGaspggNciwu1C4", "mecnormas.mec.gov.br/pesquisa/detalhar/15979", "seven-ways-to-use-llms-in-the-earth-and-space-sciences", "1IFDhg_KEOEeP2UK0twbCASNxUgGT1Wik"]) assert.ok(feature.includes(link));
+  for (const width of [640, 1280]) {
+    const asset = `ia-pesquisa-cnpq-2026-11-29-${width}.webp`;
+    assert.ok(feature.includes(asset));
+    assert.ok(fs.existsSync(`public/covers/${asset}`));
+  }
+  for (const history of [pt, en]) {
+    assert.match(history, /"eventLabel": "ia-educacao-brasileira-20261120"/);
+    for (const link of ["744136563", "documento-cne-cp-parecer-15-2026", "1fnq7F2oIsrEtgSSmKknfFpWA80D3Udpo", "1tbsRLBdu299Yv8lXj0ytUO7dIyCwP4Nk"]) assert.ok(history.includes(link));
+  }
 
   assert.match(feature, /20 a 28 nov 2026/);
   assert.match(feature, /Nov 20–28, 2026/);

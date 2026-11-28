@@ -9,7 +9,7 @@ import { PortalSectionCards } from "./PortalSectionCards";
 import { HomeSectionHeading } from "./HomeSectionHeading";
 import { HomeAdditions } from "./HomeAdditions";
 import { PressSummary, type NewsSummary } from "./PressSummary";
-import { FeaturedDebate, isEducationEdition } from "./FeaturedDebate";
+import { FeaturedDebate, featuredEdition } from "./FeaturedDebate";
 import { InitiativeCard } from "./InitiativeCard";
 
 export type FeaturedHistoryItem = { date: string; source: string; title: string; summary: string; links?: { label: string; href: string }[]; href?: string; eventLabel: string };
@@ -17,7 +17,12 @@ type Props = { english?: boolean; articles: Article[]; initiatives: Initiative[]
 
 export function PortalHome({ english = false, articles, initiatives, catalog, error, query, setQuery, setSelectedKeyword, setAdded, revealCatalog, detailHref, openDetail, featuredHistory, showFeaturedHistory, setShowFeaturedHistory, newsSummary }: Props) {
   const recentArticles = useMemo(() => selectRecentAdditions(articles, (left, right) => catalogDate(right.includedAt) - catalogDate(left.includedAt) || newestFirst(left, right), article => article.type === "link-video" && !!videoThumbnail(article.originalUrl)), [articles]);
-  const previousHighlights = isEducationEdition() ? featuredHistory : featuredHistory.filter(item => item.eventLabel !== "do-chat-ao-agente-20261115");
+  const edition = featuredEdition();
+  const previousHighlights = featuredHistory.filter(item => {
+    if (item.eventLabel === "ia-educacao-brasileira-20261120") return edition === "cnpq";
+    if (item.eventLabel === "do-chat-ao-agente-20261115") return edition !== "course";
+    return true;
+  });
   return (<div className="pt-home-page">
       <section className="pt-home-opening" aria-labelledby="page-title">
         <p className="eyebrow">{english ? "Artificial intelligence in perspective" : "Inteligência artificial em perspectiva"}</p>

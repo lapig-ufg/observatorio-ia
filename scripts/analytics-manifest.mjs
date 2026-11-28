@@ -26,8 +26,16 @@ export function featuredManifest(source) {
     throw new Error(`Unsupported featured value: ${node.getText(file)}`);
   };
   const editions = constants.get('editions');
-  if (!editions) throw new Error('Featured editions missing');
-  const pt = prop(editions, 'pt');
+  if (!editions || !ts.isObjectLiteralExpression(editions)) throw new Error('Featured editions missing');
+  const scheduled = editions.properties.map(entry => {
+    if (!ts.isPropertyAssignment(entry) || !ts.isIdentifier(entry.initializer)) throw new Error('Expected a featured edition reference');
+    const definition = constants.get(entry.initializer.text);
+    if (!definition) throw new Error(`Featured edition missing: ${entry.initializer.text}`);
+    const pt = prop(definition, 'pt');
+    return { pt, en: prop(definition, 'en'), startsOn: string(prop(pt, 'startsOn')) };
+  }).sort((left, right) => right.startsOn.localeCompare(left.startsOn));
+  if (!scheduled.length) throw new Error('Featured editions missing');
+  const { pt, en, startsOn } = scheduled[0];
   const cards = prop(pt, 'cards');
   if (!ts.isArrayLiteralExpression(cards)) throw new Error('Featured cards must be an array');
   const materials = [];
@@ -53,7 +61,7 @@ export function featuredManifest(source) {
   for (const material of materials) {
     if (!['audio', 'presentation', 'document', 'survey', 'lesson'].includes(material.kind) || !/^(https:\/\/|#)/.test(material.href)) throw new Error('Invalid featured material');
   }
-  return {schemaVersion: 1, edition: string(prop(pt, 'title')), startsOn: string(prop(pt, 'startsOn')), editionAliases: [string(prop(prop(editions, 'en'), 'title'))], materials};
+  return {schemaVersion: 1, edition: string(prop(pt, 'title')), startsOn, editionAliases: [string(prop(en, 'title'))], materials};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

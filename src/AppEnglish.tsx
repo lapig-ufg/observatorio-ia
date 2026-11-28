@@ -144,6 +144,20 @@ const ecosystemInitiativeTranslationsEnglish: Record<string, Pick<Initiative, "n
 
 const featuredHistoryEnglish = [
   {
+    "date": "Nov 20–28, 2026",
+    "source": "Brazil’s National Council of Education · UFG-AI Observatory curation",
+    "title": "AI in Brazilian education",
+    "summary": "CNE/CP Resolution No. 1/2026 sets rules by stage of education, protects student data and keeps people responsible for teaching and assessment. The edition brings together the official text, a summary, slides and a podcast.",
+    "links": [
+      { "label": "Read the resolution (Portuguese)", "href": "https://www.in.gov.br/web/dou/-/resolucao-cne/cp-n-1-de-11-de-novembro-de-2026-744136563" },
+      { "label": "Read at MEC Normas (Portuguese)", "href": "https://mecnormas.mec.gov.br/pesquisa/detalhar/15979" },
+      { "label": "See the English summary", "href": "https://lapig-ufg.github.io/observatorio-ia/en/?item=documento-cne-cp-parecer-15-2026#item" },
+      { "label": "View the slides (Portuguese)", "href": "https://drive.google.com/file/d/1fnq7F2oIsrEtgSSmKknfFpWA80D3Udpo/view" },
+      { "label": "Listen in Portuguese (12 min)", "href": "https://drive.google.com/file/d/1tbsRLBdu299Yv8lXj0ytUO7dIyCwP4Nk/view" }
+    ],
+    "eventLabel": "ia-educacao-brasileira-20261120"
+  },
+  {
     "date": "Nov 15–20, 2026",
     "source": "Practical course from the UFG-AI Observatory",
     "title": "From chat to agent",
