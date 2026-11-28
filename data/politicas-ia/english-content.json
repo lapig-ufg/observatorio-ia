@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "b25574a0214f9f1ad032070126ecd8e199e15a119f36d3ffc7ec44d0b665b3bb",
+  "sourceSha256": "42577225547291062fd868315504b1da3ee9bec1f03f4f5d2356dee5d06fff0b",
   "messages": [
     [
       "Human responsibility, different rules",
@@ -23,21 +23,21 @@
     ],
     [
       "Coverage and limits",
-      "The 28 November 2026 review is in progress. The review has reconciled 38 of 186 records across all four policy fields, with 5 additions, 3 updates and 30 reconfirmations. The 148 unresolved records retain their previous codes. The last full review was the 21 November 2026 cycle."
+      "The full review for the 28 November 2026 cycle reconciled 186 of 186 records across all four policy fields, with 5 additions, 10 updates and 171 reconfirmations."
     ]
   ],
   "cross": [
     [
       "Scope of comparison",
-      "Purposive sample of 186 entities. The 28 November 2026 review is in progress. The review has reconciled 38 of 186 records across all four policy fields, with 5 additions, 3 updates and 30 reconfirmations. The 148 unresolved records retain their previous codes. The last full review was the 21 November 2026 cycle."
+      "Purposive sample of 186 entities. The full review for the 28 November 2026 cycle reconciled 186 of 186 records across all four policy fields, with 5 additions, 10 updates and 171 reconfirmations."
     ],
     [
       "Text generation",
-      "115 Allowed, 36 Restricted, 15 Prohibited, 17 No rule located and 3 Not applicable. See notes for exceptions and AI as a research method."
+      "116 Allowed, 35 Restricted, 15 Prohibited, 17 No rule located and 3 Not applicable. See notes for exceptions and AI as a research method."
     ],
     [
       "Peer review",
-      "105 records allow conditional use, 22 prohibit use and 59 have no coded provision. See individual notes for conditions."
+      "104 records allow conditional use, 24 prohibit use and 58 have no coded provision. See individual notes for conditions."
     ],
     [
       "Images",
@@ -93,11 +93,11 @@
   "brasil": [
     "**Brazilian sample.** 42 of 49 Brazilian journals in the dataset have a coded AI clause (86% of the sample). Of those with a clause, 22 allow, 15 restrict and 5 prohibit generating text.",
     "**Addition on 28 November.** Revista Ciência Agronômica, published by the Federal University of Ceará’s Agricultural Sciences Center, requires disclosure of AI use in writing or research in Materials and Methods, naming the tool and its purpose.",
-    "**Reviewers.** RBG, Gestão & Produção, RBLA and RAE allow some language support for a reviewer’s own report. RAE applies narrow limits and confidentiality requirements. See each journal’s note for its conditions.",
+    "**Reviewers.** RBG, Gestão & Produção and RBLA allow some language support for a reviewer’s own report. RAE’s instructions prohibit AI assistance in assessment and uploading the review report for editing. Check the rules of each journal.",
     "**Disclosure:** Scientia Agricola requires Methods for AI use plus a statement before References; the manuscript-format section requires that statement even when AI was not used. The previous description was corrected. In Educação & Sociedade, auxiliary use is mentioned at the end without a mandatory section heading.",
     "**SciELO:** the preliminary guide of 14 September 2023 advises transparency in the Abstract and Methods or equivalent. Adoption and exceptions must be confirmed in journal instructions; the guide does not establish an identical rule throughout the network.",
     "**CNPq and other agencies.** Ordinance No. 3,004/2026, effective November 18, 2026, details generative AI disclosure in CNPq-supported research and requires predictive AI disclosure in projects that train models. Reviewers must retain human judgment and must not enter third-party documents into generative AI tools. The CNPq record links to Brazil’s Official Gazette. FAPESP, CAPES and FAPEG have their own scopes.",
-    "**Coverage.** The partial 28 November review reconciled 7 of 49 Brazilian journals in the dataset. See the review history for individual records."
+    "**Coverage.** The full review of 28 November reconciled all 49 Brazilian journals in the dataset. See the review history for individual records."
   ],
   "checks": [
     "**Target and role:** read the journal/event rules for the article type and your role. The publisher's general policy alone does not establish every title's operational rule.",
@@ -125,11 +125,11 @@
     ],
     [
       "Historical baseline",
-      "Purposive survey compiled on 14–16 October 2026, with an initial reference date of 16 October. The latest full review covers the 21 November 2026 cycle, with source checks completed on 22 November 2026. The history records when each source was consulted."
+      "Purposive survey compiled on 14–16 October 2026, with an initial reference date of 16 October. The latest full review covers the 28 November 2026 cycle. The history records when each source was consulted."
     ],
     [
-      "Partial review of 28 November 2026",
-      "The 28 November 2026 review is in progress. The review has reconciled 38 of 186 records across all four policy fields, with 5 additions, 3 updates and 30 reconfirmations. The 148 unresolved records retain their previous codes. The last full review was the 21 November 2026 cycle."
+      "Full review of 28 November 2026",
+      "The full review for the 28 November 2026 cycle reconciled 186 of 186 records across all four policy fields, with 5 additions, 10 updates and 171 reconfirmations."
     ],
     [
       "Sample",
@@ -149,7 +149,7 @@
     ],
     [
       "Limits",
-      "The 28 November review is partial, with 38/186 records reconciled. The sample is purposive and coding was AI-assisted, without independent duplicate extraction."
+      "The sample is purposive and coding was AI-assisted, without independent duplicate extraction. The full review covers the dataset and sources described in the audit history."
     ],
     [
       "Policy and practice",
@@ -165,7 +165,7 @@
     ],
     [
       "Targeted update",
-      "On November 22, 2026, the CNPq record was checked against Ordinance No. 3,004/2026 and the downloads were updated. The reference for the full review remains the November 21, 2026 cycle."
+      "On 22 November 2026, the CNPq record was checked against Ordinance No. 3,004/2026 and the downloads were updated. The record was reconfirmed in the 28 November cycle."
     ]
   ]
 }
