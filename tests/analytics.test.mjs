@@ -9,14 +9,13 @@ const bootstrap = readFileSync('public/analytics-bootstrap.js', 'utf8');
 test('published manifest includes every current material with its actual kind and destination', () => {
   const m = featuredManifest(source);
   assert.equal(m.schemaVersion, 1);
-  assert.equal(m.startsOn, '2026-11-29');
+  assert.equal(m.startsOn, '2026-11-28');
   assert.equal(m.edition, 'IA na pesquisa e no ensino');
   assert.deepEqual(m.editionAliases, ['AI in research and education']);
-  assert.deepEqual(m.materials.map(x => x.kind), ['document', 'document', 'presentation', 'document', 'document', 'document', 'audio']);
-  assert.deepEqual(m.materials.map(x => x.title), ['Portaria CNPq nº 3.004/2026', 'Portaria CNPq nº 3.004/2026', 'Guia prático: IA na pesquisa científica', 'Resolução CNE/CP nº 1/2026', 'Resolução CNE/CP nº 1/2026', 'Seven Ways to Use LLMs in the Earth and Space Sciences', 'Regras de IA na educação e ciência']);
+  assert.deepEqual(m.materials.map(x => x.kind), ['document', 'presentation', 'document', 'document', 'document', 'audio']);
+  assert.deepEqual(m.materials.map(x => x.title), ['Portaria CNPq nº 3.004/2026', 'Guia prático: IA na pesquisa científica', 'Resolução CNE/CP nº 1/2026', 'Resolução CNE/CP nº 1/2026', 'Seven Ways to Use LLMs in the Earth and Space Sciences', 'Regras de IA na educação e ciência']);
   assert.deepEqual(m.materials.map(x => x.href), [
     'https://drive.google.com/file/d/1LWnSH0xonnHMDB1-XuGaspggNciwu1C4/view',
-    'https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=600&pagina=1&data=18/11/2026',
     'https://drive.google.com/file/d/1QIekZMgybBVzZkaYGpQY4ZdkIsSuw-ud/view',
     'https://mecnormas.mec.gov.br/pesquisa/detalhar/15979',
     'https://lapig-ufg.github.io/observatorio-ia/?item=documento-cne-cp-parecer-15-2026#item',

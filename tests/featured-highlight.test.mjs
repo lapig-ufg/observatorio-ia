@@ -3,7 +3,7 @@ import fs from "node:fs";
 import test from "node:test";
 import ts from "typescript";
 
-test("o destaque do CNPq estreia no domingo pelo horário de Brasília", async () => {
+test("o destaque do CNPq fica disponível no sábado pelo horário de Brasília", async () => {
   const compilerOptions = { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 };
   const compile = (name) => ts.transpileModule(fs.readFileSync(`src/${name}`, "utf8"), { compilerOptions }).outputText;
   const moduleUrl = (source) => `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`;
@@ -14,8 +14,8 @@ test("o destaque do CNPq estreia no domingo pelo horário de Brasília", async (
   };
   const feature = compile("FeaturedDebate.tsx").replace(/from "([^"]+)"/g, (_, specifier) => `from "${dependencies[specifier] ?? import.meta.resolve(specifier)}"`);
   const { featuredEdition } = await import(moduleUrl(feature));
-  assert.equal(featuredEdition(new Date("2026-11-29T02:59:59.999Z")), "education");
-  assert.equal(featuredEdition(new Date("2026-11-29T03:00:00.000Z")), "cnpq");
+  assert.equal(featuredEdition(new Date("2026-11-28T02:59:59.999Z")), "education");
+  assert.equal(featuredEdition(new Date("2026-11-28T03:00:00.000Z")), "cnpq");
 });
 
 test("destaque bilíngue apresenta a portaria e preserva as edições anteriores", () => {
@@ -23,8 +23,8 @@ test("destaque bilíngue apresenta a portaria e preserva as edições anteriores
   const pt = fs.readFileSync("src/App.tsx", "utf8") + fs.readFileSync("src/PortalHome.tsx", "utf8");
   const en = fs.readFileSync("src/AppEnglish.tsx", "utf8") + fs.readFileSync("src/PortalHome.tsx", "utf8");
 
-  assert.match(feature, /29 nov a 5 dez 2026/);
-  assert.match(feature, /Nov 29–Dec 5, 2026/);
+  assert.match(feature, /28 nov a 5 dez 2026/);
+  assert.match(feature, /Nov 28–Dec 5, 2026/);
   for (const link of ["1LWnSH0xonnHMDB1-XuGaspggNciwu1C4", "mecnormas.mec.gov.br/pesquisa/detalhar/15979", "seven-ways-to-use-llms-in-the-earth-and-space-sciences", "1IFDhg_KEOEeP2UK0twbCASNxUgGT1Wik"]) assert.ok(feature.includes(link));
   assert.match(feature, /guide: "https:\/\/drive\.google\.com\/file\/d\/1QIekZMgybBVzZkaYGpQY4ZdkIsSuw-ud\/view"/);
   assert.match(feature, /label: "Ver a apresentação \(PDF\)", href: cnpqLinks\.guide/);
