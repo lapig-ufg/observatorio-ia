@@ -26,6 +26,9 @@ test("destaque bilíngue apresenta a portaria e preserva as edições anteriores
   assert.match(feature, /29 nov a 5 dez 2026/);
   assert.match(feature, /Nov 29–Dec 5, 2026/);
   for (const link of ["1LWnSH0xonnHMDB1-XuGaspggNciwu1C4", "mecnormas.mec.gov.br/pesquisa/detalhar/15979", "seven-ways-to-use-llms-in-the-earth-and-space-sciences", "1IFDhg_KEOEeP2UK0twbCASNxUgGT1Wik"]) assert.ok(feature.includes(link));
+  assert.match(feature, /guide: "https:\/\/drive\.google\.com\/file\/d\/1QIekZMgybBVzZkaYGpQY4ZdkIsSuw-ud\/view"/);
+  assert.match(feature, /label: "Ver a apresentação \(PDF\)", href: cnpqLinks\.guide/);
+  assert.match(feature, /label: "View the slides \(Portuguese PDF\)", href: cnpqLinks\.guide/);
   for (const width of [640, 1280]) {
     const asset = `ia-pesquisa-cnpq-2026-11-29-${width}.webp`;
     assert.ok(feature.includes(asset));
