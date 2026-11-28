@@ -182,7 +182,8 @@ const educationEditions = {
 } as const;
 
 const cnpqLinks = {
-  ordinance: "https://drive.google.com/file/d/1LWnSH0xonnHMDB1-XuGaspggNciwu1C4/view",
+  officialGazette: "https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?jornal=600&pagina=1&data=18/11/2026&captchafield=firstAccess",
+  ordinanceCopy: "https://drive.google.com/file/d/1LWnSH0xonnHMDB1-XuGaspggNciwu1C4/view",
   guide: "https://drive.google.com/file/d/1QIekZMgybBVzZkaYGpQY4ZdkIsSuw-ud/view",
   resolution: "https://mecnormas.mec.gov.br/pesquisa/detalhar/15979",
   eos: "https://eos.org/opinions/seven-ways-to-use-llms-in-the-earth-and-space-sciences/",
@@ -203,13 +204,14 @@ const cnpqEditions = {
     first: "A portaria, de 16 de novembro, foi publicada e entrou em vigor em 18 de novembro de 2026. Na pesquisa apoiada pelo CNPq, os pesquisadores devem declarar o uso de IA generativa nas etapas em que a empregaram, identificando a ferramenta, a versão quando disponível, a fase e a finalidade. A validação final cabe aos autores. Pareceristas devem preservar o sigilo e não podem inserir documentos de terceiros em ferramentas generativas. Projetos que envolvem treinamento de modelos também devem declarar o uso de IA preditiva.",
     second: "Publicada seis dias antes, a resolução do CNE estabelece condições de uso conforme a etapa de ensino e preserva a mediação pedagógica. O artigo de opinião da Eos ilustra como essa responsabilidade pode funcionar na pesquisa, com exemplos de programação, busca bibliográfica, análise de dados e teste de ideias. Os autores defendem conferir código, referências e resultados e proteger informações confidenciais.",
     quick: [
-      { kind: "document", label: "Ler a portaria (PDF)", href: cnpqLinks.ordinance },
+      { kind: "document", label: "Ler a portaria no DOU", href: cnpqLinks.officialGazette },
       { kind: "presentation", label: "Ver a apresentação (PDF)", href: cnpqLinks.guide },
       { kind: "audio", label: "Ouvir o podcast (24 min)", href: cnpqLinks.audio },
     ],
     cards: [
       { meta: "Diário Oficial da União · 18/11/2026", title: "Portaria CNPq nº 3.004/2026", description: "Diretrizes para IA generativa e preditiva na pesquisa científica apoiada pelo CNPq, com exigências de declaração, verificação e sigilo.", links: [
-        { kind: "document", label: "Abrir o PDF do Diário Oficial", href: cnpqLinks.ordinance },
+        { kind: "document", label: "Abrir a edição oficial do DOU (PDF)", href: cnpqLinks.officialGazette },
+        { kind: "document", label: "PDF da portaria no Drive (alternativo)", href: cnpqLinks.ordinanceCopy },
       ] },
       { meta: "Apresentação didática · 10 slides", title: "Guia prático: IA na pesquisa científica", description: "Síntese ilustrada sobre declaração, validação humana, proteção de dados e avaliação por pares. Para as condições de anonimização e outras salvaguardas e os limites aos pareceristas, consulte os arts. 5º, 7º e 8º da Portaria nº 3.004/2026. Os critérios de pontuação e penalidades do slide 9 estão detalhados na Portaria nº 3.005/2026, publicada na mesma edição do DOU.", links: [
         { kind: "presentation", label: "Abrir a apresentação (PDF)", href: cnpqLinks.guide },
@@ -238,13 +240,14 @@ const cnpqEditions = {
     first: "Dated November 16, the ordinance was published and took effect on November 18, 2026. In CNPq-supported research, researchers must disclose generative AI use at each stage where it was used, naming the tool, its version if available, the stage and the purpose. Authors remain responsible for final validation. Reviewers must maintain confidentiality and must not submit third-party documents to generative AI tools. Projects that involve training models must also disclose the use of predictive AI.",
     second: "Published six days earlier, the education council’s resolution sets conditions by stage of education and preserves the role of educators in guiding learning. The Eos opinion article illustrates what that responsibility can look like in research, with examples from coding, literature searches, data analysis and testing ideas. The authors advocate checking code, references and results and protecting confidential information.",
     quick: [
-      { kind: "document", label: "Read the ordinance (Portuguese PDF)", href: cnpqLinks.ordinance },
+      { kind: "document", label: "Read the official gazette (Portuguese)", href: cnpqLinks.officialGazette },
       { kind: "presentation", label: "View the slides (Portuguese PDF)", href: cnpqLinks.guide },
       { kind: "audio", label: "Listen in Portuguese (24 min)", href: cnpqLinks.audio },
     ],
     cards: [
       { meta: "Brazilian Official Gazette · Nov 18, 2026", title: "CNPq Ordinance No. 3,004/2026", description: "Guidelines for generative and predictive AI in CNPq-supported research, including disclosure, verification and confidentiality.", links: [
-        { kind: "document", label: "Open the official gazette (Portuguese PDF)", href: cnpqLinks.ordinance },
+        { kind: "document", label: "Open the official gazette (Portuguese PDF)", href: cnpqLinks.officialGazette },
+        { kind: "document", label: "Ordinance PDF in Drive (alternate, Portuguese)", href: cnpqLinks.ordinanceCopy },
       ] },
       { meta: "Presentation in Portuguese · 10 slides", title: "Practical guide to AI in scientific research", description: "An illustrated overview of disclosure, human validation, data protection and peer review. See Articles 5, 7 and 8 of Ordinance No. 3,004/2026 for the conditions on anonymization and other safeguards and the rules for reviewers. The scoring and penalty criteria summarized on slide 9 are set out in Ordinance No. 3,005/2026, published in the same gazette issue.", links: [
         { kind: "presentation", label: "Open the slides (Portuguese PDF)", href: cnpqLinks.guide },
