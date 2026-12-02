@@ -15,7 +15,7 @@ const pairs = [
   ["#em-destaque", "#highlight"], ["#sobre", "#about"], ["#leituras-em-ia", "#ai-readings"],
   ["#ia-como-noticia-diaria", "#daily-news"], ["#ecossistema-ufg", "#ufg-ecosystem"],
   ["#experiencias-interativas", "#interactive-experiences"], ["#item", "#item"],
-  ...["", "/guia", "/gratuitos", "/como-usar"].map(path => [`#panorama${path}`, `#panorama${path}`]),
+  ...["", "/guia", "/gratuitos"].map(path => [`#panorama${path}`, `#panorama${path}`]),
 ];
 
 test("every page and anchor maps exactly in both languages, preserving internal selections", () => {
@@ -50,7 +50,7 @@ test("language URLs retain the collection search, filters and detail ID on every
 test("English navigation translates all five entries and preserves each event and product destination", () => {
   const english = localizedPortalNavigation(true);
   assert.deepEqual(english.map(section => section.label), ["Panorama", "Research", "Collection", "News", "AI at UFG", "About"]);
-  assert.deepEqual(english[0].links.map(link => link.label), ["Timeline", "Which model to use", "Free AI tools", "Using AI outside the browser"]);
+  assert.deepEqual(english[0].links.map(link => link.label), ["Timeline", "Which model to use", "Free AI tools"]);
   assert.deepEqual(english[2].links.map(link => link.label), ["Full collection", "AI Readings", "Inside AI (interactive classes, in Portuguese)", "From chat to agent (hands-on course, in Portuguese)"]);
   assert.deepEqual(english[3].links.map(link => link.label), ["Weekly highlight", "AI in the daily news"]);
   for (const [i, section] of english.entries()) {

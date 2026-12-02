@@ -42,7 +42,7 @@ export function EditorialExternal({ href, children, english, label = "editorial"
   return url ? <a href={url} target="_blank" rel="noreferrer" onClick={() => trackEvent(english ? "panorama_editorial_outbound_en" : "panorama_editorial_outbound", { event_category: "outbound", event_label: label })}>{children} ↗</a> : <>{children}</>;
 }
 
-export function EditorialFooter({ english, date, page }: { english: boolean; date: string; page: "gratuitos" | "como-usar" }) {
+export function EditorialFooter({ english, date, page }: { english: boolean; date: string; page: "gratuitos" }) {
   return <footer className="panorama-provenance"><span>{english ? "Curation by LAPIG/UFG · content from the live Panorama" : "Curadoria LAPIG/UFG · conteúdo do Panorama ao vivo"} · <time dateTime={date}>{formatPublicDate(date, english ? "en" : "pt")}</time></span>
     <EditorialExternal href={`${PANORAMA_SITE}${english ? "en/" : ""}${page}.html`} english={english}>{english ? "Open the original Panorama" : "Abrir o Panorama original"}</EditorialExternal>
   </footer>;

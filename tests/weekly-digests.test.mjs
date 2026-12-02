@@ -94,6 +94,6 @@ test('English Panorama uses the shared submenu with the same four destinations',
 test("Portuguese Panorama opens explicit submenu destinations", () => {
   const nav=fs.readFileSync("src/portalStructure.ts","utf8");
   assert.match(nav, /label: "Panorama"/);
-  for (const route of ["#panorama", "#panorama/guia", "#panorama/gratuitos", "#panorama/como-usar"]) assert.ok(nav.includes(route));
+  for (const route of ["#panorama", "#panorama/guia", "#panorama/gratuitos"]) assert.ok(nav.includes(route));
   assert.match(fs.readFileSync("src/PortalNavigation.tsx","utf8"), /aria-expanded/);
 });

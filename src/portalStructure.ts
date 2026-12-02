@@ -4,12 +4,10 @@ export const portalNavigation = [
     { label: "Timeline", href: "#panorama", description: "Follow the timeline of AI models." },
     { label: "Which model to use", href: "#panorama/guia", description: "Compare options for each task." },
     { label: "Free AI tools", href: "#panorama/gratuitos", description: "Explore tools with free access." },
-    { label: "Using AI outside the browser", href: "#panorama/como-usar", description: "Discover the terminal and AI agents." },
   ] }, id: "panorama", label: "Panorama", featured: { title: "Panorama da IA", description: "Linha do tempo, qual modelo usar e IAs gratuitas.", icon: "panorama", href: "#panorama", event: "nav_panorama" }, links: [
     { label: "Linha do tempo", href: "#panorama", description: "Acompanhe a linha do tempo dos modelos.", event: "nav_panorama" },
     { label: "Qual modelo usar", href: "#panorama/guia", description: "Compare opções para cada tarefa.", event: "nav_panorama" },
     { label: "IAs gratuitas", href: "#panorama/gratuitos", description: "Explore ferramentas com acesso gratuito.", event: "nav_panorama" },
-    { label: "Como usar fora do navegador", href: "#panorama/como-usar", description: "Conheça o terminal e os agentes de IA.", event: "nav_panorama" },
   ] },
   { english: { label: "Research", featured: { title: "Research", description: "Original surveys by the Observatory.", href: "#levantamentos/politicas-ia" }, links: [
     { label: "AI policies in scholarly publishing", href: "#levantamentos/politicas-ia", description: "What journals, publishers, societies and funders allow, require and forbid." },

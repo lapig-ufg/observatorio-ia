@@ -16,7 +16,6 @@ import {
   type PanoramaGvizResponse,
   type PanoramaLaunch,
 } from "./panoramaData";
-import { editorialFromScript } from "./panoramaEditorial";
 import { modelsFromJson, plansFromJson, sourcesFromJson, type GuideModels, type GuidePlans, type GuideSources } from "./guiaModelos";
 
 /* Busca de rede do Panorama. Tudo vem do site vivo do Panorama e da planilha
@@ -159,15 +158,3 @@ export async function loadPanoramaCatalog(signal?: AbortSignal): Promise<Panoram
   return catalogFromJson(json, config);
 }
 
-async function fetchEditorialScript(file: string, locale: PanoramaLocale, signal?: AbortSignal) {
-  const path = `${file}${locale === "en" ? "-en" : ""}.js`;
-  const response = await fetch(assetUrl(path), { cache: "no-cache", signal });
-  if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
-  return response.text();
-}
-
-/* A aba "Como usar" tem texto próprio no Observatório; do Panorama vivo ela
-   lê só os exemplos medidos, que mudam a cada rodada de medição. */
-export async function loadPanoramaScenes(locale: PanoramaLocale = "pt", signal?: AbortSignal) {
-  return editorialFromScript(await fetchEditorialScript("como-usar-cenas", locale, signal), "COMO_USAR_CENAS");
-}

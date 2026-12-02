@@ -33,22 +33,3 @@ test("sair de uma aba não cancela a configuração compartilhada com outra aba"
   assert.equal(guide.warning, "");
 });
 
-test("a aba Como usar pede os exemplos medidos por idioma e propaga cancelamento/erros", async (t) => {
-  const source = await import(sourceUri);
-  const requests = [];
-  t.mock.method(globalThis, "fetch", async (url, options) => {
-    requests.push({ url, options });
-    const [name, data] = url.includes("gratuitos") ? ["GRATUITOS_DATA", freeFixture()] : url.includes("cenas") ? ["COMO_USAR_CENAS", scenesFixture()] : ["COMO_USAR_DATA", usageFixture()];
-    return { ok: true, text: async () => `const ${name} = ${JSON.stringify(data)};` };
-  });
-  const controller = new AbortController();
-  for (const locale of ["pt", "en"]) {
-    assert.equal((await source.loadPanoramaScenes(locale, controller.signal)).cenas.length, 1);
-  }
-  assert.deepEqual(requests.map(r => new URL(r.url).pathname.split("/").at(-1)), ["como-usar-cenas.js", "como-usar-cenas-en.js"]);
-  assert.ok(requests.every(r => r.url.startsWith("https://lapig-ufg.github.io/app-panorama-global-da-ia-generativa/assets/") && r.options.signal === controller.signal && r.options.cache === "no-cache"));
-  t.mock.method(globalThis, "fetch", async () => ({ ok: false, status: 503 }));
-  await assert.rejects(source.loadPanoramaScenes("en"), /HTTP 503/);
-  t.mock.method(globalThis, "fetch", async () => { throw new DOMException("Cancelado", "AbortError"); });
-  await assert.rejects(source.loadPanoramaScenes(), { name: "AbortError" });
-});

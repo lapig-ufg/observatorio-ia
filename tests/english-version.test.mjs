@@ -103,9 +103,9 @@ test("both Panorama pages read the live Panorama site, never a local copy", () =
   assert.match(guide, /loadGuideData\(controller\.signal\)/);
   assert.match(guide, /loadPanoramaConfig\(\)/);
   assert.match(page, /<FreeTools english=\{english\} referenceDate=\{context\?\.date\} \/>/);
-  assert.match(page, /<UsageGuide english=\{english\} \/>/);
+  assert.doesNotMatch(page, /UsageGuide|como-usar"/, "a aba Como usar saiu: o curso a substituiu");
   assert.doesNotMatch(page, /ComingSoon|está sendo preparada|being prepared/);
-  for (const path of ["src/panorama/FreeTools.tsx", "src/panorama/UsageGuide.tsx", "src/panoramaEditorial.ts"]) {
+  for (const path of ["src/panorama/FreeTools.tsx", "src/panoramaEditorial.ts"]) {
     assert.doesNotMatch(fs.readFileSync(path, "utf8"), /\.panorama-ref|public\/panorama/);
   }
   assert.doesNotMatch(guide, /assets\/benchmarks(?:-en)?\.json|\.panorama-ref/);

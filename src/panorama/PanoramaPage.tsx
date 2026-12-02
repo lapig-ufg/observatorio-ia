@@ -7,7 +7,6 @@ import { Timeline } from "./Timeline";
 import { GuiaModelos } from "./guia/GuiaModelos";
 import { GuiaV6 } from "./guia/v6/GuiaV6";
 import { FreeTools } from "./FreeTools";
-import { UsageGuide } from "./UsageGuide";
 import { loadPanoramaBenchmarks, loadPanoramaLaunches } from "../panoramaSource";
 import { formatPublicDate } from "../dateLabels";
 
@@ -15,22 +14,28 @@ import { formatPublicDate } from "../dateLabels";
    compartilham. O iframe acabou: cada aba renderiza o próprio conteúdo, lendo
    os dados ao vivo do site do Panorama e da planilha dele.
 
-   Rotas por hash: `#panorama` (régua) e as sub-rotas `#panorama/guia`,
-   `#panorama/gratuitos` e `#panorama/como-usar`. O App resolve qualquer hash
+   Rotas por hash: `#panorama` (régua) e as sub-rotas `#panorama/guia` e
+   `#panorama/gratuitos`. A antiga `#panorama/como-usar` saiu em dez/2026 (o
+   curso "Do chat ao agente" a substituiu) e redireciona para o curso. O App resolve qualquer hash
    que comece com `#panorama` como a página "panorama"; a sub-rota é lida aqui.
    Cada aba lê sua fonte viva, inclusive os textos e as cenas editoriais. */
 
-type TabKey = "" | "guia" | "gratuitos" | "como-usar";
+type TabKey = "" | "guia" | "gratuitos";
 
 const TABS: Array<{ key: TabKey; pt: string; en: string }> = [
   { key: "", pt: "Linha do tempo", en: "Timeline" },
   { key: "guia", pt: "Qual modelo usar", en: "Which model to use" },
   { key: "gratuitos", pt: "IAs gratuitas", en: "Free AI tools" },
-  { key: "como-usar", pt: "Como usar fora do navegador", en: "Using AI beyond the browser" },
 ];
+
+const COURSE_URL = "https://lapig-ufg.github.io/observatorio-ia/do-chat-ao-agente/";
 
 export function PanoramaPage({ english = false }: { english?: boolean }) {
   const [route, setRoute] = useState(() => window.location.hash);
+  // Links antigos para a aba "Como usar" (inclusive com ?secao=) vão para o curso.
+  useEffect(() => {
+    if (/^#panorama\/como-usar(?:[?/]|$)/.test(route)) window.location.replace(COURSE_URL);
+  }, [route]);
   const sections = TABS.map(entry => ({ key: entry.key, href: `#panorama${entry.key ? `/${entry.key}` : ""}`, label: english ? entry.en : entry.pt }));
   const tab = sectionNavigation(sections, route).current!.key;
   const navigate = (section: SectionLink, position: "section-bar" | "pager") => trackEvent(english ? "panorama_tab_en" : "panorama_tab", {
@@ -85,12 +90,10 @@ export function PanoramaPage({ english = false }: { english?: boolean }) {
     "": "Follow model releases since ChatGPT in November 2022, by company and ecosystem.",
     guia: "Each model's best result, what every effort level costs and takes, how the sources agree, and your own team.",
     gratuitos: "Free AI in the browser and installed on your computer: limits, catches and privacy, checked on the official pages.",
-    "como-usar": "Understand what changes when AI can work with files and programs on your computer.",
   } : {
     "": "Acompanhe os lançamentos desde o ChatGPT, em novembro de 2022, por empresa e ecossistema.",
     guia: "O melhor resultado de cada modelo, quanto custa e demora cada nível de esforço, o que dizem as outras fontes e a sua equipe.",
     gratuitos: "IA gratuita no navegador e instalada no seu computador: limites, poréns e privacidade, conferidos nas páginas oficiais.",
-    "como-usar": "Entenda o que muda quando a IA pode trabalhar com arquivos e programas no seu computador.",
   };
   const openOriginalUrl = english ? `${PANORAMA_SITE}en/` : PANORAMA_SITE;
 
@@ -108,7 +111,7 @@ export function PanoramaPage({ english = false }: { english?: boolean }) {
       <SectionNav sections={sections} route={route} label={english ? "Panorama sections" : "Seções do Panorama"} headingId="panorama-title" english={english} onNavigate={navigate} />
       <p className="panorama-tab-intro">{introductions[tab]}</p>
 
-      {tab === "" ? <Timeline english={english} /> : tab === "guia" ? (english ? <GuiaModelos english /> : <GuiaV6 />) : tab === "gratuitos" ? <FreeTools english={english} referenceDate={context?.date} /> : <UsageGuide english={english} />}
+      {tab === "" ? <Timeline english={english} /> : tab === "guia" ? (english ? <GuiaModelos english /> : <GuiaV6 />) : <FreeTools english={english} referenceDate={context?.date} />}
       {tab === "guia" && <footer className="panorama-provenance panorama-page-source"><span>{english ? "Sources: Artificial Analysis, LMArena and Epoch AI · curation by LAPIG/UFG" : "Fontes: Artificial Analysis, LMArena e Epoch AI · curadoria LAPIG/UFG"}</span><a href={`${openOriginalUrl}guia.html`} target="_blank" rel="noreferrer">{english ? "Original Panorama" : "Panorama original"} ↗</a></footer>}
       <SectionNav sections={sections} route={route} label={english ? "Panorama sections" : "Seções do Panorama"} headingId="panorama-title" english={english} position="pager" onNavigate={navigate} />
     </section>
