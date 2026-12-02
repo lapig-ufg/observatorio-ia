@@ -303,3 +303,11 @@
 }
 
 /* Selo da versão nova do guia (nov/2026), enquanto estiver em teste. */
+
+/* Aviso de rota antiga (a aba "Como usar" virou o curso). */
+.pt-site-shell .panorama-moved-notice { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px var(--pt-page-gutter) 0; padding: 10px 14px; border: 1px solid var(--line, #d7dfdb); border-radius: 10px; background: var(--surface, #eef2ef); color: var(--ink, #17231f); font-size: 14px; animation: panorama-rise 260ms cubic-bezier(.2,.7,.2,1) both; }
+.pt-site-shell .panorama-moved-notice a { color: var(--green-800, #145a45); font-weight: 600; }
+.pt-site-shell .panorama-moved-notice button { border: 0; background: transparent; font-size: 18px; line-height: 1; color: var(--muted); cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+.pt-site-shell .panorama-moved-notice button:hover { background: rgba(0,0,0,.05); }
+@keyframes panorama-rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pt-site-shell .panorama-moved-notice { animation: none; } }

@@ -29,13 +29,22 @@ const TABS: Array<{ key: TabKey; pt: string; en: string }> = [
 ];
 
 const COURSE_URL = "https://lapig-ufg.github.io/observatorio-ia/do-chat-ao-agente/";
+const OLD_USAGE_ROUTE = /^#panorama\/como-usar(?:[?/]|$)/;
+
+/* Favorito antigo da aba "Como usar" (inclusive com ?secao=): troca o endereço
+   pela linha do tempo ANTES de escolher a aba, sem criar entrada no histórico,
+   e avisa onde o conteúdo foi parar. */
+function initialRoute() {
+  const hash = window.location.hash;
+  if (!OLD_USAGE_ROUTE.test(hash)) return { hash, moved: false };
+  window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#panorama`);
+  return { hash: "#panorama", moved: true };
+}
 
 export function PanoramaPage({ english = false }: { english?: boolean }) {
-  const [route, setRoute] = useState(() => window.location.hash);
-  // Links antigos para a aba "Como usar" (inclusive com ?secao=) vão para o curso.
-  useEffect(() => {
-    if (/^#panorama\/como-usar(?:[?/]|$)/.test(route)) window.location.replace(COURSE_URL);
-  }, [route]);
+  const [initial] = useState(initialRoute);
+  const [route, setRoute] = useState(initial.hash);
+  const [movedNotice, setMovedNotice] = useState(initial.moved);
   const sections = TABS.map(entry => ({ key: entry.key, href: `#panorama${entry.key ? `/${entry.key}` : ""}`, label: english ? entry.en : entry.pt }));
   const tab = sectionNavigation(sections, route).current!.key;
   const navigate = (section: SectionLink, position: "section-bar" | "pager") => trackEvent(english ? "panorama_tab_en" : "panorama_tab", {
@@ -56,7 +65,11 @@ export function PanoramaPage({ english = false }: { english?: boolean }) {
   }, [english]);
 
   useEffect(() => {
-    const onHashChange = () => setRoute(window.location.hash);
+    const onHashChange = () => {
+      const next = initialRoute();
+      if (next.moved) setMovedNotice(true);
+      setRoute(next.hash);
+    };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
@@ -109,6 +122,14 @@ export function PanoramaPage({ english = false }: { english?: boolean }) {
       </div>
 
       <SectionNav sections={sections} route={route} label={english ? "Panorama sections" : "Seções do Panorama"} headingId="panorama-title" english={english} onNavigate={navigate} />
+      {movedNotice && (
+        <p className="panorama-moved-notice" role="status">
+          <span>{english
+            ? <>“Using AI beyond the browser” became the hands-on course <a href={COURSE_URL}>From chat to agent</a> (in Portuguese).</>
+            : <>A aba “Como usar fora do navegador” virou o curso <a href={COURSE_URL}>Do chat ao agente</a>.</>}</span>
+          <button type="button" onClick={() => setMovedNotice(false)} aria-label={english ? "Dismiss notice" : "Fechar aviso"}>×</button>
+        </p>
+      )}
       <p className="panorama-tab-intro">{introductions[tab]}</p>
 
       {tab === "" ? <Timeline english={english} /> : tab === "guia" ? (english ? <GuiaModelos english /> : <GuiaV6 />) : <FreeTools english={english} referenceDate={context?.date} />}
