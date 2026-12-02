@@ -37,6 +37,20 @@ export type PanoramaConfig = {
    1 = marco (`publicado`), 2 = secundário (`secundario`), 3 = catálogo automático da AA. */
 export type PanoramaLevel = 1 | 2 | 3;
 
+/* Tipo do lançamento (coluna `categoria` da planilha). Valores antigos
+   (modelo, open-weight, reasoning, vazio) são modelos de linguagem. */
+export type PanoramaKind = "linguagem" | "imagem" | "video" | "audio" | "ferramenta" | "outros";
+
+export function kindFromCategory(category: string): PanoramaKind {
+  const value = category.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  if (value === "ferramenta" || value === "ferramentas" || value === "tool") return "ferramenta";
+  if (value === "imagem" || value === "image") return "imagem";
+  if (value === "video") return "video";
+  if (value === "audio" || value === "voz" || value === "musica" || value === "voice") return "audio";
+  if (value === "outros" || value === "ciencia" || value === "robotica" || value === "other") return "outros";
+  return "linguagem";
+}
+
 export type PanoramaLaunch = {
   date: string;
   company: string;
@@ -44,6 +58,7 @@ export type PanoramaLaunch = {
   impact: string;
   reference: string;
   level: 1 | 2;
+  kind: PanoramaKind;
   /* Coluna `grupo` da planilha: palpite da automação para empresa sem país cadastrado. */
   sheetGroup: string;
   addedAt: number;
@@ -331,6 +346,7 @@ export function launchesFromGviz(response: PanoramaGvizResponse): PanoramaLaunch
     reference: find("referencia"),
     status: find("status"),
     group: find("grupo"),
+    category: find("categoria"),
     addedAt: find("timestamp", "datacriacao"),
     updatedAt: find("dataatualizacao"),
   };
@@ -363,6 +379,7 @@ export function launchesFromGviz(response: PanoramaGvizResponse): PanoramaLaunch
       impact: at(column.impact),
       reference: at(column.reference),
       level,
+      kind: kindFromCategory(at(column.category)),
       sheetGroup: at(column.group),
       addedAt: column.addedAt >= 0 ? parseSheetTimestamp(cells[column.addedAt]?.v) : 0,
       updatedAt: column.updatedAt >= 0 ? parseSheetTimestamp(cells[column.updatedAt]?.v) : 0,

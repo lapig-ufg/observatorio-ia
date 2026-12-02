@@ -195,6 +195,23 @@ test("filtros combinam ecossistema, conjunto de empresas e busca sem acento", ()
   assert.equal(timeline.filterTimelineItems(items, { ecosystem: "ECOSSISTEMA NORTE-AMERICANO", companies: [], query: "deep" }).length, 0);
 });
 
+test("filtro de tipos: vazio mostra tudo, item sem tipo conta como linguagem", () => {
+  const items = [
+    item({ id: "1", kind: "linguagem" }),
+    item({ id: "2", kind: "ferramenta" }),
+    item({ id: "3", kind: "video" }),
+    item({ id: "4" }),
+  ];
+  const base = { ecosystem: "", companies: [], query: "" };
+  assert.equal(timeline.filterTimelineItems(items, { ...base, kinds: [] }).length, 4);
+  assert.deepEqual(timeline.filterTimelineItems(items, { ...base, kinds: ["ferramenta", "video"] }).map((entry) => entry.id), ["2", "3"]);
+  assert.deepEqual(timeline.filterTimelineItems(items, { ...base, kinds: ["linguagem"] }).map((entry) => entry.id), ["1", "4"]);
+  const kinds = timeline.filterOptions(items).kinds;
+  assert.equal(kinds.length, 6);
+  assert.equal(kinds.find((entry) => entry.name === "linguagem").count, 2);
+  assert.equal(timeline.kindLabel("video", true), "Video");
+});
+
 test("chips de filtro trazem contagens por ecossistema e empresa", () => {
   const options = timeline.filterOptions([
     item({ company: "OpenAI", ecosystem: "ECOSSISTEMA NORTE-AMERICANO" }),

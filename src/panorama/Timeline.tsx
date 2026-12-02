@@ -37,6 +37,7 @@ import {
   popoverPlacement,
   stackPills,
   stripDiacritics,
+  kindLabel,
   timelineCsv,
   trackHeight,
   ZOOM,
@@ -105,6 +106,8 @@ function texts(english: boolean) {
     searchCompanies: english ? "Search company" : "Buscar empresa",
     filterEcosystem: english ? "Filter by ecosystem" : "Filtrar por ecossistema",
     filterCompany: english ? "Filter by company" : "Filtrar por empresa",
+    kindsLabel: english ? "Types" : "Tipos",
+    filterKind: english ? "Filter by release type" : "Filtrar por tipo de lançamento",
     filters: english ? "Filters" : "Filtros",
     clearFilters: english ? "Clear all" : "Limpar tudo",
     removeFilter: (label: string) => english ? `Remove filter: ${label}` : `Remover filtro: ${label}`,
@@ -196,6 +199,7 @@ function launchToItem(launch: PanoramaLaunch, config: PanoramaConfig): TimelineI
     impact: launch.impact,
     reference: launch.reference,
     level: launch.level,
+    kind: launch.kind,
     ecosystem: companyEcosystem(launch.company, config, launch.sheetGroup),
     country: companyCountry(company, config),
     color: companyColor(company, config),
@@ -402,7 +406,7 @@ export function Timeline({ english = false }: { english?: boolean }) {
   // ─── Filtros ───
   /* A escolha de empresas é um conjunto (o seletor tem caixas de seleção);
      ecossistema continua sendo uma escolha única por vez. */
-  const [filters, setFilters] = useState<TimelineFilters>({ ecosystem: "", companies: [], query: "" });
+  const [filters, setFilters] = useState<TimelineFilters>({ ecosystem: "", companies: [], query: "", kinds: [] });
   const setFilter = (patch: Partial<TimelineFilters>, label: string) => {
     setFilters((current) => ({ ...current, ...patch }));
     if (label) trackEvent(english ? "panorama_filter_en" : "panorama_filter", { event_category: "filter", event_label: label });
@@ -419,17 +423,29 @@ export function Timeline({ english = false }: { english?: boolean }) {
       event_label: `company:${name}`,
     });
   };
+  const toggleKind = (name: string) => {
+    setFilters((current) => {
+      const kinds = current.kinds || [];
+      return { ...current, kinds: kinds.includes(name) ? kinds.filter((entry) => entry !== name) : [...kinds, name] };
+    });
+    trackEvent(english ? "panorama_filter_en" : "panorama_filter", {
+      event_category: "filter",
+      event_label: `kind:${name}`,
+    });
+  };
   /* Aba de filtros do celular: os controles ocupavam a primeira tela inteira em
      375px. A busca fica visível; o resto mora numa folha inferior. */
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const filterButtonRef = useRef<HTMLButtonElement>(null);
-  const activeFilterCount = (filters.ecosystem ? 1 : 0) + filters.companies.length + (filters.query.trim() ? 1 : 0);
+  const activeFilterCount = (filters.ecosystem ? 1 : 0) + filters.companies.length + (filters.kinds?.length || 0) + (filters.query.trim() ? 1 : 0);
   const hasActiveFilters = activeFilterCount > 0;
 
   // ─── Itens e trilhas ───
   const items = useMemo(() => {
     if (!data) return [] as TimelineItem[];
-    const visible = expanded ? data.launches : data.launches.filter((launch) => launch.level === 1);
+    /* A régua padrão mostra os marcos e também as ferramentas (agentes, IDEs,
+       apps), mesmo as secundárias — mesma regra do Panorama. */
+    const visible = expanded ? data.launches : data.launches.filter((launch) => launch.level === 1 || launch.kind === "ferramenta");
     const curatedItems = visible.map((launch) => launchToItem(launch, data.config));
     if (!expanded || !catalog) return curatedItems;
     const extra = catalogWithoutCurated(catalog, data.launches, data.config).map((model) => catalogToItem(model, data.config));
@@ -625,9 +641,9 @@ export function Timeline({ english = false }: { english?: boolean }) {
     if (!request) return;
     const target = request.model ? launchForModel(request.model, request.company, data.launches, data.config, request.date) : null;
     const company = canonicalCompany(request.company, data.config);
-    setFilters({ ecosystem: "", query: "", companies: target || !company ? [] : [company] });
+    setFilters({ ecosystem: "", query: "", kinds: [], companies: target || !company ? [] : [company] });
     if (request.model && !target) setLinkMissing(true);
-    if (target?.level === 2) setExpanded(true);
+    if (target?.level === 2 && target.kind !== "ferramenta") setExpanded(true);
     if (!request.model && company && !data.launches.some((launch) => launch.level === 1 && canonicalCompany(launch.company, data.config) === company)) setExpanded(true);
     setPendingLink(target ? launchToItem(target, data.config) : null);
     if (target) trackEvent(english ? "panorama_deep_link_en" : "panorama_deep_link", { event_category: "timeline", event_label: target.model });
@@ -733,6 +749,7 @@ export function Timeline({ english = false }: { english?: boolean }) {
             <EcosystemSegmented options={options.ecosystems} selected={filters.ecosystem} english={english} onSelect={(value) => setFilter({ ecosystem: value }, `ecosystem:${value || "all"}`)} labelledBy="panorama-ecosystem-label" />
           </div>
           <CompanyMenu options={options.companies} selected={filters.companies} english={english} onToggle={toggleCompany} />
+          <KindMenu options={options.kinds} selected={filters.kinds || []} english={english} onToggle={toggleKind} />
           <ToolbarPopover label={english ? "More options" : "Mais opções"} panelLabel={english ? "Timeline options" : "Opções da régua"} open={moreOpen} onOpenChange={setMoreOpen} className="panorama-more-options" controls>
           <div className="panorama-toolbar-side">
             <ExpandedSwitch expanded={expanded} hint={t.expandedHint} label={t.expanded} onToggle={toggleExpanded} />
@@ -877,6 +894,7 @@ export function Timeline({ english = false }: { english?: boolean }) {
           english={english}
           onSelect={(patch, label) => setFilter(patch, label)}
           onToggleCompany={toggleCompany}
+          onToggleKind={toggleKind}
           expanded={expanded}
           onToggleExpanded={toggleExpanded}
           onClose={() => {
@@ -1089,6 +1107,52 @@ function CompanyMenu({ options, selected, english, onToggle }: {
   );
 }
 
+/* Menu de tipos (linguagem, imagem, vídeo, áudio, ferramentas, ciência): as
+   mesmas caixas do menu de empresas, sem busca, porque são só seis. Nenhum
+   marcado = todos os tipos. */
+function KindMenu({ options, selected, english, onToggle }: {
+  options: Array<{ name: string; count: number }>;
+  selected: string[];
+  english: boolean;
+  onToggle: (name: string) => void;
+}) {
+  const t = texts(english);
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="panorama-tool-group">
+      <span className="panorama-tool-label" id="panorama-kinds-label">{t.kindsLabel}</span>
+      <ToolbarPopover
+        open={open}
+        onOpenChange={setOpen}
+        label={<>{t.kindsLabel}{selected.length ? ` (${selected.length})` : ""}</>}
+        panelLabel={t.filterKind}
+      >
+        <ul className="panorama-pop-list">
+          {options.map((option) => {
+            const checked = selected.includes(option.name);
+            return (
+              <li key={option.name}>
+                <button
+                  type="button"
+                  role="menuitemcheckbox"
+                  aria-checked={checked}
+                  data-pop-item
+                  className={`panorama-pop-option${checked ? " is-checked" : ""}`}
+                  onClick={() => onToggle(option.name)}
+                >
+                  <span className="panorama-pop-check" aria-hidden="true">{checked && <Check size={13} />}</span>
+                  <span>{kindLabel(option.name, english)}</span>
+                  <small>({option.count})</small>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </ToolbarPopover>
+    </div>
+  );
+}
+
 /* Chips removíveis dos filtros ativos: o leitor vê o que está filtrando e
    desfaz um critério por vez, sem reabrir menu nenhum. */
 function ActiveFilters({ filters, english, t, onRemove }: {
@@ -1107,6 +1171,9 @@ function ActiveFilters({ filters, english, t, onRemove }: {
   if (filters.ecosystem) {
     const label = ecosystemLabel(filters.ecosystem as TimelineEcosystem, english);
     chips.push({ label, remove: () => onRemove({ ecosystem: "" }, "clear:ecosystem") });
+  }
+  for (const name of filters.kinds || []) {
+    chips.push({ label: kindLabel(name, english), remove: () => onRemove({ kinds: (filters.kinds || []).filter((entry) => entry !== name) }, `clear:kind:${name}`) });
   }
   for (const name of filters.companies) {
     chips.push({ label: name, remove: () => onRemove({ companies: filters.companies.filter((entry) => entry !== name) }, `clear:company:${name}`) });
@@ -1127,7 +1194,7 @@ function ActiveFilters({ filters, english, t, onRemove }: {
       <button
         type="button"
         className="panorama-clear-filters"
-        onClick={() => onRemove({ ecosystem: "", companies: [], query: "" }, "clear:all")}
+        onClick={() => onRemove({ ecosystem: "", companies: [], query: "", kinds: [] }, "clear:all")}
       >
         <X size={14} aria-hidden="true" /> {t.clearFilters}
       </button>
@@ -1138,12 +1205,13 @@ function ActiveFilters({ filters, english, t, onRemove }: {
 /* Folha inferior de filtros do celular: as mesmas seções da barra do
    computador (ecossistema, empresas com busca, régua ampliada) e um botão
    "Ver resultados" que fecha. Fecha com Esc/X e devolve o foco ao botão. */
-function FilterSheet({ options, filters, english, onSelect, onToggleCompany, expanded, onToggleExpanded, onClose }: {
+function FilterSheet({ options, filters, english, onSelect, onToggleCompany, onToggleKind, expanded, onToggleExpanded, onClose }: {
   options: ReturnType<typeof filterOptions>;
   filters: TimelineFilters;
   english: boolean;
   onSelect: (patch: Partial<TimelineFilters>, label: string) => void;
   onToggleCompany: (name: string) => void;
+  onToggleKind: (name: string) => void;
   expanded: boolean;
   onToggleExpanded: () => void;
   onClose: () => void;
@@ -1154,7 +1222,7 @@ function FilterSheet({ options, filters, english, onSelect, onToggleCompany, exp
   const visible = needle
     ? options.companies.filter((option) => stripDiacritics(option.name.toLowerCase()).includes(needle))
     : options.companies;
-  const active = (filters.ecosystem ? 1 : 0) + filters.companies.length + (filters.query.trim() ? 1 : 0);
+  const active = (filters.ecosystem ? 1 : 0) + filters.companies.length + (filters.kinds?.length || 0) + (filters.query.trim() ? 1 : 0);
   return (
     <Sheet label={t.filters} onClose={onClose}>
       <header className="panorama-sheet-header">
@@ -1167,6 +1235,24 @@ function FilterSheet({ options, filters, english, onSelect, onToggleCompany, exp
         <section className="panorama-sheet-section">
           <span className="panorama-tool-label">{t.ecosystemLabel}</span>
           <EcosystemSegmented options={options.ecosystems} selected={filters.ecosystem} english={english} onSelect={(value) => onSelect({ ecosystem: value }, `ecosystem:${value || "all"}`)} />
+        </section>
+        <section className="panorama-sheet-section">
+          <span className="panorama-tool-label">{t.kindsLabel}</span>
+          <ul className="panorama-check-list">
+            {options.kinds.map((option) => (
+              <li key={option.name}>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={(filters.kinds || []).includes(option.name)}
+                    onChange={() => onToggleKind(option.name)}
+                  />
+                  <span>{kindLabel(option.name, english)}</span>
+                  <small>({option.count})</small>
+                </label>
+              </li>
+            ))}
+          </ul>
         </section>
         <section className="panorama-sheet-section">
           <span className="panorama-tool-label">{t.companiesLabel}</span>
@@ -1199,7 +1285,7 @@ function FilterSheet({ options, filters, english, onSelect, onToggleCompany, exp
           <ExpandedSwitch expanded={expanded} hint={t.expandedHint} label={t.expanded} onToggle={onToggleExpanded} />
         </section>
         {active > 0 && (
-          <button type="button" className="panorama-clear-filters" onClick={() => { onSelect({ ecosystem: "", companies: [], query: "" }, "clear:all"); }}>
+          <button type="button" className="panorama-clear-filters" onClick={() => { onSelect({ ecosystem: "", companies: [], query: "", kinds: [] }, "clear:all"); }}>
             <X size={14} aria-hidden="true" /> {t.clearFilters}
           </button>
         )}
@@ -1612,6 +1698,7 @@ function DetailContent({ item, benchmarks, benchmarksPending, config, english, o
       impact: item.impact,
       reference: item.reference,
       level: item.level === 3 ? 2 : item.level,
+      kind: item.kind || "linguagem",
       sheetGroup: "",
       addedAt: 0,
       updatedAt: 0,

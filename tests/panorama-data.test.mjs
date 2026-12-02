@@ -168,3 +168,9 @@ test("o carregador lê o Panorama vivo e não traz cópia para o Observatório",
   assert.match(loader, /import\.meta\.env\?\.DEV && import\.meta\.env\?\.VITE_PANORAMA_DEV === "1"[\s\S]{0,120}: PANORAMA_SITE;/);
   assert.doesNotMatch(loader, /["'`]\.{1,2}\/panorama\/|public\/panorama/);
 });
+
+test("coluna categoria vira tipo; valores antigos e vazios são linguagem", () => {
+  for (const [categoria, tipo] of [["ferramenta", "ferramenta"], ["Vídeo", "video"], ["audio", "audio"], ["imagem", "imagem"], ["outros", "outros"], ["modelo", "linguagem"], ["open-weight", "linguagem"], ["", "linguagem"]]) {
+    assert.equal(panorama.kindFromCategory(categoria), tipo, categoria);
+  }
+});

@@ -13,6 +13,24 @@ export type TimelineEcosystem = "ECOSSISTEMA NORTE-AMERICANO" | "ECOSSISTEMA CHI
 
 export type TimelineLevel = 1 | 2 | 3;
 
+/* Tipo do lançamento (mesma lista do Panorama, `TIPOS` em data.js). A régua
+   padrão mostra os marcos de todos os tipos e também as ferramentas. */
+export type TimelineKind = "linguagem" | "imagem" | "video" | "audio" | "ferramenta" | "outros";
+
+export const TIMELINE_KINDS: Array<{ id: TimelineKind; pt: string; en: string }> = [
+  { id: "linguagem", pt: "Linguagem", en: "Language" },
+  { id: "imagem", pt: "Imagem", en: "Image" },
+  { id: "video", pt: "Vídeo", en: "Video" },
+  { id: "audio", pt: "Áudio", en: "Audio" },
+  { id: "ferramenta", pt: "Ferramentas", en: "Tools" },
+  { id: "outros", pt: "Ciência e outros", en: "Science & other" },
+];
+
+export function kindLabel(kind: string, english: boolean) {
+  const entry = TIMELINE_KINDS.find((candidate) => candidate.id === kind);
+  return entry ? (english ? entry.en : entry.pt) : kind;
+}
+
 /* Item já enriquecido, pronto para desenhar: o componente monta a partir dos
    lançamentos da planilha (níveis 1 e 2) e do catálogo da Artificial Analysis
    (nível 3), usando as regras de identidade de panoramaData.ts. */
@@ -25,6 +43,8 @@ export type TimelineItem = {
   impact: string;
   reference: string;
   level: TimelineLevel;
+  /* Ausente = linguagem (catálogo da AA, itens antigos). */
+  kind?: TimelineKind;
   ecosystem: TimelineEcosystem;
   country: string;
   color: string;
@@ -243,6 +263,8 @@ export type TimelineFilters = {
      escolha é um conjunto, não um valor único. */
   companies: string[];
   query: string;
+  /* Tipos escolhidos; vazio = todos (mesma lógica das empresas). */
+  kinds?: string[];
 };
 
 export function stripDiacritics(value: string) {
@@ -256,18 +278,25 @@ export function filterTimelineItems(items: TimelineItem[], filters: TimelineFilt
   return items.filter((item) =>
     (!filters.ecosystem || item.ecosystem === filters.ecosystem)
     && (!filters.companies.length || filters.companies.includes(item.company))
+    && (!filters.kinds?.length || filters.kinds.includes(item.kind || "linguagem"))
     && (!needle || stripDiacritics(item.model.toLowerCase()).includes(needle)));
 }
 
 export function filterOptions(items: TimelineItem[]) {
   const ecosystems = new Map<string, number>();
   const companies = new Map<string, number>();
+  const kinds = new Map<string, number>();
   for (const item of items) {
+    kinds.set(item.kind || "linguagem", (kinds.get(item.kind || "linguagem") || 0) + 1);
     ecosystems.set(item.ecosystem, (ecosystems.get(item.ecosystem) || 0) + 1);
     companies.set(item.company, (companies.get(item.company) || 0) + 1);
   }
   const companiesByCount = [...companies.entries()].sort(byCountThenName).map(([name, count]) => ({ name, count }));
-  return { ecosystems: ECOSYSTEM_ORDER.map((name) => ({ name, count: ecosystems.get(name) || 0 })), companies: companiesByCount };
+  return {
+    ecosystems: ECOSYSTEM_ORDER.map((name) => ({ name, count: ecosystems.get(name) || 0 })),
+    companies: companiesByCount,
+    kinds: TIMELINE_KINDS.map((kind) => ({ name: kind.id as string, count: kinds.get(kind.id) || 0 })),
+  };
 }
 
 // ─── Agrupamento por mês (visão de celular) ───
