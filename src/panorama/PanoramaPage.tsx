@@ -67,7 +67,7 @@ export function PanoramaPage({ english = false }: { english?: boolean }) {
   useEffect(() => {
     const onHashChange = () => {
       const next = initialRoute();
-      if (next.moved) setMovedNotice(true);
+      setMovedNotice(next.moved);
       setRoute(next.hash);
     };
     window.addEventListener("hashchange", onHashChange);

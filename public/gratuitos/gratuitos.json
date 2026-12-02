@@ -162,6 +162,7 @@
     "pt": "Com \"Manter atividade\" ligado, o Google pode usar as conversas para treinar modelos. Para desligar: Configurações > Atividade.",
     "en": "With \"Keep Activity\" on, Google may use your chats to train models. To turn it off: Settings > Activity."
    },
+   "training": "padrao",
    "catch": {
     "pt": "Quase tudo roda no Flash-Lite e a cota não tem número divulgado.",
     "en": "Most requests run on Flash-Lite, and the quota has no published numbers."
@@ -204,6 +205,7 @@
     "pt": "Treino ativado por padrão no grátis. Para desligar: Configurações > Controles de dados > \"Melhorar o modelo para todos\".",
     "en": "Training enabled by default on Free. To turn off: Settings > Data controls > \"Improve the model for everyone\"."
    },
+   "training": "padrao",
    "catch": {
     "pt": "Com 3 arquivos por dia, uma prática com vários documentos esgota a cota logo no começo.",
     "en": "With 3 files a day, an exercise with several documents uses up the quota right at the start."
@@ -246,6 +248,7 @@
     "pt": "Treino ligado por padrão. Para desligar: Configurações > Privacidade > \"Help improve our AI models\".",
     "en": "Training on by default. To turn it off: Settings > Privacy > \"Help improve our AI models\"."
    },
+   "training": "padrao",
    "catch": {
     "pt": "A cota varia com a demanda e a empresa não divulga o número disponível.",
     "en": "The quota varies with demand, and the company does not publish the number."
@@ -288,6 +291,7 @@
     "pt": "O conteúdo não é usado para treinar modelos, a menos que você avalie uma resposta (gostei/não gostei).",
     "en": "Your content is not used to train models unless you rate an answer (thumbs up or down)."
    },
+   "training": "nao",
    "catch": {
     "pt": "Responde somente a partir das fontes enviadas para o caderno.",
     "en": "Only answers using the sources uploaded to the notebook."
@@ -330,6 +334,7 @@
     "pt": "A regra oficial sobre treino vale só para o app antigo; para o app novo, a Microsoft ainda não publicou a sua.",
     "en": "The official training rule covers only the old app; Microsoft has not yet published one for the new app."
    },
+   "training": "incerto",
    "catch": {
     "pt": "É o serviço que menos publica informações oficiais sobre o plano gratuito.",
     "en": "It publishes the least official information about its free plan."
@@ -372,6 +377,7 @@
     "pt": "\"AI data retention\" vem ligado por padrão. Para desligar: Conta > Preferências.",
     "en": "\"AI data retention\" is enabled by default. To disable: Account > Preferences."
    },
+   "training": "padrao",
    "catch": {
     "pt": "Só 3 buscas avançadas por dia; depois disso, ficam as buscas básicas.",
     "en": "Only 3 advanced searches a day; after that, you are left with basic searches."
@@ -414,6 +420,7 @@
     "pt": "A Meta usa as conversas para melhorar a IA; não há opção oficial para desligar.",
     "en": "Meta uses chats to improve AI; there is no official option to opt out."
    },
+   "training": "sempre",
    "catch": {
     "pt": "Não há como impedir o treino, e o limite diário não tem número divulgado.",
     "en": "There is no way to opt out of training, and the daily limit has no published number."
@@ -456,6 +463,7 @@
     "pt": "Usa as conversas para treinar. Não há opção no menu; o pedido é por e-mail (privacy@deepseek.com).",
     "en": "Uses your chats for training. There is no menu option; requests go by email (privacy@deepseek.com)."
    },
+   "training": "sempre",
    "catch": {
     "pt": "Os dados ficam guardados na China, e não há botão para desligar o treino.",
     "en": "Your data is stored in China, and there is no button to turn off training."
@@ -502,6 +510,7 @@
     "pt": "É possível recusar a coleta de dados nas Configurações (nome da opção não publicado).",
     "en": "You can opt out of data collection in Settings (option name not published)."
    },
+   "training": "padrao",
    "catch": {
     "pt": "Se a cota semanal acabar, o acesso só retorna na semana seguinte.",
     "en": "If your weekly quota runs out, access only returns the following week."
@@ -548,6 +557,7 @@
     "pt": "Treino ligado por padrão. Para desligar: Configurações > Controles de dados > \"Melhorar o modelo para todos\".",
     "en": "Training enabled by default. To turn off: Settings > Data controls > \"Improve the model for everyone\"."
    },
+   "training": "padrao",
    "catch": {
     "pt": "A cota de 30 dias serve para testes ou cursos, não para o uso diário.",
     "en": "The 30-day quota works for testing or courses, not for everyday use."
@@ -594,6 +604,7 @@
     "pt": "Depende do modelo: DeepSeek e GLM grátis não treinam; outros podem usar dados para melhorias.",
     "en": "Depends on model: DeepSeek and GLM free do not train; others may use data for improvements."
    },
+   "training": "depende",
    "catch": {
     "pt": "Numa sala no mesmo Wi-Fi a cota pode acabar para todos; modelos entram e saem da lista.",
     "en": "In a room on the same Wi-Fi, the quota may run out for everyone; free models come and go."
