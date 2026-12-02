@@ -331,6 +331,42 @@
 .obs6 .obs-waiting-dot:nth-child(2){animation-delay:.2s}
 .obs6 .obs-waiting-dot:nth-child(3){animation-delay:.4s}
 @keyframes obs6-dot-pulse{0%,60%,100%{opacity:.28;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+/* ─── Respostas do chat: prosa contínua, fontes em chips, entrada suave ─── */
+.obs6 .obs-msg-text{max-width:68ch;gap:10px}
+.obs6 .obs-msg-p{text-wrap:pretty}
+.obs6 .obs-msg-foot{justify-content:space-between;gap:8px 12px;margin-top:4px;max-width:68ch}
+.obs6 .obs-foot-sources{gap:6px}
+.obs6 .obs-source-chip{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--muted);font-size:12px;text-decoration:none;transition:border-color 160ms var(--ease),color 160ms var(--ease),background 160ms var(--ease)}
+.obs6 .obs-source-chip:hover{border-color:var(--green-700);color:var(--green-900);background:var(--surface)}
+.obs6 .obs-source-chip:focus-visible,.obs6 .obs-action-chip:focus-visible,.obs6 .obs-icon-btn:focus-visible{outline:2px solid var(--green-700);outline-offset:2px}
+.obs6 .obs-source-date{color:var(--muted);opacity:.8;font-variant-numeric:tabular-nums}
+.obs6 .obs-source-date::before{content:"·";margin-right:6px}
+.obs6 .obs-msg-actions{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.obs6 .obs-action-chip{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:4px 12px;border:1px solid var(--green-700);border-radius:999px;background:var(--paper);color:var(--green-900);font:600 12px/1.2 var(--font-sans);cursor:pointer;transition:background 160ms var(--ease),transform 160ms var(--ease)}
+.obs6 .obs-action-chip:hover{background:var(--surface)}
+.obs6 .obs-action-chip span{transition:transform 160ms var(--ease)}
+.obs6 .obs-action-chip:hover span{transform:translateX(2px)}
+.obs6 .obs-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;transition:background 160ms var(--ease),color 160ms var(--ease)}
+.obs6 .obs-icon-btn:hover{background:var(--surface);color:var(--ink)}
+.obs6 .obs-icon-btn.is-done{color:var(--green-700)}
+.obs6 .obs-unverified-note{display:flex;align-items:flex-start;gap:6px;max-width:68ch}
+.obs6 .obs-unverified-note svg{flex-shrink:0;margin-top:2px}
+.obs6 .obs-skeleton{display:flex;flex-direction:column;gap:8px;width:min(100%,460px);padding-top:4px}
+.obs6 .obs-skeleton span{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--surface) 0%,#f8faf9 45%,var(--surface) 90%);background-size:220% 100%;animation:obs6-shimmer 1.3s linear infinite}
+.obs6 .obs-skeleton span:nth-child(2){width:84%}
+.obs6 .obs-skeleton span:nth-child(3){width:58%}
+@keyframes obs6-shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes obs6-rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.obs6 .obs-msg-user.is-entering{animation:obs6-rise 260ms var(--ease) both}
+.obs6 .obs-msg-assistant.is-entering .obs-msg-avatar,.obs6 .obs-msg-assistant.is-entering .obs-msg-avatar-fallback{animation:obs6-rise 260ms var(--ease) both}
+.obs6 .obs-msg-assistant.is-entering .obs-msg-text>*{animation:obs6-rise 380ms var(--ease) both}
+.obs6 .obs-msg-assistant.is-entering .obs-msg-text>*:nth-child(2){animation-delay:70ms}
+.obs6 .obs-msg-assistant.is-entering .obs-msg-text>*:nth-child(n+3){animation-delay:140ms}
+.obs6 .obs-msg-assistant.is-entering .obs-msg-cards{animation:obs6-rise 420ms var(--ease) 180ms both}
+.obs6 .obs-msg-assistant.is-entering .obs-msg-foot,.obs6 .obs-msg-assistant.is-entering .obs-unverified-note{animation:obs6-rise 380ms var(--ease) 240ms both}
+@media (prefers-reduced-motion:reduce){
+  .obs6 .obs-skeleton span,.obs6 .is-entering,.obs6 .is-entering *{animation:none!important}
+}
 .obs6 .obs-waiting-msg{margin:0;font-size:12px;color:var(--muted)}
 .obs6 .obs-error-inline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:15px;line-height:1.6;color:var(--ink)}
 .obs6 .obs-error-inline p{margin:0}

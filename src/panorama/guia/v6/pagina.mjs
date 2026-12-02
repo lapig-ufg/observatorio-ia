@@ -183,6 +183,7 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
     obsFreeTurns: 0,
     obsLoading: false,
     obsMsgSeq: 0,
+    obsAnimateId: null,
     lastTriggerEl: null,
     ladderPrevCoords: null,
     ladderGhostTimer: null,
@@ -1434,6 +1435,10 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
   /* ─── Pergunte ao Observatório ─── */
 
   const arrowUpSvg16 = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg>`;
+  const copySvg14 = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></svg>`;
+  const checkSvg14 = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>`;
+  const linkSvg12 = `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"/></svg>`;
+  const infoSvg12 = `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.2v4M8 4.8v.1"/></svg>`;
   const stopSquareSvg14 = `<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2.5" width="9" height="9" rx="2"/></svg>`;
   const newConvSvg16 = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5a1.6 1.6 0 0 1 2.2 2.2L6 12.4l-3 .7.7-3 7.8-7.6Z"/></svg>`;
 
@@ -1852,12 +1857,30 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
     state.obsMsgSeq += 1;
     const full = { id: state.obsMsgSeq, ...msg };
     state.obsMessages.push(full);
+    // Só a mensagem recém-chegada anima a entrada; o histórico é redesenhado
+    // inteiro a cada mudança e não pode "piscar" de novo.
+    state.obsAnimateId = full.id;
     return full;
+  }
+
+  /* Como os chats de IA escrevem: a conclusão abre o primeiro parágrafo, no
+     mesmo peso do resto, e a explicação segue na mesma linha de leitura. */
+  function obsParagraphs(titulo, textos) {
+    const lead = String(titulo || "").trim();
+    const rest = textos.map((t) => String(t || "").trim()).filter(Boolean);
+    if (!lead) return rest;
+    const leadFinal = /[.!?…:]$/.test(lead) ? lead : `${lead}.`;
+    if (!rest.length) return [leadFinal];
+    return [`${leadFinal} ${rest[0]}`, ...rest.slice(1)];
+  }
+
+  function obsEntering(msg) {
+    return msg.id === state.obsAnimateId ? " is-entering" : "";
   }
 
   function renderObsMessageHtml(msg) {
     if (msg.role === "user") {
-      return `<div class="obs-msg-user" data-obs-msg-id="${msg.id}" data-obs-role="user">${escHtml(msg.text)}</div>`;
+      return `<div class="obs-msg-user${obsEntering(msg)}" data-obs-msg-id="${msg.id}" data-obs-role="user">${escHtml(msg.text)}</div>`;
     }
 
     if (msg.kind === "form") {
@@ -1865,7 +1888,7 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
         ? "Marque os planos que você assina para montar a divisão de tarefas:"
         : "Preencha os campos abaixo para ver a resposta calculada:";
       return `
-        <div class="obs-msg-assistant" data-obs-msg-id="${msg.id}" data-obs-role="assistant">
+        <div class="obs-msg-assistant${obsEntering(msg)}" data-obs-msg-id="${msg.id}" data-obs-role="assistant">
           ${renderObsAvatarHtml()}
           <div class="obs-msg-body">
             <p class="obs-msg-p">${escHtml(intro)}</p>
@@ -1877,7 +1900,7 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
 
     if (msg.kind === "error") {
       return `
-        <div class="obs-msg-assistant" data-obs-msg-id="${msg.id}" data-obs-role="assistant">
+        <div class="obs-msg-assistant${obsEntering(msg)}" data-obs-msg-id="${msg.id}" data-obs-role="assistant">
           ${renderObsAvatarHtml()}
           <div class="obs-msg-body">
             <div class="obs-error-inline" role="alert">
@@ -1898,20 +1921,19 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
 
     const fontes = Array.isArray(msg.fontes) ? msg.fontes : [];
     const acao = msg.acao || null;
-    const hasFoot = fontes.length > 0 || Boolean(acao);
+    const paragrafos = obsParagraphs(msg.titulo, textos);
 
     return `
-      <div class="obs-msg-assistant" data-obs-msg-id="${msg.id}" data-obs-role="assistant">
+      <div class="obs-msg-assistant${obsEntering(msg)}" data-obs-msg-id="${msg.id}" data-obs-role="assistant">
         ${renderObsAvatarHtml()}
         <div class="obs-msg-body">
-          ${(msg.titulo || textos.length) ? `
+          ${paragrafos.length ? `
             <div class="obs-msg-text">
-              ${msg.titulo ? `<p class="obs-msg-p"><strong>${escHtml(msg.titulo)}</strong></p>` : ""}
-              ${textos.map((t) => `<p class="obs-msg-p">${escHtml(t)}</p>`).join("")}
+              ${paragrafos.map((t) => `<p class="obs-msg-p">${escHtml(t)}</p>`).join("")}
             </div>
           ` : ""}
-          ${msg.coletaDiferente ? '<p class="obs-unverified-note">O chat e a página estão com coletas diferentes. Os cartões voltam quando as coletas estiverem sincronizadas.</p>' : ""}
-          ${msg.conferida === false ? `<p class="obs-unverified-note">A IA citou um número que não está nos dados; mostramos a explicação calculada pela página.</p>` : ""}
+          ${msg.coletaDiferente ? `<p class="obs-unverified-note">${infoSvg12}O chat e a página estão com coletas diferentes. Os cartões voltam quando as coletas estiverem sincronizadas.</p>` : ""}
+          ${msg.conferida === false ? `<p class="obs-unverified-note">${infoSvg12}A IA citou um número que não está nos dados; mostramos a explicação calculada pela página.</p>` : ""}
           ${renderedCards.length ? `
             <div class="obs-msg-cards">
               <div>${renderedCards[0].html}</div>
@@ -1922,16 +1944,17 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
               ) : ""}
             </div>
           ` : ""}
-          ${hasFoot ? `
-            <div class="obs-msg-foot">
-              ${fontes.length ? `
-                <span class="obs-foot-sources">
-                  ${fontes.map((f) => `<a class="obs-source-link" href="${escHtml(f.url || "#")}" target="_blank" rel="noopener">Fonte: ${escHtml(f.nome)}${f.coletado_em ? ` · ${escHtml(fmtBrDate(f.coletado_em))}` : ""} ↗</a>`).join(" ")}
-                </span>
-              ` : ""}
-              ${acao ? `<button type="button" class="obs-inline-link" data-obs-action="${escHtml(JSON.stringify({ estado: acao.estado, apontar: acao.apontar }))}">${escHtml(acao.rotulo || "Abrir na página")}</button>` : ""}
-            </div>
-          ` : ""}
+          <div class="obs-msg-foot">
+            ${fontes.length ? `
+              <span class="obs-foot-sources" aria-label="Fontes">
+                ${fontes.map((f) => `<a class="obs-source-chip" href="${escHtml(f.url || "#")}" target="_blank" rel="noopener" title="Abrir a fonte em nova aba">${linkSvg12}<span>${escHtml(f.nome)}</span>${f.coletado_em ? `<span class="obs-source-date">${escHtml(fmtBrDate(f.coletado_em))}</span>` : ""}</a>`).join("")}
+              </span>
+            ` : ""}
+            <span class="obs-msg-actions">
+              ${acao ? `<button type="button" class="obs-action-chip" data-obs-action="${escHtml(JSON.stringify({ estado: acao.estado, apontar: acao.apontar }))}">${escHtml(acao.rotulo || "Abrir na página")}<span aria-hidden="true">→</span></button>` : ""}
+              ${paragrafos.length ? `<button type="button" class="obs-icon-btn" data-obs-copy="${msg.id}" aria-label="Copiar resposta" title="Copiar resposta">${copySvg14}</button>` : ""}
+            </span>
+          </div>
         </div>
       </div>
     `;
@@ -1942,11 +1965,7 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
       <div class="obs-msg-assistant" id="obs-waiting-msg" data-obs-role="waiting" aria-live="polite">
         ${renderObsAvatarHtml()}
         <div class="obs-msg-body">
-          <div class="obs-waiting-dots" aria-hidden="true">
-            <span class="obs-waiting-dot"></span>
-            <span class="obs-waiting-dot"></span>
-            <span class="obs-waiting-dot"></span>
-          </div>
+          <div class="obs-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
           <p class="obs-waiting-msg">Buscando nos dados…</p>
         </div>
       </div>
@@ -2040,6 +2059,10 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
     });
 
     updateChatControls();
+    if (state.obsAnimateId !== null) {
+      const animado = state.obsAnimateId;
+      window.setTimeout(() => { if (state.obsAnimateId === animado) state.obsAnimateId = null; }, 900);
+    }
     if (scroll === "none") {
       const area = $("obs-chat-area");
       if (area) area.scrollTop = prevTop;
@@ -2265,6 +2288,26 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
           window.observatorio?.abrir(payload.estado || {});
           if (payload.apontar) window.observatorio?.apontar(payload.apontar);
         } catch (_) {}
+        return;
+      }
+      const copyBtn = e.target.closest("[data-obs-copy]");
+      if (copyBtn) {
+        const msg = state.obsMessages.find((m) => m.id === Number(copyBtn.dataset.obsCopy));
+        if (!msg) return;
+        const textos = Array.isArray(msg.texto) ? msg.texto : (msg.texto ? [msg.texto] : []);
+        const fontes = (Array.isArray(msg.fontes) ? msg.fontes : []).map((f) => `${f.nome}${f.url ? ` (${f.url})` : ""}`);
+        const texto = obsParagraphs(msg.titulo, textos).join("\n\n") + (fontes.length ? `\n\nFontes: ${fontes.join("; ")}` : "");
+        const ok = () => {
+          copyBtn.classList.add("is-done");
+          copyBtn.setAttribute("aria-label", "Resposta copiada");
+          copyBtn.innerHTML = checkSvg14;
+          window.setTimeout(() => {
+            copyBtn.classList.remove("is-done");
+            copyBtn.setAttribute("aria-label", "Copiar resposta");
+            copyBtn.innerHTML = copySvg14;
+          }, 1600);
+        };
+        navigator.clipboard?.writeText(texto).then(ok, () => {});
         return;
       }
       const expandCardBtn = e.target.closest("[data-obs-expand-card]");
