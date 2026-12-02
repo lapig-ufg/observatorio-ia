@@ -212,6 +212,26 @@ test("filtro de tipos: vazio mostra tudo, item sem tipo conta como linguagem", (
   assert.equal(timeline.kindLabel("video", true), "Video");
 });
 
+test("período, busca por empresa/impacto e contagens cruzadas", () => {
+  const items = [
+    item({ id: "a", date: "2025-03-01", company: "OpenAI", model: "o3", impact: "Raciocínio forte", ecosystem: "ECOSSISTEMA NORTE-AMERICANO" }),
+    item({ id: "b", date: "2025-08-01", company: "DeepSeek", model: "V3.1", impact: "", ecosystem: "ECOSSISTEMA CHINÊS" }),
+    item({ id: "c", date: "2026-02-01", company: "DeepSeek", model: "V4", impact: "", ecosystem: "ECOSSISTEMA CHINÊS" }),
+    item({ id: "d", date: "2026-05-01", company: "OpenAI", model: "GPT-6", impact: "", ecosystem: "ECOSSISTEMA NORTE-AMERICANO" }),
+  ];
+  const base = { ecosystem: "", companies: [], query: "", kinds: [], period: "" };
+  const today = "2026-06-01";
+  assert.deepEqual(timeline.filterTimelineItems(items, { ...base, period: "2025" }, today).map((e) => e.id), ["a", "b"]);
+  assert.deepEqual(timeline.filterTimelineItems(items, { ...base, period: "12m" }, today).map((e) => e.id), ["b", "c", "d"]);
+  assert.deepEqual(timeline.filterTimelineItems(items, { ...base, query: "deepseek" }, today).map((e) => e.id), ["b", "c"], "busca pela empresa");
+  assert.deepEqual(timeline.filterTimelineItems(items, { ...base, query: "raciocinio" }, today).map((e) => e.id), ["a"], "busca no impacto, sem acento");
+  const facets = timeline.facetOptions(items, { ...base, ecosystem: "ECOSSISTEMA CHINÊS" }, today);
+  assert.deepEqual(facets.companies.map((c) => `${c.name}:${c.count}`), ["DeepSeek:2"], "empresas contam dentro do ecossistema escolhido");
+  assert.equal(facets.ecosystems.find((e) => e.name === "ECOSSISTEMA NORTE-AMERICANO").count, 2, "o próprio menu ignora o próprio filtro");
+  assert.deepEqual(facets.periods.map((p) => p.id), ["", "12m"], "anos com menos de 3 lançamentos não viram opção");
+  assert.ok(timeline.estimatePillWidth(item({ kind: "imagem", model: "Um modelo de imagem com nome longo" })) > timeline.estimatePillWidth(item({ kind: "linguagem", model: "Um modelo de imagem com nome longo" })), "ícone de tipo ganha espaço");
+});
+
 test("chips de filtro trazem contagens por ecossistema e empresa", () => {
   const options = timeline.filterOptions([
     item({ company: "OpenAI", ecosystem: "ECOSSISTEMA NORTE-AMERICANO" }),

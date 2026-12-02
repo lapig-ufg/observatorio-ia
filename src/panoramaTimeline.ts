@@ -93,9 +93,17 @@ export function initialsFontSize(initials: string): number {
   return initials.length > 1 ? 9 : 13;
 }
 
+/* Lançamento que não é modelo de linguagem leva um ícone do tipo no fim da
+   pílula (imagem, vídeo, áudio, ferramenta, ciência): a largura reserva o espaço. */
+export const KIND_ICON_W = 14;
+export function hasKindIcon(item: TimelineItem) {
+  return Boolean(item.kind && item.kind !== "linguagem");
+}
+
 export function estimatePillWidth(item: TimelineItem): number {
   const spec = pillSpec(item.level);
-  return Math.max(spec.min, Math.round(spec.textPad + item.model.length * spec.charW + spec.endPad));
+  const icon = hasKindIcon(item) ? KIND_ICON_W : 0;
+  return Math.max(spec.min, Math.round(spec.textPad + item.model.length * spec.charW + spec.endPad + icon));
 }
 
 // ─── Empilhamento de pílulas em lanes (portado de computeTrackLayout) ───
@@ -265,21 +273,81 @@ export type TimelineFilters = {
   query: string;
   /* Tipos escolhidos; vazio = todos (mesma lógica das empresas). */
   kinds?: string[];
+  /* Período por data de lançamento: "" (tudo), "12m" (últimos 12 meses) ou um ano ("2025"). */
+  period?: string;
 };
+
+export function isoToday(now = new Date()) {
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+}
+
+/* Início e fim (inclusivos, ISO) de um período; null = sem recorte. */
+export function periodRange(period: string | undefined, today: string): { start: string; end: string } | null {
+  if (!period) return null;
+  if (period === "12m") {
+    const [year, month, day] = today.split("-").map(Number);
+    const start = new Date(Date.UTC(year - 1, month - 1, day));
+    return { start: start.toISOString().slice(0, 10), end: today };
+  }
+  if (/^\d{4}$/.test(period)) return { start: `${period}-01-01`, end: `${period}-12-31` };
+  return null;
+}
+
+function inPeriod(item: TimelineItem, period: string | undefined, today: string) {
+  const range = periodRange(period, today);
+  return !range || (item.date >= range.start && item.date <= range.end);
+}
 
 export function stripDiacritics(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
-/* Busca por nome de modelo, sem depender de acento ou caixa — "minimax" tem
-   que achar "MiniMax-Text-01". */
-export function filterTimelineItems(items: TimelineItem[], filters: TimelineFilters): TimelineItem[] {
+/* Busca sem depender de acento ou caixa — "minimax" tem que achar
+   "MiniMax-Text-01". Procura no modelo e na empresa e, a partir de 3
+   letras, também no texto de impacto ("raciocínio", "pesos abertos"). */
+function matchesQuery(item: TimelineItem, needle: string) {
+  if (!needle) return true;
+  const plain = (value: string) => stripDiacritics(value.toLowerCase());
+  return plain(item.model).includes(needle) || plain(item.company).includes(needle)
+    || (needle.length >= 3 && plain(item.impact || "").includes(needle));
+}
+
+type FilterKey = "ecosystem" | "companies" | "kinds" | "period" | "query";
+
+function passes(item: TimelineItem, filters: TimelineFilters, needle: string, today: string, skip?: FilterKey) {
+  return (skip === "ecosystem" || !filters.ecosystem || item.ecosystem === filters.ecosystem)
+    && (skip === "companies" || !filters.companies.length || filters.companies.includes(item.company))
+    && (skip === "kinds" || !filters.kinds?.length || filters.kinds.includes(item.kind || "linguagem"))
+    && (skip === "period" || inPeriod(item, filters.period, today))
+    && (skip === "query" || matchesQuery(item, needle));
+}
+
+export function filterTimelineItems(items: TimelineItem[], filters: TimelineFilters, today = isoToday()): TimelineItem[] {
   const needle = stripDiacritics(filters.query.trim().toLowerCase());
-  return items.filter((item) =>
-    (!filters.ecosystem || item.ecosystem === filters.ecosystem)
-    && (!filters.companies.length || filters.companies.includes(item.company))
-    && (!filters.kinds?.length || filters.kinds.includes(item.kind || "linguagem"))
-    && (!needle || stripDiacritics(item.model.toLowerCase()).includes(needle)));
+  return items.filter((item) => passes(item, filters, needle, today));
+}
+
+/* Contagens de cada menu com os OUTROS filtros aplicados (faceta cruzada):
+   com "Chinês" marcado, o menu de empresas diz quantos lançamentos cada
+   empresa tem dentro do recorte, não no total. */
+export function facetOptions(items: TimelineItem[], filters: TimelineFilters, today = isoToday()) {
+  const needle = stripDiacritics(filters.query.trim().toLowerCase());
+  const subset = (skip: FilterKey) => items.filter((item) => passes(item, filters, needle, today, skip));
+  const byEcosystem = filterOptions(subset("ecosystem")).ecosystems;
+  const companies = filterOptions(subset("companies")).companies
+    .filter((option) => option.count > 0 || filters.companies.includes(option.name));
+  for (const name of filters.companies) if (!companies.some((option) => option.name === name)) companies.push({ name, count: 0 });
+  const kinds = filterOptions(subset("kinds")).kinds;
+  const forPeriod = subset("period");
+  /* Ano com menos de 3 lançamentos (2022: só o ChatGPT) não vira opção. */
+  const perYear = new Map<string, number>();
+  for (const item of items) perYear.set(item.date.slice(0, 4), (perYear.get(item.date.slice(0, 4)) || 0) + 1);
+  const years = [...perYear.entries()].filter(([year, count]) => /^\d{4}$/.test(year) && count >= 3).map(([year]) => year).sort().reverse();
+  const periods = ["", "12m", ...years].map((id) => ({
+    id,
+    count: id ? forPeriod.filter((item) => inPeriod(item, id, today)).length : forPeriod.length,
+  }));
+  return { ecosystems: byEcosystem, companies, kinds, periods };
 }
 
 export function filterOptions(items: TimelineItem[]) {

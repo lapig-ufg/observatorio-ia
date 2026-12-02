@@ -42,13 +42,16 @@
 /* O canto reto vale para as telas antigas do Panorama. O guia "Qual modelo usar"
    v6 (.obs6) tem raios próprios — pílulas, chips e o botão redondo de enviar —
    e fica de fora, senão esta regra os quadradiza por vir depois no bundle. */
-.panorama-page :is(button, .panorama-segmented, .panorama-search, .panorama-pop-panel, .panorama-scroll, .guide-method, .guide-bar, .panorama-year, .panorama-card, .panorama-reading-more, .panorama-execution-figure, .panorama-catalog-grid > article, .panorama-reading-pair > *):not(:where(.obs6 *)) { border-radius: 2px; }
+/* Dez/2026: cantos de 8 px, os mesmos do "Qual modelo usar" v6, para a aba
+   inteira parecer uma peça só (antes eram 2 px). */
+.panorama-page :is(button, .panorama-segmented, .panorama-search, .panorama-pop-panel, .panorama-scroll, .guide-method, .guide-bar, .panorama-year, .panorama-card, .panorama-reading-more, .panorama-execution-figure, .panorama-catalog-grid > article, .panorama-reading-pair > *):not(:where(.obs6 *, .free2 *, .panorama-segmented *, .panorama-toggle, .panorama-chip, .panorama-moved-notice *)) { border-radius: 8px; }
 .panorama-page :is(.guide-method, .panorama-reading-more, .panorama-reading-rule, .panorama-catalog-grid > article, .panorama-flow li, .panorama-card) { background: #fff; }
-.panorama-toolbar { display: flex; flex-wrap: nowrap; align-items: end; gap: 14px; }
+.panorama-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.panorama-toolbar-end { display: flex; align-items: center; gap: 10px; margin-left: auto; }
 .panorama-toolbar > .panorama-search { flex: 1 1 180px; max-width: 260px; }
 .panorama-toolbar .panorama-tool-label { display: none; }
 .panorama-toolbar :is(.panorama-search, .panorama-segment, .panorama-pop-trigger) { min-height: 44px; }
-.panorama-more-options { margin-left: auto; }
+.panorama-more-options { margin-left: 0; }
 .panorama-more-options .panorama-pop-panel { right: 0; left: auto; }
 .panorama-more-options .panorama-toolbar-side { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 6px; }
 .panorama-more-options .panorama-toolbar-side > button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px; border: 0; background: #fff; color: var(--green-900); cursor: pointer; font: inherit; text-align: left; }
@@ -352,3 +355,28 @@
 .pt-site-shell .panorama-moved-notice button:hover { background: rgba(0,0,0,.05); }
 @keyframes panorama-rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .pt-site-shell .panorama-moved-notice { animation: none; } }
+
+/* ─── Linha do tempo (dez/2026): contagem, período, trilha em foco e entrada ─── */
+.panorama-reading-key .panorama-count { color: var(--ink, #17231f); font-weight: 700; font-variant-numeric: tabular-nums; }
+.panorama-pop.is-filtering .panorama-pop-trigger { border-color: var(--green-700, #1d6650); color: var(--green-900, #123d31); background: #f2f7f4; }
+.panorama-period-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.panorama-period-chips small { opacity: .75; font-weight: 500; }
+/* Realce da trilha sob o cursor: só CSS, sem estado React (a ampliada tem
+   centenas de pílulas). O eixo da empresa fica mais nítido e a faixa ganha
+   um fundo levíssimo; as vizinhas não escurecem. */
+.panorama-track-hover { fill: transparent; transition: fill .18s ease; }
+.panorama-track:hover .panorama-track-hover { fill: rgba(29, 102, 80, .035); }
+.panorama-track-axis { transition: opacity .18s ease, stroke-width .18s ease; }
+.panorama-track:hover .panorama-track-axis { opacity: .6; stroke-width: 2; }
+.panorama-pill { transition: transform .18s cubic-bezier(.2,.7,.2,1); transform-box: fill-box; }
+.panorama-pill:hover { transform: translateY(-1px); }
+.panorama-pill-kind { pointer-events: none; opacity: .85; }
+/* Entrada: as pílulas aparecem da esquerda para a direita, como o tempo. */
+@keyframes panorama-pill-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.panorama-svg.is-entering .panorama-pill { animation: panorama-pill-in .34s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--enter-delay, 0ms); }
+.panorama-scroll { transition: box-shadow .2s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .panorama-svg.is-entering .panorama-pill { animation: none; }
+  .panorama-pill, .panorama-pill:hover { transition: none; transform: none; }
+  .panorama-track-hover, .panorama-track-axis { transition: none; }
+}
