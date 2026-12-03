@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-04",
+ "checked": "2026-12-03",
  "lead": {
   "pt": "Os limites do grátis mudam com frequência, e muitas empresas não divulgam números. Por isso cada cartão traz a data em que foi conferido e o link da página oficial.",
   "en": "Free limits change often, and many companies do not publish numbers. That is why each card shows the date it was checked and the link to the official page."
@@ -132,40 +132,40 @@
    "company": "Google",
    "url": "https://gemini.google.com",
    "source": "https://support.google.com/gemini/answer/16275805",
-   "checked": "2026-11-04",
+   "checked": "2026-12-03",
    "limitType": "horas",
    "bestFor": {
     "pt": "Ler fotos e documentos, montar tabelas e criar ferramentas simples no Canvas.",
     "en": "Reading photos and documents, building tables, and creating simple tools in Canvas."
    },
    "model": {
-    "pt": "\"Auto\": quase sempre o Flash-Lite; perguntas difíceis podem ir ao Flash ou ao Pro",
-    "en": "\"Auto\": mostly Flash-Lite; harder questions may go to Flash or Pro"
+    "pt": "Seleção automática (\"Auto\"); o Google não diz qual modelo responde no grátis",
+    "en": "Automatic selection (\"Auto\"); Google does not say which model answers on the free tier"
    },
    "quota": {
     "pt": "Limite padrão por uso de computação: renova a cada 5 horas, até um teto semanal. Sem número divulgado.",
     "en": "Standard compute-based limit: renews every 5 hours, up to a weekly cap. No published number."
    },
    "files": {
-    "pt": "Até 10 arquivos por pergunta, 100 MB cada (vídeo até 2 GB).",
-    "en": "Up to 10 files per prompt, 100 MB each (video up to 2 GB)."
+    "pt": "Até 10 arquivos por pergunta, 100 MB cada (vídeo até 2 GB e 5 minutos; áudio até 10 minutos).",
+    "en": "Up to 10 files per prompt, 100 MB each (video up to 2 GB and 5 minutes; audio up to 10 minutes)."
    },
    "creates": {
-    "pt": "Canvas gera documentos, slides e apps; exporta para Docs, Slides e PDF.",
-    "en": "Canvas creates documents, slides, and apps; exports to Docs, Slides, and PDF."
+    "pt": "Canvas cria documentos, slides e apps simples; também gera e edita imagens.",
+    "en": "Canvas creates documents, slides and simple apps; it also generates and edits images."
    },
    "account": {
     "pt": "Conta Google pessoal.",
     "en": "Personal Google account."
    },
    "privacy": {
-    "pt": "Com \"Manter atividade\" ligado, o Google pode usar as conversas para treinar modelos. Para desligar: Configurações > Atividade.",
-    "en": "With \"Keep Activity\" on, Google may use your chats to train models. To turn it off: Settings > Activity."
+    "pt": "Com o Histórico ligado, o Google pode usar as conversas para treinar modelos. Para desligar: Configurações > Histórico. Chats temporários não são usados.",
+    "en": "With History on, Google may use your chats to train models. To turn it off: Settings > History. Temporary chats are not used."
    },
    "training": "padrao",
    "catch": {
-    "pt": "Quase tudo roda no Flash-Lite e a cota não tem número divulgado.",
-    "en": "Most requests run on Flash-Lite, and the quota has no published numbers."
+    "pt": "A cota não tem número divulgado, e em horário de pico o grátis é limitado antes dos planos pagos.",
+    "en": "The quota has no published number, and at peak times the free tier is limited before paid plans."
    }
   },
   {
@@ -175,15 +175,15 @@
    "company": "OpenAI",
    "url": "https://chatgpt.com",
    "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
-   "checked": "2026-11-04",
+   "checked": "2026-12-03",
    "limitType": "dia",
    "bestFor": {
     "pt": "Conversa e texto à vontade no dia a dia.",
     "en": "Everyday chat and writing, as much as you like."
    },
    "model": {
-    "pt": "GPT-5.6 Luna (inclusive no modo \"pensar\")",
-    "en": "GPT-5.6 Luna (including in \"Think\" mode)"
+    "pt": "GPT-6 Luna ou GPT-5.6 Luna (as páginas da OpenAI divergem)",
+    "en": "GPT-6 Luna or GPT-5.6 Luna (OpenAI pages disagree)"
    },
    "quota": {
     "pt": "Texto ilimitado no dia a dia com proteção contra abusos. Limites separados para arquivos: 3 envios por dia.",
@@ -194,16 +194,16 @@
     "en": "Word, PDF, Excel, CSV, PowerPoint, images: 512 MB document, 50 MB spreadsheet, 20 MB image."
    },
    "creates": {
-    "pt": "Tabelas e gráficos pela análise de dados.",
-    "en": "Tables and charts via data analysis."
+    "pt": "Imagens e análise de dados, ambas com limite; tabelas e gráficos interativos ficam fora do grátis.",
+    "en": "Images and data analysis, both limited; interactive tables and charts are not on the free tier."
    },
    "account": {
     "pt": "Conta OpenAI.",
     "en": "OpenAI account."
    },
    "privacy": {
-    "pt": "Treino ativado por padrão no grátis. Para desligar: Configurações > Controles de dados > \"Melhorar o modelo para todos\".",
-    "en": "Training enabled by default on Free. To turn off: Settings > Data controls > \"Improve the model for everyone\"."
+    "pt": "Treino ativado por padrão no grátis. Para desligar: Configurações > Controles de dados > \"Melhorar o modelo para todos\". Avaliar uma resposta libera aquela conversa para treino.",
+    "en": "Training is on by default on the free tier. To turn it off: Settings > Data controls > \"Improve the model for everyone\". Rating an answer releases that chat for training."
    },
    "training": "padrao",
    "catch": {
@@ -218,7 +218,7 @@
    "company": "Anthropic",
    "url": "https://claude.ai",
    "source": "https://claude.com/pricing",
-   "checked": "2026-11-04",
+   "checked": "2026-12-03",
    "limitType": "horas",
    "bestFor": {
     "pt": "Textos longos, documentos grandes e entrega de arquivos prontos para baixar.",
@@ -229,16 +229,16 @@
     "en": "Sonnet and Haiku (Opus excluded)"
    },
    "quota": {
-    "pt": "Uso limitado a cada 5 horas e a cada semana. Varia com a demanda, sem número publicado.",
-    "en": "Limited usage every 5 hours and every week. Varies with demand, without published numbers."
+    "pt": "Uso limitado a cada 5 horas e a cada semana, sem número publicado. Conversas longas e arquivos grandes gastam mais.",
+    "en": "Limited usage every 5 hours and every week, with no published number. Long chats and large files use more."
    },
    "files": {
-    "pt": "Até 20 arquivos por conversa (500 MB cada); PDF até 1.000 páginas, Word, planilhas, imagens.",
-    "en": "Up to 20 files per chat (500 MB each); 1,000-page PDFs, Word, spreadsheets, images."
+    "pt": "Até 20 arquivos por conversa; PDF até 1.000 páginas, Word, planilhas, imagens. O tamanho máximo varia entre as páginas de ajuda (30 a 500 MB).",
+    "en": "Up to 20 files per chat; PDFs up to 1,000 pages, Word, spreadsheets, images. Maximum size differs between help pages (30 to 500 MB)."
    },
    "creates": {
-    "pt": "Word, Excel, PowerPoint e PDF para baixar, depois de ligar \"Create and edit files\" em Configurações > Capabilities.",
-    "en": "Word, Excel, PowerPoint and PDF to download, after turning on \"Create and edit files\" in Settings > Capabilities."
+    "pt": "Word, Excel, PowerPoint e PDF para baixar; o recurso já vem ligado (Configurações > Capabilities).",
+    "en": "Word, Excel, PowerPoint and PDF to download; the feature is on by default (Settings > Capabilities)."
    },
    "account": {
     "pt": "Conta Claude (18 anos ou mais).",
@@ -250,8 +250,8 @@
    },
    "training": "padrao",
    "catch": {
-    "pt": "A cota varia com a demanda e a empresa não divulga o número disponível.",
-    "en": "The quota varies with demand, and the company does not publish the number."
+    "pt": "A empresa não divulga quanto cabe na cota; conversas longas e arquivos grandes a esgotam mais rápido.",
+    "en": "The company does not say how much the quota holds; long chats and large files use it up faster."
    }
   },
   {
@@ -261,7 +261,7 @@
    "company": "Google",
    "url": "https://notebook.google.com",
    "source": "https://support.google.com/gemininotebook/answer/17670842",
-   "checked": "2026-11-04",
+   "checked": "2026-12-03",
    "limitType": "horas",
    "bestFor": {
     "pt": "Estudar e consultar um conjunto próprio de documentos.",
@@ -276,20 +276,20 @@
     "en": "Standard compute-based limit: renews every 5 hours, up to a weekly cap. No published number."
    },
    "files": {
-    "pt": "Até 50 fontes por caderno (500 mil palavras ou 200 MB): documentos, planilhas, áudios, vídeos.",
-    "en": "Up to 50 sources per notebook (500k words or 200 MB): documents, spreadsheets, audio, videos."
+    "pt": "Até 50 fontes por caderno e 100 cadernos: PDFs, sites, vídeos do YouTube, áudios, Docs e Slides.",
+    "en": "Up to 50 sources per notebook and 100 notebooks: PDFs, websites, YouTube videos, audio, Docs and Slides."
    },
    "creates": {
-    "pt": "Resumos em áudio e vídeo, slides, relatórios; exporta Docs e baixa PDF, Word, Excel.",
-    "en": "Audio and video summaries, slides, reports; exports Docs and downloads PDF, Word, Excel."
+    "pt": "Resumos em áudio e vídeo, slides, relatórios, mapas mentais, flashcards e testes.",
+    "en": "Audio and video overviews, slides, reports, mind maps, flashcards and quizzes."
    },
    "account": {
-    "pt": "Conta Google.",
-    "en": "Google account."
+    "pt": "Conta Google pessoal ou da instituição, com a idade confirmada.",
+    "en": "Personal or institutional Google account, with age verified."
    },
    "privacy": {
-    "pt": "O conteúdo não é usado para treinar modelos, a menos que você avalie uma resposta (gostei/não gostei).",
-    "en": "Your content is not used to train models unless you rate an answer (thumbs up or down)."
+    "pt": "O conteúdo não é usado para treinar modelos, a menos que você dê feedback numa resposta (gostei/não gostei).",
+    "en": "Your content is not used to train models unless you give feedback on an answer (thumbs up or down)."
    },
    "training": "avaliacao",
    "catch": {
@@ -304,7 +304,7 @@
    "company": "Microsoft",
    "url": "https://copilot.cloud.microsoft",
    "source": "https://support.microsoft.com/pt-br/microsoft-365-copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365",
-   "checked": "2026-11-04",
+   "checked": "2026-12-03",
    "limitType": "aberto",
    "bestFor": {
     "pt": "Perguntas rápidas do dia a dia sem precisar criar conta.",
@@ -323,16 +323,16 @@
     "en": "Microsoft does not publish file types or limits for the free tier."
    },
    "creates": {
-    "pt": "Criação de imagens. Não há confirmação oficial de exportação de arquivos.",
-    "en": "Image creation. No official confirmation of exported files."
+    "pt": "Imagens, entrando com conta Microsoft. Não há confirmação oficial de exportação de arquivos.",
+    "en": "Images, when signed in with a Microsoft account. No official confirmation of file export."
    },
    "account": {
     "pt": "Não exige login. Conta Microsoft pessoal dá mais recursos.",
     "en": "No login required. Personal Microsoft account adds extra features."
    },
    "privacy": {
-    "pt": "A regra oficial sobre treino vale só para o app antigo; para o app novo, a Microsoft ainda não publicou a sua.",
-    "en": "The official training rule covers only the old app; Microsoft has not yet published one for the new app."
+    "pt": "Para o app novo, a Microsoft ainda não publicou a regra de treino. No app antigo, contas do Brasil não eram usadas para treinar.",
+    "en": "For the new app, Microsoft has not yet published its training rule. In the old app, accounts in Brazil were not used for training."
    },
    "training": "incerto",
    "catch": {
@@ -347,7 +347,7 @@
    "company": "Perplexity",
    "url": "https://www.perplexity.ai",
    "source": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
-   "checked": "2026-11-04",
+   "checked": "2026-12-03",
    "limitType": "dia",
    "bestFor": {
     "pt": "Buscar na internet recebendo respostas com fontes citadas.",
@@ -362,8 +362,8 @@
     "en": "Basic searches practically unlimited; 3 \"Pro Search\" a day; 1 \"Research\" a month."
    },
    "files": {
-    "pt": "Até 40 MB cada (texto, PDF, imagem, áudio, vídeo); limite semanal não publicado.",
-    "en": "Up to 40 MB each (text, PDF, image, audio, video); weekly quota not published."
+    "pt": "Até 40 MB cada (texto, PDF, imagem, áudio, vídeo); cota semanal móvel, sem número publicado.",
+    "en": "Up to 40 MB each (text, PDF, image, audio, video); rolling weekly allowance with no published number."
    },
    "creates": {
     "pt": "Não cria arquivos nem ferramentas no plano gratuito.",
@@ -374,8 +374,8 @@
     "en": "Perplexity account."
    },
    "privacy": {
-    "pt": "\"AI data retention\" vem ligado por padrão. Para desligar: Conta > Preferências.",
-    "en": "\"AI data retention\" is enabled by default. To disable: Account > Preferences."
+    "pt": "\"AI data retention\" vem ligado por padrão. Para desligar: Configurações > Preferências > \"AI data retention\".",
+    "en": "\"AI data retention\" is on by default. To turn it off: Settings > Preferences > \"AI data retention\"."
    },
    "training": "padrao",
    "catch": {
@@ -390,15 +390,15 @@
    "company": "Meta",
    "url": "https://www.meta.ai",
    "source": "https://www.meta.com/help/artificial-intelligence/1831790234178989/",
-   "checked": "2026-11-04",
+   "checked": "2026-12-03",
    "limitType": "dia",
    "bestFor": {
     "pt": "Quem já usa WhatsApp, Instagram ou Messenger no dia a dia.",
     "en": "Anyone who already uses WhatsApp, Instagram, or Messenger every day."
    },
    "model": {
-    "pt": "Muse Spark (anúncio de julho de 2026)",
-    "en": "Muse Spark (announced July 2026)"
+    "pt": "Muse Spark 1.1 (modo \"Thinking\")",
+    "en": "Muse Spark 1.1 (\"Thinking\" mode)"
    },
    "quota": {
     "pt": "Limite diário de uso grátis, sem número publicado; renova depois.",
@@ -417,8 +417,8 @@
     "en": "Meta, Facebook, or Instagram account."
    },
    "privacy": {
-    "pt": "A Meta usa as conversas para melhorar a IA; não há opção oficial para desligar.",
-    "en": "Meta uses chats to improve AI; there is no official option to opt out."
+    "pt": "A Meta usa as conversas para melhorar a IA. Não há botão no app; a página de privacidade cita um direito de oposição, sem dizer como exercê-lo.",
+    "en": "Meta uses chats to improve its AI. There is no in-app switch; the privacy page mentions a right to object without saying how to use it."
    },
    "training": "sempre",
    "catch": {
@@ -433,7 +433,7 @@
    "company": "DeepSeek",
    "url": "https://chat.deepseek.com",
    "source": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
-   "checked": "2026-11-04",
+   "checked": "2026-12-03",
    "limitType": "aberto",
    "bestFor": {
     "pt": "Tarefas de raciocínio e produção de texto de graça.",
@@ -460,8 +460,8 @@
     "en": "Account via email, phone, Google, or Apple."
    },
    "privacy": {
-    "pt": "Usa as conversas para treinar. Não há opção no menu; o pedido é por e-mail (privacy@deepseek.com).",
-    "en": "Uses your chats for training. There is no menu option; requests go by email (privacy@deepseek.com)."
+    "pt": "Usa as conversas para treinar. Não há opção no menu; a recusa é pedida por e-mail (privacy@deepseek.com).",
+    "en": "Uses your chats for training. There is no menu option; opting out is requested by email (privacy@deepseek.com)."
    },
    "training": "sempre",
    "catch": {
@@ -476,19 +476,19 @@
    "company": "Google",
    "url": "https://antigravity.google/download",
    "source": "https://antigravity.google/docs/plans",
-   "checked": "2026-11-04",
+   "checked": "2026-12-03",
    "limitType": "semana",
    "bestFor": {
     "pt": "Tarefas numa pasta inteira de arquivos, com pedidos em português.",
     "en": "Working across a full folder of files using plain language prompts."
    },
    "model": {
-    "pt": "Gemini 3.8 Flash (até 18/11/2026, também Claude e GPT-OSS)",
-    "en": "Gemini 3.8 Flash (until 18 Nov 2026, also Claude and GPT-OSS)"
+    "pt": "Gemini 4 Hydrogen (o único modelo do grátis)",
+    "en": "Gemini 4 Hydrogen (the only free-tier model)"
    },
    "quota": {
-    "pt": "Cota significativa renovada semanalmente, sem número publicado. Tarefas complexas consomem mais.",
-    "en": "A meaningful quota, renewed weekly; no published number. Complex tasks use more."
+    "pt": "Cota significativa renovada semanalmente, sem número publicado, mais um limite semanal de uso. Tarefas complexas consomem mais.",
+    "en": "A meaningful quota refreshed weekly, with no published number, plus a weekly rate limit. Complex tasks use more."
    },
    "files": {
     "pt": "Não usa anexos: trabalha nos arquivos da pasta que você abrir.",
@@ -499,16 +499,16 @@
     "en": "Creates, edits and renames files in the folder and runs terminal commands."
    },
    "systems": {
-    "pt": "Windows 10 (64 bits)+ e macOS 12+.",
-    "en": "Windows 10 (64-bit)+ and macOS 12+."
+    "pt": "Windows 10 (64 bits)+, macOS 13+ e Linux (Ubuntu 20+, Debian 10+).",
+    "en": "Windows 10 (64-bit)+, macOS 13+ and Linux (Ubuntu 20+, Debian 10+)."
    },
    "account": {
-    "pt": "Conta Google pessoal (institucional só se liberada pelo administrador).",
-    "en": "Personal Google account (institutional only if approved by administrator)."
+    "pt": "Conta Google pessoal (18 anos ou mais). Conta institucional recebe só uma cota inicial limitada, se o administrador não bloquear.",
+    "en": "Personal Google account (18 or older). Institutional accounts get only a limited starter quota, unless the admin blocks it."
    },
    "privacy": {
-    "pt": "É possível recusar a coleta de dados nas Configurações (nome da opção não publicado).",
-    "en": "You can opt out of data collection in Settings (option name not published)."
+    "pt": "Dá para recusar a coleta em Configurações > Account > \"Enable Telemetry\".",
+    "en": "You can opt out in Settings > Account > \"Enable Telemetry\"."
    },
    "training": "padrao",
    "catch": {
@@ -522,16 +522,16 @@
    "name": "Codex",
    "company": "OpenAI",
    "url": "https://chatgpt.com/codex",
-   "source": "https://developers.openai.com/codex/pricing",
-   "checked": "2026-11-04",
+   "source": "https://learn.chatgpt.com/docs/pricing",
+   "checked": "2026-12-03",
    "limitType": "mes",
    "bestFor": {
     "pt": "Quem já tem conta no ChatGPT e quer trabalhar em pastas.",
     "en": "Anyone with a ChatGPT account who wants to work in folders."
    },
    "model": {
-    "pt": "GPT-6 Luna no app (sujeito a liberação gradual)",
-    "en": "GPT-6 Luna in app (subject to gradual rollout)"
+    "pt": "GPT-6 Luna no app de desktop (liberação gradual)",
+    "en": "GPT-6 Luna in the desktop app (gradual rollout)"
    },
    "quota": {
     "pt": "Sem número publicado. Numa conta grátis acompanhada pelo LAPIG em novembro de 2026, a cota renovava a cada 30 dias.",
@@ -559,8 +559,8 @@
    },
    "training": "padrao",
    "catch": {
-    "pt": "A cota de 30 dias serve para testes ou cursos, não para o uso diário.",
-    "en": "The 30-day quota works for testing or courses, not for everyday use."
+    "pt": "A cota de 30 dias serve para testes ou cursos, não para o uso diário; o Codex na nuvem fica fora do grátis.",
+    "en": "The 30-day quota suits tests or courses, not daily use; Codex Cloud is not on the free tier."
    }
   },
   {
@@ -570,19 +570,19 @@
    "company": "OpenCode",
    "url": "https://opencode.ai/download",
    "source": "https://opencode.ai/v2/docs/console/models/",
-   "checked": "2026-11-04",
-   "limitType": "rede",
+   "checked": "2026-12-03",
+   "limitType": "aberto",
    "bestFor": {
     "pt": "Experimentar vários modelos abertos sem pagar nada.",
     "en": "Trying out multiple open models completely free."
    },
    "model": {
-    "pt": "Vários grátis temporários (DeepSeek V4.1 Flash, GLM-5.3-Flash)",
-    "en": "Multiple temporary free models (DeepSeek V4.1 Flash, GLM-5.3-Flash)"
+    "pt": "Vários grátis por tempo limitado (DeepSeek V4.1 Flash Free, MiMo-V2.6-Flash Free, Nemotron 3.5)",
+    "en": "Several free for a limited time (DeepSeek V4.1 Flash Free, MiMo-V2.6-Flash Free, Nemotron 3.5)"
    },
    "quota": {
-    "pt": "Sem número publicado. O limite vale para conta ou rede, e trocar de modelo não contorna.",
-    "en": "No published numbers. Limits apply per account or network; switching models does not bypass."
+    "pt": "Sem número publicado. Os modelos grátis entram e saem da lista sem aviso.",
+    "en": "No published number. Free models come and go from the list without notice."
    },
    "files": {
     "pt": "Não usa anexos: trabalha nos arquivos da pasta do projeto.",
@@ -597,17 +597,17 @@
     "en": "Windows, Mac, and Linux."
    },
    "account": {
-    "pt": "Exige entrar no OpenCode Console para modelos gratuitos.",
-    "en": "Requires logging into OpenCode Console for free models."
+    "pt": "Os modelos grátis funcionam sem criar conta, mas só pelo próprio OpenCode.",
+    "en": "Free models work without an account, but only through OpenCode itself."
    },
    "privacy": {
-    "pt": "Depende do modelo: DeepSeek e GLM grátis não treinam; outros podem usar dados para melhorias.",
-    "en": "Depends on model: DeepSeek and GLM free do not train; others may use data for improvements."
+    "pt": "Depende do modelo: DeepSeek V4.1 Flash Free não guarda nem treina; Big Pickle e os modelos \"Alpha\" podem usar os dados.",
+    "en": "Depends on the model: DeepSeek V4.1 Flash Free neither stores nor trains; Big Pickle and the \"Alpha\" models may use your data."
    },
    "training": "depende",
    "catch": {
-    "pt": "Numa sala no mesmo Wi-Fi a cota pode acabar para todos; modelos entram e saem da lista.",
-    "en": "In a room on the same Wi-Fi, the quota may run out for everyone; free models come and go."
+    "pt": "A lista de modelos grátis muda sem aviso, e cada um tem a própria regra de dados.",
+    "en": "The free model list changes without notice, and each model has its own data rule."
    }
   }
  ]

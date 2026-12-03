@@ -149,7 +149,7 @@ export function FreeTools({ english = false, referenceDate }: { english?: boolea
         <summary>{english ? "How to read the limit badges" : "Como ler os selos de limite"}<ChevronDown size={14} aria-hidden="true" /></summary>
         <div className="free2-legend-body">
           <p>{t(data.limitsIntro)}</p>
-          <ul>{data.limitTypes.map(l => {
+          <ul>{data.limitTypes.filter(l => data.items.some(i => i.limitType === l.id)).map(l => {
             const Icon = LIMIT_ICONS[l.id];
             return <li key={l.id} className={`free2-quota--${l.id}`}><span className="free2-type"><Icon size={13} aria-hidden="true" />{t(l.label)}</span><p>{t(l.text)}</p></li>;
           })}</ul>
