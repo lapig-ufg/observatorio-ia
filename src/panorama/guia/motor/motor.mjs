@@ -115,7 +115,7 @@ function montarFontesInfo(base, raiz) {
 /** Quais fontes cada ferramenta usa. */
 export const FONTES_POR_FERRAMENTA = {
   achar_modelo: [], placar: ["aa"], ranking: ["aa"], escada: ["aa"], degrau: ["aa"], comparar: ["aa"],
-  parecidos: ["aa"], perfil_tarefa: ["aa"], outras_fontes: ["lmarena", "epoch"], comparar_fontes: ["aa", "lmarena", "epoch", "vals"], abismo: ["aa"], montar_time: ["aa"],
+  parecidos: ["aa"], perfil_tarefa: ["aa"], outras_fontes: ["lmarena", "epoch"], ranking_preferencia: ["lmarena", "aa"], comparar_fontes: ["aa", "lmarena", "epoch", "vals"], abismo: ["aa"], montar_time: ["aa"],
   explicar_metodo: [], opcoes: [],
 };
 
@@ -901,6 +901,61 @@ export function comparar_fontes(base, { itens = [], incluirParciais = false } = 
   };
 }
 
+/* ─── 9c. ranking_preferencia ─── */
+
+// "Qual o melhor para escrever?" não se responde com a AA (ela não mede escrita) nem
+// escolhendo dois modelos a esmo para comparar: é preciso ver quem lidera no LMArena
+// naquela categoria. As posições são as do ranking completo; a lista só tem os modelos
+// desta página, então o 1º daqui pode não ser o 1º de lá (e a resposta diz isso).
+const CHAVES_ARENA = {
+  geral: "geral", overall: "geral",
+  escrita: "creative_writing", "escrita criativa": "creative_writing", creative_writing: "creative_writing", redacao: "creative_writing",
+  codigo: "coding", programacao: "coding", coding: "coding",
+  instrucoes: "instruction_following", "seguir instrucoes": "instruction_following", instruction_following: "instruction_following",
+  conversa: "multi_turn", "conversa longa": "multi_turn", multi_turn: "multi_turn",
+};
+
+export function ranking_preferencia(base, { categoria = "geral", limite = 5 } = {}) {
+  if (!base.fontes || !base.fontesInfo.lmarena) return erro("os dados do LMArena não foram carregados");
+  const chaveTexto = String(categoria ?? "geral").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  const cat = CHAVES_ARENA[chaveTexto];
+  if (!cat) return erro(`categoria desconhecida: use ${Object.keys(CHAVES_ARENA).filter((k) => !k.includes("_") && k !== "overall").join(", ")}`);
+  const nomeCat = cat === "geral" ? "classificação geral" : CATEGORIAS_ARENA[cat];
+  const n = Math.max(2, Math.min(LIMITE_LINHAS, Number(limite) || 5));
+  const linhas = [];
+  for (const [id, d] of base.fontes.familias) {
+    const f = base.familias.find((x) => x.id === id);
+    if (!f) continue;
+    const ents = (d.lmarena ?? []).map((e) => ({ e, v: cat === "geral" ? e.geral : e.categorias[cat] })).filter((x) => x.v);
+    if (!ents.length) continue;
+    const { e, v } = ents.reduce((m, x) => (x.v.nota > m.v.nota ? x : m));
+    const aa = f.variantes.find((x) => x.esforco === e.esforco) ?? maisAlto(f.variantes.filter((x) => posNivel(x.esforco) >= 0)) ?? f.variantes.at(-1);
+    linhas.push({
+      modelo: f.id, nome: f.nome, empresa: f.empresa, esforco: e.esforco,
+      nota: arred(v.nota, 1), min: v.min, max: v.max, posicao: v.posicao, total: v.total,
+      aa: aa ? { esforco: aa.esforco, nota_geral: arred(aa.notas.intelligence ?? null, 1), custo_txt: fmt.custo(aa.custo), tempo_txt: fmt.tempo(aa.tempo) } : null,
+    });
+  }
+  if (!linhas.length) return erro(`o LMArena não tem dados de ${nomeCat} para os modelos desta página`);
+  linhas.sort((a, b) => b.nota - a.nota);
+  const topo = linhas.slice(0, n);
+  const lider = topo[0];
+  // Empate técnico: a margem de erro de quem vem atrás alcança a do 1º.
+  const empatados = topo.filter((l) => l === lider || (lider.min !== null && l.max !== null ? l.max >= lider.min : lider.nota - l.nota < EMPATE));
+  const empresas = [...new Set(topo.map((l) => l.empresa).filter(Boolean))];
+  const frases = [
+    `No LMArena, em ${nomeCat} (preferência de pessoas em comparações às cegas), os modelos desta página mais bem colocados são: ${topo.map((l) => `${l.posicao}º ${l.nome} (${virgula(l.nota)})`).join(", ")}.`,
+  ];
+  if (empatados.length > 1) frases.push(`As margens de erro de ${empatados.map((l) => l.nome).join(", ")} se cruzam: é empate técnico entre eles.`);
+  if (lider.posicao > 1) frases.push(`O ${lider.nome} é o ${lider.posicao}º no ranking completo; quem vem antes não está nesta página.`);
+  return {
+    ok: true, categoria: nomeCat, total_no_ranking: lider.total, mede: base.fontesInfo.lmarena.mede,
+    lideres: topo, empate_tecnico: empatados.map((l) => l.nome), empresas_no_topo: empresas, frases,
+    observacao: "Nota do LMArena é Elo de preferência; não se compara com a nota da Artificial Analysis. Custo e tempo vêm da Artificial Analysis no mesmo nível de esforço, quando existe.",
+    ver: { cartao: "comparar_fontes", params: { itens: topo.slice(0, 4).map((l) => l.modelo) } },
+  };
+}
+
 /* ─── 10. abismo ─── */
 
 /** Do menor esforço com raciocínio ao maior medido (pela ordem de esforço, não pela nota). */
@@ -1107,6 +1162,7 @@ export const FERRAMENTAS = {
   parecidos: { fn: parecidos, descricao: "Quem tem nota parecida e sai mais barato ou mais rápido.", params: { modelo: "id ou texto", esforco: "opcional", tolerancia: "padrão 2" } },
   perfil_tarefa: { fn: perfil_tarefa, descricao: "Ranking por tipo de tarefa (pesos e piso do perfil); sem perfil, lista os perfis.", params: { perfil: "chave ou nome", ordenar: "nota|custo|tempo" } },
   outras_fontes: { fn: outras_fontes, descricao: "O que LMArena e Epoch AI dizem do modelo.", params: { modelo: "id ou texto" } },
+  ranking_preferencia: { fn: ranking_preferencia, descricao: "Quem lidera no LMArena (preferência das pessoas) numa categoria: geral, escrita, código, instruções ou conversa longa. Use para \"qual o melhor para escrever/conversar\".", params: { categoria: "geral|escrita|codigo|instrucoes|conversa", limite: "2 a 10, padrão 5" } },
   comparar_fontes: { fn: comparar_fontes, descricao: "De 2 a 4 modelos no nível mais alto de cada um, comparados na Artificial Analysis, no LMArena e no Epoch AI: quem vai à frente em cada fonte e se elas concordam.", params: { itens: "2 a 4 modelos (id ou texto; o esforço é ignorado)" } },
   abismo: { fn: abismo, descricao: "Quanto a nota sobe do menor ao maior esforço, e quanto isso custa.", params: { empresa: "opcional", so_escada_completa: "opcional" } },
   montar_time: { fn: montar_time, descricao: "Time a partir dos planos assinados e modelos extras, com quem vai melhor em cada tarefa.", params: { planos: "ids de planos", extras: "modelos à mão" } },
