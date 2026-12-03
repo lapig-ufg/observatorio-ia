@@ -41,3 +41,18 @@ test("ranking_preferencia avisa quando o 1º daqui não é o 1º do ranking comp
 test("ranking_preferencia recusa categoria desconhecida", () => {
   assert.equal(ranking_preferencia(base(), { categoria: "culinária" }).ok, false);
 });
+
+test("ranking_teste acha o teste do Epoch por tema e avisa quando poucos modelos foram medidos", async () => {
+  const { ranking_teste } = await import("../src/panorama/guia/motor/motor.mjs");
+  const b = base();
+  b.fontesInfo.epoch = { id: "epoch", mede: "testes" };
+  const t = (nota) => ({ esforco: "high", testes: [{ chave: "simpleqa_verified", nome: "SimpleQA Verified", nota }] });
+  const notas = { carbon: 77.7, opus: 94, astra: 78.5 };
+  for (const [id, nota] of Object.entries(notas)) b.fontes.familias.get(id).epoch = t(nota);
+  const r = ranking_teste(b, { teste: "qual alucina menos" });
+  assert.equal(r.chave, "simpleqa_verified");
+  assert.deepEqual(r.lideres.map((l) => [l.modelo, l.atras_do_1o]), [["opus", 0], ["astra", 15.5], ["carbon", 16.3]]);
+  assert.equal(r.poucos_modelos, true);
+  assert.match(r.frases.join(" "), /não serve para dizer quem lidera/);
+  assert.ok(ranking_teste(b, { teste: "" }).testes.length, "sem teste, lista os disponíveis");
+});

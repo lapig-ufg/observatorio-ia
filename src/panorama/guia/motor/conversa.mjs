@@ -32,6 +32,7 @@ const ESQUEMAS = {
   parecidos: { p: { modelo: s("nome ou id"), esforco: ESF("nível"), area: AREA, tolerancia: n("pontos, padrão 2") }, r: ["modelo"] },
   perfil_tarefa: { p: { perfil: s("tipo de tarefa: codigo-agentico, codigo-curto, pesquisa, dados, volume, juridico, saude, geral"), ordenar: s("nota, custo ou tempo", { enum: ["nota", "custo", "tempo"] }), filtros: FILTROS }, r: ["perfil"] },
   outras_fontes: { p: { modelo: s("nome ou id") }, r: ["modelo"] },
+  ranking_teste: { p: { teste: s("nome, sigla ou tema do teste: gpqa (ciência), frontiermath, aime, erdos (matemática), simpleqa (acerto factual, alucinação), swe-bench, xadrez..."), limite: n("2 a 10, padrão 5") }, r: [] },
   ranking_preferencia: { p: { categoria: s("geral, escrita, codigo, instrucoes ou conversa", { enum: ["geral", "escrita", "codigo", "instrucoes", "conversa"] }), limite: n("2 a 10, padrão 5") }, r: ["categoria"] },
   comparar_fontes: { p: { itens: { type: "array", description: "2 a 4 modelos, só o nome (cada fonte usa o nível mais alto que mediu)", items: { type: "string" } } }, r: ["itens"] },
   abismo: { p: { empresa: s("opcional") }, r: [] },
@@ -63,15 +64,18 @@ Como trabalhar:
    use perfil_tarefa. Para "qual o melhor para escrever / redigir / conversar / seguir instruções", ou "de qual as
    pessoas gostam mais", use ranking_preferencia com a categoria (a Artificial Analysis não mede escrita: aqui a
    fonte principal é o LMArena). Para "as outras fontes concordam?" sobre modelos que a pessoa citou, use
-   comparar_fontes (cada fonte no nível mais alto de cada modelo; diga isso). Para matemática ou ciência, a
-   Artificial Analysis não tem área própria: use ranking na inteligência geral e depois comparar_fontes com os
-   primeiros colocados, para trazer os testes de matemática do Epoch AI.
+   comparar_fontes (cada fonte no nível mais alto de cada modelo; diga isso). Para matemática, ciência, acerto de
+   fatos ("qual alucina menos"), xadrez, jogos ou um teste pelo nome (GPQA, FrontierMath, AIME, SimpleQA, SWE-bench),
+   use ranking_teste: são testes do Epoch AI, que a Artificial Analysis não tem. Em matemática, olhe primeiro o
+   FrontierMath e cite o AIME só como complemento (ele é mais fácil e quase todos acertam tudo).
    Para planos de assinatura, use montar_time. Se montar_time trouxer "novidades" (modelos mais novos que a lista de planos), diga que eles ficaram fora da conta porque a página oficial não diz em que plano estão, e que a pessoa pode incluí-los se já os vê no aplicativo.
 3. Se a ferramenta devolver "resposta" (titulo e texto), use-a como base: ela já tem a conclusão certa.
-4. Diferença menor que 1 ponto é empate. Não eleja "o melhor" sem dizer a troca (nota, custo, tempo).
+4. Diferença menor que 1 ponto é empate. Não eleja "o melhor" sem dizer a troca (nota, custo, tempo). Nas notas de 0 a 100,
+   até 3 pontos é "perto", de 3 a 8 é "abaixo" e mais de 8 é "bem abaixo": nunca chame de "quase o mesmo" quem está a mais de 3.
 5. Custo por tarefa é a média da Artificial Analysis pela API; quem usa assinatura gasta cota, não dinheiro.
 6. Os dados por modelo do LMArena são um recorte do ranking: só os modelos desta página. A posição ("6º de 425") é a do ranking completo.
-   Se o 1º desta página não for o 1º do ranking completo, diga isso; nunca afirme a liderança geral pelo recorte.
+   Mencione o recorte só se o 1º desta página não for o 1º do ranking completo; nunca afirme a liderança geral pelo recorte.
+   Diferenças entre notas: use o campo atras_do_1o, nunca faça a conta.
 7. Responda à pergunta que foi feita: primeiro quem lidera, de acordo com a ferramenta. Quando os primeiros estão
    empatados ou muito próximos, cite os 2 ou 3 primeiros (de empresas diferentes, se houver). Só compare com modelos
    que a ferramenta trouxe entre os primeiros ou que a pessoa citou; não puxe outro modelo só para fazer contraste.

@@ -115,7 +115,7 @@ function montarFontesInfo(base, raiz) {
 /** Quais fontes cada ferramenta usa. */
 export const FONTES_POR_FERRAMENTA = {
   achar_modelo: [], placar: ["aa"], ranking: ["aa"], escada: ["aa"], degrau: ["aa"], comparar: ["aa"],
-  parecidos: ["aa"], perfil_tarefa: ["aa"], outras_fontes: ["lmarena", "epoch"], ranking_preferencia: ["lmarena", "aa"], comparar_fontes: ["aa", "lmarena", "epoch", "vals"], abismo: ["aa"], montar_time: ["aa"],
+  parecidos: ["aa"], perfil_tarefa: ["aa"], outras_fontes: ["lmarena", "epoch"], ranking_preferencia: ["lmarena", "aa"], ranking_teste: ["epoch", "aa"], comparar_fontes: ["aa", "lmarena", "epoch", "vals"], abismo: ["aa"], montar_time: ["aa"],
   explicar_metodo: [], opcoes: [],
 };
 
@@ -743,7 +743,7 @@ export function outras_fontes(base, { modelo } = {}) {
       geral: { nota: arena.geral.nota, posicao: arena.geral.posicao, total: arena.geral.total, votos: arena.geral.votos },
       categorias: Object.entries(arena.categorias).map(([c, v]) => ({ categoria: CATEGORIAS_ARENA[c] ?? c, nota: v.nota, posicao: v.posicao, total: v.total })),
     },
-    epoch: dados?.epoch && { mede: base.fontes.info.epoch?.mede, esforco: dados.epoch.esforco, testes: dados.epoch.testes.slice(0, LIMITE_LINHAS) },
+    epoch: dados?.epoch && { mede: base.fontes.info.epoch?.mede, esforco: dados.epoch.esforco, testes: dados.epoch.testes },
   };
   r.frases = [];
   if (r.lmarena) {
@@ -950,9 +950,76 @@ export function ranking_preferencia(base, { categoria = "geral", limite = 5 } = 
   if (lider.posicao > 1) frases.push(`O ${lider.nome} é o ${lider.posicao}º no ranking completo; quem vem antes não está nesta página.`);
   return {
     ok: true, categoria: nomeCat, total_no_ranking: lider.total, mede: base.fontesInfo.lmarena.mede,
-    lideres: topo, empate_tecnico: empatados.map((l) => l.nome), empresas_no_topo: empresas, frases,
+    lideres: topo.map((l) => ({ ...l, atras_do_1o: arred(lider.nota - l.nota, 1) })), empate_tecnico: empatados.map((l) => l.nome), empresas_no_topo: empresas, frases,
     observacao: "Nota do LMArena é Elo de preferência; não se compara com a nota da Artificial Analysis. Custo e tempo vêm da Artificial Analysis no mesmo nível de esforço, quando existe.",
     ver: { cartao: "comparar_fontes", params: { itens: topo.slice(0, 4).map((l) => l.modelo) } },
+  };
+}
+
+/* ─── 9d. ranking_teste (Epoch AI) ─── */
+
+// O Epoch AI traz testes que a AA não tem (matemática de pesquisa, ciência de doutorado,
+// acerto factual, xadrez, jogos). Sem esta ferramenta a IA só via esses números modelo a
+// modelo e não conseguia dizer quem lidera em cada um.
+const TESTES_EPOCH = {
+  gpqa_diamond: { tema: "ciência", o_que: "perguntas de ciência em nível de doutorado (biologia, física, química)", apelidos: ["gpqa", "ciencia", "cientifico", "doutorado", "fisica", "quimica", "biologia"] },
+  frontiermath_tiers_1_3_v2: { tema: "matemática", o_que: "problemas inéditos de matemática de pesquisa (níveis 1 a 3)", apelidos: ["frontiermath", "matematica", "math", "matematica avancada"] },
+  frontiermath_tier_4_v2: { tema: "matemática", o_que: "os problemas mais difíceis do FrontierMath (nível 4)", apelidos: ["tier 4", "frontiermath 4", "frontiermath tier 4"] },
+  frontiermath_erdos: { tema: "matemática", o_que: "problemas de matemática no estilo dos de Erdős", apelidos: ["erdos"] },
+  otis_mock_aime_2024_2025: { tema: "matemática", o_que: "provas no estilo da olimpíada americana de matemática do ensino médio (AIME)", apelidos: ["aime", "olimpiada"] },
+  simpleqa_verified: { tema: "acerto factual", o_que: "perguntas curtas de conhecimento factual: mede quanto o modelo acerta fatos sem inventar", apelidos: ["simpleqa", "fatos", "factual", "alucinacao", "alucina", "inventa", "conhecimento"] },
+  swe_bench_verified: { tema: "programação", o_que: "correção de problemas reais em repositórios de código", apelidos: ["swe", "swe-bench", "bugs"] },
+  mirrorcode: { tema: "programação", o_que: "tarefas de programação", apelidos: ["mirrorcode", "codigo", "programacao"] },
+  chess_puzzles: { tema: "raciocínio", o_que: "problemas de xadrez", apelidos: ["xadrez", "chess"] },
+  mystery_game_puzzles: { tema: "raciocínio", o_que: "quebra-cabeças de dedução", apelidos: ["misterio", "deducao", "quebra-cabeca", "puzzles"] },
+  furniture_assembly: { tema: "raciocínio", o_que: "montar móveis a partir de instruções (raciocínio espacial)", apelidos: ["moveis", "montagem", "espacial"] },
+  ebr_bench: { tema: "agentes em jogos", o_que: "jogar o jogo de cartas Earthborne Rangers", apelidos: ["earthborne", "rangers"] },
+  spireclimb: { tema: "agentes em jogos", o_que: "jogar Slay the Spire como agente", apelidos: ["spireclimb", "slay the spire", "jogos", "agente"] },
+  spireclimb_sts1_a20_heart: { tema: "agentes em jogos", o_que: "Slay the Spire 1 no nível mais difícil", apelidos: [] },
+  spireclimb_sts2_a10: { tema: "agentes em jogos", o_que: "Slay the Spire 2", apelidos: [] },
+};
+const semAcento = (t) => String(t ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+
+function acharTeste(texto) {
+  const q = semAcento(texto).replace(/[_-]+/g, " ");
+  if (!q) return null;
+  for (const [chave, t] of Object.entries(TESTES_EPOCH)) if (semAcento(chave).replace(/_/g, " ") === q) return chave;
+  // Apelido exato primeiro (o mais longo ganha: "frontiermath 4" antes de "frontiermath").
+  const pares = Object.entries(TESTES_EPOCH).flatMap(([chave, t]) => t.apelidos.map((a) => [chave, semAcento(a)])).sort((a, b) => b[1].length - a[1].length);
+  return (pares.find(([, a]) => q === a) ?? pares.find(([, a]) => q.includes(a)))?.[0] ?? null;
+}
+
+export function ranking_teste(base, { teste = "", limite = 5 } = {}) {
+  if (!base.fontes || !base.fontesInfo.epoch) return erro("os dados do Epoch AI não foram carregados");
+  const contagem = new Map();
+  for (const d of base.fontes.familias.values()) for (const t of d.epoch?.testes ?? []) contagem.set(t.chave, (contagem.get(t.chave) ?? 0) + 1);
+  const lista = [...contagem].map(([chave, n]) => ({ chave, ...(TESTES_EPOCH[chave] ? { tema: TESTES_EPOCH[chave].tema, o_que: TESTES_EPOCH[chave].o_que } : {}), modelos: n }));
+  const chave = acharTeste(teste);
+  if (!chave || !contagem.has(chave)) return { ok: true, testes: lista, frases: [`O Epoch AI tem ${lista.length} testes nesta página; diga qual (por nome ou tema).`], ver: null };
+  const n = Math.max(2, Math.min(LIMITE_LINHAS, Number(limite) || 5));
+  const linhas = [];
+  for (const [id, d] of base.fontes.familias) {
+    const t = d.epoch?.testes.find((x) => x.chave === chave);
+    const f = base.familias.find((x) => x.id === id);
+    if (!t || !f) continue;
+    const aa = f.variantes.find((x) => x.esforco === d.epoch.esforco) ?? maisAlto(f.variantes.filter((x) => posNivel(x.esforco) >= 0)) ?? f.variantes.at(-1);
+    linhas.push({ modelo: f.id, nome: f.nome, empresa: f.empresa, esforco: d.epoch.esforco, nota: arred(t.nota, 1),
+      aa: aa ? { custo_txt: fmt.custo(aa.custo), tempo_txt: fmt.tempo(aa.tempo) } : null });
+  }
+  linhas.sort((a, b) => b.nota - a.nota);
+  const topo = linhas.slice(0, n);
+  const empatados = topo.filter((l) => topo[0].nota - l.nota < EMPATE).map((l) => l.nome);
+  const info = TESTES_EPOCH[chave] ?? {};
+  const nome = [...base.fontes.familias.values()].map((d) => d.epoch?.testes.find((t) => t.chave === chave)?.nome).find(Boolean) ?? chave;
+  const mesmoTema = lista.filter((t) => t.chave !== chave && t.tema && t.tema === info.tema).map((t) => t.chave);
+  const frases = [`O ${nome}, do Epoch AI${info.o_que ? `, mede ${info.o_que}` : ""}. Os primeiros desta página: ${topo.map((l, i) => `${i + 1}º ${l.nome} (${virgula(l.nota)})`).join(", ")}; ${linhas.length === 1 ? "só 1 modelo foi medido" : `${linhas.length} modelos foram medidos`}.`];
+  if (linhas.length < 5) frases.push(`Com tão poucos modelos medidos, o teste não serve para dizer quem lidera.`);
+  else if (empatados.length > 1) frases.push(`${empatados.join(", ")} ficam a menos de 1 ponto: é empate.`);
+  return {
+    ok: true, teste: nome, chave, tema: info.tema ?? null, o_que: info.o_que ?? null, modelos_medidos: linhas.length,
+    lideres: topo.map((l) => ({ ...l, atras_do_1o: arred(topo[0].nota - l.nota, 1) })), empate: empatados, poucos_modelos: linhas.length < 5, outros_testes_do_tema: mesmoTema, frases,
+    observacao: "Cada modelo foi medido pelo Epoch AI num esforço próprio, nem sempre o mesmo da Artificial Analysis. Custo e tempo vêm da AA.",
+    ver: topo.length >= 2 ? { cartao: "comparar_fontes", params: { itens: topo.slice(0, 4).map((l) => l.modelo) } } : null,
   };
 }
 
@@ -1163,6 +1230,7 @@ export const FERRAMENTAS = {
   perfil_tarefa: { fn: perfil_tarefa, descricao: "Ranking por tipo de tarefa (pesos e piso do perfil); sem perfil, lista os perfis.", params: { perfil: "chave ou nome", ordenar: "nota|custo|tempo" } },
   outras_fontes: { fn: outras_fontes, descricao: "O que LMArena e Epoch AI dizem do modelo.", params: { modelo: "id ou texto" } },
   ranking_preferencia: { fn: ranking_preferencia, descricao: "Quem lidera no LMArena (preferência das pessoas) numa categoria: geral, escrita, código, instruções ou conversa longa. Use para \"qual o melhor para escrever/conversar\".", params: { categoria: "geral|escrita|codigo|instrucoes|conversa", limite: "2 a 10, padrão 5" } },
+  ranking_teste: { fn: ranking_teste, descricao: "Quem lidera num teste do Epoch AI (GPQA, FrontierMath, AIME, SimpleQA, xadrez, SWE-bench...). Sem teste, lista os testes.", params: { teste: "nome, sigla ou tema", limite: "2 a 10, padrão 5" } },
   comparar_fontes: { fn: comparar_fontes, descricao: "De 2 a 4 modelos no nível mais alto de cada um, comparados na Artificial Analysis, no LMArena e no Epoch AI: quem vai à frente em cada fonte e se elas concordam.", params: { itens: "2 a 4 modelos (id ou texto; o esforço é ignorado)" } },
   abismo: { fn: abismo, descricao: "Quanto a nota sobe do menor ao maior esforço, e quanto isso custa.", params: { empresa: "opcional", so_escada_completa: "opcional" } },
   montar_time: { fn: montar_time, descricao: "Time a partir dos planos assinados e modelos extras, com quem vai melhor em cada tarefa.", params: { planos: "ids de planos", extras: "modelos à mão" } },
