@@ -6,8 +6,8 @@ import type { PanoramaLocale } from "./panoramaSource";
 
 export type FreeLimitType = "horas" | "dia" | "semana" | "mes" | "rede" | "aberto";
 export type Bilingual = { pt: string; en: string };
-/* Uso das conversas para treinar: nao | padrao (dá para desligar) | sempre (sem opção) | depende | incerto. */
-export type FreeTraining = "nao" | "padrao" | "sempre" | "depende" | "incerto";
+/* Uso das conversas para treinar: nao | avaliacao (só o que você avaliar) | padrao (dá para desligar) | sempre (sem opção) | depende | incerto. */
+export type FreeTraining = "nao" | "avaliacao" | "padrao" | "sempre" | "depende" | "incerto";
 export type FreeGuideItem = {
   id: string; section: "navegador" | "instalada"; name: string; company: string;
   url: string; source: string; checked: string; limitType: FreeLimitType;
@@ -23,7 +23,7 @@ export type FreeGuide = {
 
 const LIMITS = new Set<FreeLimitType>(["horas", "dia", "semana", "mes", "rede", "aberto"]);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const TRAINING = new Set<FreeTraining>(["nao", "padrao", "sempre", "depende", "incerto"]);
+const TRAINING = new Set<FreeTraining>(["nao", "avaliacao", "padrao", "sempre", "depende", "incerto"]);
 
 export function freeText(value: Bilingual | undefined, english: boolean) {
   return value ? (english ? value.en : value.pt) : undefined;

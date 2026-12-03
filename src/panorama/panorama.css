@@ -250,7 +250,7 @@
 .panorama-skeleton-cards i { height: 12px; border-radius: 6px; }
 @keyframes panorama-sk-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
 /* Troca de subaba: o conteúdo novo entra com um fade curto, sem deslocar a página. */
-.panorama-page > :is(.panorama-timeline, .panorama-guide, .panorama-free, .panorama-skeleton) { animation: panorama-tab-in .18s ease-out both; }
+.panorama-page > :is(.panorama-timeline, .panorama-guide, .panorama-free, .panorama-skeleton) { animation: panorama-tab-in .18s ease-out; }
 @keyframes panorama-tab-in { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 699px) {
   .panorama-skeleton-tracks > div { height: 48px; padding: 0 12px; }

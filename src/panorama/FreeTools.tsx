@@ -29,6 +29,7 @@ const SECTION_SHORT: Record<string, { pt: string; en: string }> = { navegador: {
    caminho para desligar) fica nos detalhes. */
 const TRAINING: Record<FreeTraining, { icon: LucideIcon; tone: "ok" | "warn" | "bad" | "neutral"; pt: string; en: string }> = {
   nao: { icon: ShieldCheck, tone: "ok", pt: "Não treina com suas conversas", en: "Does not train on your chats" },
+  avaliacao: { icon: ShieldCheck, tone: "ok", pt: "Só treina com respostas que você avaliar", en: "Trains only on answers you rate" },
   padrao: { icon: ShieldAlert, tone: "warn", pt: "Treina por padrão · dá para desligar", en: "Trains by default · can be turned off" },
   sempre: { icon: ShieldAlert, tone: "bad", pt: "Treina · sem opção no app", en: "Trains · no in-app opt-out" },
   depende: { icon: ShieldQuestion, tone: "neutral", pt: "Depende do modelo escolhido", en: "Depends on the chosen model" },
@@ -55,18 +56,27 @@ export function FreeTools({ english = false, referenceDate }: { english?: boolea
   }, []);
 
   /* Marca no seletor a parte que está na tela (as duas continuam montadas,
-     para o leitor comparar e as âncoras do curso funcionarem). */
+     para o leitor comparar e as âncoras do curso funcionarem): vale a última
+     seção cujo topo já passou de uma linha a 35% da altura da janela. */
   useEffect(() => {
-    if (!data || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-      if (visible) setActive(visible.target.id.replace(/^free-/, ""));
-    }, { rootMargin: "-35% 0px -55% 0px" });
-    data.sections.forEach((section) => {
-      const element = document.getElementById(`free-${section.id}`);
-      if (element) observer.observe(element);
-    });
-    return () => observer.disconnect();
+    if (!data) return;
+    // Duas medidas por rolagem: barato o bastante para dispensar throttle.
+    const update = () => {
+      const line = window.innerHeight * 0.35;
+      let current = data.sections[0]?.id || "navegador";
+      for (const section of data.sections) {
+        const element = document.getElementById(`free-${section.id}`);
+        if (element && element.getBoundingClientRect().top <= line) current = section.id;
+      }
+      setActive(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, [data]);
 
   if (loading || error || !data) return <EditorialState loading={loading} error={error} retry={retry} english={english} />;
@@ -75,7 +85,8 @@ export function FreeTools({ english = false, referenceDate }: { english?: boolea
   const age = referenceDate ? verificationAge(data.checked, referenceDate) : null;
   const jump = (id: string) => {
     setActive(id);
-    document.getElementById(`free-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(`free-${id}`)?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
   };
 
   const card = (item: FreeGuideItem, index: number) => {

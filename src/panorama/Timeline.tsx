@@ -416,9 +416,19 @@ export function Timeline({ english = false }: { english?: boolean }) {
   /* A escolha de empresas é um conjunto (o seletor tem caixas de seleção);
      ecossistema continua sendo uma escolha única por vez. */
   const [filters, setFilters] = useState<TimelineFilters>({ ecosystem: "", companies: [], query: "", kinds: [], period: "" });
-  const todayIso = useMemo(() => isoToday(), []);
+  /* "Hoje" único para período, facetas e novidades; volta a ser lido quando a
+     aba fica visível de novo (quem deixa a página aberta de um dia para outro). */
+  const [todayIso, setTodayIso] = useState(isoToday);
+  useEffect(() => {
+    const refresh = () => { if (!document.hidden) setTodayIso(isoToday()); };
+    document.addEventListener("visibilitychange", refresh);
+    return () => document.removeEventListener("visibilitychange", refresh);
+  }, []);
   const setFilter = (patch: Partial<TimelineFilters>, label: string) => {
     setFilters((current) => ({ ...current, ...patch }));
+    /* Menu, chip, folha do celular e "Limpar tudo" passam todos por aqui:
+       mudar o período sempre reposiciona a régua do mesmo jeito. */
+    if ("period" in patch) repositionForPeriod(patch.period || "");
     if (label) trackEvent(english ? "panorama_filter_en" : "panorama_filter", { event_category: "filter", event_label: label });
   };
   const toggleCompany = (name: string) => {
@@ -463,6 +473,9 @@ export function Timeline({ english = false }: { english?: boolean }) {
   }, [data, expanded, catalog]);
 
   const filtered = useMemo(() => filterTimelineItems(items, filters, todayIso), [items, filters, todayIso]);
+  /* A régua some quando a busca não acha nada; medição e arraste precisam
+     religar no contêiner novo quando ela volta. */
+  const rulerMounted = isDesktop && filtered.length > 0;
   /* Contagens cruzadas: cada menu conta dentro do recorte dos outros filtros. */
   const options = useMemo(() => facetOptions(items, filters, todayIso), [items, filters, todayIso]);
   const groups = useMemo(() => buildTimelineGroups(filtered, {
@@ -527,7 +540,7 @@ export function Timeline({ english = false }: { english?: boolean }) {
     observer.observe(area);
     setContainerWidth(area.clientWidth);
     return () => observer.disconnect();
-  }, [isDesktop, loading, error]);
+  }, [rulerMounted, loading, error]);
 
   useEffect(() => {
     if (!autoFit || !isDesktop || !containerWidth) return;
@@ -542,25 +555,29 @@ export function Timeline({ english = false }: { english?: boolean }) {
   };
   /* Escolher um período aproxima a régua até o recorte caber na largura e
      rola até o começo dele; voltar a "Tudo" devolve o encaixe automático. */
-  const pendingPeriodScroll = useRef<string | null>(null);
-  const selectPeriod = (id: string) => {
-    setFilter({ period: id }, `period:${id || "all"}`);
+  /* Cada pedido de rolagem tem um número e é consumido uma vez só, no render
+     em que a escala nova já valeu (escolher de novo o mesmo período também
+     rola, e um zoom depois não herda pedido antigo). */
+  const [periodScroll, setPeriodScroll] = useState<{ start: string; seq: number } | null>(null);
+  const consumedPeriodScroll = useRef(0);
+  const repositionForPeriod = (id: string) => {
     if (!isDesktop) return;
     const range = periodRange(id, todayIso);
     if (!range || !containerWidth) {
       setAutoFit(true);
-      pendingPeriodScroll.current = "";
+      setPeriodScroll((previous) => ({ start: "", seq: (previous?.seq || 0) + 1 }));
       return;
     }
     const span = Math.max(60, daysSinceEpoch(range.end) - daysSinceEpoch(range.start));
     setAutoFit(false);
     setPxPerDay(clampPxPerDay((containerWidth - PAD_L - PAD_R / 2) / span));
-    pendingPeriodScroll.current = range.start;
+    setPeriodScroll((previous) => ({ start: range.start, seq: (previous?.seq || 0) + 1 }));
   };
+  const selectPeriod = (id: string) => setFilter({ period: id }, `period:${id || "all"}`);
   useEffect(() => {
-    const start = pendingPeriodScroll.current;
-    if (start === null) return;
-    pendingPeriodScroll.current = null;
+    if (!periodScroll || consumedPeriodScroll.current === periodScroll.seq) return;
+    consumedPeriodScroll.current = periodScroll.seq;
+    const { start } = periodScroll;
     const frame = window.requestAnimationFrame(() => {
       const area = scrollRef.current;
       if (!area) return;
@@ -569,13 +586,16 @@ export function Timeline({ english = false }: { english?: boolean }) {
       area.scrollTo({ left, behavior: smooth ? "smooth" : "auto" });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [pxPerDay, filters.period]);
+  }, [periodScroll, pxPerDay]);
 
   /* Entrada das pílulas: só na régua padrão (na ampliada são 600+ grupos
      SVG) e só quando o conjunto visível muda. */
   const [entering, setEntering] = useState(false);
   useEffect(() => {
-    if (expanded || !filtered.length) return;
+    if (expanded || !filtered.length) {
+      setEntering(false);
+      return;
+    }
     setEntering(true);
     const timer = window.setTimeout(() => setEntering(false), 900);
     return () => window.clearTimeout(timer);
@@ -626,7 +646,7 @@ export function Timeline({ english = false }: { english?: boolean }) {
   // ─── Arrastar para rolar na horizontal (computador) ───
   useEffect(() => {
     const area = scrollRef.current;
-    if (!area || !isDesktop) return;
+    if (!area || !rulerMounted) return;
     let dragging = false;
     let startX = 0;
     let startLeft = 0;
@@ -657,7 +677,7 @@ export function Timeline({ english = false }: { english?: boolean }) {
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
     };
-  }, [isDesktop, loading, error]);
+  }, [rulerMounted, loading, error]);
 
   // ─── Detalhe do lançamento ───
   const [detail, setDetail] = useState<DetailState | null>(null);
@@ -760,6 +780,9 @@ export function Timeline({ english = false }: { english?: boolean }) {
     const svg = svgRef.current;
     if (!svg) return;
     const clone = svg.cloneNode(true) as SVGSVGElement;
+    /* Só da tela: a faixa de realce da trilha e a animação de entrada. */
+    clone.querySelectorAll(".panorama-track-hover").forEach((node) => node.remove());
+    clone.classList.remove("is-entering");
     const style = document.createElementNS("http://www.w3.org/2000/svg", "style");
     style.textContent = "text { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }";
     clone.insertBefore(style, clone.firstChild);
@@ -910,7 +933,7 @@ export function Timeline({ english = false }: { english?: boolean }) {
           scrollRef={scrollRef}
           svgRef={svgRef}
           onOpen={openDetail}
-          entering={entering}
+          entering={entering && !expanded}
         />
       ) : (
         <MobileList
@@ -1068,6 +1091,21 @@ function ToolbarPopover({ label, panelLabel, open, onOpenChange, children, class
       document.removeEventListener("pointerdown", onPointerDown);
     };
   }, [open, onOpenChange]);
+
+  /* Foco: ao abrir, vai para a opção marcada (ou a primeira) se ainda estiver
+     no gatilho — a busca do menu de empresas tem foco próprio e é mantida; ao
+     fechar com o foco perdido (a opção escolhida sumiu), volta ao gatilho. */
+  useEffect(() => {
+    if (!open) return;
+    const panel = panelRef.current;
+    if (panel && (document.activeElement === buttonRef.current || document.activeElement === document.body)) {
+      const target = panel.querySelector<HTMLElement>("input") || panel.querySelector<HTMLElement>("[aria-checked='true']") || panel.querySelector<HTMLElement>("button:not(:disabled)");
+      target?.focus({ preventScroll: true });
+    }
+    return () => {
+      if (!document.activeElement || document.activeElement === document.body) buttonRef.current?.focus({ preventScroll: true });
+    };
+  }, [open]);
 
   /* Setas ↑/↓ movem o foco entre os itens do painel (Space/Enter seguem o
      comportamento nativo do botão). */
@@ -1355,9 +1393,9 @@ function FilterSheet({ options, filters, english, onSelect, onToggleCompany, onT
         </section>
         <section className="panorama-sheet-section">
           <span className="panorama-tool-label">{t.periodLabel}</span>
-          <div className="panorama-period-chips" role="radiogroup" aria-label={t.periodLabel}>
+          <div className="panorama-period-chips" role="group" aria-label={t.periodLabel}>
             {options.periods.map((option) => (
-              <button key={option.id || "all"} type="button" role="radio" aria-checked={(filters.period || "") === option.id}
+              <button key={option.id || "all"} type="button" aria-pressed={(filters.period || "") === option.id}
                 className={`panorama-chip${(filters.period || "") === option.id ? " is-active" : ""}`} onClick={() => onSelectPeriod(option.id)}>
                 {periodLabel(option.id, english)} <small>({option.count})</small>
               </button>
@@ -1623,7 +1661,7 @@ function DesktopRuler({
         );
         content.push(
           <g key={`track:${entry.group.ecosystem}:${trackLayout.track.key}`} className="panorama-track">
-            <rect className="panorama-track-hover" x="0" y={trackTop} width={svgWidth} height={trackLayout.height} />
+            <rect className="panorama-track-hover" x="0" y={trackTop} width={svgWidth} height={trackLayout.height} fill="transparent" />
             <line x1="0" y1={trackTop + trackLayout.height} x2={svgWidth} y2={trackTop + trackLayout.height} stroke="#d7dfdb" strokeWidth="0.75" />
             <line className="panorama-track-axis" x1={PAD_L - 20} y1={axisY} x2={svgWidth - 20} y2={axisY} stroke={trackColor} opacity="0.25" strokeWidth="1.25" />
             {trackFlag && <FlagInSvg code={trackFlag} x={PAD_L - 150} y={trackTop + 17} w={15} />}
@@ -1632,7 +1670,7 @@ function DesktopRuler({
               <tspan fontWeight="500" fill="#8a958f" fontSize="10"> ({trackLayout.track.items.length})</tspan>
             </text>
             {trackLayout.placed.map((placed) => (
-              <PillGraphic key={placed.item.id} placed={placed} axisY={axisY} english={english} isNew={newIds.has(placed.item.id)} onOpen={onOpen} enterDelay={Math.round((placed.x / Math.max(1, svgWidth)) * 420)} />
+              <PillGraphic key={placed.item.id} placed={placed} axisY={axisY} english={english} isNew={newIds.has(placed.item.id)} onOpen={onOpen} enterDelay={entering ? Math.round((placed.x / Math.max(1, svgWidth)) * 420) : undefined} />
             ))}
           </g>,
         );
@@ -1733,7 +1771,7 @@ function DesktopRuler({
    de marco", não decoração). O logo segue a proporção do render.js original:
    círculo r = iconR e logo em caixa de iconR * 1.1 (folga de 10% para o
    traço não encostar na borda). */
-function PillGraphic({ placed, axisY, english, isNew, onOpen, enterDelay = 0 }: {
+function PillGraphic({ placed, axisY, english, isNew, onOpen, enterDelay }: {
   placed: PlacedPill;
   axisY: number;
   english: boolean;
@@ -1763,7 +1801,7 @@ function PillGraphic({ placed, axisY, english, isNew, onOpen, enterDelay = 0 }: 
       tabIndex={0}
       aria-label={ariaLabel}
       className={`panorama-pill${isMarco ? "" : " panorama-pill--compact"}`}
-      style={{ ["--enter-delay" as string]: `${enterDelay}ms` }}
+      style={enterDelay === undefined ? undefined : { ["--enter-delay" as string]: `${enterDelay}ms` }}
       data-panorama-launch={item.id}
       onClick={(event) => onOpen(item, event.currentTarget)}
       onKeyDown={(event) => {

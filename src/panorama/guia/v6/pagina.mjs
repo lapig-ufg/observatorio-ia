@@ -1801,6 +1801,7 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
         <p class="obs-empty-desc" id="obs-empty-desc">Pergunte sobre modelos, custo, esforço, seu plano ou quem lidera na Arena.</p>
         <div class="obs-chat-area" id="obs-chat-area" hidden>
           <div class="obs-chat-list" id="obs-chat-list"></div>
+          <p class="sr-only" id="obs-copy-status" aria-live="polite"></p>
         </div>
 
         <div class="obs-composer" id="obs-composer">
@@ -1872,6 +1873,17 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
     const leadFinal = /[.!?…:]$/.test(lead) ? lead : `${lead}.`;
     if (!rest.length) return [leadFinal];
     return [`${leadFinal} ${rest[0]}`, ...rest.slice(1)];
+  }
+
+  /* Fonte só vira link com http(s); qualquer outra coisa (javascript:, data:,
+     endereço quebrado) aparece só com o nome. */
+  function obsSafeUrl(url) {
+    try {
+      const parsed = new URL(String(url || ""));
+      return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "";
+    } catch (_) {
+      return "";
+    }
   }
 
   function obsEntering(msg) {
@@ -1947,7 +1959,13 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
           <div class="obs-msg-foot">
             ${fontes.length ? `
               <span class="obs-foot-sources" aria-label="Fontes">
-                ${fontes.map((f) => `<a class="obs-source-chip" href="${escHtml(f.url || "#")}" target="_blank" rel="noopener" title="Abrir a fonte em nova aba">${linkSvg12}<span>${escHtml(f.nome)}</span>${f.coletado_em ? `<span class="obs-source-date">${escHtml(fmtBrDate(f.coletado_em))}</span>` : ""}</a>`).join("")}
+                ${fontes.map((f) => {
+                  const href = obsSafeUrl(f.url);
+                  const inner = `<span>${escHtml(f.nome)}</span>${f.coletado_em ? `<span class="obs-source-date">${escHtml(fmtBrDate(f.coletado_em))}</span>` : ""}`;
+                  return href
+                    ? `<a class="obs-source-chip" href="${escHtml(href)}" target="_blank" rel="noopener" title="Abrir a fonte em nova aba">${linkSvg12}${inner}</a>`
+                    : `<span class="obs-source-chip is-plain">${inner}</span>`;
+                }).join("")}
               </span>
             ` : ""}
             <span class="obs-msg-actions">
@@ -2059,10 +2077,9 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
     });
 
     updateChatControls();
-    if (state.obsAnimateId !== null) {
-      const animado = state.obsAnimateId;
-      window.setTimeout(() => { if (state.obsAnimateId === animado) state.obsAnimateId = null; }, 900);
-    }
+    // A marca de entrada vale para um desenho só: o elemento já tem a classe e
+    // a animação termina pelo CSS; redesenhos seguintes não a repetem.
+    state.obsAnimateId = null;
     if (scroll === "none") {
       const area = $("obs-chat-area");
       if (area) area.scrollTop = prevTop;
@@ -2297,17 +2314,39 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
         const textos = Array.isArray(msg.texto) ? msg.texto : (msg.texto ? [msg.texto] : []);
         const fontes = (Array.isArray(msg.fontes) ? msg.fontes : []).map((f) => `${f.nome}${f.url ? ` (${f.url})` : ""}`);
         const texto = obsParagraphs(msg.titulo, textos).join("\n\n") + (fontes.length ? `\n\nFontes: ${fontes.join("; ")}` : "");
-        const ok = () => {
-          copyBtn.classList.add("is-done");
-          copyBtn.setAttribute("aria-label", "Resposta copiada");
-          copyBtn.innerHTML = checkSvg14;
-          window.setTimeout(() => {
+        const copyStatusEl = $("obs-copy-status");
+        const feedback = (copied) => {
+          const label = copied ? "Resposta copiada" : "Não foi possível copiar; selecione o texto da resposta";
+          copyBtn.classList.toggle("is-done", copied);
+          copyBtn.setAttribute("aria-label", label);
+          copyBtn.title = label;
+          if (copied) copyBtn.innerHTML = checkSvg14;
+          if (copyStatusEl) copyStatusEl.textContent = label;
+          later(() => {
             copyBtn.classList.remove("is-done");
             copyBtn.setAttribute("aria-label", "Copiar resposta");
+            copyBtn.title = "Copiar resposta";
             copyBtn.innerHTML = copySvg14;
-          }, 1600);
+            if (copyStatusEl) copyStatusEl.textContent = "";
+          }, copied ? 1600 : 4000);
         };
-        navigator.clipboard?.writeText(texto).then(ok, () => {});
+        // Sem Clipboard API (http, navegador antigo) ou com permissão negada,
+        // tenta o caminho antigo antes de desistir e avisar.
+        const fallback = () => {
+          const area = document.createElement("textarea");
+          area.value = texto;
+          area.setAttribute("readonly", "");
+          area.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+          document.body.appendChild(area);
+          area.select();
+          let copied = false;
+          try { copied = document.execCommand("copy"); } catch (_) { copied = false; }
+          area.remove();
+          copyBtn.focus({ preventScroll: true });
+          feedback(copied);
+        };
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(texto).then(() => feedback(true), fallback);
+        else fallback();
         return;
       }
       const expandCardBtn = e.target.closest("[data-obs-expand-card]");

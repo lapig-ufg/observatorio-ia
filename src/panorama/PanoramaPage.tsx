@@ -31,18 +31,23 @@ const TABS: Array<{ key: TabKey; pt: string; en: string }> = [
 const COURSE_URL = "https://lapig-ufg.github.io/observatorio-ia/do-chat-ao-agente/";
 const OLD_USAGE_ROUTE = /^#panorama\/como-usar(?:[?/]|$)/;
 
-/* Favorito antigo da aba "Como usar" (inclusive com ?secao=): troca o endereço
-   pela linha do tempo ANTES de escolher a aba, sem criar entrada no histórico,
-   e avisa onde o conteúdo foi parar. */
-function initialRoute() {
+/* Favorito antigo da aba "Como usar" (inclusive com ?secao=): a aba é escolhida
+   como se o endereço já fosse a linha do tempo, e o aviso diz onde o conteúdo
+   foi parar. A troca do endereço (sem entrada nova no histórico) acontece fora
+   do render e avisa o roteador do portal, que também marca o menu. */
+function readRoute() {
   const hash = window.location.hash;
-  if (!OLD_USAGE_ROUTE.test(hash)) return { hash, moved: false };
-  window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#panorama`);
-  return { hash: "#panorama", moved: true };
+  return OLD_USAGE_ROUTE.test(hash) ? { hash: "#panorama", moved: true } : { hash, moved: false };
+}
+function replaceMovedRoute() {
+  const url = new URL(window.location.href);
+  url.hash = "#panorama";
+  window.history.replaceState(window.history.state, "", url);
+  window.dispatchEvent(new Event("observatorio:location"));
 }
 
 export function PanoramaPage({ english = false }: { english?: boolean }) {
-  const [initial] = useState(initialRoute);
+  const [initial] = useState(readRoute);
   const [route, setRoute] = useState(initial.hash);
   const [movedNotice, setMovedNotice] = useState(initial.moved);
   const sections = TABS.map(entry => ({ key: entry.key, href: `#panorama${entry.key ? `/${entry.key}` : ""}`, label: english ? entry.en : entry.pt }));
@@ -65,14 +70,16 @@ export function PanoramaPage({ english = false }: { english?: boolean }) {
   }, [english]);
 
   useEffect(() => {
+    if (initial.moved) replaceMovedRoute();
     const onHashChange = () => {
-      const next = initialRoute();
+      const next = readRoute();
+      if (next.moved) replaceMovedRoute();
       setMovedNotice(next.moved);
       setRoute(next.hash);
     };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
-  }, []);
+  }, [initial.moved]);
 
   /* Ao trocar de sub-página, o foco vai para o <h1> — a mesma convenção das
      páginas do App, para leitores de tela não continuarem na aba anterior. */

@@ -434,7 +434,9 @@ export function latestAdditions(items: TimelineItem[], count: number, nowMs: num
    a bolinha "novo" continua dizendo o que entrou na planilha há pouco. */
 export function latestReleases(items: TimelineItem[], count: number, nowMs: number): TimelineAddition[] {
   const addedMs = (item: TimelineItem) => item.updatedAt && item.updatedAt > 0 ? item.updatedAt : Date.parse(`${item.date}T00:00:00Z`) || 0;
-  const today = new Date(nowMs).toISOString().slice(0, 10);
+  // Dia local, o mesmo de "Últimos 12 meses": às 22h em Brasília um
+  // lançamento de amanhã não pode aparecer como já lançado.
+  const today = isoToday(new Date(nowMs));
   return items
     .filter((item) => /^\d{4}-\d{2}-\d{2}$/.test(item.date) && item.date <= today)
     .sort((left, right) => right.date.localeCompare(left.date) || left.id.localeCompare(right.id))

@@ -232,6 +232,39 @@ test("período, busca por empresa/impacto e contagens cruzadas", () => {
   assert.ok(timeline.estimatePillWidth(item({ kind: "imagem", model: "Um modelo de imagem com nome longo" })) > timeline.estimatePillWidth(item({ kind: "linguagem", model: "Um modelo de imagem com nome longo" })), "ícone de tipo ganha espaço");
 });
 
+test("fronteiras do período, da busca no impacto e das facetas", () => {
+  const base = { ecosystem: "", companies: [], query: "", kinds: [], period: "" };
+  /* Convenção: "12m" volta ao mesmo dia do ano anterior; em 29/02 isso vira
+     01/03 (o 28/02 do ano anterior fica de fora). Pontas inclusivas. */
+  assert.deepEqual(timeline.periodRange("12m", "2024-02-29"), { start: "2023-03-01", end: "2024-02-29" });
+  assert.deepEqual(timeline.periodRange("12m", "2026-06-01"), { start: "2025-06-01", end: "2026-06-01" });
+  assert.deepEqual(timeline.periodRange("2025", "2026-06-01"), { start: "2025-01-01", end: "2025-12-31" });
+  assert.equal(timeline.periodRange("", "2026-06-01"), null);
+  const edges = [
+    item({ id: "inicio", date: "2025-06-01" }),
+    item({ id: "fora", date: "2025-05-31" }),
+    item({ id: "hoje", date: "2026-06-01" }),
+    item({ id: "amanha", date: "2026-06-02" }),
+  ];
+  assert.deepEqual(timeline.filterTimelineItems(edges, { ...base, period: "12m" }, "2026-06-01").map((e) => e.id), ["inicio", "hoje"]);
+
+  const impact = [item({ id: "r", model: "M1", company: "Lab", impact: "Raciocínio aberto" })];
+  assert.equal(timeline.filterTimelineItems(impact, { ...base, query: "ra" }).length, 0, "com 2 letras o impacto não entra");
+  assert.equal(timeline.filterTimelineItems(impact, { ...base, query: "rac" }).length, 1, "com 3 letras entra");
+
+  const years = [
+    item({ id: "1", date: "2024-01-10", company: "A" }),
+    item({ id: "2", date: "2024-03-10", company: "A" }),
+    item({ id: "3", date: "2025-01-10", company: "B" }),
+    item({ id: "4", date: "2025-02-10", company: "B" }),
+    item({ id: "5", date: "2025-03-10", company: "B" }),
+  ];
+  const facets = timeline.facetOptions(years, { ...base, companies: ["Sumida"] }, "2025-06-01");
+  assert.ok(facets.periods.some((p) => p.id === "2025"), "3 lançamentos no ano viram opção");
+  assert.ok(!facets.periods.some((p) => p.id === "2024"), "2 não viram");
+  assert.deepEqual(facets.companies.find((c) => c.name === "Sumida"), { name: "Sumida", count: 0 }, "empresa marcada fica no menu mesmo com zero");
+});
+
 test("chips de filtro trazem contagens por ecossistema e empresa", () => {
   const options = timeline.filterOptions([
     item({ company: "OpenAI", ecosystem: "ECOSSISTEMA NORTE-AMERICANO" }),
