@@ -41,6 +41,7 @@ export function parecidos(base: unknown, params?: { modelo: string; esforco?: st
 export function outras_fontes(base: unknown, params?: { modelo?: string }): unknown;
 export function ranking_preferencia(base: unknown, params?: { categoria?: string; limite?: number }): unknown;
 export function ranking_teste(base: unknown, params?: { teste?: string; limite?: number }): unknown;
+export function programacao(base: unknown, params?: { tipo?: string }): unknown;
 export function comparar_fontes(base: unknown, params?: { itens?: unknown[] }): unknown;
 export function abismo(base: unknown, params?: { empresa?: string | null; so_escada_completa?: boolean; limite?: number; area?: string }): unknown;
 export function montar_time(base: unknown, params?: { planos?: string[]; extras?: string[]; escolhidos?: Record<string, string> }): unknown;

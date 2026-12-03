@@ -56,3 +56,35 @@ test("ranking_teste acha o teste do Epoch por tema e avisa quando poucos modelos
   assert.match(r.frases.join(" "), /não serve para dizer quem lidera/);
   assert.ok(ranking_teste(b, { teste: "" }).testes.length, "sem teste, lista os disponíveis");
 });
+
+test("ranking_teste marca teste saturado e indica outro do mesmo tema", async () => {
+  const { ranking_teste } = await import("../src/panorama/guia/motor/motor.mjs");
+  const b = base();
+  b.fontesInfo.epoch = { id: "epoch", mede: "testes" };
+  // 12 famílias extras para a alternativa ter modelos suficientes.
+  for (let i = 0; i < 12; i++) {
+    b.familias.push({ id: `m${i}`, nome: `M${i}`, empresa: "E", variantes: [{ esforco: "high", notas: { intelligence: 50 }, custo: 1, tempo: 10 }] });
+    b.fontes.familias.set(`m${i}`, { lmarena: [], epoch: { esforco: "high", testes: [
+      { chave: "otis_mock_aime_2024_2025", nome: "AIME 2024-2025", nota: i < 4 ? 100 : 80 },
+      { chave: "frontiermath_tiers_1_3_v2", nome: "FrontierMath Tiers 1-3", nota: 40 + i },
+    ] } });
+  }
+  const r = ranking_teste(b, { teste: "aime" });
+  assert.equal(r.saturado, true);
+  assert.equal(r.teste_melhor_para_separar, "frontiermath_tiers_1_3_v2");
+  assert.equal(ranking_teste(b, { teste: "frontiermath" }).saturado, false);
+});
+
+test("programacao junta as três fontes e aponta quem aparece em mais de uma", async () => {
+  const { programacao } = await import("../src/panorama/guia/motor/motor.mjs");
+  const b = base();
+  b.perfis = [{ chave: "codigo-agentico", nome: "Código agêntico", pesos: { intelligence: 1 }, piso: null, fora: [] }, { chave: "codigo-curto", nome: "Código curto", pesos: { intelligence: 1 }, piso: null, fora: [] }];
+  b.porId = new Map(b.familias.flatMap((f) => f.variantes.map((v) => [`${f.id}:${v.esforco}`, { f, v }])));
+  const notasCodigo = { carbon: 1560, opus: 1550, astra: 1400 };
+  for (const [id, nota] of Object.entries(notasCodigo)) b.fontes.familias.get(id).lmarena[0].categorias.coding = { nota, min: nota - 8, max: nota + 8, posicao: 1, total: 400 };
+  const r = programacao(b, {});
+  assert.equal(r.ok, true, r.erro);
+  assert.deepEqual(r.fontes.map((f) => f.fonte), ["Artificial Analysis", "LMArena"]);
+  assert.equal(r.fontes[1].lideres[0].nome, "Gemini Carbon");
+  assert.ok(r.bem_colocados_em_mais_de_uma.some((x) => x.modelo === "carbon" && x.fontes === 2), "Carbon aparece nas duas fontes");
+});

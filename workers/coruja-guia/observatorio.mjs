@@ -2,7 +2,7 @@
 // A IA escolhe ferramentas do motor e redige; todo número sai do motor (motor/conversa.mjs
 // confere a resposta e, se a IA inventar número, usa o texto calculado pelo motor).
 //
-// src/panorama/guia/motor/ (motor.mjs, conversa.mjs, perfis.json) é cópia do conselheiro-ia
+// src/panorama/guia/motor/ (motor.mjs, conversa.mjs, perfis.json) é cópia do conselheiro-ia (sincronizada em 03/12/2026)
 // (pasta motor/ de lá). Ao mudar lá, copiar de novo e rodar os testes.
 import { carregar, AREA_KEYS } from "../../src/panorama/guia/motor/motor.mjs";
 import { conversar, ollama, LIMITES as LIMITES_CONVERSA } from "../../src/panorama/guia/motor/conversa.mjs";
