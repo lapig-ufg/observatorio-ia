@@ -3,6 +3,7 @@ import { ArrowUpRight, AudioLines, CalendarDays, Check, ChevronDown, Clapperboar
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { trackEvent } from "../analytics";
 import { CompanyMark } from "./CompanyMark";
+import { PanoramaSkeleton } from "./EditorialShared";
 import { Flag, FlagInSvg, countryFlag, ecosystemFlag } from "./Flag";
 import {
   PANORAMA_EPOCH,
@@ -102,8 +103,8 @@ function texts(english: boolean) {
     error: english ? "The Panorama data could not be loaded." : "Não foi possível carregar os dados do Panorama.",
     retry: english ? "Try again" : "Tentar de novo",
     empty: english ? "No releases match the current filters." : "Nenhum lançamento corresponde aos filtros atuais.",
-    searchLabel: english ? "Search by model name" : "Buscar por nome de modelo",
-    searchPlaceholder: english ? "Model name…" : "Nome do modelo…",
+    searchLabel: english ? "Search by model, company or impact" : "Buscar por modelo, empresa ou impacto",
+    searchPlaceholder: english ? "Model or company…" : "Modelo ou empresa…",
     allEcosystems: english ? "All" : "Todos",
     ecosystemLabel: english ? "Ecosystem" : "Ecossistema",
     companiesLabel: english ? "Companies" : "Empresas",
@@ -769,7 +770,7 @@ export function Timeline({ english = false }: { english?: boolean }) {
   };
 
   if (loading) {
-    return <div className="panorama-state" role="status" aria-live="polite"><LoaderCircle className="spinning" size={24} aria-hidden="true" /> {t.loading}</div>;
+    return <PanoramaSkeleton variant="timeline" label={t.loading} />;
   }
   if (error) {
     return (

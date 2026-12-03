@@ -21,6 +21,8 @@ const LIMIT_ICONS: Record<FreeLimitType, LucideIcon> = {
   horas: Clock3, dia: Sun, semana: CalendarDays, mes: CalendarRange, rede: Wifi, aberto: HelpCircle,
 };
 const SECTION_ICONS: Record<string, LucideIcon> = { navegador: AppWindow, instalada: Laptop };
+/* Rótulo curto do seletor no celular, onde o título inteiro quebraria em três linhas. */
+const SECTION_SHORT: Record<string, { pt: string; en: string }> = { navegador: { pt: "No navegador", en: "In the browser" }, instalada: { pt: "Instaladas", en: "Installed" } };
 
 /* Uso das conversas para treinar modelos: o que mais pesa para quem vai
    colocar documento de trabalho num chat grátis. O texto completo (com o
@@ -126,7 +128,8 @@ export function FreeTools({ english = false, referenceDate }: { english?: boolea
           const n = data.items.filter(i => i.section === s.id).length;
           return <button key={s.id} type="button" aria-current={active === s.id ? "true" : undefined} onClick={() => jump(s.id)}>
             <Icon size={16} aria-hidden="true" />
-            <span>{t(s.title)}</span>
+            <span className="free2-jump-long">{t(s.title)}</span>
+            {SECTION_SHORT[s.id] && <span className="free2-jump-short" aria-hidden="true">{english ? SECTION_SHORT[s.id].en : SECTION_SHORT[s.id].pt}</span>}
             <small>{n}</small>
           </button>;
         })}

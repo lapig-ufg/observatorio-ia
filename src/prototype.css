@@ -300,7 +300,7 @@
 .pt-acervo-page > :is(.category-band, .search-panel, .results-heading, .article-grid) { padding-inline: var(--pt-page-gutter); }
 .pt-site-shell :is(.daily-news-timeline, .daily-news-reading) { margin-inline: var(--pt-page-gutter); }
 .pt-site-shell .daily-news-timeline { padding-inline: 0; }
-.pt-site-shell .panorama-page > :is(.panorama-timeline, .panorama-guide, .panorama-free, .panorama-usage) { max-width: none; margin-inline: 0; padding-inline: var(--pt-page-gutter); }
+.pt-site-shell .panorama-page > :is(.panorama-timeline, .panorama-guide, .panorama-free) { max-width: none; margin-inline: 0; padding-inline: var(--pt-page-gutter); }
 .pt-acervo-page > :is(.sync-line, .archive-rating-note, .archive-error),
 .pt-site-shell .readings-page > :is(.weekly-digest, .archive-rating-note, .archive-error) { margin-inline: var(--pt-page-gutter); }
 
