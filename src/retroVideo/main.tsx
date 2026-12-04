@@ -17,8 +17,9 @@ declare global {
 }
 
 const SAIDA_MS = 450;
+const CORUJA = import.meta.env.BASE_URL + "brand/observatorio-coruja.svg";
 const params = new URLSearchParams(location.search);
-const ids = (params.get("cenas") || "3,4").split(",").map(Number);
+const ids = (params.get("cenas") || "2,3,4,5").split(",").map(Number);
 const cenas: Cena[] = ids.map((id) => CENAS.find((c) => c.id === id)).filter((c): c is Cena => Boolean(c));
 const duracao = cenas.reduce((s, c) => s + c.dur, 0);
 
@@ -53,7 +54,7 @@ function Video({ dados }: { dados: Dados }) {
   return (
     <div className="rv">
       <div className="rv-grain" aria-hidden />
-      <p className="rv-brand"><strong>Retrospectiva 2026</strong> · Panorama da IA · Observatório UFG</p>
+      <img className="rv-owl" src={CORUJA} alt="Observatório UFG-IA" />
       <main key={cena.id} className="rv-scene" style={{ opacity: opacidade }}>
         {cena.render(local, dados)}
       </main>
@@ -63,6 +64,9 @@ function Video({ dados }: { dados: Dados }) {
 
 async function iniciar() {
   const dados: Dados = await (await fetch(import.meta.env.BASE_URL + "data/retro-2026-eci.json")).json();
+  const coruja = new Image();
+  coruja.src = CORUJA;
+  await coruja.decode();
   const raiz = createRoot(document.getElementById("video")!);
   flushSync(() => raiz.render(<Video dados={dados} />));
   window.__duracao = duracao;

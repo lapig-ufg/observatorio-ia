@@ -75,6 +75,13 @@ async function main() {
   const abertoJan = melhor(ate(INICIO, (m) => m.aberto));
   const abertoHoje = melhor(ate(CORTE, (m) => m.aberto));
   const achar = (nome) => enxuto(modelos.find((m) => m.nome === nome));
+  // Cenas 2 e 5: recordes do melhor fechado e do melhor aberto no ano, com a empresa de cada um.
+  const recordes = (f) => {
+    const lista = modelos.filter(f).sort((a, b) => a.data.localeCompare(b.data) || a.eci - b.eci);
+    const r = [melhor(lista.filter((m) => m.data <= INICIO))];
+    for (const m of lista) if (m.data > INICIO && m.eci > r.at(-1).eci) r.push(m);
+    return r.map((m) => ({ ...enxuto(m), org: m.org }));
+  };
 
   const dados = {
     fonte: "Epoch AI, Epoch Capabilities Index (ECI), CC BY",
@@ -83,6 +90,7 @@ async function main() {
     gerado: new Date().toISOString(),
     fronteira: { jan: enxuto(topoJan), hoje: enxuto(topoHoje), ganho: dif(topoHoje.eci, topoJan.eci) },
     escadas,
+    curvas: { fechado: recordes((m) => !m.aberto), aberto: recordes((m) => m.aberto) },
     abertos: {
       jan: enxuto(abertoJan), hoje: enxuto(abertoHoje),
       distanciaJan: dif(topoJan.eci, abertoJan.eci), distanciaHoje: dif(topoHoje.eci, abertoHoje.eci),
@@ -114,6 +122,7 @@ async function main() {
   await writeFile(SAIDA, JSON.stringify(dados, null, 2) + "\n");
   console.log(`Gravado ${SAIDA.pathname} (corte ${CORTE}, ${modelos.length} modelos).`);
   for (const e of escadas) console.log(`  ${e.empresa}: ${e.degraus.map((d) => `${d.nome} ${d.eci}`).join(" → ")}`);
+  for (const [k, c] of Object.entries(dados.curvas)) console.log(`  ${k}: ${c.map((d) => `${d.nome} (${d.org}) ${d.eci}`).join(" → ")}`);
   if (dados.cena4.qwen4) console.log(`  AVISO: o Qwen4-35B já tem nota no ECI (${dados.cena4.qwen4.eci}). Refazer a cena 4 com a comparação direta.`);
   if (mudou.length) {
     console.log("ATENÇÃO: números do roteiro mudaram:");

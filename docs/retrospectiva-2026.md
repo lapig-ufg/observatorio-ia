@@ -69,7 +69,7 @@ se compara a ele") é verdadeira com o **Opus 4.5** (o melhor da Anthropic em 1�
 Números que dependem da régua (marcos do ano, ferramentas, menções a agentes) só são contados
 depois que a revisão de 04/12/2026 estiver aplicada na planilha.
 
-## 4. Roteiro do vídeo (8 cenas, cerca de 57 s)
+## 4. Roteiro do vídeo (8 cenas, cerca de 58 s)
 
 Uma mensagem por cena: um número grande, uma frase curta, um gráfico limpo. Tem de funcionar sem
 som. O teste final: depois de ver uma vez, no mudo, no celular, a pessoa consegue dizer quais
@@ -80,7 +80,7 @@ modelos foram comparados e em quê.
 | 1 | 4 s | **Quanto a IA avançou em 2026?** Dados até 4 de dezembro. | Capa com a identidade da Retrospectiva |
 | 2 | 8 s | **O topo subiu 15,5 pontos.** De GPT-5.2 Pro (157,3) a Claude Fable 5.2 (172,9). | Curva do melhor fechado e do melhor aberto, mês a mês, desenhada da esquerda para a direita |
 | 3 | 9 s | **Com que modelo cada uma abriu e fecha o ano.** Anthropic +21,2 · Google +18,6 · OpenAI +14,1 | Três escadas lado a lado (jan → dez), com os nomes junto aos degraus |
-| 4 | 9 s | **O topo de janeiro virou aberto e pequeno.** O Qwen4-35B, lançado em 4 de dezembro, de pesos abertos, fica parelho com o Claude Opus 4.5, o melhor da Anthropic em janeiro. | Os dois modelos frente a frente, com data, porte e "aberto × fechado"; fonte: Artificial Analysis (MMMU-Pro e índice v5.0.2) e Epoch AI |
+| 4 | 9,5 s | **O nível do melhor Claude de janeiro já roda num PC.** Claude Opus 4.5 ≈ Qwen4-35B (lançado em 4 de dezembro, aberto). Título trocado em 04/12: o anterior, "O topo de janeiro virou aberto e pequeno", ficou confuso para o Victor. | Os dois modelos frente a frente (empresa e data), duas linhas (fechado × aberto; só na nuvem da Anthropic × roda num PC com placa de vídeo de 24 GB) e as barras do MMMU-Pro; a ressalva do índice v5.0.2 da AA e da Epoch vai na linha de fontes |
 | 5 | 8 s | **Mas a distância não fechou.** Entre o melhor fechado e o melhor aberto: 11 pontos em janeiro, 12 agora. | As duas curvas da cena 2, com a distância marcada nas duas pontas |
 | 6 | 8 s | **Na prática:** 40% → 74% das questões de texto do Humanity's Last Exam (Opus 4.6 em fevereiro × Fable 5.2 em novembro). | Duas barras, com o nome do teste visível (alternativa: GPT-5.2 Pro e os problemas de Erdős) |
 | 7 | 6 s | **O ano dos agentes**: um número da régua revisada (ex.: ferramentas-marco como OpenCode, Pi, Cowork) | Pílulas da régua entrando; número contado depois da revisão aplicada |
@@ -98,6 +98,9 @@ No site, a decisão sobre quais delas ficam na versão interativa vem junto com 
 - **Margens de segurança**: 260 px em cima (avatar e nome do perfil), 360 px embaixo (caixa de
   resposta), 72 px nas laterais. Conferir na prévia do aplicativo antes de publicar.
 - Texto: títulos de 56 a 64 px, rótulos de 32 a 36 px. Nada de rolagem; nada de botão do site.
+- **Marca:** só a coruja do Observatório no canto de cima, à direita, logo abaixo da faixa que o
+  Instagram cobre. Sem a linha "Retrospectiva 2026 · Panorama da IA · Observatório UFG" (o Victor
+  pediu para tirar em 04/12). Menos texto por cena: a ressalva longa vai para a linha de fontes.
 - Fundos escuros com gradiente sofrem com a recompressão do Instagram: grão muito leve (1 a 2%) e
   contraste alto nas linhas finas.
 - Animação com respiro (regras do Victor para vídeo): nada surge ou some de corte, um evento por
@@ -167,8 +170,34 @@ num instante.
 Código: `retro-video.html` (só no desenvolvimento; o build não o inclui), `src/retroVideo/` (cenas,
 curvas e estilo) e os dois scripts.
 
-**Próximo passo:** o Victor aprovar (ou corrigir) formato e ritmo da amostra 1. Depois, as cenas
-1, 2, 5, 6, 7 e 8, em rodadas de no máximo duas.
+Retorno do Victor (04/12/2026): "ficou muito bom, pode seguir", com três pedidos, aplicados na
+amostra 2: menos texto na cena 4, um título mais claro para ela e só a coruja no canto em vez da
+linha com o nome da Retrospectiva.
+
+## 7b. Amostra 2: cenas 2 e 5, e a cena 4 revista (04/12/2026)
+
+Arquivos em `work/retro-video/amostra-2/`: o MP4 com as cenas 2, 3, 4 e 5 em sequência (35 s),
+para ver o ritmo de uma cena para outra, a folha de contato e o quadro final de cada cena.
+
+- **Cena 2 (8 s), "O topo subiu 15,5 pontos":** duas escadas de recordes no mesmo gráfico, a do
+  melhor fechado (branca) e a do melhor aberto (roxa, a mesma cor de "aberto" da cena 4). Os
+  pontos da escada fechada têm a cor da empresa que bateu o recorde: a liderança passa da OpenAI
+  para a Anthropic, volta para a OpenAI (GPT-6 Astra, setembro) e fecha com a Anthropic. Rótulos
+  só nas pontas: GPT-5.2 Pro 157,3 → Claude Fable 5.2 172,9; DeepSeek-V3.2 146,2 → Kimi K3.1 Pro
+  160,9. A fechada é desenhada primeiro, depois a aberta.
+- **Cena 5 (8 s), "Mas a distância não fechou":** o mesmo gráfico já pronto, com um colchete em
+  janeiro ("11 pontos") e outro agora ("12 pontos agora"). Os números exatos (11,1 e 12,0) e os
+  nomes dos abertos ficam na linha de fontes.
+- **Cena 4 (9,5 s):** título novo, cartões só com empresa, data e nome, duas linhas de comparação
+  e as barras do MMMU-Pro, sem a nota embaixo das barras.
+- Os dados das cenas 2 e 5 vêm de `curvas` em `public/data/retro-2026-eci.json` (recordes do
+  melhor fechado e do melhor aberto, calculados por `scripts/retro-eci.mjs`).
+
+Duração estimada do vídeo inteiro: 4 + 8 + 9,5 + 9,5 + 8 + 8 + 6 + 5 = 58 s.
+
+**Próximo passo:** com a aprovação da amostra 2, as cenas 1, 6, 7 e 8 (capa, Humanity's Last Exam,
+o ano dos agentes e encerramento), em rodadas de no máximo duas. A cena 7 depende da contagem na
+régua revisada.
 
 ## 8. Pendências
 

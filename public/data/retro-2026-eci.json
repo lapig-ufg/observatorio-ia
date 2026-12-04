@@ -2,7 +2,7 @@
   "fonte": "Epoch AI, Epoch Capabilities Index (ECI), CC BY",
   "url": "https://epoch.ai/data/eci_scores.csv",
   "corte": "2026-12-04",
-  "gerado": "2026-12-04T14:52:17.008Z",
+  "gerado": "2026-12-04T15:07:48.364Z",
   "fronteira": {
     "jan": {
       "nome": "GPT-5.2 Pro",
@@ -243,6 +243,148 @@
       ]
     }
   ],
+  "curvas": {
+    "fechado": [
+      {
+        "nome": "GPT-5.2 Pro",
+        "eci": 157.3,
+        "lo": 155,
+        "hi": 159.9,
+        "data": "2025-12-11",
+        "org": "OpenAI"
+      },
+      {
+        "nome": "GPT-5.4",
+        "eci": 157.8,
+        "lo": 155.9,
+        "hi": 159.8,
+        "data": "2026-03-05",
+        "org": "OpenAI"
+      },
+      {
+        "nome": "GPT-5.4 Pro",
+        "eci": 160.2,
+        "lo": 157.8,
+        "hi": 162.9,
+        "data": "2026-03-05",
+        "org": "OpenAI"
+      },
+      {
+        "nome": "GPT-5.5 Pro",
+        "eci": 162.7,
+        "lo": 160.1,
+        "hi": 165.6,
+        "data": "2026-04-23",
+        "org": "OpenAI"
+      },
+      {
+        "nome": "Claude Fable 5",
+        "eci": 163.9,
+        "lo": 161.5,
+        "hi": 166.5,
+        "data": "2026-06-09",
+        "org": "Anthropic"
+      },
+      {
+        "nome": "Claude Opus 5",
+        "eci": 164.4,
+        "lo": 162,
+        "hi": 167.1,
+        "data": "2026-07-24",
+        "org": "Anthropic"
+      },
+      {
+        "nome": "Claude Fable 5.1",
+        "eci": 166.7,
+        "lo": 164.1,
+        "hi": 169.6,
+        "data": "2026-09-01",
+        "org": "Anthropic"
+      },
+      {
+        "nome": "GPT-6 Astra",
+        "eci": 168.9,
+        "lo": 166,
+        "hi": 171.9,
+        "data": "2026-09-03",
+        "org": "OpenAI"
+      },
+      {
+        "nome": "Claude Fable 5.2",
+        "eci": 172.9,
+        "lo": 169.5,
+        "hi": 176.5,
+        "data": "2026-11-09",
+        "org": "Anthropic"
+      }
+    ],
+    "aberto": [
+      {
+        "nome": "DeepSeek-V3.2",
+        "eci": 146.2,
+        "lo": 144.7,
+        "hi": 147.7,
+        "data": "2025-12-01",
+        "org": "DeepSeek"
+      },
+      {
+        "nome": "Kimi K2.5",
+        "eci": 148.8,
+        "lo": 147.2,
+        "hi": 150.4,
+        "data": "2026-01-27",
+        "org": "Moonshot"
+      },
+      {
+        "nome": "GLM-5.1",
+        "eci": 150.6,
+        "lo": 148.6,
+        "hi": 152.7,
+        "data": "2026-04-07",
+        "org": "Z.ai (Zhipu AI)"
+      },
+      {
+        "nome": "Kimi K2.6",
+        "eci": 151.7,
+        "lo": 150,
+        "hi": 153.6,
+        "data": "2026-04-20",
+        "org": "Moonshot"
+      },
+      {
+        "nome": "GLM-5.2",
+        "eci": 153,
+        "lo": 151.3,
+        "hi": 154.8,
+        "data": "2026-06-16",
+        "org": "Z.ai (Zhipu AI)"
+      },
+      {
+        "nome": "Kimi K3",
+        "eci": 158.4,
+        "lo": 156.4,
+        "hi": 160.5,
+        "data": "2026-07-16",
+        "org": "Moonshot"
+      },
+      {
+        "nome": "DeepSeek V4.1 Flash 1017",
+        "eci": 159.2,
+        "lo": 157.1,
+        "hi": 161.6,
+        "data": "2026-10-17",
+        "org": "DeepSeek"
+      },
+      {
+        "nome": "Kimi K3.1 Pro",
+        "eci": 160.9,
+        "lo": 158.7,
+        "hi": 163.3,
+        "data": "2026-10-23",
+        "org": "Moonshot"
+      }
+    ]
+  },
   "abertos": {
     "jan": {
       "nome": "DeepSeek-V3.2",
