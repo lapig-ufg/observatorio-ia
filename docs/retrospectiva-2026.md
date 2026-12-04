@@ -34,61 +34,101 @@ Opiniões consultadas: análise ponto a ponto do GPT-6.2 Astra (alto) e do Gemin
   "Dados: Epoch AI (ECI), CC BY".
 - **Data de corte: 4 de dezembro de 2026**, escrita no vídeo. Antes de renderizar, baixar o CSV
   de novo e rodar a conferência (seção 6, passo 1). Se um número mudar, muda o roteiro.
-- **"Na mesma faixa", não "empatou"**: dois modelos com intervalos de confiança sobrepostos estão
+- **"Na mesma faixa", não "empatou"**: dois modelos com intervalos de credibilidade de 90% sobrepostos estão
   na mesma faixa. A palavra "empate" só com os intervalos visíveis.
 - **Um número de teste específico leva o nome do teste na tela** (ex.: "Humanity's Last Exam,
   questões de texto"). O vídeo circula sem o site; a ressalva tem de ir junto.
 - **Só modelos com acesso público** entram nas comparações (o Claude Mythos 5.2, restrito, fica fora).
 
-## 3. Dados conferidos (ECI, 04/12/2026)
+## 3. Dados conferidos (corte de 04/12/2026)
+
+Cada número abaixo foi conferido por mim e, de forma independente, pelo GPT-6.2 Astra (alto),
+em três rodadas com busca nas fontes primárias (a terceira, leitura final do roteiro: "sem objeções à sequência") (relatórios no scratchpad da sessão de 04/12).
+"ECI" é a escala da Epoch AI; os colchetes são intervalos de credibilidade de 90%. "AA" é a
+Artificial Analysis; a data é a da consulta às páginas, porque as fichas consultadas não informam a data
+dessas rodadas.
+
+### Escala do ano (ECI)
 
 | Afirmação | Números | Situação |
 |---|---|---|
-| A fronteira subiu no ano | topo em 1º/jan: GPT-5.2 Pro, 157,3 → hoje: Claude Fable 5.2, 172,9 (+15,6) | confirmado |
-| Anthropic abriu e fecha o ano | Claude Opus 4.5, 151,7 → Claude Fable 5.2, 172,9 (+21,2) | confirmado |
-| Google abriu e fecha o ano | Gemini 3 Pro, 153,0 → Gemini 4 Neon, 171,6 (+18,6) | confirmado |
-| OpenAI abriu e fecha o ano | GPT-5.2 Pro, 157,3 → GPT-6.2 Astra, 171,4 (+14,1) | confirmado |
-| Três empresas no topo, na mesma faixa | Fable 5.2 172,9 [169,5–176,5]; Neon 171,6 [168,3–175,3]; Astra 171,4 [168,1–174,9] | confirmado |
-| O topo de janeiro da Anthropic já tem rival aberto e pequeno | Qwen 3.8 27B (14/08), 152,6 [150,6–154,7] e Inkling 2 Mini (20/11), 151,7 [149,8–153,6], ambos de pesos abertos, contra Opus 4.5, 151,7 [150,2–153,4] | confirmado; porte do Inkling 2 Mini a conferir na ficha |
-| Um modelo pequeno e barato passou o topo de janeiro | Claude Haiku 5.5 (07/10), 160,1 > GPT-5.2 Pro, 157,3 | confirmado |
-| Quanto tempo um aberto leva para alcançar o fechado | primeiro aberto acima do Opus 4.5: Kimi K2.6 (20/04, cerca de 5 meses); acima do GPT-5.2 Pro: Kimi K3 (16/07, cerca de 7 meses) | confirmado |
-| Os abertos não fecharam a distância | melhor aberto 146,2 (DeepSeek-V3.2) → 160,9 (Kimi K3.1 Pro); distância para o melhor fechado: 11,1 → 12,0 pontos | confirmado |
-| Abertos acima do Opus 4.6 (primeiro lançamento da Anthropic no ano, 156,2) | 5 modelos, todos chineses: Kimi K3, GLM-5.3, DeepSeek V4.1 Flash, DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro | confirmado |
-| Caso concreto em um teste | Humanity's Last Exam, questões de texto (AA): Opus 4.6 39,9% (fev.) → Fable 5.2 74,3% (nov.), esforço máximo | fonte AA citada pelo Astra; reconferir antes de usar |
-| Qwen4-35B-A3B comparável ao Opus 4.6 | sem medida geral comum: o Opus 4.6 não tem nota no índice v5 da AA e o Qwen4 ainda não está no ECI; só o MMMU-Pro fica próximo (76% × 75%) | **não validado; não entra** até a Epoch medir o Qwen4 |
-| IA resolvendo matemática em aberto | GPT-5.2 Pro e problemas de Erdős #728 e #281 (jan.), com a ressalva de Terence Tao de que eram problemas acessíveis | confirmado em cobertura de imprensa; alternativa para a cena 6 |
+| O topo subiu no ano | GPT-5.2 Pro 157,33 (topo em 1º/jan) → Claude Fable 5.2 172,87: **+15,5** | confirmado |
+| Anthropic abriu e fecha o ano | Claude Opus 4.5 151,7 → Claude Fable 5.2 172,9: **+21,2** | confirmado |
+| Google abriu e fecha o ano | Gemini 3 Pro 153,0 → Gemini 4 Neon 171,6: **+18,6** | confirmado |
+| OpenAI abriu e fecha o ano | GPT-5.2 Pro 157,3 → GPT-6.2 Astra 171,4: **+14,1** | confirmado |
+| Três empresas no topo, na mesma faixa | Fable 5.2 [169,5–176,5]; Neon [168,3–175,3]; Astra [168,1–174,9] | confirmado |
+| Abertos na faixa do topo de janeiro da Anthropic | Qwen 3.8 27B (14/08) 152,6 [150,6–154,7] e Inkling 2 Mini (20/11) 151,7 [149,8–153,6] × Opus 4.5 151,7 [150,2–153,4] | confirmado. Inkling 2 Mini: 26,4B no total, 5,4B ativos contando as três passagens das camadas repetidas (3,4B numa passagem), Apache 2.0 |
+| A distância entre os melhores não fechou | fechado − aberto: 157,33 − 146,21 (DeepSeek-V3.2) = **11,1** em janeiro; 172,87 − 160,92 (Kimi K3.1 Pro) = **12,0** no corte | confirmado |
+| Um pequeno passou o topo de janeiro | Claude Haiku 5.5 (07/10) 160,1 > GPT-5.2 Pro 157,3, com faixas sobrepostas | confirmado; reserva |
 
-A frase que o Victor queria ("o modelo fechado que abriu o ano já tem versão aberta e pequena que
-se compara a ele") é verdadeira com o **Opus 4.5** no lugar do Opus 4.6, e com o Qwen 3.8 27B e o
-Inkling 2 Mini no lugar do Qwen4-35B.
+### Qwen4-35B-A3B (lançado em 04/12/2026)
 
-Números que dependem da régua (marcos do ano, ferramentas, menções a agentes) só são contados
-depois que a revisão de 04/12/2026 estiver aplicada na planilha.
+Pesos abertos, Apache 2.0. A ficha discrimina 35B no modelo principal e **3B ativos por token**,
+mais 20B de embeddings n-gram e 2B de MTP; a AA contabiliza 57B. Na tela: "Qwen4, de pesos
+abertos", nunca "modelo de 3B". Ainda não tem nota no ECI.
 
-## 4. Roteiro do vídeo (8 cenas, cerca de 57 s)
+| Afirmação | Números (mesmo avaliador, mesma versão) | Situação |
+|---|---|---|
+| No teste visual, fica perto do topo de janeiro da Anthropic | MMMU-Pro, AA: Qwen4 (xhigh) **76%** × Claude Opus 4.5 (reasoning) **74%**; × Opus 4.6 (max) 75% | confirmado; é a **única** comparação direta que confirmamos com os Opus 4.5 e 4.6 |
+| Passa um fechado da OpenAI lançado em julho | Intelligence Index **v5.0.2**, AA: Qwen4 (xhigh) **25** × GPT-5.6 Luna (max, 09/07) **24** | confirmado; diferença de 1 ponto; não encontramos margem publicada para essa diferença no v5.0.2 |
+| Salto sobre o Qwen 3.8 27B | AA, ambos xhigh: Terminal-Bench 4.1 5,6% → 21,2%; AutomationBench-AA 48,2% → 57,9%; AA-Briefcase v1.1 1.391 → 1.486 Elo; FrontierCode-AA 2.0 14,9% → 16,1%; índice v5.0.2 20 → 25 | confirmado. O salto é em agentes e terminal; no GPQA da Alibaba cai (89,2 → 86,9) |
+| Ligação indireta com o Opus 4.5 | no índice da AA, o Qwen4 (25) fica acima do Qwen 3.8 27B e do Inkling 2 Mini (20), que na Epoch estão na faixa do Opus 4.5 | defensável **só no site**, explicada: escalas diferentes, índice da AA pesado em agentes (45% em quatro testes de agente e programação), Opus 4.5 sem nota no v5.0.2 |
+
+### O que **não** entra
+
+- **"Qwen4-35B ≈ Opus 4.6" em geral**: não há medida geral comum. O Claude Opus 4.5 e o Opus 4.6 não têm nota no índice
+  v5.0.2 nem nas versões novas dos testes de agente (Terminal-Bench 4.1, FrontierCode-AA 2.0,
+  AA-Briefcase v1.1); só têm Terminal-Bench Hard e outras versões antigas.
+- **APEX-Agents (Mercor)**: a Mercor publica Opus 4.5 High 27,8%, Opus 4.6 Max 46,3% e Opus 5 Max
+  65,8% em Pass@1 (v1.1, anúncio de 08/09). A arte da Alibaba traz 59,0 para o Qwen4 sem dizer a
+  métrica (Pass@1 ou nota média, que dá crédito parcial) nem o esforço. Sem isso, "Qwen4 passou o
+  Opus 4.6 em agentes" não se sustenta.
+- **Cruzar nomes parecidos**: GPQA (Alibaba) × GPQA Diamond (AA); HLE-Diamond × HLE; Terminal-Bench
+  2.0, Hard e 4.1; Intelligence Index v4 × v5.
+- **"Cinco meses para um aberto alcançar"**: o Kimi K2.6 passou o Opus 4.5 por 0,02 ponto, dentro
+  da faixa de incerteza. Não serve de manchete.
+- **"GPT-5.2 Pro resolveu dois problemas de Erdős em aberto"**: o #281 já tinha solução publicada;
+  o #728 foi resolvido com GPT-5.2 Pro e o Aristotle. Se entrar, só no site e com essa ressalva.
+
+### Reserva (fora do vídeo por tempo)
+
+- Humanity's Last Exam, questões de texto (AA, pass@1, revisão de maio/2025): Opus 4.6 max 39,9% →
+  Fable 5.2 Max, Default Fallback 74,3%. Confirmado; falta a data de cada rodada.
+
+A frase do Victor ("o fechado que abriu o ano tem hoje uma versão aberta e pequena que se compara
+a ele") se sustenta assim: **com o Opus 4.5**, na Epoch, pelo Qwen 3.8 27B e pelo Inkling 2 Mini; e,
+com o Qwen4, **no raciocínio visual** (MMMU-Pro). A versão geral com o Qwen4 espera a Epoch medi-lo.
+
+## 4. Roteiro do vídeo (8 cenas, cerca de 56 s)
 
 Uma mensagem por cena: um número grande, uma frase curta, um gráfico limpo. Tem de funcionar sem
-som. O teste final: depois de ver uma vez, no mudo, no celular, a pessoa consegue dizer quais
-modelos foram comparados e em quê.
+som. Cada comparação leva na tela o nome do teste, quem mediu e "consulta 04/12/2026". O teste
+final: depois de ver uma vez, no mudo, no celular, a pessoa consegue dizer quais modelos foram
+comparados e em quê.
 
-| # | Duração | Mensagem na tela | Visual |
-|---|---:|---|---|
-| 1 | 4 s | **Quanto a IA avançou em 2026?** Dados até 4 de dezembro. | Capa com a identidade da Retrospectiva |
-| 2 | 8 s | **O topo subiu 15,6 pontos.** De GPT-5.2 Pro (157,3) a Claude Fable 5.2 (172,9). | Curva do melhor fechado e do melhor aberto, mês a mês, desenhada da esquerda para a direita |
-| 3 | 9 s | **Com que modelo cada uma abriu e fecha o ano.** Anthropic +21,2 · Google +18,6 · OpenAI +14,1 | Três escadas lado a lado (jan → dez), com os nomes junto aos degraus |
-| 4 | 9 s | **O topo de janeiro virou aberto e pequeno.** Qwen 3.8 27B e Inkling 2 Mini na faixa do Claude Opus 4.5. | Três pontos com as faixas de incerteza se sobrepondo |
-| 5 | 8 s | **Cinco meses para um aberto alcançar, e a distância não fechou.** 11 pontos em janeiro, 12 agora. | As duas curvas da cena 2, com a seta do atraso |
-| 6 | 8 s | **Na prática:** 40% → 74% das questões de texto do Humanity's Last Exam (Opus 4.6 em fevereiro × Fable 5.2 em novembro). | Duas barras, com o nome do teste visível (alternativa: GPT-5.2 Pro e os problemas de Erdős) |
-| 7 | 6 s | **O ano dos agentes**: um número da régua revisada (ex.: ferramentas-marco como OpenCode, Pi, Cowork) | Pílulas da régua entrando; número contado depois da revisão aplicada |
-| 8 | 5 s | **2026 em uma frase** + endereço do Observatório | Assinatura fixa, com "Dados: Epoch AI (ECI) e Panorama da IA/UFG" |
+| # | Duração | Texto na tela | Legenda de fonte | Visual |
+|---|---:|---|---|---|
+| 1 | 4 s | **Quanto a IA avançou em 2026?** Dados até 4 de dezembro. | — | Capa com a identidade da Retrospectiva |
+| 2 | 8 s | **O topo subiu 15,5 pontos no ECI.** GPT-5.2 Pro → Claude Fable 5.2, nomes junto à curva | ECI · Epoch AI · 04/12/2026 | Curva do melhor fechado e do melhor aberto, desenhada da esquerda para a direita |
+| 3 | 9 s | **O melhor de cada empresa no ECI.** Anthropic +21,2 · Google +18,6 · OpenAI +14,1, pontas marcadas "1º jan" e "4 dez" | ECI · Epoch AI · 04/12/2026 | Três escadas lado a lado, nomes junto aos degraus; no fim, as três faixas se sobrepondo no topo |
+| 4 | 8 s | **Dois abertos na faixa do Opus 4.5.** Junto ao Claude: "Líder da Anthropic em janeiro". Qwen 3.8 27B e Inkling 2 Mini | ECI · Epoch AI · 04/12/2026 | Três pontos com as faixas de incerteza se sobrepondo; as faixas saem antes de entrar a cena 5, para marcar que a pergunta mudou |
+| 5 | 8 s | **No teste visual, Qwen4 fica perto do Opus 4.5.** Rótulo fixo: "Qwen4-35B-A3B · pesos abertos · 4 dez" | Teste visual · MMMU-Pro · Artificial Analysis · Qwen4 xhigh / Opus 4.5 reasoning · consulta 04/12/2026 | Duas barras (ver decisão pendente sobre mostrar os valores) |
+| 6 | 7 s | **No índice da AA, Qwen4 fica logo acima do GPT-5.6 Luna.** Junto ao Luna: "Modelo econômico da OpenAI · julho" | Intelligence Index v5.0.2 · Artificial Analysis · Qwen4 xhigh / GPT-5.6 Luna max · consulta 04/12/2026 | Duas barras, com as datas de lançamento |
+| 7 | 7 s | **Os fechados mantiveram a dianteira no ECI.** Marcas "11 pontos em janeiro" e "12 em dezembro" | ECI · Epoch AI · 04/12/2026 | Volta às duas curvas da cena 2, com a distância marcada nas duas pontas |
+| 8 | 5 s | **No ECI, abertos e fechados avançaram.** + endereço do Observatório | Dados: Epoch AI (ECI, CC BY), Artificial Analysis, Panorama da IA/UFG | Assinatura fixa |
+
+**Decisão pendente (Victor):** a AA não informa a data de cada rodada, só a da consulta. Opção A
+(recomendada pelo Astra): no vídeo, as cenas 5 e 6 ficam só com as frases e as barras sem valores;
+76% × 74% e 25 × 24 vão para o site. Opção B: mostrar os valores na tela com "consulta 04/12/2026".
 
 As cenas atuais que saem do vídeo: volume por ano, dia da semana, ranking de empresas por
 quantidade, régua ampliada, mosaico de modalidades, recorde da AA v5, escolha do modelo e créditos.
-No site, a decisão sobre quais delas ficam na versão interativa vem junto com as cenas novas.
+No site, a decisão sobre quais delas ficam na versão interativa vem junto com as cenas novas; a
+versão escrita do site traz os placares exatos, a ligação indireta pela Epoch e o que não entrou.
 
 ## 5. Formato técnico
 
-- MP4 1080×1920, 30 fps (cerca de 1.710 quadros), H.264 `yuv420p`, `-crf 18`, perfil high,
+- MP4 1080×1920, 30 fps (cerca de 1.680 quadros), H.264 `yuv420p`, `-crf 18`, perfil high,
   `-movflags +faststart`, faixa de áudio AAC 48 kHz (silêncio, ou trilha curta e sem letra se o
   Victor quiser). Duração abaixo de 60 s, o limite de um story.
 - **Margens de segurança**: 260 px em cima (avatar e nome do perfil), 360 px embaixo (caixa de
@@ -114,7 +154,7 @@ No site, a decisão sobre quais delas ficam na versão interativa vem junto com 
    avançar o relógio 33,3 ms por quadro e salvar o PNG. Depois, ffmpeg monta o MP4.
 4. **Conferência medindo**, não de olho: folha de contato por cena e diferença entre quadros
    vizinhos, para achar piscadas e saltos.
-5. **Rodada de amostra primeiro**: duas cenas prontas (sugestão: 3 e 4, que carregam a mensagem
+5. **Rodada de amostra primeiro**: duas cenas prontas (sugestão: 4 e 5, que carregam a mensagem
    principal) para o Victor aprovar formato e ritmo antes de gravar o resto.
 6. **No site**: a Retrospectiva interativa troca as cenas pelas novas, perde a escolha e o PNG e
    ganha o botão "Baixar o vídeo para stories" (MP4 em `public/`) e "Ver os modelos na linha do
@@ -122,8 +162,9 @@ No site, a decisão sobre quais delas ficam na versão interativa vem junto com 
 
 ## 7. Pendências
 
-- Aplicação da revisão da régua de 04/12/2026 na planilha (pelo relógio do radar); depois disso,
-  contar os números da cena 7.
-- Conferir o porte do Inkling 2 Mini e os números do Humanity's Last Exam na fonte.
-- Qwen4-35B-A3B: reavaliar quando a Epoch publicar a nota dele.
+- Contar, com a régua já revisada (aplicada em 04/12/2026), os números que o site usar.
+- Qwen4-35B-A3B: quando a Epoch publicar a nota dele, refazer a cena 5 (talvez a comparação geral
+  com o Opus 4.5 passe a valer). Quando a Mercor publicar a linha dele com métrica, rever agentes.
+- Antes de renderizar: baixar o CSV do ECI e reler as páginas da AA; se algo mudou, o script de
+  dados avisa e o roteiro muda.
 - Decidir se o vídeo terá trilha.
