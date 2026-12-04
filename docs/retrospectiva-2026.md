@@ -105,10 +105,10 @@ No site, a decisão sobre quais delas ficam na versão interativa vem junto com 
 
 ## 6. Como produzir
 
-1. **Dados congelados**: um script (`scripts/retro-eci.mjs`) baixa o CSV do ECI, recalcula a
+1. **Dados congelados** (feito): um script (`scripts/retro-eci.mjs`) baixa o CSV do ECI, recalcula a
    tabela da seção 3 e grava `public/data/retro-2026-eci.json` com a data de corte. Se algum
    número do roteiro mudar, o script avisa.
-2. **Composição própria para o vídeo**: uma página do Vite só para o vídeo (`retro-video.html`),
+2. **Composição própria para o vídeo** (feita para as cenas 3 e 4): uma página do Vite só para o vídeo (`retro-video.html`),
    com as oito cenas em 1080×1920, reaproveitando a paleta, a tipografia e os componentes de
    gráfico da Retrospectiva. Toda animação depende de um único relógio, `window.__setTime(ms)`.
    Animação CSS, `transition` e SMIL não obedecem ao relógio virtual do Playwright, então não
@@ -124,9 +124,51 @@ No site, a decisão sobre quais delas ficam na versão interativa vem junto com 
    ganha o botão "Baixar o vídeo para stories" (MP4 em `public/`) e "Ver os modelos na linha do
    tempo".
 
-## 7. Próximo passo
+## 7. Amostra 1: cenas 3 e 4 (04/12/2026)
 
-Produzir as duas cenas de amostra (3 e 4) para o Victor aprovar formato e ritmo, seguindo a seção 6.
+Feita para o Victor aprovar formato e ritmo antes das outras seis cenas. Arquivos (fora do git):
+`work/retro-video/amostra-1/` com o MP4 (19,5 s), a folha de contato (um quadro a cada 0,5 s) e o
+quadro final de cada cena.
+
+Como ficou:
+- **Cena 3 (9,5 s):** três painéis empilhados (Anthropic, Google, OpenAI, em ordem de ganho), na
+  mesma escala do ECI (150 a 174) e no mesmo eixo de tempo (1º jan. a 4 dez.). Cada escada é
+  desenhada da esquerda para a direita, uma empresa por vez; cada degrau é um recorde da empresa no
+  ano (Anthropic: 8 recordes; Google: 6; OpenAI: 6). Embaixo, o modelo com que abriu e o modelo com
+  que fecha, com a nota; o ganho aparece quando a escada termina. Leitura de cerca de 1,5 s depois
+  da última escada.
+- **Cena 4 (10 s):** Claude Opus 4.5 e Qwen4-35B-A3B frente a frente, com "≈" entre os dois; três
+  linhas de comparação (fechado × pesos abertos; só nos servidores da Anthropic × roda num PC com
+  placa de vídeo de 24 GB; tamanho não divulgado × 35 bilhões de parâmetros, 3 bilhões ativos a cada
+  palavra); depois as barras do MMMU-Pro (74% × 76%) e a nota sobre o índice v5.0.2 da AA (25 × 20)
+  e o antecessor na faixa do Opus 4.5 na Epoch.
+- Fundo no tom "ink" da Retrospectiva, grão fixo de 6% em sobreposição, números em fonte sem serifa
+  (os algarismos do Georgia sobem e descem). A linha "Retrospectiva 2026 · Panorama da IA ·
+  Observatório UFG" fica parada entre as cenas; o conteúdo de uma cena some sobre o fundo antes de a
+  seguinte entrar.
+- As duas cenas passaram 1 s cada do previsto (9 → 9,5 e 9 → 10). O total estimado sobe para cerca
+  de 58,5 s, ainda abaixo de 60. Se as outras cenas também crescerem, cortar na capa ou no
+  encerramento.
+- Conferência: 585 quadros, nenhuma piscada (quadro diferente dos dois vizinhos) nem inversão de
+  brilho; a maior diferença entre quadros vizinhos (1,7 em 255) fica na saída das cenas, que é
+  gradual.
+
+Como gravar de novo:
+```
+node scripts/retro-eci.mjs                      # baixa o ECI, grava public/data/retro-2026-eci.json e confere o roteiro
+pnpm dev                                        # em outro terminal
+node scripts/retro-video-gravar.mjs --cenas 3,4 --saida work/retro-video/amostra-1
+```
+O gravador usa `playwright-core` (variável `PLAYWRIGHT_CORE`, se não estiver instalado no projeto)
+e um Chromium do Playwright (`CHROMIUM`). Com `--quadros 2000,9000` ele só tira PNGs desses
+instantes. Para ver tocando: `http://localhost:5173/retro-video.html?cenas=3,4`; `&t=5000` congela
+num instante.
+
+Código: `retro-video.html` (só no desenvolvimento; o build não o inclui), `src/retroVideo/` (cenas,
+curvas e estilo) e os dois scripts.
+
+**Próximo passo:** o Victor aprovar (ou corrigir) formato e ritmo da amostra 1. Depois, as cenas
+1, 2, 5, 6, 7 e 8, em rodadas de no máximo duas.
 
 ## 8. Pendências
 

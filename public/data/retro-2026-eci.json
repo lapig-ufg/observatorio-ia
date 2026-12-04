@@ -1,0 +1,288 @@
+{
+  "fonte": "Epoch AI, Epoch Capabilities Index (ECI), CC BY",
+  "url": "https://epoch.ai/data/eci_scores.csv",
+  "corte": "2026-12-04",
+  "gerado": "2026-12-04T14:52:17.008Z",
+  "fronteira": {
+    "jan": {
+      "nome": "GPT-5.2 Pro",
+      "eci": 157.3,
+      "lo": 155,
+      "hi": 159.9,
+      "data": "2025-12-11"
+    },
+    "hoje": {
+      "nome": "Claude Fable 5.2",
+      "eci": 172.9,
+      "lo": 169.5,
+      "hi": 176.5,
+      "data": "2026-11-09"
+    },
+    "ganho": 15.5
+  },
+  "escadas": [
+    {
+      "empresa": "Anthropic",
+      "abriu": {
+        "nome": "Claude Opus 4.5",
+        "eci": 151.7,
+        "lo": 150.2,
+        "hi": 153.4,
+        "data": "2025-11-24"
+      },
+      "fecha": {
+        "nome": "Claude Fable 5.2",
+        "eci": 172.9,
+        "lo": 169.5,
+        "hi": 176.5,
+        "data": "2026-11-09"
+      },
+      "ganho": 21.2,
+      "degraus": [
+        {
+          "nome": "Claude Opus 4.5",
+          "eci": 151.7,
+          "lo": 150.2,
+          "hi": 153.4,
+          "data": "2025-11-24"
+        },
+        {
+          "nome": "Claude Opus 4.6",
+          "eci": 156.2,
+          "lo": 154.4,
+          "hi": 158.1,
+          "data": "2026-02-05"
+        },
+        {
+          "nome": "Claude Opus 4.7",
+          "eci": 157.3,
+          "lo": 155.5,
+          "hi": 159.4,
+          "data": "2026-04-16"
+        },
+        {
+          "nome": "Claude Opus 4.8",
+          "eci": 159.7,
+          "lo": 157.7,
+          "hi": 162,
+          "data": "2026-05-28"
+        },
+        {
+          "nome": "Claude Fable 5",
+          "eci": 163.9,
+          "lo": 161.5,
+          "hi": 166.5,
+          "data": "2026-06-09"
+        },
+        {
+          "nome": "Claude Opus 5",
+          "eci": 164.4,
+          "lo": 162,
+          "hi": 167.1,
+          "data": "2026-07-24"
+        },
+        {
+          "nome": "Claude Fable 5.1",
+          "eci": 166.7,
+          "lo": 164.1,
+          "hi": 169.6,
+          "data": "2026-09-01"
+        },
+        {
+          "nome": "Claude Opus 5.5",
+          "eci": 168.3,
+          "lo": 165.5,
+          "hi": 171.3,
+          "data": "2026-09-22"
+        },
+        {
+          "nome": "Claude Fable 5.2",
+          "eci": 172.9,
+          "lo": 169.5,
+          "hi": 176.5,
+          "data": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "empresa": "Google",
+      "abriu": {
+        "nome": "Gemini 3 Pro",
+        "eci": 153,
+        "lo": 151.4,
+        "hi": 154.7,
+        "data": "2025-11-18"
+      },
+      "fecha": {
+        "nome": "Gemini 4 Neon",
+        "eci": 171.6,
+        "lo": 168.3,
+        "hi": 175.3,
+        "data": "2026-11-18"
+      },
+      "ganho": 18.6,
+      "degraus": [
+        {
+          "nome": "Gemini 3 Pro",
+          "eci": 153,
+          "lo": 151.4,
+          "hi": 154.7,
+          "data": "2025-11-18"
+        },
+        {
+          "nome": "Gemini 3.1 Pro",
+          "eci": 156.1,
+          "lo": 154.4,
+          "hi": 157.9,
+          "data": "2026-02-19"
+        },
+        {
+          "nome": "Gemini 3.7 Flash",
+          "eci": 158.2,
+          "lo": 156.3,
+          "hi": 160.3,
+          "data": "2026-08-13"
+        },
+        {
+          "nome": "Gemini 3.8 Flash",
+          "eci": 158.6,
+          "lo": 156.6,
+          "hi": 160.9,
+          "data": "2026-09-02"
+        },
+        {
+          "nome": "Gemini 4 Argon",
+          "eci": 166.3,
+          "lo": 163.7,
+          "hi": 169.1,
+          "data": "2026-10-13"
+        },
+        {
+          "nome": "Gemini 4 Carbon",
+          "eci": 168.9,
+          "lo": 166,
+          "hi": 172.1,
+          "data": "2026-11-10"
+        },
+        {
+          "nome": "Gemini 4 Neon",
+          "eci": 171.6,
+          "lo": 168.3,
+          "hi": 175.3,
+          "data": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "empresa": "OpenAI",
+      "abriu": {
+        "nome": "GPT-5.2 Pro",
+        "eci": 157.3,
+        "lo": 155,
+        "hi": 159.9,
+        "data": "2025-12-11"
+      },
+      "fecha": {
+        "nome": "GPT-6.2 Astra",
+        "eci": 171.4,
+        "lo": 168.1,
+        "hi": 174.9,
+        "data": "2026-11-17"
+      },
+      "ganho": 14.1,
+      "degraus": [
+        {
+          "nome": "GPT-5.2 Pro",
+          "eci": 157.3,
+          "lo": 155,
+          "hi": 159.9,
+          "data": "2025-12-11"
+        },
+        {
+          "nome": "GPT-5.4",
+          "eci": 157.8,
+          "lo": 155.9,
+          "hi": 159.8,
+          "data": "2026-03-05"
+        },
+        {
+          "nome": "GPT-5.4 Pro",
+          "eci": 160.2,
+          "lo": 157.8,
+          "hi": 162.9,
+          "data": "2026-03-05"
+        },
+        {
+          "nome": "GPT-5.5 Pro",
+          "eci": 162.7,
+          "lo": 160.1,
+          "hi": 165.6,
+          "data": "2026-04-23"
+        },
+        {
+          "nome": "GPT-5.6 Sol",
+          "eci": 162.8,
+          "lo": 160.5,
+          "hi": 165.3,
+          "data": "2026-07-09"
+        },
+        {
+          "nome": "GPT-6 Astra",
+          "eci": 168.9,
+          "lo": 166,
+          "hi": 171.9,
+          "data": "2026-09-03"
+        },
+        {
+          "nome": "GPT-6.2 Astra",
+          "eci": 171.4,
+          "lo": 168.1,
+          "hi": 174.9,
+          "data": "2026-11-17"
+        }
+      ]
+    }
+  ],
+  "abertos": {
+    "jan": {
+      "nome": "DeepSeek-V3.2",
+      "eci": 146.2,
+      "lo": 144.7,
+      "hi": 147.7,
+      "data": "2025-12-01"
+    },
+    "hoje": {
+      "nome": "Kimi K3.1 Pro",
+      "eci": 160.9,
+      "lo": 158.7,
+      "hi": 163.3,
+      "data": "2026-10-23"
+    },
+    "distanciaJan": 11.1,
+    "distanciaHoje": 12
+  },
+  "cena4": {
+    "opus45": {
+      "nome": "Claude Opus 4.5",
+      "eci": 151.7,
+      "lo": 150.2,
+      "hi": 153.4,
+      "data": "2025-11-24"
+    },
+    "qwen38_27b": {
+      "nome": "Qwen 3.8 27B",
+      "eci": 152.6,
+      "lo": 150.6,
+      "hi": 154.7,
+      "data": "2026-08-14"
+    },
+    "inkling2mini": {
+      "nome": "Inkling 2 Mini",
+      "eci": 151.7,
+      "lo": 149.8,
+      "hi": 153.6,
+      "data": "2026-11-20"
+    },
+    "qwen4": null
+  }
+}
