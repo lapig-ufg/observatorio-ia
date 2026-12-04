@@ -266,3 +266,26 @@ de contato (um quadro por segundo).
   o vídeo na prévia do Instagram (margens).
 - Site: trocar as cenas da Retrospectiva interativa pelas novas, tirar a escolha e o PNG
   (`CardScene`, `cartao.ts`) e pôr o botão "Baixar o vídeo para stories" (seção 6, passo 6).
+
+## 9. Em andamento (04/12/2026, fim da sessão)
+
+Pedido do Victor depois do vídeo completo: (1) cena quantitativa, com quantos lançamentos houve em
+2026 e quanto a mais que em 2025; (2) frase final mais interessante, de fechamento; (3) revisão de
+todos os textos pelo Gemini 4 Neon (alto), sobretudo o fechamento; (4) tudo funcionando também na
+Retrospectiva do site.
+
+- **Problema achado:** a régua não permite comparar 2025 com 2026. A revisão de 04/12 corrigiu o
+  critério e 2026 (169 lançamentos até 4/12), mas 2025 ficou incompleto (53 no mesmo período, 18
+  deles ferramentas; só a Epoch avaliou 62 modelos de 2025). Bases externas não resolvem: Epoch
+  "todos os modelos" 573 × 254 e "notáveis" 99 × 104 (cadastro atrasado em 2026); ECI 62 × 94.
+- **Conserto em curso:** completar 2025 com o mesmo critério. Três curadores GPT-6.2 Astra (alto,
+  conta 2 do Codex, com busca na web) rodando por lote de empresas, na pasta de trabalho
+  `scratchpad/backfill/` da sessão (`PEDIDO.md`; saída `lote-A.json`, `lote-B.json`,
+  `lote-C.json`). Próximos passos: conferir os lotes (duplicatas, datas, fontes), juntar numa
+  revisão em lote nova (`automation/revisao/`, `direto: true`), aplicar e recontar.
+- **Neon:** revisão dos textos pedida (`scratchpad/neon/PEDIDO.md`, resposta em `resposta.md`).
+- **Site:** a Retrospectiva interativa (`src/panorama/retro/`) ainda usa as cenas antigas. Plano:
+  tocar as cenas do vídeo (`src/retroVideo/`) num player de stories com o relógio real, toque
+  para avançar, movimento reduzido mostrando o quadro final, botão "Baixar o vídeo para stories" e
+  "Ver na linha do tempo". Atenção: há mudanças não commitadas de outra sessão em `App.tsx`,
+  `PanoramaPage.tsx`, `Timeline.tsx` e estilos.
