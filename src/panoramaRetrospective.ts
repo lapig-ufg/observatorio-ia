@@ -294,7 +294,7 @@ export function buildRetrospective(
       only.set(model.company, entry);
     }
     ampliada = {
-      standard: launches.filter((launch) => launch.level === 1 || launch.kind === "ferramenta").length,
+      standard: launches.filter((launch) => launch.level === 1).length,
       curated: launches.length,
       total: launches.length + extras.length,
       extras: extras.length,

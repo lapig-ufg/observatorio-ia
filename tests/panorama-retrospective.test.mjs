@@ -122,7 +122,7 @@ test("comparação entre anos só com marcos; régua ampliada; ecossistemas no m
   assert.equal(result.milestoneMonths[2], 1, "mas só um marco");
   assert.equal(result.busiestMilestoneMonth, 4, "maio tem mais marcos");
   assert.equal(Math.max(...result.previousMilestoneMonths), 2);
-  assert.deepEqual(result.ampliada && [result.ampliada.standard, result.ampliada.curated, result.ampliada.total, result.ampliada.companies], [4, 7, 9, 4]);
+  assert.deepEqual(result.ampliada && [result.ampliada.standard, result.ampliada.curated, result.ampliada.total, result.ampliada.companies], [3, 7, 9, 4]);
   assert.deepEqual(result.ampliada.onlyAmpliada.map((entry) => entry.company), ["Alibaba", "Sarvam"]);
   const eco2025 = result.catalogEcosystemsByYear.find((entry) => entry.year === 2025).counts;
   assert.equal(eco2025[CN], 0, "20/12/2025 fica fora do corte de 03/12");

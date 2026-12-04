@@ -633,8 +633,8 @@ function AmpliadaScene({ ctx }: { ctx: SceneContext }) {
           title={t(<><span className="retro-hot">{a.onlyAmpliada.length}</span> empresas só aparecem quando você liga a régua ampliada.</>, <><span className="retro-hot">{a.onlyAmpliada.length}</span> companies only show up when you turn on the expanded timeline.</>)}
         >
           <p>{t(
-            `A régua padrão mostra ${a.standard} lançamentos de ${retro.year} (marcos e ferramentas). A ampliada soma os secundários da curadoria e o catálogo automático da Artificial Analysis: ${a.total} modelos de ${a.companies} empresas.`,
-            `The standard timeline shows ${a.standard} releases from ${retro.year} (milestones and tools). The expanded one adds secondary curated releases and the automatic Artificial Analysis catalog: ${a.total} models from ${a.companies} companies.`)}</p>
+            `A régua padrão mostra ${a.standard} marcos de ${retro.year}. A ampliada soma os secundários da curadoria e o catálogo automático da Artificial Analysis: ${a.total} modelos de ${a.companies} empresas.`,
+            `The standard timeline shows ${a.standard} milestones from ${retro.year}. The expanded one adds secondary curated releases and the automatic Artificial Analysis catalog: ${a.total} models from ${a.companies} companies.`)}</p>
         </Head>
         <div className="retro-ampliada-figure">
           <svg className="retro-rings" viewBox={`0 0 ${size} ${size}`} role="img" aria-label={rings.map((ring) => `${ring.label}: ${ring.value}`).join(", ")}>

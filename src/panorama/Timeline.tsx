@@ -469,9 +469,10 @@ export function Timeline({ english = false }: { english?: boolean }) {
   // ─── Itens e trilhas ───
   const items = useMemo(() => {
     if (!data) return [] as TimelineItem[];
-    /* A régua padrão mostra os marcos e também as ferramentas (agentes, IDEs,
-       apps), mesmo as secundárias — mesma regra do Panorama. */
-    const visible = expanded ? data.launches : data.launches.filter((launch) => launch.level === 1 || launch.kind === "ferramenta");
+    /* A régua padrão mostra só os marcos, de todos os tipos (ferramentas
+       inclusive); secundários, ferramentas também, ficam na ampliada. Mesma
+       regra do Panorama desde 04/12/2026. */
+    const visible = expanded ? data.launches : data.launches.filter((launch) => launch.level === 1);
     const curatedItems = visible.map((launch) => launchToItem(launch, data.config));
     if (!expanded || !catalog) return curatedItems;
     const extra = catalogWithoutCurated(catalog, data.launches, data.config).map((model) => catalogToItem(model, data.config));
