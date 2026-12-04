@@ -92,7 +92,7 @@ const arrowLeftSvg12 = `<svg width="12" height="12" viewBox="0 0 16 16" fill="no
 const arrowRightSvg12 = `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`;
 const bulbIconSvg = `<svg class="insight-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12.5h4M6.5 14.5h3M8 1.5a4.2 4.2 0 0 0-2.6 7.5c.5.4.8 1 .9 1.6h3.4c.1-.6.4-1.2.9-1.6A4.2 4.2 0 0 0 8 1.5Z"/></svg>`;
 
-export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl = "" } = {}) {
+export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl = "", idioma = "pt" } = {}) {
   let destroyed = false;
   const cleanups = [];
   const timers = new Set();
@@ -2157,7 +2157,7 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
         method: "POST",
         signal: AbortSignal.any([request.signal, AbortSignal.timeout(55_000)]),
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pergunta, memoria: state.obsMemoria, idioma: "pt", aparelho: deviceId() })
+        body: JSON.stringify({ pergunta, memoria: state.obsMemoria, idioma, aparelho: deviceId() })
       });
       if (destroyed || request.signal.aborted) return;
       const data = arena ? await consultarLiderArena(arena, { sinal: request.signal }) : await res.json().catch(() => null);

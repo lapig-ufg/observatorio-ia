@@ -8,6 +8,7 @@ export type MontarOpcoes = {
   }>;
   aoEvento?: (nome: string, valor: string) => void;
   corujaUrl?: string;
+  idioma?: "pt" | "en";
 };
 
 export function montar(raiz: HTMLElement, opcoes: MontarOpcoes): () => void;

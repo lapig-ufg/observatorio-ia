@@ -4,7 +4,6 @@ import { sectionNavigation, type SectionLink } from "../sectionNavigation";
 import { trackEvent } from "../analytics";
 import { PANORAMA_SITE, canonicalCompany } from "../panoramaData";
 import { Timeline } from "./Timeline";
-import { GuiaModelos } from "./guia/GuiaModelos";
 import { GuiaV6 } from "./guia/v6/GuiaV6";
 import { FreeTools } from "./FreeTools";
 import { loadPanoramaBenchmarks, loadPanoramaLaunches } from "../panoramaSource";
@@ -154,7 +153,7 @@ export function PanoramaPage({ english = false }: { english?: boolean }) {
       )}
       <p className="panorama-tab-intro">{introductions[tab]}</p>
 
-      {tab === "" ? <Timeline english={english} catalogTotal={context?.releases ?? 0} /> : tab === "guia" ? (english ? <GuiaModelos english /> : <GuiaV6 />) : <FreeTools english={english} referenceDate={context?.date} />}
+      {tab === "" ? <Timeline english={english} catalogTotal={context?.releases ?? 0} /> : tab === "guia" ? <GuiaV6 english={english} /> : <FreeTools english={english} referenceDate={context?.date} />}
       {tab === "guia" && <footer className="panorama-provenance panorama-page-source"><span>{english ? "Sources: Artificial Analysis, LMArena and Epoch AI · curation by LAPIG/UFG" : "Fontes: Artificial Analysis, LMArena e Epoch AI · curadoria LAPIG/UFG"}</span><a href={`${openOriginalUrl}guia.html`} target="_blank" rel="noreferrer">{english ? "Original Panorama" : "Panorama original"} ↗</a></footer>}
       <SectionNav sections={sections} route={route} label={english ? "Panorama sections" : "Seções do Panorama"} headingId="panorama-title" english={english} position="pager" onNavigate={navigate} />
     </section>

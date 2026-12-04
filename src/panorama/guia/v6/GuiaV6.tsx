@@ -4,6 +4,7 @@ import { assetUrl as portalAssetUrl } from "../../../catalog";
 import { PANORAMA_SITE, canonicalCompany, companyColor } from "../../../panoramaData";
 import { loadPanoramaConfig } from "../../../panoramaSource";
 import { montar } from "./pagina.mjs";
+import { traduzirAoVivo, traduzirAgora } from "./english.mjs";
 import "./pagina.css";
 
 const panoramaBase = () => import.meta.env?.DEV && import.meta.env?.VITE_PANORAMA_DEV === "1"
@@ -17,7 +18,7 @@ async function fetchJson(path: string, signal?: AbortSignal) {
   return response.json() as Promise<unknown>;
 }
 
-export function GuiaV6() {
+export function GuiaV6({ english = false }: { english?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -26,6 +27,7 @@ export function GuiaV6() {
     const controller = new AbortController();
 
     const desmontar = montar(el, {
+      idioma: english ? "en" : "pt",
       endereco: (import.meta.env.VITE_CORUJA_GUIA_URL as string | undefined) ?? "",
       corujaUrl: portalAssetUrl("brand/observatorio-coruja.svg"),
       carregarDados: async () => {
@@ -55,11 +57,20 @@ export function GuiaV6() {
       },
     });
 
+    const pararTraducao = english ? traduzirAoVivo(el) : () => {};
+    // O guia remonta pedaços logo depois de montar; duas passadas extras
+    // pegam o que escapou da primeira pintura.
+    const reforcos = english
+      ? [250, 1000].map((ms) => window.setTimeout(() => traduzirAgora(el), ms))
+      : [];
+
     return () => {
+      reforcos.forEach((id) => window.clearTimeout(id));
+      pararTraducao();
       controller.abort();
       desmontar();
     };
-  }, []);
+  }, [english]);
 
-  return <div ref={ref} className="obs6 panorama-guide" lang="pt-BR" />;
+  return <div ref={ref} className="obs6 panorama-guide" lang={english ? "en" : "pt-BR"} />;
 }
