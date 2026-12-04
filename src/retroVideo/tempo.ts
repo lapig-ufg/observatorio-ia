@@ -20,4 +20,5 @@ export function entra(t: number, inicio: number, { dur = 650, dy = 28, dx = 0 } 
 /** Só opacidade. */
 export const surge = (t: number, inicio: number, dur = 500): CSSProperties => ({ opacity: opac(prog(t, inicio, dur)) });
 
-export const num = (v: number, casas = 1) => v.toFixed(casas).replace(".", ",");
+/** Número com uma casa: vírgula em português, ponto em inglês. */
+export const numero = (v: number, en = false, casas = 1) => (en ? v.toFixed(casas) : v.toFixed(casas).replace(".", ","));

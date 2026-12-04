@@ -2,7 +2,6 @@
    Margens de segurança do Instagram: 260 px em cima, 360 px embaixo, 72 px nas laterais.
    Nada de animation/transition aqui: o movimento vem todo do relógio (main.tsx). */
 
-html, body { margin: 0; background: #06211a; }
 .rv {
   --bg: #06211a; --bg2: #0d3a2e; --fg: #f4f7f5; --muted: rgba(244, 247, 245, .72); --line: rgba(203, 230, 217, .16);
   --hot: #f08a62; --card: rgba(255, 255, 255, .055); --qwen: #9a7cff;
@@ -12,6 +11,11 @@ html, body { margin: 0; background: #06211a; }
   -webkit-font-smoothing: antialiased;
 }
 .rv * { box-sizing: border-box; }
+/* No site, os estilos globais de títulos, parágrafos e listas não podem vazar para o quadro.
+   Fica antes das regras das cenas: as que vêm depois, com a mesma força, ganham. */
+.rv :where(h1, h2, p, ol, li, strong, small, span) { color: inherit; font-size: inherit; line-height: inherit; letter-spacing: normal; text-transform: none; max-width: none; }
+.rv :where(h1, p, ol) { margin: 0; }
+.rv :where(img) { max-width: none; }
 /* Grão leve e fixo: ajuda a recompressão do Instagram a não criar faixas no gradiente. */
 .rv-grain { position: absolute; inset: 0; opacity: .06; mix-blend-mode: overlay; pointer-events: none;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
@@ -110,9 +114,25 @@ html, body { margin: 0; background: #06211a; }
 
 /* ─── Cena 7 ─── */
 .rv-fim { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 60px; }
-.rv-fim-frase { margin: 0 0 26px; font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 56px; line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; }
+.rv-fim-frase { margin: 0 0 26px; font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 80px; line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; }
 .rv-fim-assina { display: flex; align-items: center; gap: 24px; margin-top: 64px; }
+.rv-fim-assina small { display: block; margin-bottom: 4px; font-size: 26px; color: var(--muted); }
 .rv-fim-assina strong { display: block; font-size: 40px; }
 .rv-fim-assina span { font-size: 30px; color: var(--muted); }
 .rv-fim .rv-foot { margin-top: 60px; }
 .rv-agentes-cap { margin: 0; font-size: 24px; color: var(--muted); }
+
+/* ─── Cena 8: quantidade ─── */
+.rv-cols--qtd { position: relative; padding: 10px 80px 0; gap: 120px; }
+.rv-col-valor--qtd { font-size: 96px; margin-bottom: 10px; }
+.rv-col-ano { font-size: 44px; font-family: Georgia, serif; }
+.rv-qtd-selo { position: absolute; left: 0; right: 0; top: 42%; width: fit-content; margin: 0 auto; padding: 12px 26px; border-radius: 40px; background: var(--hot); color: var(--bg); font-size: 46px; font-weight: 800; box-shadow: 0 0 0 6px var(--bg); }
+
+/* ─── Na Retrospectiva do site: sem as faixas que o Instagram cobre, o quadro fica mais baixo ─── */
+.rv--site { height: 1540px; }
+.rv--site .rv-owl { top: 64px; }
+.rv--site .rv-scene { top: 80px; bottom: 96px; }
+/* O quadro do site aparece menor que o story no celular: as letras miúdas crescem um pouco. */
+.rv--site .rv-foot { font-size: 27px; }
+.rv--site .rv-explica { font-size: 30px; }
+.rv--site .rv-axis, .rv--site .rv-legend, .rv--site .rv-agentes-cap { font-size: 26px; }

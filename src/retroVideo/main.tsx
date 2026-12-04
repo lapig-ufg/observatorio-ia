@@ -1,12 +1,13 @@
 // Composição do vídeo da Retrospectiva 2026 para stories (1080×1920, 30 fps).
 // Um relógio só: window.__setTime(ms) desenha o quadro daquele instante. Sem ?captura, toca em loop.
-// Parâmetros: ?cenas=3,4 (quais cenas, na ordem) · ?t=5000 (congela num instante) · ?captura=1.
+// Parâmetros: ?cenas=3,4 (quais cenas, na ordem) · ?t=5000 (congela num instante) · ?captura=1 · ?en (inglês).
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { CENAS, type Cena, type Dados } from "./cenas";
+import { CORUJA, Quadro, SAIDA_MS, carregarDados } from "./quadro";
 import { limitar, prog } from "./tempo";
-import "./video.css";
+import "./pagina.css";
 
 declare global {
   interface Window {
@@ -16,10 +17,8 @@ declare global {
   }
 }
 
-const SAIDA_MS = 450;
-const CORUJA = import.meta.env.BASE_URL + "brand/observatorio-coruja.svg";
 const params = new URLSearchParams(location.search);
-const ids = (params.get("cenas") || "1,2,3,4,5,6,7").split(",").map(Number);
+const ids = (params.get("cenas") || "1,8,2,3,4,5,6,7").split(",").map(Number);
 const cenas: Cena[] = ids.map((id) => CENAS.find((c) => c.id === id)).filter((c): c is Cena => Boolean(c));
 const duracao = cenas.reduce((s, c) => s + c.dur, 0);
 
@@ -51,20 +50,11 @@ function Video({ dados }: { dados: Dados }) {
     return () => cancelAnimationFrame(id);
   }, []);
   const { cena, local, opacidade } = quadro(t);
-  return (
-    <div className="rv">
-      <div className="rv-grain" aria-hidden />
-      {/* No encerramento a coruja vai para a assinatura; a do canto some devagar. */}
-      <img className="rv-owl" src={CORUJA} alt="Observatório UFG-IA" style={{ opacity: cena.id === 7 ? 0.92 * (1 - prog(local, 0, 500)) : 0.92 }} />
-      <main key={cena.id} className="rv-scene" style={{ opacity: opacidade }}>
-        {cena.render(local, dados)}
-      </main>
-    </div>
-  );
+  return <Quadro cena={cena} local={local} opacidade={opacidade} dados={dados} o={{ en: params.has("en"), site: false }} />;
 }
 
 async function iniciar() {
-  const dados: Dados = await (await fetch(import.meta.env.BASE_URL + "data/retro-2026-eci.json")).json();
+  const dados = await carregarDados();
   const coruja = new Image();
   coruja.src = CORUJA;
   await coruja.decode();

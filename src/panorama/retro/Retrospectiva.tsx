@@ -1,33 +1,24 @@
-/* Retrospectiva do ano do Panorama ("Wrapped" da IA generativa).
+/* Retrospectiva do ano do Panorama.
 
-   Tela cheia por cima da linha do tempo, em cenas, como os Stories: a pessoa
-   avança no próprio ritmo (sem avanço automático), por botão, seta do teclado,
-   toque nas laterais ou deslizando. Cada cena monta de novo ao entrar, então
-   as animações recomeçam; com `prefers-reduced-motion`, todas abrem já na
-   composição final.
+   Tela cheia por cima da linha do tempo, em cenas, como os Stories. As cenas
+   são as mesmas do vídeo para stories (src/retroVideo): cada uma toca a sua
+   animação ao entrar e para no quadro final; a pessoa avança no próprio ritmo
+   (sem avanço automático), por botão, seta do teclado, toque nas laterais ou
+   deslizando. Com `prefers-reduced-motion`, cada cena abre já no quadro final.
 
-   Os números saem de panoramaRetrospective.ts, calculados a cada abertura dos
-   dados vivos (planilha + catálogo da AA). Este arquivo é carregado sob
-   demanda (React.lazy na Timeline), com o CSS junto. */
+   Os números são os congelados do vídeo (public/data/retro-2026-*.json), para o
+   site e o vídeo dizerem a mesma coisa. Roteiro e fontes:
+   docs/retrospectiva-2026.md. Este arquivo é carregado sob demanda (React.lazy
+   na Timeline), com o CSS junto. */
 
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight, Download, LoaderCircle, X } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { trackEvent } from "../../analytics";
-import {
-  canonicalCompany,
-  catalogWithoutCurated,
-  companyColor,
-  companyCountry,
-  companyEcosystem,
-  type PanoramaBenchmarks,
-  type PanoramaCatalogModel,
-  type PanoramaConfig,
-  type PanoramaLaunch,
-} from "../../panoramaData";
-import { loadPanoramaCatalog } from "../../panoramaSource";
-import { buildRetrospective, type RetroCatalogModel, type RetroLaunch } from "../../panoramaRetrospective";
-import { buildScenes, type SceneContext } from "./cenas";
+import type { PanoramaBenchmarks, PanoramaConfig, PanoramaLaunch } from "../../panoramaData";
+import { retrospectiveYear, type RetroLaunch } from "../../panoramaRetrospective";
+import { CENAS, type Dados, type Opcoes } from "../../retroVideo/cenas";
+import { Quadro, SAIDA_MS, carregarDados } from "../../retroVideo/quadro";
 import "./retro.css";
 
 export type RetrospectivaProps = {
@@ -42,12 +33,13 @@ export type RetrospectivaProps = {
   onOpenAmpliada: (year: number) => void;
 };
 
+/* Tamanho do quadro no site (o vídeo tem 1920 de altura; aqui saem as faixas do Instagram). */
+const LARGURA = 1080;
+const ALTURA = 1540;
+const VIDEO = import.meta.env.BASE_URL + "retro/retrospectiva-2026.mp4";
+
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const INTERACTIVE = "button, a, input, select, textarea, label, [data-retro-keep]";
-
-function logoOf(company: string, config: PanoramaConfig) {
-  return config.logoPaths[config.logoMap[company]] || "";
-}
 
 export function useReducedMotion() {
   const [reduced, setReduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -60,59 +52,46 @@ export function useReducedMotion() {
   return reduced;
 }
 
-export default function Retrospectiva({ english, launches, config, benchmarks, today, onClose, onLocate, onOpenAmpliada }: RetrospectivaProps) {
+export default function Retrospectiva({ english, today, onClose, onOpenAmpliada }: RetrospectivaProps) {
   const t = (pt: string, en: string) => (english ? en : pt);
   const reduced = useReducedMotion();
+  const year = retrospectiveYear(today).year;
+  const opcoes: Opcoes = { en: english, site: true };
 
-  // ─── Catálogo da AA: baixado só quando a retrospectiva abre ───
-  const [catalog, setCatalog] = useState<PanoramaCatalogModel[] | null>(null);
-  const [catalogFailed, setCatalogFailed] = useState(false);
+  // ─── Dados congelados das cenas ───
+  const [dados, setDados] = useState<Dados | null>(null);
+  const [falhou, setFalhou] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
-    loadPanoramaCatalog(controller.signal)
-      .then((models) => setCatalog(models))
-      .catch(() => { if (!controller.signal.aborted) setCatalogFailed(true); });
+    carregarDados(controller.signal).then(setDados).catch(() => { if (!controller.signal.aborted) setFalhou(true); });
     return () => controller.abort();
   }, []);
-  const ready = Boolean(catalog) || catalogFailed;
 
-  const retro = useMemo(() => {
-    const retroLaunches: RetroLaunch[] = launches.map((launch) => {
-      const company = canonicalCompany(launch.company, config);
-      return {
-        id: `${launch.date}|${launch.company}|${launch.model}`,
-        date: launch.date,
-        company,
-        model: launch.model,
-        impact: launch.impact,
-        level: launch.level,
-        kind: launch.kind,
-        ecosystem: companyEcosystem(launch.company, config, launch.sheetGroup),
-        country: companyCountry(company, config),
-        color: companyColor(company, config),
-        logoPath: logoOf(company, config),
-      };
-    });
-    const toRetro = (model: PanoramaCatalogModel): RetroCatalogModel => ({
-      date: model.date,
-      company: model.company,
-      model: model.model,
-      score: model.score,
-      ecosystem: companyEcosystem(model.company, config),
-      color: companyColor(model.company, config),
-      logoPath: logoOf(model.company, config),
-      country: companyCountry(model.company, config),
-    });
-    const retroCatalog = (catalog || []).map(toRetro);
-    const extras = catalog ? catalogWithoutCurated(catalog, launches, config).map(toRetro) : undefined;
-    return buildRetrospective(retroLaunches, retroCatalog, today, { ampliadaExtras: extras });
-  }, [launches, config, catalog, today]);
-
-  const context: SceneContext = { retro, english, reduced, benchmarks, hasCatalog: Boolean(catalog?.length), ready, onLocate, onClose, onOpenAmpliada };
-  const scenes = useMemo(() => buildScenes(context), [retro, english, reduced, benchmarks, catalog, ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  const scenes = CENAS;
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const current = scenes[Math.min(index, scenes.length - 1)];
+  const last = index === scenes.length - 1;
+  const titulo = (position: number) => scenes[position].titulo[english ? 1 : 0];
+
+  // ─── Relógio da cena: toca do zero ao quadro final e para ali ───
+  // O tempo guardado diz de que cena é: ao trocar, a cena nova já desenha o instante zero, sem
+  // passar um quadro pelo tempo da anterior.
+  const fim = current.dur - SAIDA_MS - 1;
+  const [relogio, setRelogio] = useState({ cena: index, t: 0 });
+  const local = reduced ? fim : relogio.cena === index ? relogio.t : 0;
+  useEffect(() => {
+    if (reduced || !dados) return;
+    let id = 0;
+    const zero = performance.now();
+    const tique = (agora: number) => {
+      const decorrido = Math.min(fim, agora - zero);
+      setRelogio({ cena: index, t: decorrido });
+      if (decorrido < fim) id = requestAnimationFrame(tique);
+    };
+    id = requestAnimationFrame(tique);
+    return () => cancelAnimationFrame(id);
+  }, [index, reduced, dados, fim]);
 
   const go = (next: number, how: string) => {
     const target = Math.max(0, Math.min(scenes.length - 1, next));
@@ -123,9 +102,24 @@ export default function Retrospectiva({ english, launches, config, benchmarks, t
   };
   const goRef = useRef(go);
   goRef.current = go;
-  /* Cada cena abre do topo: o palco rola por dentro e guardaria a posição da anterior. */
+
+  // ─── O quadro de 1080 px encolhe para caber no palco ───
   const stageRef = useRef<HTMLElement>(null);
-  useEffect(() => { stageRef.current?.scrollTo({ top: 0 }); }, [index]);
+  const [escala, setEscala] = useState(0);
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const medir = () => {
+      const estilo = getComputedStyle(stage);
+      const largura = stage.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight);
+      const altura = stage.clientHeight - parseFloat(estilo.paddingTop) - parseFloat(estilo.paddingBottom);
+      setEscala(Math.max(0.1, Math.min(largura / LARGURA, altura / ALTURA)));
+    };
+    medir();
+    const observer = new ResizeObserver(medir);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
 
   // ─── Teclado, foco preso, página inerte por baixo ───
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -140,9 +134,9 @@ export default function Retrospectiva({ english, launches, config, benchmarks, t
       if (event.key === "Tab" && dialogRef.current) {
         const items = [...dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((item) => item.offsetParent !== null);
         if (!items.length) return;
-        const first = items[0], last = items[items.length - 1];
-        if (event.shiftKey && (document.activeElement === first || !dialogRef.current.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
-        else if (!event.shiftKey && (document.activeElement === last || !dialogRef.current.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+        const first = items[0], lastItem = items[items.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !dialogRef.current.contains(document.activeElement))) { event.preventDefault(); lastItem.focus(); }
+        else if (!event.shiftKey && (document.activeElement === lastItem || !dialogRef.current.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
       }
     };
     document.addEventListener("keydown", onKey);
@@ -186,16 +180,16 @@ export default function Retrospectiva({ english, launches, config, benchmarks, t
     go(index + (event.clientX - box.left < box.width * 0.3 ? -1 : 1), "tap");
   };
 
-  const announce = `${t("Cena", "Scene")} ${index + 1} ${t("de", "of")} ${scenes.length}: ${current.title}`;
+  const announce = `${t("Cena", "Scene")} ${index + 1} ${t("de", "of")} ${scenes.length}: ${titulo(index)}`;
 
   return createPortal(
     <div className="retro-host">
       <div
         ref={dialogRef}
-        className={`retro retro--${current.tone}${reduced ? " retro--still" : ""}`}
+        className={`retro retro--ink${reduced ? " retro--still" : ""}`}
         role="dialog"
         aria-modal="true"
-        aria-label={t(`Retrospectiva ${retro.year} do Panorama da IA generativa`, `${retro.year} in review: Global Generative AI Landscape`)}
+        aria-label={t(`Retrospectiva ${year} do Panorama da IA generativa`, `${year} in review: Global Generative AI Landscape`)}
       >
         <div className="retro-sky" aria-hidden="true" />
         <header className="retro-top">
@@ -205,16 +199,16 @@ export default function Retrospectiva({ english, launches, config, benchmarks, t
                 key={scene.id}
                 type="button"
                 className={`retro-seg${position < index ? " is-done" : position === index ? " is-current" : ""}`}
-                aria-label={`${position + 1}. ${scene.title}`}
+                aria-label={`${position + 1}. ${titulo(position)}`}
                 aria-current={position === index ? "step" : undefined}
                 onClick={() => go(position, "progress")}
               >
-                <span />
+                <span>{position === index && <i style={{ transform: `scaleX(${Math.min(1, local / fim)})` }} />}</span>
               </button>
             ))}
           </nav>
           <div className="retro-top-row">
-            <span className="retro-brand">{t("Panorama da IA generativa", "Generative AI Landscape")} · <strong>{t(`Retrospectiva ${retro.year}`, `${retro.year} in review`)}</strong></span>
+            <span className="retro-brand">{t("Panorama da IA generativa", "Generative AI Landscape")} · <strong>{t(`Retrospectiva ${year}`, `${year} in review`)}</strong></span>
             <button type="button" className="retro-close" onClick={onClose} aria-label={t("Fechar a retrospectiva", "Close the retrospective")}>
               <X size={20} aria-hidden="true" />
             </button>
@@ -224,15 +218,39 @@ export default function Retrospectiva({ english, launches, config, benchmarks, t
         <p className="sr-only" aria-live="polite">{announce}</p>
 
         <main ref={stageRef} className="retro-stage" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
-          <SceneFrame key={current.id} direction={direction}>{current.render()}</SceneFrame>
+          {dados && escala > 0 ? (
+            <div key={current.id} className={`retro-frame retro-frame--${direction > 0 ? "fwd" : "back"}`} style={{ width: LARGURA * escala, height: ALTURA * escala }}>
+              <div className="retro-frame-inner" style={{ transform: `scale(${escala})` }}>
+                <Quadro cena={current} local={local} dados={dados} o={opcoes} />
+              </div>
+            </div>
+          ) : (
+            <p className="retro-wait" role="status">
+              {falhou ? t("Não foi possível carregar a retrospectiva. Tente de novo mais tarde.", "The retrospective could not be loaded. Please try again later.")
+                : <><LoaderCircle size={22} className="spinning" aria-hidden="true" /><span className="sr-only">{t("Carregando…", "Loading…")}</span></>}
+            </p>
+          )}
         </main>
+
+        {last && (
+          <div className="retro-actions">
+            <a className="retro-action" href={VIDEO} download={`retrospectiva-ia-${year}.mp4`}
+              onClick={() => trackEvent(english ? "panorama_retro_video_en" : "panorama_retro_video", { event_category: "retrospective", event_label: "download" })}>
+              <Download size={18} aria-hidden="true" />
+              <span>{t("Baixar o vídeo para stories", "Download the Stories video (in Portuguese)")}</span>
+            </a>
+            <button type="button" className="retro-action" onClick={() => onOpenAmpliada(year)}>
+              <span>{t(`Explorar ${year} na linha do tempo`, `Explore ${year} on the timeline`)}</span>
+            </button>
+          </div>
+        )}
 
         <footer className="retro-bottom">
           <button type="button" className="retro-nav" onClick={() => go(index - 1, "button")} disabled={index === 0} aria-label={t("Cena anterior", "Previous scene")}>
             <ChevronLeft size={20} aria-hidden="true" />
           </button>
           <span className="retro-count" aria-hidden="true">{index + 1} / {scenes.length}</span>
-          {index < scenes.length - 1 ? (
+          {!last ? (
             <button type="button" className="retro-nav retro-nav--next" onClick={() => go(index + 1, "button")} data-retro-start={index === 0 ? "" : undefined}>
               <span>{index === 0 ? t("Começar", "Start") : t("Próxima", "Next")}</span>
               <ChevronRight size={20} aria-hidden="true" />
@@ -247,8 +265,4 @@ export default function Retrospectiva({ english, launches, config, benchmarks, t
     </div>,
     document.body,
   );
-}
-
-function SceneFrame({ direction, children }: { direction: 1 | -1; children: ReactNode }) {
-  return <div className={`retro-scene retro-scene--${direction > 0 ? "fwd" : "back"}`}>{children}</div>;
 }
