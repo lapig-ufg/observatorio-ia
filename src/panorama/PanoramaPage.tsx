@@ -9,6 +9,9 @@ import { GuiaV6 } from "./guia/v6/GuiaV6";
 import { FreeTools } from "./FreeTools";
 import { loadPanoramaBenchmarks, loadPanoramaLaunches } from "../panoramaSource";
 import { formatPublicDate } from "../dateLabels";
+import { Sparkles } from "lucide-react";
+import { retrospectiveYear } from "../panoramaRetrospective";
+import { isoToday } from "../panoramaTimeline";
 
 /* Página do Panorama dentro do Observatório — a casca que as quatro abas
    compartilham. O iframe acabou: cada aba renderiza o próprio conteúdo, lendo
@@ -122,6 +125,18 @@ export function PanoramaPage({ english = false }: { english?: boolean }) {
       <div className="panorama-intro panorama-masthead">
         <div className="panorama-heading">
           <h1 id="panorama-title">{english ? "Global Generative AI Landscape" : "Panorama da IA generativa"}</h1>
+          {/* Retrospectiva do ano: perto do título (no computador), só na linha do
+              tempo, que é quem abre a tela. No celular o botão fica na régua. */}
+          {tab === "" && (
+            <a
+              className="panorama-retro-button panorama-retro-button--masthead"
+              href="#panorama?retrospectiva"
+              onClick={() => trackEvent(english ? "panorama_retro_open_en" : "panorama_retro_open", { event_category: "retrospective", event_label: "masthead" })}
+            >
+              <Sparkles size={15} aria-hidden="true" />
+              <span>{english ? `${retrospectiveYear(isoToday()).year} in review` : `Retrospectiva ${retrospectiveYear(isoToday()).year}`}</span>
+            </a>
+          )}
           <p className="panorama-context" aria-live="polite">{context ? (english
             ? `${context.releases} releases from ${context.companies} companies · data collected on ${formatPublicDate(context.date, "en")}`
             : `${context.releases} lançamentos de ${context.companies} empresas · dados de ${formatPublicDate(context.date)}`) : contextFailed ? (english ? "Collection context unavailable." : "Contexto da coleta indisponível.") : (english ? "Loading collection context…" : "Carregando o contexto da coleta…")}</p>

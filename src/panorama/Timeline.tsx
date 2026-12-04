@@ -1,6 +1,6 @@
 import { formatPublicDate } from "../dateLabels";
-import { ArrowUpRight, AudioLines, CalendarDays, Check, ChevronDown, Clapperboard, Download, FileDown, Filter, FlaskConical, Image as ImageIcon, LoaderCircle, Maximize2, Minus, Plus, RefreshCw, Search, Wrench, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { ArrowUpRight, AudioLines, CalendarDays, Check, ChevronDown, Clapperboard, Download, FileDown, Filter, FlaskConical, Image as ImageIcon, LoaderCircle, Maximize2, Minus, Plus, RefreshCw, Search, Sparkles, Wrench, X } from "lucide-react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { trackEvent } from "../analytics";
 import { CompanyMark } from "./CompanyMark";
 import { PanoramaSkeleton } from "./EditorialShared";
@@ -57,6 +57,12 @@ import {
   type TimelineTrack,
 } from "../panoramaTimeline";
 import { guideModelHref, parseRulerDeepLink } from "../panoramaGuide";
+import { retrospectiveYear, type RetroLaunch } from "../panoramaRetrospective";
+
+/* A Retrospectiva do ano vem num pedaço à parte (com o CSS dela): só baixa
+   quando alguém aperta o botão ou chega pelo link `#panorama?retrospectiva`. */
+const Retrospectiva = lazy(() => import("./retro/Retrospectiva"));
+const RETRO_HASH = /^#panorama\?(?:.*&)?retrospectiva(?:[=&]|$)/;
 
 /* A régua (linha do tempo) do Panorama, desenhada aqui dentro — sem iframe.
 
@@ -601,6 +607,51 @@ export function Timeline({ english = false }: { english?: boolean }) {
     return () => window.clearTimeout(timer);
   }, [filtered, expanded]);
 
+  // ─── Retrospectiva do ano ───
+  const [retroOpen, setRetroOpen] = useState(false);
+  const retroYear = retrospectiveYear(todayIso).year;
+  /* A retrospectiva vive no endereço (`#panorama?retrospectiva`): o botão do
+     cabeçalho é um link, o do celular empurra o mesmo endereço, e o Voltar do
+     navegador fecha a tela. Fechar pelo X troca o endereço sem nova entrada. */
+  const openRetro = (how: string) => {
+    trackEvent(english ? "panorama_retro_open_en" : "panorama_retro_open", { event_category: "retrospective", event_label: how });
+    window.location.hash = "#panorama?retrospectiva";
+  };
+  const closeRetro = () => {
+    setRetroOpen(false);
+    if (RETRO_HASH.test(window.location.hash)) {
+      const url = new URL(window.location.href);
+      url.hash = "#panorama";
+      window.history.replaceState(window.history.state, "", url);
+      /* Avisa o cabeçalho (link de idioma), que não ouve replaceState. */
+      window.dispatchEvent(new Event("observatorio:location"));
+      /* O link direto não deve reprocessar este endereço (desfaria o "Ver na linha do tempo"). */
+      handledLink.current = "#panorama";
+      setHash("#panorama");
+    }
+  };
+  useEffect(() => {
+    if (data) setRetroOpen(RETRO_HASH.test(hash));
+  }, [data, hash]);
+  /* "Explorar os N na linha do tempo": liga a régua ampliada no ano da retrospectiva. */
+  const openAmpliadaFromRetro = (year: number) => {
+    closeRetro();
+    setFilters({ ecosystem: "", companies: [], query: "", kinds: [], period: "" });
+    setExpanded(true);
+    setFilter({ period: String(year) }, `retro-ampliada:${year}`);
+  };
+  /* "Ver na linha do tempo" no cartão final: fecha a retrospectiva, limpa os
+     filtros e localiza o lançamento como faz o link direto. */
+  const locateFromRetro = (launch: RetroLaunch) => {
+    closeRetro();
+    if (!data) return;
+    const target = data.launches.find((entry) => `${entry.date}|${entry.company}|${entry.model}` === launch.id);
+    if (!target) return;
+    setFilters({ ecosystem: "", companies: [], query: "", kinds: [], period: "" });
+    if (target.level === 2 && target.kind !== "ferramenta") setExpanded(true);
+    setPendingLink(launchToItem(target, data.config));
+  };
+
   const zoomFit = () => {
     setAutoFit(true);
     trackEvent(english ? "panorama_zoom_en" : "panorama_zoom", { event_category: "timeline", event_label: "fit" });
@@ -859,6 +910,7 @@ export function Timeline({ english = false }: { english?: boolean }) {
           </button>
         </div>
       )}
+      {!isDesktop && <RetroButton year={retroYear} english={english} compact onOpen={() => openRetro("mobile")} />}
       <p className="panorama-reading-key"><strong className="panorama-count" aria-live="polite">{t.showing(filtered.length, items.length)}</strong><span aria-hidden="true"> · </span>{isDesktop ? (english ? "Each point marks a release; lines connect labels to their date on the company track. The vertical ‘today’ marker shows the current date." : "Cada ponto marca um lançamento; as linhas ligam os rótulos à data na trilha da empresa. O marcador vertical “hoje” indica a data atual.") : (english ? "Dates refer to model releases. An orange dot indicates a recent addition to the spreadsheet." : "As datas são as dos lançamentos. Um ponto laranja indica adição recente à planilha.")}</p>
 
       {hasActiveFilters && (
@@ -966,6 +1018,21 @@ export function Timeline({ english = false }: { english?: boolean }) {
         ? <DetailPopover detail={detail} benchmarks={benchmarks} benchmarksPending={!benchmarks && !benchmarksFailed} config={data.config} english={english} headerOffset={headerOffset} onClose={closeDetail} />
         : <DetailSheet detail={detail} benchmarks={benchmarks} benchmarksPending={!benchmarks && !benchmarksFailed} config={data.config} english={english} onClose={closeDetail} />)}
 
+      {retroOpen && (
+        <Suspense fallback={<div className="retro-boot" role="status"><LoaderCircle size={22} className="spinning" aria-hidden="true" /><span className="sr-only">{english ? "Opening the retrospective…" : "Abrindo a retrospectiva…"}</span></div>}>
+          <Retrospectiva
+            english={english}
+            launches={data.launches}
+            config={data.config}
+            benchmarks={benchmarks}
+            today={todayIso}
+            onClose={closeRetro}
+            onLocate={locateFromRetro}
+            onOpenAmpliada={openAmpliadaFromRetro}
+          />
+        </Suspense>
+      )}
+
       {!isDesktop && mobileFiltersOpen && (
         <FilterSheet
           options={options}
@@ -984,6 +1051,18 @@ export function Timeline({ english = false }: { english?: boolean }) {
         />
       )}
     </div>
+  );
+}
+
+/* ─── Retrospectiva: o botão ─── */
+
+function RetroButton({ year, english, compact = false, onOpen }: { year: number; english: boolean; compact?: boolean; onOpen: () => void }) {
+  return (
+    <button type="button" className={`panorama-retro-button${compact ? " panorama-retro-button--compact" : ""}`} onClick={onOpen} aria-haspopup="dialog">
+      <Sparkles size={15} aria-hidden="true" />
+      <span>{english ? `${year} in review` : `Retrospectiva ${year}`}</span>
+      {compact && <small>{english ? "The year in AI, scene by scene" : "O ano da IA, cena por cena"} <span aria-hidden="true">→</span></small>}
+    </button>
   );
 }
 
