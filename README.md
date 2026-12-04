@@ -39,6 +39,7 @@ Drive; a planilha publica somente os links de leitura definidos para cada item.
 - `data/controle-duplicatas.csv`: hashes e assinaturas para controle de duplicidade.
 - `scripts/build-catalog.mjs`: atualização local do CSV, das capas e do controle de duplicatas.
 - `.github/workflows/deploy-pages.yml`: teste, build e publicação automática no GitHub Pages.
+- `docs/retrospectiva-2026.md`: decisões, dados conferidos e plano do vídeo da Retrospectiva 2026 do Panorama.
 
 ## Marca do Observatório
 
