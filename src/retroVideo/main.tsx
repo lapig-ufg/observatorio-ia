@@ -19,7 +19,7 @@ declare global {
 const SAIDA_MS = 450;
 const CORUJA = import.meta.env.BASE_URL + "brand/observatorio-coruja.svg";
 const params = new URLSearchParams(location.search);
-const ids = (params.get("cenas") || "2,3,4,5").split(",").map(Number);
+const ids = (params.get("cenas") || "2,3,4").split(",").map(Number);
 const cenas: Cena[] = ids.map((id) => CENAS.find((c) => c.id === id)).filter((c): c is Cena => Boolean(c));
 const duracao = cenas.reduce((s, c) => s + c.dur, 0);
 

@@ -69,22 +69,38 @@ se compara a ele") é verdadeira com o **Opus 4.5** (o melhor da Anthropic em 1�
 Números que dependem da régua (marcos do ano, ferramentas, menções a agentes) só são contados
 depois que a revisão de 04/12/2026 estiver aplicada na planilha.
 
-## 4. Roteiro do vídeo (8 cenas, cerca de 58 s)
+## 4. Roteiro do vídeo (7 cenas, cerca de 52 s)
 
 Uma mensagem por cena: um número grande, uma frase curta, um gráfico limpo. Tem de funcionar sem
 som. O teste final: depois de ver uma vez, no mudo, no celular, a pessoa consegue dizer quais
 modelos foram comparados e em quê.
 
+Regras de texto (pedidos do Victor em 04/12/2026, depois das amostras 1 e 2):
+- **O que são os números tem de estar na tela, em letra legível**, não só nas fontes. Nas cenas
+  com o ECI, uma linha logo abaixo do título: "Pontos são a nota de capacidade da Epoch AI, que
+  junta dezenas de testes numa escala só. Para comparar: o GPT-4, de 2023, tem 122." (GPT-4 de
+  março de 2023: 121,6 no ECI.) Em teste específico, dizer o que é a porcentagem ("acertos no
+  teste MMMU-Pro").
+- **Não usar "topo"**: confunde. Dizer "o melhor modelo".
+- Títulos em linguagem simples, que digam a conclusão; testados com leitor cego (GPT-6.2 Astra
+  alto, só com os quadros) antes de entregar.
+- **Hardware só com a versão certa**: os 76% do MMMU-Pro não foram medidos na versão de 4 bits
+  que cabe em 24 GB, e a fonte não diz a precisão usada. O vídeo diz só "qualquer um pode baixar
+  e rodar", que vale para qualquer versão.
+
 | # | Duração | Mensagem na tela | Visual |
 |---|---:|---|---|
-| 1 | 4 s | **Quanto a IA avançou em 2026?** Dados até 4 de dezembro. | Capa com a identidade da Retrospectiva |
-| 2 | 8 s | **O topo subiu 15,5 pontos.** De GPT-5.2 Pro (157,3) a Claude Fable 5.2 (172,9). | Curva do melhor fechado e do melhor aberto, mês a mês, desenhada da esquerda para a direita |
-| 3 | 9 s | **Com que modelo cada uma abriu e fecha o ano.** Anthropic +21,2 · Google +18,6 · OpenAI +14,1 | Três escadas lado a lado (jan → dez), com os nomes junto aos degraus |
-| 4 | 9,5 s | **O nível do melhor Claude de janeiro já roda num PC.** Claude Opus 4.5 ≈ Qwen4-35B (lançado em 4 de dezembro, aberto). Título trocado em 04/12: o anterior, "O topo de janeiro virou aberto e pequeno", ficou confuso para o Victor. | Os dois modelos frente a frente (empresa e data), duas linhas (fechado × aberto; só na nuvem da Anthropic × roda num PC com placa de vídeo de 24 GB) e as barras do MMMU-Pro; a ressalva do índice v5.0.2 da AA e da Epoch vai na linha de fontes |
-| 5 | 8 s | **Mas a distância não fechou.** Entre o melhor fechado e o melhor aberto: 11 pontos em janeiro, 12 agora. | As duas curvas da cena 2, com a distância marcada nas duas pontas |
-| 6 | 8 s | **Na prática:** 40% → 74% das questões de texto do Humanity's Last Exam (Opus 4.6 em fevereiro × Fable 5.2 em novembro). | Duas barras, com o nome do teste visível (alternativa: GPT-5.2 Pro e os problemas de Erdős) |
-| 7 | 6 s | **O ano dos agentes**: um número da régua revisada (ex.: ferramentas-marco como OpenCode, Pi, Cowork) | Pílulas da régua entrando; número contado depois da revisão aplicada |
-| 8 | 5 s | **2026 em uma frase** + endereço do Observatório | Assinatura fixa, com "Dados: Epoch AI (ECI) e Panorama da IA/UFG" |
+| 1 | 4 s | **Quanto a IA avançou em 2026?** Dados até 4 de dezembro. | Capa |
+| 2 | 11 s | **Os abertos subiram junto, mas seguem 12 pontos atrás.** | Escada do melhor fechado (branca, pontos na cor da empresa que bateu o recorde) e do melhor aberto (roxa), desenhadas uma de cada vez; depois um colchete em janeiro ("distância em janeiro: 11 pontos") e outro hoje ("12 de distância hoje"). Junta as antigas cenas 2 e 5, a pedido do Victor |
+| 3 | 9,5 s | **Quanto subiu o melhor modelo da Anthropic, do Google e da OpenAI.** +21,2 · +18,6 · +14,1 pontos no ano | Três escadas empilhadas, com o modelo de janeiro e o de dezembro embaixo de cada uma |
+| 4 | 9,5 s | **O melhor Claude do início do ano já tem um rival aberto.** Claude Opus 4.5 × Qwen4-35B | Dois cartões (empresa, data de lançamento; "fechado: só se usa pela nuvem" × "aberto: qualquer um pode baixar e rodar") e as barras de acertos no MMMU-Pro (74% × 76%), com a nota de que é o único teste já feito com os dois; a evidência indireta (antecessor na faixa do Opus 4.5 na Epoch) vai na linha de fontes |
+| 5 | 8 s | **Na prática:** 40% → 74% das questões de texto do Humanity's Last Exam (Opus 4.6 em fevereiro × Fable 5.2 em novembro). | Duas barras, com o nome do teste visível (alternativa: GPT-5.2 Pro e os problemas de Erdős) |
+| 6 | 6 s | **O ano dos agentes**: um número da régua revisada (ex.: ferramentas-marco como OpenCode, Pi, Cowork) | Pílulas da régua entrando; número contado depois da revisão aplicada |
+| 7 | 5 s | **2026 em uma frase** + endereço do Observatório | Assinatura fixa, com "Dados: Epoch AI (ECI) e Panorama da IA/UFG" |
+
+Títulos anteriores, que o Victor achou confusos: "O topo subiu 15,5 pontos", "Mas a distância
+não fechou", "O topo de janeiro virou aberto e pequeno", "O nível do melhor Claude de janeiro já
+roda num PC" (este também errava ao ligar a nota da versão completa à placa de 24 GB).
 
 As cenas atuais que saem do vídeo: volume por ano, dia da semana, ranking de empresas por
 quantidade, régua ampliada, mosaico de modalidades, recorde da AA v5, escolha do modelo e créditos.
@@ -193,14 +209,31 @@ para ver o ritmo de uma cena para outra, a folha de contato e o quadro final de 
 - Os dados das cenas 2 e 5 vêm de `curvas` em `public/data/retro-2026-eci.json` (recordes do
   melhor fechado e do melhor aberto, calculados por `scripts/retro-eci.mjs`).
 
-Duração estimada do vídeo inteiro: 4 + 8 + 9,5 + 9,5 + 8 + 8 + 6 + 5 = 58 s.
+Duração estimada do vídeo inteiro (na época): 58 s.
 
-**Próximo passo:** com a aprovação da amostra 2, as cenas 1, 6, 7 e 8 (capa, Humanity's Last Exam,
-o ano dos agentes e encerramento), em rodadas de no máximo duas. A cena 7 depende da contagem na
-régua revisada.
+## 7c. Amostra 3: cenas 2 (nova), 3 e 4 revistas (04/12/2026)
+
+Retorno do Victor sobre a amostra 2: os números só faziam sentido lendo as letras miúdas; "topo" é
+confuso; as frases precisavam ser mais claras; a placa de 24 GB não pode aparecer ao lado de uma
+nota que não é da versão de 4 bits; e o gráfico do melhor fechado e do melhor aberto não precisa
+de duas cenas. O que mudou está no roteiro (seção 4).
+
+Teste cego do GPT-6.2 Astra (alto, conta 2 do Codex; a conta 1 estava sem créditos), só com os
+quadros finais da primeira versão revista. Achados aplicados: "o melhor modelo ganhou 15,5 pontos"
+parecia falar de um único modelo; 11 e 12 não eram lidos como distâncias; "cada empresa" era amplo
+demais para três; faltava dizer que o "+" era o ganho no ano; o "≈" e "já alcança" sugeriam
+equivalência geral com base num teste visual (trocados por "×" e "rival"); "Claude de janeiro" ao
+lado de "nov. 2025" confundia (os cartões agora dizem "lançado em"). Não aplicado: tirar a
+comparação com o GPT-4, porque é ela que dá ideia do tamanho de um ponto.
+
+Arquivos em `work/retro-video/amostra-3/`: MP4 com as cenas 2, 3 e 4 (30 s), folha de contato e
+quadros finais.
+
+**Próximo passo:** com a aprovação da amostra 3, as cenas 1, 5, 6 e 7, em rodadas de no máximo
+duas. A cena 6 depende da contagem na régua revisada.
 
 ## 8. Pendências
 
-- Contar os números da cena 7 na régua revisada (a revisão foi aplicada na planilha em 04/12/2026).
+- Contar os números da cena 6 (o ano dos agentes) na régua revisada (a revisão foi aplicada na planilha em 04/12/2026).
 - Qwen4-35B-A3B: quando a Epoch publicar a nota dele, trocar a comparação indireta da cena 4 pela direta no ECI.
 - Decidir se o vídeo terá trilha.
