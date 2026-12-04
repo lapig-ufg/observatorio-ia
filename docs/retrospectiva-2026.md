@@ -19,6 +19,10 @@ afirmar e como o vídeo vai ser feito. O código atual está em `src/panoramaRet
   primeiro: critério novo, um marco por anúncio, ferramentas e harnesses na régua, status
   `restrito`. Ver `automation/radar/CRITERIO.md` e `automation/revisao/LEIA-ME.md` no repositório
   do Panorama.
+- **Cena 4 com o Qwen4-35B-A3B** (lançado em 04/12/2026), no lugar do Qwen 3.8 27B, como o modelo
+  aberto e pequeno parelho com o Claude Opus 4.5. O resto do roteiro fica como está. A comparação
+  completa, com fontes e o que não se sustenta, está em
+  `Documentos/Antigravity/Comparacao Qwen4 x Opus 4.5/README.md`.
 - O desenho da régua fica próximo do atual; filtros podem ganhar animação funcional (entregas 2 e
   3 da régua, separadas deste trabalho).
 
@@ -120,9 +124,12 @@ No site, a decisão sobre quais delas ficam na versão interativa vem junto com 
    ganha o botão "Baixar o vídeo para stories" (MP4 em `public/`) e "Ver os modelos na linha do
    tempo".
 
-## 7. Pendências
+## 7. Próximo passo
 
-- Aplicação da revisão da régua de 04/12/2026 na planilha (pelo relógio do radar); depois disso,
-  contar os números da cena 7.
+Produzir as duas cenas de amostra (3 e 4) para o Victor aprovar formato e ritmo, seguindo a seção 6.
+
+## 8. Pendências
+
+- Contar os números da cena 7 na régua revisada (a revisão foi aplicada na planilha em 04/12/2026).
 - Qwen4-35B-A3B: quando a Epoch publicar a nota dele, trocar a comparação indireta da cena 4 pela direta no ECI.
 - Decidir se o vídeo terá trilha.

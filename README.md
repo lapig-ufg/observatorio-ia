@@ -40,6 +40,7 @@ Drive; a planilha publica somente os links de leitura definidos para cada item.
 - `scripts/build-catalog.mjs`: atualização local do CSV, das capas e do controle de duplicatas.
 - `.github/workflows/deploy-pages.yml`: teste, build e publicação automática no GitHub Pages.
 - `docs/retrospectiva-2026.md`: decisões, dados conferidos e plano do vídeo da Retrospectiva 2026 do Panorama.
+- `docs/regua-proximas-entregas.md`: revisão da régua do Panorama (entrega 1 feita) e as entregas seguintes de filtros e navegação.
 
 ## Marca do Observatório
 
