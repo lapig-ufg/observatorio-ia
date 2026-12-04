@@ -88,27 +88,28 @@ test("both Panorama pages read the live Panorama site, never a local copy", () =
   const english = fs.readFileSync("src/AppEnglish.tsx", "utf8") + fs.readFileSync("src/PortalHome.tsx", "utf8") + fs.readFileSync("src/PortalFooter.tsx", "utf8");
   const page = fs.readFileSync("src/panorama/PanoramaPage.tsx", "utf8");
   const timeline = fs.readFileSync("src/panorama/Timeline.tsx", "utf8");
-  const guide = fs.readFileSync("src/panorama/guia/GuiaModelos.tsx", "utf8");
   const data = fs.readFileSync("src/panoramaData.ts", "utf8");
   assert.match(data, /PANORAMA_SITE = "https:\/\/lapig-ufg\.github\.io\/app-panorama-global-da-ia-generativa\/"/);
   assert.doesNotMatch(pt, /iframe|panoramaEmbedUrl|\?embed=1/);
   assert.doesNotMatch(english, /iframe|panoramaEnglishEmbedUrl|\?embed=1/);
   assert.doesNotMatch(fs.readFileSync("src/styles.css", "utf8"), /\.panorama-frame/);
-  assert.match(page, /<Timeline english=\{english\} \/>/);
+  assert.match(page, /<Timeline english=\{english\} catalogTotal=\{context\?\.releases \?\? 0\} \/>/);
   assert.match(timeline, /loadPanoramaLaunches\(locale/);
   assert.match(timeline, /loadPanoramaCatalog|loadPanoramaBenchmarks/);
-  // Desde a v6, a guia em português é GuiaV6 (que também lê o Panorama publicado); a inglesa segue em GuiaModelos.
-  assert.match(page, /english \? <GuiaModelos english \/> : <GuiaV6 \/>/);
+  // Desde dez/2026 os dois idiomas usam a mesma guia v6; o inglês passa pela
+  // camada english.mjs, que traduz o que a v6 desenha.
+  assert.match(page, /<GuiaV6 english=\{english\} \/>/);
   assert.match(fs.readFileSync("src/panorama/guia/v6/GuiaV6.tsx", "utf8"), /PANORAMA_SITE/);
-  assert.match(guide, /loadGuideData\(controller\.signal\)/);
-  assert.match(guide, /loadPanoramaConfig\(\)/);
+  assert.match(fs.readFileSync("src/panorama/guia/v6/english.mjs", "utf8"), /traduzirAoVivo/);
   assert.match(page, /<FreeTools english=\{english\} referenceDate=\{context\?\.date\} \/>/);
   assert.doesNotMatch(page, /UsageGuide|como-usar"/, "a aba Como usar saiu: o curso a substituiu");
   assert.doesNotMatch(page, /ComingSoon|está sendo preparada|being prepared/);
   for (const path of ["src/panorama/FreeTools.tsx", "src/panoramaEditorial.ts"]) {
     assert.doesNotMatch(fs.readFileSync(path, "utf8"), /\.panorama-ref|public\/panorama/);
   }
-  assert.doesNotMatch(guide, /assets\/benchmarks(?:-en)?\.json|\.panorama-ref/);
+  for (const path of ["src/panorama/guia/v6/GuiaV6.tsx", "src/panorama/guia/v6/pagina.mjs", "src/panorama/guia/v6/english.mjs"]) {
+    assert.doesNotMatch(fs.readFileSync(path, "utf8"), /assets\/benchmarks(?:-en)?\.json|\.panorama-ref/);
+  }
   assert.equal(fs.existsSync("public/panorama"), false,
     "public/panorama/ is back: a vendored Panorama goes stale on its own — read the live site instead");
 });
