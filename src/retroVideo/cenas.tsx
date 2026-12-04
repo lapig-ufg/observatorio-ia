@@ -297,4 +297,59 @@ export const cena4: Cena = {
   ),
 };
 
-export const CENAS: Cena[] = [cena2, cena3, cena4];
+/* ─── Cena 1: capa ─── */
+
+export const cena1: Cena = {
+  id: 1,
+  dur: 4000,
+  render: (t, d) => {
+    const { fechado } = d.curvas;
+    return (
+      <div className="rv-capa">
+        <svg className="rv-capa-linha" viewBox={`0 0 ${G.w} ${G.h}`} width={G.w} height={G.h} aria-hidden>
+          <Curva degraus={fechado} p={suave(prog(t, 500, 2800))} cor="rgba(244, 247, 245, .3)" corPonto={() => "rgba(244, 247, 245, .45)"} />
+        </svg>
+        <h1 className="rv-capa-titulo" style={entra(t, 150, { dur: 800, dy: 36 })}>Quanto a IA avançou em 2026?</h1>
+        <p className="rv-capa-sub" style={entra(t, 800, { dur: 700 })}>O que os dados mostram, de janeiro a 4 de dezembro</p>
+      </div>
+    );
+  },
+};
+
+/* ─── Cena 5: na prática, numa prova de especialistas ─── */
+
+function Coluna({ t, inicio, valor, nome, quando, cor }: { t: number; inicio: number; valor: number; nome: string; quando: string; cor: string }) {
+  const p = saida(prog(t, inicio, 1100));
+  return (
+    <div className="rv-col">
+      <strong className="rv-col-valor" style={surge(t, inicio + 850, 400)}>{num(valor)}%</strong>
+      <span className="rv-col-trilho"><span className="rv-col-barra" style={{ background: cor, transform: `scaleY(${(valor / 100) * p})` }} /></span>
+      <span className="rv-col-nome" style={surge(t, inicio - 200, 400)}>{nome}</span>
+      <small style={surge(t, inicio - 200, 400)}>{quando}</small>
+    </div>
+  );
+}
+
+export const cena5: Cena = {
+  id: 5,
+  dur: 8500,
+  render: (t) => (
+    <>
+      <Cabeca t={t} kicker="Um teste concreto" titulo={<>Numa prova de nível especialista, o Claude foi de 40% para 74% de acertos</>} />
+      <p className="rv-explica" style={entra(t, 450, { dy: 14 })}>
+        <strong>Humanity's Last Exam</strong>: 2.158 perguntas de texto, de matemática, ciências e humanidades, criadas e
+        revisadas por especialistas.
+      </p>
+      <div className="rv-cols" style={surge(t, 1000, 500)}>
+        <Coluna t={t} inicio={1500} valor={39.9} nome="Claude Opus 4.6" quando="fevereiro" cor="rgba(244, 247, 245, .42)" />
+        <Coluna t={t} inicio={3100} valor={74.3} nome="Claude Fable 5.2" quando="novembro" cor={COR.Anthropic} />
+      </div>
+      <p className="rv-foot" style={surge(t, 700, 500)}>
+        Fonte: Artificial Analysis, até 4 dez. 2026. Uma tentativa por pergunta, versão Max dos dois modelos. A prova completa
+        tem 2.500 perguntas; as que usam imagem ficam de fora.
+      </p>
+    </>
+  ),
+};
+
+export const CENAS: Cena[] = [cena1, cena2, cena3, cena4, cena5];

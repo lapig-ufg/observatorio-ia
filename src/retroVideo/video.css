@@ -83,3 +83,18 @@ html, body { margin: 0; background: #06211a; }
 .rv-card--b .rv-card-line svg { color: var(--qwen); }
 .rv-evid-title { margin: 0; font-size: 34px; font-weight: 700; }
 .rv-evid-sub { margin: 4px 0 8px; font-size: 26px; color: var(--muted); }
+
+/* ─── Cena 1: capa ─── */
+.rv-capa { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 150px; }
+.rv-capa-linha { position: absolute; left: 0; bottom: -60px; }
+.rv-capa-titulo { position: relative; margin: 0 0 28px; font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 104px; line-height: 1.02; letter-spacing: -.015em; text-wrap: balance; }
+.rv-capa-sub { position: relative; margin: 0; font-size: 34px; line-height: 1.35; color: var(--muted); }
+
+/* ─── Cena 5 ─── */
+.rv-cols { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 10px 40px 0; }
+.rv-col { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.rv-col-valor { font-size: 72px; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; margin-bottom: 14px; }
+.rv-col-trilho { position: relative; display: block; width: 100%; flex: 1; min-height: 300px; border-radius: 20px; background: rgba(255, 255, 255, .06); overflow: hidden; }
+.rv-col-barra { position: absolute; inset: 0; border-radius: 20px; transform-origin: bottom center; }
+.rv-col-nome { margin-top: 18px; font-size: 32px; font-weight: 700; }
+.rv-col small { font-size: 26px; color: var(--muted); }

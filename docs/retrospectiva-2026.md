@@ -69,7 +69,7 @@ se compara a ele") é verdadeira com o **Opus 4.5** (o melhor da Anthropic em 1�
 Números que dependem da régua (marcos do ano, ferramentas, menções a agentes) só são contados
 depois que a revisão de 04/12/2026 estiver aplicada na planilha.
 
-## 4. Roteiro do vídeo (7 cenas, cerca de 52 s)
+## 4. Roteiro do vídeo (7 cenas, cerca de 52,5 s)
 
 Uma mensagem por cena: um número grande, uma frase curta, um gráfico limpo. Tem de funcionar sem
 som. O teste final: depois de ver uma vez, no mudo, no celular, a pessoa consegue dizer quais
@@ -90,11 +90,11 @@ Regras de texto (pedidos do Victor em 04/12/2026, depois das amostras 1 e 2):
 
 | # | Duração | Mensagem na tela | Visual |
 |---|---:|---|---|
-| 1 | 4 s | **Quanto a IA avançou em 2026?** Dados até 4 de dezembro. | Capa |
+| 1 | 4 s | **Quanto a IA avançou em 2026?** O que os dados mostram, de janeiro a 4 de dezembro. | Capa: título grande e, embaixo, a escada do melhor fechado desenhada em cinza, sem rótulos (só sugere a subida) |
 | 2 | 11 s | **Os abertos subiram junto, mas seguem 12 pontos atrás.** | Escada do melhor fechado (branca, pontos na cor da empresa que bateu o recorde) e do melhor aberto (roxa), desenhadas uma de cada vez; depois um colchete em janeiro ("distância em janeiro: 11 pontos") e outro hoje ("12 de distância hoje"). Junta as antigas cenas 2 e 5, a pedido do Victor |
 | 3 | 9,5 s | **Quanto subiu o melhor modelo da Anthropic, do Google e da OpenAI.** +21,2 · +18,6 · +14,1 pontos no ano | Três escadas empilhadas, com o modelo de janeiro e o de dezembro embaixo de cada uma |
 | 4 | 9,5 s | **O melhor Claude do início do ano já tem um rival aberto.** Claude Opus 4.5 × Qwen4-35B | Dois cartões (empresa, data de lançamento; "fechado: só se usa pela nuvem" × "aberto: qualquer um pode baixar e rodar") e as barras de acertos no MMMU-Pro (74% × 76%), com a nota de que é o único teste já feito com os dois; a evidência indireta (antecessor na faixa do Opus 4.5 na Epoch) vai na linha de fontes |
-| 5 | 8 s | **Na prática:** 40% → 74% das questões de texto do Humanity's Last Exam (Opus 4.6 em fevereiro × Fable 5.2 em novembro). | Duas barras, com o nome do teste visível (alternativa: GPT-5.2 Pro e os problemas de Erdős) |
+| 5 | 8,5 s | **Numa prova de nível especialista, o Claude foi de 40% para 74% de acertos.** Linha explicativa: "Humanity's Last Exam: 2.158 perguntas de texto, de matemática, ciências e humanidades, criadas e revisadas por especialistas." | Duas colunas: Claude Opus 4.6 (fevereiro) 39,9% e Claude Fable 5.2 (novembro) 74,3%; nas fontes, uma tentativa por pergunta, versão Max dos dois, e que a prova completa tem 2.500 perguntas (as com imagem ficam de fora). Números reconferidos na Artificial Analysis em 04/12; 74,3% é a maior nota da lista |
 | 6 | 6 s | **O ano dos agentes**: um número da régua revisada (ex.: ferramentas-marco como OpenCode, Pi, Cowork) | Pílulas da régua entrando; número contado depois da revisão aplicada |
 | 7 | 5 s | **2026 em uma frase** + endereço do Observatório | Assinatura fixa, com "Dados: Epoch AI (ECI) e Panorama da IA/UFG" |
 
@@ -231,6 +231,19 @@ quadros finais.
 
 **Próximo passo:** com a aprovação da amostra 3, as cenas 1, 5, 6 e 7, em rodadas de no máximo
 duas. A cena 6 depende da contagem na régua revisada.
+
+## 7d. Amostra 4: capa (cena 1) e cena 5 (04/12/2026)
+
+O Victor aprovou a amostra 3 ("ok, pode seguir"). Arquivos em `work/retro-video/amostra-4/`: MP4
+com as cenas 1 e 5 (12,5 s), folha de contato e quadros finais.
+
+Teste cego do Astra (conta 2): na cena 5, "prova de especialistas" podia ser lida como prova feita
+por especialistas como candidatos, e só o rodapé dizia que entram só as perguntas de texto (título
+e linha explicativa corrigidos); na capa, os pontos coloridos da escada pediam legenda (agora são
+cinza, só desenho). Conferência dos quadros: o fundo das colunas da cena 5 aparecia de uma vez no
+primeiro quadro; corrigido com entrada própria.
+
+**Próximo passo:** cenas 6 (o ano dos agentes, com a contagem na régua revisada) e 7 (encerramento).
 
 ## 8. Pendências
 
