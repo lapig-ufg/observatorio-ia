@@ -443,3 +443,20 @@ body { min-width: 0; font-size: 16px; }
   /* No eixo vertical, a base flex de 280px virava altura e deslocava a seta. */
   .select-filter { flex: 0 0 auto; }
 }
+
+/* Medida de leitura: nenhum parágrafo passa de ~68 caracteres por linha. */
+.pt-site-shell p { max-width: 68ch; }
+
+/* A busca do Acervo sobe para o cabeçalho, antes das sete coleções. */
+.pt-internal-heading .hero-search { max-width: 620px; margin-top: 22px; }
+
+/* A sétima coleção ocupa a linha inteira: o conteúdo centraliza e a contagem
+   cresce, para a largura virar destaque em vez de vão. */
+.pt-acervo-page .category-button.category-medium {
+  grid-template-rows: auto auto;
+  align-content: center;
+}
+.pt-acervo-page .category-button.category-medium strong {
+  font-size: 1.55rem;
+  line-height: 1;
+}

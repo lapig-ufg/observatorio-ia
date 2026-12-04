@@ -1,4 +1,5 @@
 import { PortalHome } from "./PortalHome";
+import { smoothScrollIntoView } from "./scrollTo";
 import { PortalFooter } from "./PortalFooter";
 import { EcosystemPage } from "./EcosystemPage";
 import {
@@ -452,7 +453,7 @@ export function App() {
     setShowAll(true);
     window.location.hash = "acervo";
     trackEvent("search_from_hero", { event_category: "search", event_label: query.trim() || "all", position: page === "home" ? "hero" : "catalog" });
-    window.requestAnimationFrame(() => document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" }));
+    window.requestAnimationFrame(() => smoothScrollIntoView(document.getElementById("catalogo")));
   };
 
   const resetFilters = () => {
@@ -474,7 +475,7 @@ export function App() {
     setVisible(6);
     setShowAll(true);
     trackEvent("select_keyword", { event_category: "cloud", event_label: keyword });
-    window.requestAnimationFrame(() => document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" }));
+    window.requestAnimationFrame(() => smoothScrollIntoView(document.getElementById("catalogo")));
   };
 
   const selectCategory = (category: ArticleType) => {
@@ -487,7 +488,7 @@ export function App() {
     setShowAll(true);
     trackEvent("select_category", { event_category: "filter", event_label: category });
     const destination = "catalogo";
-    window.requestAnimationFrame(() => document.getElementById(destination)?.scrollIntoView({ behavior: "smooth" }));
+    window.requestAnimationFrame(() => smoothScrollIntoView(document.getElementById(destination)));
   };
 
   return (
@@ -500,7 +501,17 @@ export function App() {
 
       <div id="page-content" tabIndex={-1}>
       {item ? <ArticleDetail article={articles.find((article) => article.id === item)} loading={!catalog && !error} onClose={closeDetail} /> : page === "ecosystem" ? <EcosystemPage initiatives={combineInitiatives(initiatives, ecosystemFeaturedInitiatives)} /> : page === "daily-news" ? <DailyNewsPage /> : page === "readings" ? <MediumReadingsPage articles={articles} loading={!catalog && !error} error={error} detailHref={detailHref} onOpen={openDetail} /> : page === "panorama" ? <PanoramaPage /> : page === "survey" ? <PoliticasIAPage /> : page === "survey-ia" ? <IAPropriaPage /> : page === "about" ? <AboutPage articles={articles} loaded={!!catalog} /> : page === "catalog" ? <div id="acervo" className="pt-acervo-page">
-      <div className="pt-internal-heading"><p className="eyebrow">Materiais selecionados</p><h1 id="acervo-title">Acervo</h1><p>Busque por título, autor, tema ou palavra-chave e explore as sete coleções.</p></div>
+      <div className="pt-internal-heading">
+        <p className="eyebrow">Materiais selecionados</p>
+        <h1 id="acervo-title">Acervo</h1>
+        <p>Busque por título, autor, tema ou palavra-chave e explore as sete coleções.</p>
+        <form className="hero-search" role="search" onSubmit={event => { event.preventDefault(); revealCatalog(); }}>
+          <Search size={20} aria-hidden="true" />
+          <label className="sr-only" htmlFor="catalog-hero-search-pt">Buscar no acervo</label>
+          <input id="catalog-hero-search-pt" value={query} onChange={event => { setQuery(event.target.value); setSelectedKeyword(""); setAdded(""); }} placeholder={catalog ? `Buscar entre ${articles.length.toLocaleString("pt-BR")} materiais` : "Buscar no acervo"} />
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
       <PortalCollections articles={articles} type={type} onSelect={selectCategory} onExplore={revealCatalog} loading={!catalog} />
 
       <section id="catalogo" className="search-panel" aria-label="Busca no acervo">

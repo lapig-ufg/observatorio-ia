@@ -19,7 +19,7 @@
 .pt-menu-toggle { display: none; }
 .pt-home-page, .pt-acervo-page { display: flex; flex-direction: column; background: #f7f9f7; }
 .pt-home-opening { padding: 30px clamp(20px, 6vw, 92px) 24px; background: linear-gradient(110deg,#edf5ef,#f9faf5); }
-.pt-home-opening h1 { max-width: 1000px; margin: 8px 0 12px; color: #123d31; font-size: clamp(1.8rem, 3.2vw, 2.8rem); line-height: 1.12; letter-spacing: -0.035em; }
+.pt-home-opening h1 { max-width: 1000px; margin: 8px 0 12px; color: #123d31; font-size: var(--internal-page-title-size); line-height: 1.12; letter-spacing: -0.035em; }
 .pt-home-opening > p:not(.eyebrow) { max-width: 850px; color: #425c52; line-height: 1.6; margin: 0 0 20px; }
 .pt-task-grid, .pt-panorama-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 /* A grade cresce por linhas: uma quinta seção entra sem depender da quantidade atual. */
@@ -76,6 +76,11 @@
   .pt-submenu { position: static; width: 100%; border: 0; box-shadow: none; padding: 0 8px; }
   .pt-submenu a { border-left: 2px solid #c8d9d1; border-radius: 0; }
   .pt-task-grid, .pt-panorama-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Abaixo de 480px, duas colunas deixam cada porta de entrada com ~150px e
+   texto de 13px. Uma coluna só é mais legível no telefone. */
+@media (max-width: 480px) {
+  .pt-task-grid, .pt-panorama-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .pt-topbar { padding-inline: 10px; gap: 4px; }
@@ -310,7 +315,7 @@
 /* Links diretos e grupos usam o mesmo destaque; o laranja sinaliza só Tab. */
 .pt-topbar .pt-navigation :is(a[aria-current="page"], .is-active) { background: #e7f1eb; color: #114d3b; box-shadow: none; }
 .pt-topbar .pt-navigation :is(a, button):focus:not(:focus-visible) { outline: none; }
-.pt-topbar .pt-navigation :is(a, button):focus-visible { outline: 3px solid #e49a43; outline-offset: 2px; }
+.pt-topbar .pt-navigation :is(a, button):focus-visible { outline: 3px solid var(--green-700, #1d6650); outline-offset: 2px; }
 
 .pt-site-shell .pt-panorama-intro { align-items: start; gap: 24px; padding-block: 36px; color: #123d31; background: #f4f7f1; }
 .pt-panorama-intro .panorama-heading { display: block; order: 0; flex-basis: auto; }

@@ -1,6 +1,7 @@
 import { useNewsSummary } from "./PressSummary";
 import { formatPublicDate } from "./dateLabels";
 import { PortalHome } from "./PortalHome";
+import { smoothScrollIntoView } from "./scrollTo";
 import { PortalFooter } from "./PortalFooter";
 import { PortalNavigation } from "./PortalNavigation";
 import { portalPage, combineInitiatives } from "./portalStructure";
@@ -484,12 +485,12 @@ export function AppEnglish() {
     setShowAll(true);
     window.location.hash = "catalog";
     trackEvent("search_from_hero_en", { event_category: "search", event_label: query.trim() || "all" });
-    window.requestAnimationFrame(() => document.getElementById("catalog-search")?.scrollIntoView({ behavior: "smooth" }));
+    window.requestAnimationFrame(() => smoothScrollIntoView(document.getElementById("catalog-search")));
   };
 
   const selectCategory = (category: ArticleType) => {
     setQuery(""); setSelectedKeyword(""); setAdded(""); setType(category); setTheme("all"); setView(defaultCatalogView(category)); setVisible(6); setShowAll(true);
-    window.requestAnimationFrame(() => document.getElementById("catalog-search")?.scrollIntoView({ behavior: "smooth" }));
+    window.requestAnimationFrame(() => smoothScrollIntoView(document.getElementById("catalog-search")));
   };
   const reset = () => { setQuery(""); setSelectedKeyword(""); setAdded(""); setType("all"); setTheme("all"); setVisible(6); setShowAll(true); };
 
@@ -502,7 +503,7 @@ export function AppEnglish() {
 
     <div id="page-content" tabIndex={-1}>
     {item ? <ArticleDetail article={articles.find((article) => article.id === item)} loading={!catalog && !error} english onClose={closeDetail} /> : page === "about" ? <AboutPageEnglish articles={articles} loaded={!!catalog} /> : page === "panorama" ? <PanoramaPage english /> : page === "survey" ? <PoliticasIAPage english /> : page === "ecosystem" ? <EcosystemPage initiatives={translatedInitiatives(catalog?.initiatives ?? fallbackInitiatives)} english /> : page === "daily-news" ? <DailyNewsPageEnglish /> : page === "readings" ? <MediumReadingsPage articles={articles} loading={!catalog && !error} error={error} english detailHref={detailHref} onOpen={openDetail} /> : page === "home" ? <PortalHome english articles={articles} initiatives={translatedInitiatives(catalog?.initiatives ?? fallbackInitiatives)} catalog={!!catalog} error={error} query={query} setQuery={setQuery} setSelectedKeyword={setSelectedKeyword} setAdded={setAdded} revealCatalog={revealCatalog} detailHref={detailHref} openDetail={openDetail} featuredHistory={featuredHistoryEnglish} showFeaturedHistory={showFeaturedHistory} setShowFeaturedHistory={setShowFeaturedHistory} newsSummary={newsSummary} /> : <div id="catalog" className="pt-acervo-page">
-    <div className="pt-internal-heading"><p className="eyebrow">Selected materials</p><h1 id="acervo-title">Collection</h1><p>Search by title, author, topic or keyword and explore the seven collections.</p></div>
+    <div className="pt-internal-heading"><p className="eyebrow">Selected materials</p><h1 id="acervo-title">Collection</h1><p>Search by title, author, topic or keyword and explore the seven collections.</p><form className="hero-search" role="search" onSubmit={event => { event.preventDefault(); revealCatalog(); }}><Search size={20} aria-hidden="true" /><label className="sr-only" htmlFor="catalog-hero-search-en">Search the collection</label><input id="catalog-hero-search-en" value={query} onChange={event => { setQuery(event.target.value); setSelectedKeyword(""); setAdded(""); }} placeholder={catalog ? `Search ${articles.length.toLocaleString("en-US")} items` : "Search the collection"} /><button type="submit">Search</button></form></div>
     <PortalCollections articles={articles} type={type} onSelect={selectCategory} onExplore={revealCatalog} english loading={!catalog} />
 
     <section id="catalog-search" className="search-panel" aria-label="Search the collection">
@@ -515,7 +516,7 @@ export function AppEnglish() {
     </section>
 
     {error || keywordSelection.error ? <section className="empty-state" role="alert"><FileText size={30} /><h2>Catalog unavailable</h2><p>{error || keywordSelection.error}</p><button type="button" onClick={() => window.location.reload()}>Try again</button></section> : !catalog || keywordSelection.loading ? <section className="loading-state" aria-live="polite"><LoaderCircle className="spinning" size={28} /><span>Loading collection…</span></section> : <><section className="results-heading" aria-live="polite"><div><p className="eyebrow">Collection</p><h2>{`${displayed.length} ${displayed.length === 1 ? "item found" : "items found"}`}</h2></div>{(query || type !== "all" || theme !== "all") && <button type="button" className="clear-filters" onClick={reset}><X size={16} /> Clear filters</button>}</section>{displayed.length ? <div className={`article-grid view-${defaultCatalogView(type) === "cards" ? view : "list"}`}>{displayed.slice(0, visible).map((article) => <CatalogCard key={article.id} article={article} english layout={defaultCatalogView(type) === "cards" ? view : "list"} href={detailHref(article.id)} onOpen={openDetail} />)}</div> : <section className="empty-state"><Search size={30} /><h2>No items found</h2><p>Try another term or remove the filters.</p><button type="button" onClick={reset}>View full collection</button></section>}{visible < displayed.length && <button type="button" className="load-more" onClick={() => { const first = displayed[visible]; setVisible(value => value + 6); requestAnimationFrame(() => { const link = document.getElementById(`summary-${first?.id}`); link?.focus({ preventScroll: true }); link?.closest("article")?.scrollIntoView({ block: "start", behavior: "instant" }); }); }}>Load more items</button>}</>}
-    {articles.length > 0 && <TopicRadar articles={articles} selected={keywordSelection.label} english onSelect={(label, period) => { setAdded(period === "7d" ? "7d" : ""); setQuery(""); setSelectedKeyword(label); setType("all"); setTheme("all"); setVisible(6); setShowAll(true); requestAnimationFrame(() => document.getElementById("catalog-search")?.scrollIntoView({ behavior: "smooth" })); }} />}
+    {articles.length > 0 && <TopicRadar articles={articles} selected={keywordSelection.label} english onSelect={(label, period) => { setAdded(period === "7d" ? "7d" : ""); setQuery(""); setSelectedKeyword(label); setType("all"); setTheme("all"); setVisible(6); setShowAll(true); requestAnimationFrame(() => smoothScrollIntoView(document.getElementById("catalog-search"))); }} />}
 
 </div>}
     </div>

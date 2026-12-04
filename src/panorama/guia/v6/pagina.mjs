@@ -463,7 +463,7 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
     $("ranking-status").textContent = selected
       ? `${selected.nome} · ${selected.posicao}º de ${count}`
       : !count ? "Sem modelos neste recorte"
-        : shown.length < count ? `${shown.length} de ${count} modelos`
+        : shown.length < count ? `${shown.length} dos ${count} modelos com nota nesta área`
         : `${count} ${count === 1 ? "modelo" : "modelos"}${floor !== null ? " na margem" : ""}`;
     $("ranking-source").innerHTML = renderSourceLineHtml("aa", state.area);
     card.dataset.metric = field;

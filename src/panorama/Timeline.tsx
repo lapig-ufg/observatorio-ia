@@ -127,7 +127,7 @@ function texts(english: boolean) {
     clearFilters: english ? "Clear all" : "Limpar tudo",
     removeFilter: (label: string) => english ? `Remove filter: ${label}` : `Remover filtro: ${label}`,
     viewResults: english ? "See results" : "Ver resultados",
-    expanded: english ? "Expanded timeline" : "Régua ampliada",
+    expanded: english ? "Expanded timeline" : "Incluir secundários",
     expandedHint: english
       ? "Adds secondary releases from the spreadsheet and the automatic Artificial Analysis catalog."
       : "Acrescenta os lançamentos secundários da planilha e o catálogo automático da Artificial Analysis.",
@@ -315,7 +315,7 @@ type DetailState = {
   rect: DOMRect;
 };
 
-export function Timeline({ english = false }: { english?: boolean }) {
+export function Timeline({ english = false, catalogTotal = 0 }: { english?: boolean; catalogTotal?: number }) {
   const locale: PanoramaLocale = english ? "en" : "pt";
   const t = texts(english);
   const isDesktop = useMediaQuery("(min-width: 900px)");
@@ -912,7 +912,7 @@ export function Timeline({ english = false }: { english?: boolean }) {
         </div>
       )}
       {!isDesktop && <RetroButton year={retroYear} english={english} compact onOpen={() => openRetro("mobile")} />}
-      <p className="panorama-reading-key"><strong className="panorama-count" aria-live="polite">{t.showing(filtered.length, items.length)}</strong><span aria-hidden="true"> · </span>{isDesktop ? (english ? "Each point marks a release; lines connect labels to their date on the company track. The vertical ‘today’ marker shows the current date." : "Cada ponto marca um lançamento; as linhas ligam os rótulos à data na trilha da empresa. O marcador vertical “hoje” indica a data atual.") : (english ? "Dates refer to model releases. An orange dot indicates a recent addition to the spreadsheet." : "As datas são as dos lançamentos. Um ponto laranja indica adição recente à planilha.")}</p>
+      <p className="panorama-reading-key"><strong className="panorama-count" aria-live="polite">{t.showing(filtered.length, Math.max(items.length, catalogTotal))}</strong><span aria-hidden="true"> · </span>{isDesktop ? (english ? "Each point marks a release; lines connect labels to their date on the company track. The vertical ‘today’ marker shows the current date." : "Cada ponto marca um lançamento; as linhas ligam os rótulos à data na trilha da empresa. O marcador vertical “hoje” indica a data atual.") : (english ? "Dates refer to model releases. An orange dot indicates a recent addition to the spreadsheet." : "As datas são as dos lançamentos. Um ponto laranja indica adição recente à planilha.")}</p>
 
       {hasActiveFilters && (
         <ActiveFilters

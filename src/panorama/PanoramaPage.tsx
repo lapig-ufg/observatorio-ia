@@ -154,7 +154,7 @@ export function PanoramaPage({ english = false }: { english?: boolean }) {
       )}
       <p className="panorama-tab-intro">{introductions[tab]}</p>
 
-      {tab === "" ? <Timeline english={english} /> : tab === "guia" ? (english ? <GuiaModelos english /> : <GuiaV6 />) : <FreeTools english={english} referenceDate={context?.date} />}
+      {tab === "" ? <Timeline english={english} catalogTotal={context?.releases ?? 0} /> : tab === "guia" ? (english ? <GuiaModelos english /> : <GuiaV6 />) : <FreeTools english={english} referenceDate={context?.date} />}
       {tab === "guia" && <footer className="panorama-provenance panorama-page-source"><span>{english ? "Sources: Artificial Analysis, LMArena and Epoch AI · curation by LAPIG/UFG" : "Fontes: Artificial Analysis, LMArena e Epoch AI · curadoria LAPIG/UFG"}</span><a href={`${openOriginalUrl}guia.html`} target="_blank" rel="noreferrer">{english ? "Original Panorama" : "Panorama original"} ↗</a></footer>}
       <SectionNav sections={sections} route={route} label={english ? "Panorama sections" : "Seções do Panorama"} headingId="panorama-title" english={english} position="pager" onNavigate={navigate} />
     </section>

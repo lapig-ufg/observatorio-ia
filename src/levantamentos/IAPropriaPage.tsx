@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Clock3 } from "lucide-react";
 import { siteAssetUrl } from "../locale";
+import { smoothScrollIntoView } from "../scrollTo";
 import "./ia-propria.css";
 
 // O texto e os números vêm prontos de levantamentos/ia-propria/artigo.json, gerado pelo script do levantamento.
@@ -115,7 +116,7 @@ export function IAPropriaPage() {
     const el = document.getElementById(id);
     if (!el) return;
     if (el.tagName === "SUMMARY") (el.parentElement as HTMLDetailsElement).open = true;
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    smoothScrollIntoView(el, { block: "start" });
   };
 
   return <article id="levantamento" className="ip-page" aria-labelledby="ip-title" lang="pt-BR">

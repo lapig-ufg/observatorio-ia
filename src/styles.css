@@ -24,8 +24,10 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -54,7 +56,8 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid #e49a43;
+  /* Era #e49a43 (2,5:1 sobre branco, abaixo do mínimo de 3:1). */
+  outline: 3px solid var(--green-700);
   outline-offset: 2px;
 }
 
@@ -567,7 +570,8 @@ h1 {
   font-size: 0.82rem;
   font-weight: 800;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  /* Quebra na palavra só quando ela não cabe; nunca "Documen/tos". */
+  overflow-wrap: break-word;
 }
 
 .category-button strong {
@@ -3139,7 +3143,7 @@ h1 {
 }
 
 .panorama-search:focus-within {
-  outline: 3px solid #e49a43;
+  outline: 3px solid var(--green-700);
   outline-offset: 2px;
 }
 
@@ -3491,7 +3495,7 @@ h1 {
 }
 
 .panorama-news-item:focus-visible {
-  outline: 3px solid #e49a43;
+  outline: 3px solid var(--green-700);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -3638,7 +3642,7 @@ h1 {
 }
 
 .panorama-pill:focus-visible {
-  outline: 3px solid #e49a43;
+  outline: 3px solid var(--green-700);
   outline-offset: 1px;
 }
 
@@ -4115,7 +4119,8 @@ h1 {
   --portal-green-deep: #0a382d;
   --portal-mint: #cbe6d9;
   --portal-blue: #1d3f5f;
-  --portal-orange: #d56b47;
+  /* Texto branco sobre este laranja dava 3,49:1; #b94f3d dá 4,94:1 e mantém o terracota. */
+  --portal-orange: #b94f3d;
   --portal-card: #ffffff;
   --portal-line: #ccd9d2;
   --portal-shadow: 0 18px 55px rgba(11, 47, 37, 0.1);
@@ -4343,7 +4348,7 @@ body {
 }
 
 .hero-search button:hover {
-  background: #b95235;
+  background: #a03f2e;
 }
 
 .hero-search-hint {
