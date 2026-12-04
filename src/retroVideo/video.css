@@ -98,3 +98,21 @@ html, body { margin: 0; background: #06211a; }
 .rv-col-barra { position: absolute; inset: 0; border-radius: 20px; transform-origin: bottom center; }
 .rv-col-nome { margin-top: 18px; font-size: 32px; font-weight: 700; }
 .rv-col small { font-size: 26px; color: var(--muted); }
+
+/* ─── Cena 6 ─── */
+.rv-agentes { position: relative; margin: 18px 0 0; padding: 0; list-style: none; }
+.rv-agentes-linha { position: absolute; left: 107px; top: 30px; bottom: 30px; width: 3px; background: var(--line); transform-origin: top; }
+.rv-agentes li { position: relative; display: grid; grid-template-columns: 82px 50px 1fr auto; align-items: center; height: 96px; border-bottom: 1px solid var(--line); }
+.rv-agentes-mes { font-size: 26px; font-weight: 700; color: var(--hot); text-transform: uppercase; letter-spacing: .06em; }
+.rv-agentes li i { justify-self: center; width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 0 0 5px var(--bg); }
+.rv-agentes li strong { padding-left: 14px; font-size: 40px; font-weight: 700; }
+.rv-agentes-emp { font-size: 28px; color: var(--muted); }
+
+/* ─── Cena 7 ─── */
+.rv-fim { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 60px; }
+.rv-fim-frase { margin: 0 0 26px; font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 56px; line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; }
+.rv-fim-assina { display: flex; align-items: center; gap: 24px; margin-top: 64px; }
+.rv-fim-assina strong { display: block; font-size: 40px; }
+.rv-fim-assina span { font-size: 30px; color: var(--muted); }
+.rv-fim .rv-foot { margin-top: 60px; }
+.rv-agentes-cap { margin: 0; font-size: 24px; color: var(--muted); }

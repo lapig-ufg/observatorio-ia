@@ -69,7 +69,7 @@ se compara a ele") é verdadeira com o **Opus 4.5** (o melhor da Anthropic em 1�
 Números que dependem da régua (marcos do ano, ferramentas, menções a agentes) só são contados
 depois que a revisão de 04/12/2026 estiver aplicada na planilha.
 
-## 4. Roteiro do vídeo (7 cenas, cerca de 52,5 s)
+## 4. Roteiro do vídeo (7 cenas, 58,5 s)
 
 Uma mensagem por cena: um número grande, uma frase curta, um gráfico limpo. Tem de funcionar sem
 som. O teste final: depois de ver uma vez, no mudo, no celular, a pessoa consegue dizer quais
@@ -95,8 +95,8 @@ Regras de texto (pedidos do Victor em 04/12/2026, depois das amostras 1 e 2):
 | 3 | 9,5 s | **Quanto subiu o melhor modelo da Anthropic, do Google e da OpenAI.** +21,2 · +18,6 · +14,1 pontos no ano | Três escadas empilhadas, com o modelo de janeiro e o de dezembro embaixo de cada uma |
 | 4 | 9,5 s | **O melhor Claude do início do ano já tem um rival aberto.** Claude Opus 4.5 × Qwen4-35B | Dois cartões (empresa, data de lançamento; "fechado: só se usa pela nuvem" × "aberto: qualquer um pode baixar e rodar") e as barras de acertos no MMMU-Pro (74% × 76%), com a nota de que é o único teste já feito com os dois; a evidência indireta (antecessor na faixa do Opus 4.5 na Epoch) vai na linha de fontes |
 | 5 | 8,5 s | **Numa prova de nível especialista, o Claude foi de 40% para 74% de acertos.** Linha explicativa: "Humanity's Last Exam: 2.158 perguntas de texto, de matemática, ciências e humanidades, criadas e revisadas por especialistas." | Duas colunas: Claude Opus 4.6 (fevereiro) 39,9% e Claude Fable 5.2 (novembro) 74,3%; nas fontes, uma tentativa por pergunta, versão Max dos dois, e que a prova completa tem 2.500 perguntas (as com imagem ficam de fora). Números reconferidos na Artificial Analysis em 04/12; 74,3% é a maior nota da lista |
-| 6 | 6 s | **O ano dos agentes**: um número da régua revisada (ex.: ferramentas-marco como OpenCode, Pi, Cowork) | Pílulas da régua entrando; número contado depois da revisão aplicada |
-| 7 | 5 s | **2026 em uma frase** + endereço do Observatório | Assinatura fixa, com "Dados: Epoch AI (ECI) e Panorama da IA/UFG" |
+| 6 | 9 s | **Seis grandes empresas lançaram sete agentes em 2026.** Linha explicativa: "Agentes são IAs que executam tarefas em vez de só responder: mexem em arquivos, rodam programas, usam o navegador." | Lista com o mês do primeiro acesso público: Claude Cowork (Anthropic, jan.), Codex app (OpenAI, fev.), Grok Build (xAI, mai.), Antigravity 2.0 (Google, mai.), Muse Code (Meta, ago.), DeepSeek Harness (DeepSeek, ago.), Dots (OpenAI, set.). Fonte: aba `Lancamentos` em 04/12/2026. A contagem de ferramentas não serve de manchete (18 em 2025, 17 em 2026); o que mudou foi quem lançou |
+| 7 | 7 s | **2026 em três frases:** "O melhor modelo subiu de 157 para 173 pontos." "Um modelo aberto já rivaliza com o melhor Claude de janeiro." "E as grandes empresas lançaram agentes que executam tarefas." | Cada frase retoma uma cena; assinatura com a coruja, "Observatório UFG-IA" e `lapig-ufg.github.io/observatorio-ia`; linha "Dados: Epoch AI (ECI), Artificial Analysis e Panorama da IA (UFG), até 4 dez. 2026". A coruja do canto some nessa cena |
 
 Títulos anteriores, que o Victor achou confusos: "O topo subiu 15,5 pontos", "Mas a distância
 não fechou", "O topo de janeiro virou aberto e pequeno", "O nível do melhor Claude de janeiro já
@@ -245,8 +245,24 @@ primeiro quadro; corrigido com entrada própria.
 
 **Próximo passo:** cenas 6 (o ano dos agentes, com a contagem na régua revisada) e 7 (encerramento).
 
+## 7e. Cenas 6 e 7 e o vídeo completo (04/12/2026)
+
+O Victor aprovou a amostra 4. Teste cego do Astra nas cenas 6 e 7: "seis empresas" com sete linhas
+confundia (título agora diz "sete agentes"); o critério das datas só aparecia no rodapé (subiu para
+cima da lista); "executam tarefas sozinhas" sugeria autonomia sem supervisão; e a frase única do
+encerramento ("os abertos alcançaram o melhor de janeiro") deixava o leitor sem saber quais
+modelos (virou três frases curtas, cada uma ligada a uma cena). "Passaram o melhor de janeiro"
+também foi evitado: o Kimi K3.1 Pro (160,9 [158,7–163,3]) e o GPT-5.2 Pro (157,3 [155,0–159,9])
+têm faixas que se sobrepõem.
+
+Vídeo completo, 7 cenas, 58,5 s: `work/retro-video/completo/retrospectiva-2026.mp4`, com a folha
+de contato (um quadro por segundo).
+
 ## 8. Pendências
 
-- Contar os números da cena 6 (o ano dos agentes) na régua revisada (a revisão foi aplicada na planilha em 04/12/2026).
 - Qwen4-35B-A3B: quando a Epoch publicar a nota dele, trocar a comparação indireta da cena 4 pela direta no ECI.
 - Decidir se o vídeo terá trilha.
+- Antes de publicar: rodar `node scripts/retro-eci.mjs` de novo (os números podem mudar) e conferir
+  o vídeo na prévia do Instagram (margens).
+- Site: trocar as cenas da Retrospectiva interativa pelas novas, tirar a escolha e o PNG
+  (`CardScene`, `cartao.ts`) e pôr o botão "Baixar o vídeo para stories" (seção 6, passo 6).

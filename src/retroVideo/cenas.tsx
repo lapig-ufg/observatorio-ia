@@ -352,4 +352,72 @@ export const cena5: Cena = {
   ),
 };
 
-export const CENAS: Cena[] = [cena1, cena2, cena3, cena4, cena5];
+/* ─── Cena 6: o ano dos agentes ─── */
+
+// Da linha do tempo do Panorama (aba Lancamentos, 04/12/2026): agentes lançados em 2026 pelas grandes
+// empresas, com a data do primeiro acesso público. A contagem não serve de manchete: a régua tem 18
+// ferramentas em 2025 e 17 em 2026. O que mudou foi quem lançou.
+const AGENTES = [
+  { mes: "jan.", nome: "Claude Cowork", empresa: "Anthropic", cor: COR.Anthropic },
+  { mes: "fev.", nome: "Codex app", empresa: "OpenAI", cor: COR.OpenAI },
+  { mes: "mai.", nome: "Grok Build", empresa: "xAI", cor: "#d7dde0" },
+  { mes: "mai.", nome: "Antigravity 2.0", empresa: "Google", cor: COR.Google },
+  { mes: "ago.", nome: "Muse Code", empresa: "Meta", cor: "#3d8bff" },
+  { mes: "ago.", nome: "DeepSeek Harness", empresa: "DeepSeek", cor: "#7d93ff" },
+  { mes: "set.", nome: "Dots", empresa: "OpenAI", cor: COR.OpenAI },
+];
+
+export const cena6: Cena = {
+  id: 6,
+  dur: 9000,
+  render: (t) => (
+    <>
+      <Cabeca t={t} kicker="O ano dos agentes" titulo={<>Seis grandes empresas lançaram sete agentes em 2026</>} />
+      <p className="rv-explica" style={entra(t, 450, { dy: 14 })}>
+        <strong>Agentes</strong> são IAs que executam tarefas em vez de só responder: mexem em arquivos, rodam programas, usam o navegador.
+      </p>
+      <p className="rv-agentes-cap" style={surge(t, 1100, 500)}>Mês em que o público pôde começar a usar</p>
+      <ol className="rv-agentes">
+        <span className="rv-agentes-linha" style={{ transform: `scaleY(${suave(prog(t, 1300, 3600))})` }} />
+        {AGENTES.map((a, i) => (
+          <li key={a.nome} style={entra(t, 1500 + i * 480, { dy: 0, dx: 26, dur: 550 })}>
+            <span className="rv-agentes-mes">{a.mes}</span>
+            <i style={{ background: a.cor }} />
+            <strong>{a.nome}</strong>
+            <span className="rv-agentes-emp">{a.empresa}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="rv-foot" style={surge(t, 700, 500)}>
+        Fonte: linha do tempo do Panorama da IA (UFG), até 4 dez. 2026.
+      </p>
+    </>
+  ),
+};
+
+/* ─── Cena 7: encerramento ─── */
+
+export const cena7: Cena = {
+  id: 7,
+  dur: 7000,
+  render: (t) => (
+    <div className="rv-fim">
+      <p className="rv-kicker" style={entra(t, 0, { dy: 18 })}>2026 em três frases</p>
+      {["O melhor modelo subiu de 157 para 173 pontos.", "Um modelo aberto já rivaliza com o melhor Claude de janeiro.", "E as grandes empresas lançaram agentes que executam tarefas."].map((f, i) => (
+        <p key={i} className="rv-fim-frase" style={entra(t, 200 + i * 650, { dur: 750, dy: 26 })}>{f}</p>
+      ))}
+      <div className="rv-fim-assina" style={entra(t, 2400, { dur: 700 })}>
+        <img src={import.meta.env.BASE_URL + "brand/observatorio-coruja.svg"} alt="" width={96} />
+        <div>
+          <strong>Observatório UFG-IA</strong>
+          <span>lapig-ufg.github.io/observatorio-ia</span>
+        </div>
+      </div>
+      <p className="rv-foot" style={surge(t, 2900, 500)}>
+        Dados: Epoch AI (ECI), Artificial Analysis e Panorama da IA (UFG), até 4 dez. 2026.
+      </p>
+    </div>
+  ),
+};
+
+export const CENAS: Cena[] = [cena1, cena2, cena3, cena4, cena5, cena6, cena7];

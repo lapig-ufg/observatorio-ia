@@ -19,7 +19,7 @@ declare global {
 const SAIDA_MS = 450;
 const CORUJA = import.meta.env.BASE_URL + "brand/observatorio-coruja.svg";
 const params = new URLSearchParams(location.search);
-const ids = (params.get("cenas") || "2,3,4").split(",").map(Number);
+const ids = (params.get("cenas") || "1,2,3,4,5,6,7").split(",").map(Number);
 const cenas: Cena[] = ids.map((id) => CENAS.find((c) => c.id === id)).filter((c): c is Cena => Boolean(c));
 const duracao = cenas.reduce((s, c) => s + c.dur, 0);
 
@@ -54,7 +54,8 @@ function Video({ dados }: { dados: Dados }) {
   return (
     <div className="rv">
       <div className="rv-grain" aria-hidden />
-      <img className="rv-owl" src={CORUJA} alt="Observatório UFG-IA" />
+      {/* No encerramento a coruja vai para a assinatura; a do canto some devagar. */}
+      <img className="rv-owl" src={CORUJA} alt="Observatório UFG-IA" style={{ opacity: cena.id === 7 ? 0.92 * (1 - prog(local, 0, 500)) : 0.92 }} />
       <main key={cena.id} className="rv-scene" style={{ opacity: opacidade }}>
         {cena.render(local, dados)}
       </main>
