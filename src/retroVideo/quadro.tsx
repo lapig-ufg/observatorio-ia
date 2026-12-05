@@ -21,13 +21,13 @@ export function Quadro({ cena, local, opacidade = 1, dados, o }: { cena: Cena; l
   );
 }
 
-/** Lê os dados congelados das cenas (ECI e contagem de lançamentos). */
+/** Lê os dados congelados das cenas (ECI, régua de lançamentos e testes da Epoch). */
 export async function carregarDados(sinal?: AbortSignal): Promise<Dados> {
   const base = import.meta.env.BASE_URL + "data/";
   const ler = (nome: string) => fetch(base + nome, { signal: sinal }).then((r) => {
     if (!r.ok) throw new Error(`${nome}: ${r.status}`);
     return r.json();
   });
-  const [eci, lancamentos] = await Promise.all([ler("retro-2026-eci.json"), ler("retro-2026-lancamentos.json")]);
-  return { ...eci, lancamentos };
+  const [eci, lancamentos, testes] = await Promise.all([ler("retro-2026-eci.json"), ler("retro-2026-lancamentos.json"), ler("retro-2026-testes.json")]);
+  return { ...eci, lancamentos, testes };
 }

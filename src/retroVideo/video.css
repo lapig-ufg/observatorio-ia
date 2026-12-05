@@ -49,8 +49,8 @@
 
 /* ─── Cena 4 ─── */
 .rv-vs { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-.rv-approx { position: absolute; left: 50%; top: 53px; display: grid; place-items: center; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--fg); color: var(--bg); font-size: 44px; font-weight: 700; line-height: 1; box-shadow: 0 0 0 6px var(--bg); }
-.rv-card { display: flex; flex-direction: column; gap: 6px; padding: 24px 24px 22px; border: 1px solid var(--line); border-radius: 24px; background: var(--card); }
+.rv-approx { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--fg); color: var(--bg); font-size: 44px; font-weight: 700; line-height: 1; box-shadow: 0 0 0 6px var(--bg); }
+.rv-card { display: flex; flex-direction: column; gap: 6px; padding: 30px 26px 30px; border: 1px solid var(--line); border-radius: 24px; background: var(--card); }
 .rv-card--b { border-color: rgba(154, 124, 255, .55); background: rgba(154, 124, 255, .09); }
 .rv-card-top { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; }
 .rv-card-top small { line-height: 1.3; }
@@ -62,13 +62,13 @@
 .rv-cell { display: flex; gap: 16px; align-items: flex-start; padding: 0 8px; font-size: 32px; line-height: 1.25; }
 .rv-cell svg { flex: none; margin-top: 1px; color: var(--muted); }
 .rv-cell--b svg { color: var(--qwen); }
-.rv-evid { margin-top: 40px; padding: 22px 24px 22px; border: 1px solid var(--line); border-radius: 24px; background: var(--card); }
+.rv-evid { margin-top: 44px; padding: 30px 28px 32px; border: 1px solid var(--line); border-radius: 24px; background: var(--card); }
 .rv-evid-label { margin: 0 0 4px; font-size: 22px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.rv-bar { display: grid; grid-template-columns: 190px 1fr 104px; align-items: center; gap: 16px; margin-top: 22px; }
+.rv-bar { display: grid; grid-template-columns: 200px 1fr 120px; align-items: center; gap: 18px; margin-top: 30px; }
 .rv-bar-name { font-size: 29px; font-weight: 600; }
-.rv-bar-track { display: block; height: 40px; border-radius: 20px; background: rgba(255, 255, 255, .08); overflow: hidden; }
-.rv-bar-fill { display: block; height: 100%; border-radius: 20px; transform-origin: left center; }
-.rv-bar-value { font-size: 40px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+.rv-bar-track { display: block; height: 52px; border-radius: 26px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.rv-bar-fill { display: block; height: 100%; border-radius: 26px; transform-origin: left center; }
+.rv-bar-value { font-size: 52px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
 .rv-evid-note { margin: 16px 0 0; font-size: 24px; line-height: 1.4; color: var(--muted); }
 
 /* ─── Cenas 2 e 5 ─── */
@@ -106,11 +106,11 @@
 /* ─── Cena 6 ─── */
 .rv-agentes { position: relative; margin: 18px 0 0; padding: 0; list-style: none; }
 .rv-agentes-linha { position: absolute; left: 107px; top: 30px; bottom: 30px; width: 3px; background: var(--line); transform-origin: top; }
-.rv-agentes li { position: relative; display: grid; grid-template-columns: 82px 50px 1fr auto; align-items: center; height: 96px; border-bottom: 1px solid var(--line); }
+.rv-agentes li { position: relative; display: grid; grid-template-columns: 82px 50px 1fr auto; align-items: center; height: 112px; border-bottom: 1px solid var(--line); }
 .rv-agentes-mes { font-size: 26px; font-weight: 700; color: var(--hot); text-transform: uppercase; letter-spacing: .06em; }
-.rv-agentes li i { justify-self: center; width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 0 0 5px var(--bg); }
-.rv-agentes li strong { padding-left: 14px; font-size: 40px; font-weight: 700; }
-.rv-agentes-emp { font-size: 28px; color: var(--muted); }
+.rv-agentes li i { justify-self: center; width: 26px; height: 26px; border-radius: 50%; box-shadow: 0 0 0 5px var(--bg); }
+.rv-agentes li strong { padding-left: 14px; font-size: 44px; font-weight: 700; }
+.rv-agentes-emp { font-size: 30px; color: var(--muted); }
 
 /* ─── Cena 7 ─── */
 .rv-fim { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 60px; }
@@ -122,11 +122,50 @@
 .rv-fim .rv-foot { margin-top: 60px; }
 .rv-agentes-cap { margin: 0; font-size: 24px; color: var(--muted); }
 
-/* ─── Cena 8: quantidade ─── */
-.rv-cols--qtd { position: relative; padding: 10px 80px 0; gap: 120px; }
-.rv-col-valor--qtd { font-size: 96px; margin-bottom: 10px; }
-.rv-col-ano { font-size: 44px; font-family: Georgia, serif; }
-.rv-qtd-selo { position: absolute; left: 0; right: 0; top: 42%; width: fit-content; margin: 0 auto; padding: 12px 26px; border-radius: 40px; background: var(--hot); color: var(--bg); font-size: 46px; font-weight: 800; box-shadow: 0 0 0 6px var(--bg); }
+/* Corpo da cena: ocupa o espaço entre o cabeçalho e as fontes e centra o conteúdo nele,
+   em vez de deixar meia tela vazia embaixo. */
+.rv-corpo { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.rv-cinza { color: rgba(244, 247, 245, .62); font-weight: 700; }
+.rv-quente { color: var(--hot); font-weight: 700; }
+
+/* ─── Capa e encerramento: eixo da régua ─── */
+.rv-regua-mes { stroke: rgba(203, 230, 217, .09); stroke-width: 2; }
+.rv-regua-rot { fill: var(--muted); font-size: 22px; }
+
+/* ─── Cena 11: laboratórios de ponta ─── */
+.rv-labs { display: block; margin-top: 4px; overflow: visible; }
+.rv-labs-legenda text { fill: var(--fg); font-size: 26px; font-weight: 700; }
+.rv-v25 { fill: none; stroke: rgba(244, 247, 245, .55); stroke-width: 3; }
+.rv-labs-nome { fill: var(--fg); font-size: 29px; font-weight: 700; }
+.rv-labs-trilho { stroke: rgba(203, 230, 217, .12); stroke-width: 2; }
+.rv-labs-n { fill: var(--fg); font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rv-labs-total { fill: var(--hot); font-size: 46px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rv-labs-antes { fill: rgba(244, 247, 245, .55); font-weight: 600; }
+.rv-labs-total .rv-labs-antes { fill: rgba(244, 247, 245, .6); }
+.rv-labs-grupo { fill: var(--muted); font-size: 21px; font-weight: 700; letter-spacing: .06em; }
+.rv-passos { margin: 22px 0 0; padding: 18px 22px; border: 1px solid rgba(240, 138, 98, .45); border-radius: 22px; background: rgba(240, 138, 98, .08); font-size: 28px; line-height: 1.35; }
+.rv-passos strong { color: var(--hot); }
+
+/* ─── Cena 10: os testes ─── */
+.rv-testes { gap: 0; }
+.rv-grupo { margin: 0 0 10px; font-size: 24px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.rv-grupo:not(:first-child) { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--line); }
+.rv-teste { padding: 14px 0 18px; }
+.rv-teste-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.rv-teste-nome { font-size: 38px; font-weight: 800; line-height: 1.15; }
+.rv-teste-sub { margin-top: 4px !important; font-size: 24px; line-height: 1.3; color: var(--muted); }
+.rv-teste-notas { flex: none; display: flex; align-items: baseline; gap: 10px; font-variant-numeric: tabular-nums; }
+.rv-teste-notas span { font-size: 36px; font-weight: 700; color: rgba(244, 247, 245, .62); }
+.rv-teste-notas .rv-teste-seta { font-size: 30px; }
+.rv-teste-notas strong { font-size: 60px; font-weight: 800; color: var(--hot); letter-spacing: -.01em; }
+.rv-teste-trilho { position: relative; display: block; height: 36px; margin-top: 14px; border-radius: 18px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+.rv-teste-jan { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(244, 247, 245, .42); }
+.rv-teste-ganho { position: absolute; top: 0; bottom: 0; background: var(--hot); }
+.rv-teste-modelos { margin-top: 10px !important; font-size: 23px; color: var(--muted); }
+
+/* ─── Capa e encerramento: a régua do ano ao fundo ─── */
+.rv-capa-regua { position: absolute; left: 0; bottom: 30px; overflow: visible; }
+.rv-fim-regua { display: block; margin-bottom: 56px; overflow: visible; }
 
 /* ─── Na Retrospectiva do site: sem as faixas que o Instagram cobre, o quadro fica mais baixo ─── */
 .rv--site { height: 1540px; }

@@ -1,0 +1,78 @@
+{
+  "fonte": "Epoch AI, Capabilities & benchmarking, CC BY",
+  "url": "https://epoch.ai/data/benchmark_data.zip",
+  "corte": "2026-12-04",
+  "gerado": "2026-12-05T00:51:37.355Z",
+  "testes": [
+    {
+      "chave": "frontiermath4",
+      "nome": "FrontierMath, nível 4",
+      "acaso": 0,
+      "jan": {
+        "nota": 46,
+        "modelos": [
+          "GPT-5.2 Pro"
+        ]
+      },
+      "hoje": {
+        "nota": 100,
+        "modelos": [
+          "GPT-6.1 Sol",
+          "Claude Fable 5.2",
+          "GPT-6.2 Astra"
+        ]
+      }
+    },
+    {
+      "chave": "arcagi2",
+      "nome": "ARC-AGI-2",
+      "acaso": 0,
+      "jan": {
+        "nota": 54.2,
+        "modelos": [
+          "GPT-5.2 Pro"
+        ]
+      },
+      "hoje": {
+        "nota": 95.8,
+        "modelos": [
+          "GPT-6.2 Astra"
+        ]
+      }
+    },
+    {
+      "chave": "xadrez",
+      "nome": "Chess Puzzles",
+      "acaso": 5,
+      "jan": {
+        "nota": 60,
+        "modelos": [
+          "GPT-5.2 Pro"
+        ]
+      },
+      "hoje": {
+        "nota": 83,
+        "modelos": [
+          "Gemini 4 Neon"
+        ]
+      }
+    },
+    {
+      "chave": "rli",
+      "nome": "Remote Labor Index",
+      "acaso": 0,
+      "jan": {
+        "nota": 3.8,
+        "modelos": [
+          "Claude Opus 4.5"
+        ]
+      },
+      "hoje": {
+        "nota": 41.3,
+        "modelos": [
+          "Claude Fable 5.2"
+        ]
+      }
+    }
+  ]
+}

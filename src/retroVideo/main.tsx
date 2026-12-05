@@ -18,7 +18,7 @@ declare global {
 }
 
 const params = new URLSearchParams(location.search);
-const ids = (params.get("cenas") || "1,8,2,3,4,5,6,7").split(",").map(Number);
+const ids = (params.get("cenas") || "1,11,6,2,3,10,4,7").split(",").map(Number);
 const cenas: Cena[] = ids.map((id) => CENAS.find((c) => c.id === id)).filter((c): c is Cena => Boolean(c));
 const duracao = cenas.reduce((s, c) => s + c.dur, 0);
 
