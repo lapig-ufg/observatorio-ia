@@ -1,5 +1,5 @@
 import { formatPublicDate } from "../dateLabels";
-import { ArrowUpRight, AudioLines, CalendarDays, Check, ChevronDown, Clapperboard, CornerDownLeft, Download, FileDown, Filter, FlaskConical, Image as ImageIcon, LoaderCircle, Maximize2, MessageSquareText, Minus, Plus, RefreshCw, RotateCcw, Search, Sparkles, Wrench, X } from "lucide-react";
+import { ArrowUpRight, AudioLines, Bot, CalendarClock, CalendarDays, CalendarRange, Check, ChevronDown, Clapperboard, CornerDownLeft, Download, Earth, FileDown, Filter, FlaskConical, Image as ImageIcon, Layers, LoaderCircle, Maximize2, MessageSquareText, Minus, Mountain, Plus, RefreshCw, Search, Wrench, X } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { trackEvent } from "../analytics";
 import { CompanyMark } from "./CompanyMark";
@@ -31,10 +31,13 @@ import {
   ECOSYSTEM_ORDER,
   FRONTIER_LABS,
   hiddenByScope,
-  isDefaultView,
   isFrontierLab,
   revealFilters,
+  storyOf,
+  storyView,
   TIMELINE_KINDS,
+  TIMELINE_STORIES,
+  type TimelineStoryId,
   facetOptions,
   filterTimelineItems,
   hasKindIcon,
@@ -125,7 +128,10 @@ function texts(english: boolean) {
     retry: english ? "Try again" : "Tentar de novo",
     empty: english ? "No releases match the current filters." : "Nenhum lançamento corresponde aos filtros atuais.",
     searchLabel: english ? "Search by model, company or impact" : "Buscar por modelo, empresa ou impacto",
-    searchPlaceholder: english ? "Model or company…" : "Modelo ou empresa…",
+    searchPlaceholder: english ? "Find a model or company…" : "Buscar modelo ou empresa…",
+    searchPlaceholderShort: english ? "Model or company…" : "Modelo ou empresa…",
+    searchMatches: (count: number) => english ? `${count} on the timeline` : `${count} na régua`,
+    storiesKicker: english ? "Pick a view" : "Escolha um recorte",
     allEcosystems: english ? "All" : "Todos",
     ecosystemLabel: english ? "Ecosystem" : "Ecossistema",
     companiesLabel: english ? "Companies" : "Empresas",
@@ -142,8 +148,28 @@ function texts(english: boolean) {
     clearFilters: english ? "Clear all" : "Limpar tudo",
     removeFilter: (label: string) => english ? `Remove filter: ${label}` : `Remover filtro: ${label}`,
     viewResults: english ? "See results" : "Ver resultados",
-    show: english ? "Show" : "Mostrar",
-    layersLabel: english ? "What the timeline shows" : "O que a régua mostra",
+    storiesLabel: english ? "Ways into the timeline" : "Recortes da régua",
+    stories: {
+      fronteira: english ? "The frontier" : "A fronteira",
+      rivais: english ? "US × China" : "EUA × China",
+      agentes: english ? "Agents and tools" : "Agentes e ferramentas",
+      midia: english ? "Image, video and audio" : "Imagem, vídeo e áudio",
+      recentes: english ? "Last 3 months" : "Últimos 3 meses",
+      tudo: english ? "Everything" : "Tudo",
+    } as Record<TimelineStoryId, string>,
+    facetsLabel: english ? "Fine-tune the timeline" : "Ajustar a régua",
+    companiesKicker: english ? "Companies" : "Empresas",
+    kindsKicker: english ? "Types" : "Tipos",
+    depthKicker: english ? "Detail" : "Detalhe",
+    regionKicker: english ? "Region" : "Região",
+    periodKicker: english ? "Period" : "Período",
+    scopeFrontierShort: english ? `${FRONTIER_LABS.length} frontier labs` : `${FRONTIER_LABS.length} de fronteira`,
+    scopeAllShort: english ? "All" : "Todas",
+    kindsAllShort: english ? "All" : "Todos",
+    kindsSome: (count: number) => english ? `${count} types` : `${count} tipos`,
+    regionAll: english ? "All regions" : "Todas as regiões",
+    regionAllShort: english ? "All" : "Todas",
+    download: english ? "Download" : "Baixar",
     scopeLabel: english ? "Companies shown" : "Empresas na régua",
     scopeFrontier: english ? "Frontier labs" : "Laboratórios de fronteira",
     scopeAll: english ? "All companies" : "Todas as empresas",
@@ -155,20 +181,23 @@ function texts(english: boolean) {
     scopePick: english ? "Or pick companies" : "Ou escolha empresas",
     kindsAll: english ? "All types" : "Todos os tipos",
     depthLabel: english ? "Level of detail" : "Nível de detalhe",
+    /* Sem jargão da planilha: "marco", "secundário" e "catálogo AA" viraram o
+       que o leitor vê na régua. */
     depth: {
-      1: english ? "Milestones" : "Marcos",
-      2: english ? "+ Secondary" : "+ Secundários",
-      3: english ? "+ AA catalog" : "+ Catálogo AA",
+      1: english ? "Major releases only" : "Só os grandes lançamentos",
+      2: english ? "With minor versions" : "Com versões menores",
+      3: english ? "With the full API catalog" : "Com o catálogo completo de APIs",
+    } as Record<TimelineDetail, string>,
+    depthShort: {
+      1: english ? "Major only" : "Só os grandes",
+      2: english ? "With minor versions" : "Com versões menores",
+      3: english ? "With API catalog" : "Com catálogo de APIs",
     } as Record<TimelineDetail, string>,
     depthHint: {
-      1: english ? "Only milestones: the releases that changed the field, curated one by one." : "Só os marcos: os lançamentos que mudaram o setor, curados um a um.",
-      2: english ? "Adds curated secondary releases: smaller versions, tiers and updates." : "Acrescenta os lançamentos secundários curados: versões menores, níveis e atualizações.",
-      3: english ? "Also adds the automatic Artificial Analysis catalog (text models served by API, without editorial curation)." : "Acrescenta também o catálogo automático da Artificial Analysis (modelos de texto servidos por API, sem curadoria editorial).",
+      1: english ? "The releases that changed the field, chosen one by one by the curators." : "Os lançamentos que mudaram o setor, escolhidos um a um pela curadoria.",
+      2: english ? "Adds smaller versions, price tiers and updates, also chosen by the curators. They show with a dotted outline." : "Acrescenta versões menores, níveis de preço e atualizações, também escolhidos pela curadoria. Aparecem com contorno pontilhado.",
+      3: english ? "Also adds every text model offered by API that Artificial Analysis tracks, with no editorial selection." : "Acrescenta todos os modelos de texto oferecidos por API que a Artificial Analysis acompanha, sem seleção da curadoria.",
     } as Record<TimelineDetail, string>,
-    resetView: english ? "Back to the default view" : "Voltar ao padrão",
-    defaultNote: english
-      ? "Starting view: language-model milestones from the 9 frontier labs. Turn on the rest under “Show”."
-      : "Vista inicial: marcos de modelos de linguagem dos 9 laboratórios de fronteira. Ligue o resto em “Mostrar”.",
     hiddenRow: (companies: number, total: number) => english
       ? `+ ${companies} other ${companies === 1 ? "company" : "companies"} · ${total} ${total === 1 ? "release" : "releases"}`
       : `+ ${companies} ${companies === 1 ? "outra empresa" : "outras empresas"} · ${total} ${total === 1 ? "lançamento" : "lançamentos"}`,
@@ -189,17 +218,18 @@ function texts(english: boolean) {
     exportSvg: english ? "Export SVG" : "Exportar SVG",
     news: english ? "Latest releases" : "Últimos lançamentos",
     newsNewSr: english ? " — some recently added" : " — alguns adicionados recentemente",
-    newBadge: english ? "new" : "novo",
+    newBadge: english ? "recently added to the spreadsheet" : "adição recente à planilha",
     locateHint: english ? "Locate on the timeline" : "Localizar na régua",
     sourceLink: english ? "source ↗" : "fonte ↗",
     today: english ? "today" : "hoje",
     marcoZero: english ? "Start · Nov 30, 2022" : "Início · 30 nov. 2022",
     level: english ? "Curation level" : "Nível de curadoria",
-    level1: english ? "Curated milestone" : "Marco curado",
-    level2: english ? "Curated secondary release" : "Lançamento secundário curado",
+    level1: english ? "Major release (curated milestone)" : "Grande lançamento (marco da curadoria)",
+    level2: english ? "Minor version or update (curated)" : "Versão menor ou atualização (curada)",
     level3: english ? "Automatic catalog (Artificial Analysis)" : "Catálogo automático (Artificial Analysis)",
-    legendCurated: english ? "curated milestone" : "marco curado",
-    legendDashed: english ? "secondary · catalog" : "secundário · catálogo",
+    legendCurated: english ? "major release" : "grande lançamento",
+    legendDashed: english ? "minor version" : "versão menor",
+    legendDashedCatalog: english ? "minor version or API catalog" : "versão menor ou catálogo de APIs",
     details: english ? "Release details" : "Detalhes do lançamento",
     close: english ? "Close" : "Fechar",
     source: english ? "Source" : "Fonte",
@@ -249,6 +279,85 @@ function levelLabel(level: TimelineLevel, t: Texts) {
   return level === 1 ? t.level1 : level === 2 ? t.level2 : t.level3;
 }
 
+const STORY_ICONS: Record<TimelineStoryId, typeof Mountain> = {
+  fronteira: Mountain, rivais: Earth, agentes: Bot, midia: Clapperboard, recentes: CalendarClock, tudo: Layers,
+};
+
+/* A frase de cada recorte: a pergunta respondida com os números do momento,
+   contados no que está na régua (sem a busca digitada). Nada aqui é escrito à
+   mão: se a planilha muda, a frase muda junto. */
+function storyCaption(story: TimelineStoryId | "", view: TimelineItem[], english: boolean, todayIso: string): ReactNode {
+  const n = (value: number) => <b>{value.toLocaleString(english ? "en-US" : "pt-BR")}</b>;
+  const companies = new Set(view.map((item) => item.company)).size;
+  const latestYear = view.reduce((top, item) => (item.date.slice(0, 4) > top ? item.date.slice(0, 4) : top), "");
+  const inYear = (year: string) => view.filter((item) => item.date.startsWith(year));
+  const count = (list: TimelineItem[], test: (item: TimelineItem) => boolean) => list.filter(test).length;
+  const top = (() => {
+    const tally = new Map<string, number>();
+    for (const item of view) tally.set(item.company, (tally.get(item.company) || 0) + 1);
+    return [...tally.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+  })();
+  const topLine = top && companies > 1 ? (english ? <> Most releases: {top[0]} ({top[1]}).</> : <> Quem mais lançou: {top[0]} ({top[1]}).</>) : null;
+  if (!view.length) return english ? "Nothing on the timeline with these settings." : "Nada na régua com esses ajustes.";
+  switch (story) {
+    case "fronteira": {
+      const year = todayIso.slice(0, 4);
+      const thisYear = inYear(year).length;
+      return english
+        ? <>The major language models from the {FRONTIER_LABS.length} labs that came close to the world’s best model in 2025 or 2026: {n(view.length)} since ChatGPT, {n(thisYear)} of them in {year}.</>
+        : <>Os grandes modelos de linguagem dos {FRONTIER_LABS.length} laboratórios que chegaram perto do melhor modelo do mundo em 2025 ou 2026: {n(view.length)} desde o ChatGPT, {n(thisYear)} deles em {year}.</>;
+    }
+    case "rivais": {
+      const year = inYear(latestYear);
+      const us = count(year, (item) => item.ecosystem === "ECOSSISTEMA NORTE-AMERICANO");
+      const cn = count(year, (item) => item.ecosystem === "ECOSSISTEMA CHINÊS");
+      const other = year.length - us - cn;
+      return english
+        ? <>The {n(view.length)} major language models from all {n(companies)} companies, by ecosystem. In {latestYear}: {n(us)} North American, {n(cn)} Chinese and {n(other)} from other countries.</>
+        : <>Os {n(view.length)} grandes modelos de linguagem de todas as {n(companies)} empresas, por ecossistema. Em {latestYear}: {n(us)} norte-americanos, {n(cn)} chineses e {n(other)} de outros países.</>;
+    }
+    case "agentes":
+      return english
+        ? <>What puts the models to work: coding assistants, agents and apps. {n(view.length)} major releases from {n(companies)} companies.{topLine}</>
+        : <>O que põe os modelos para trabalhar: assistentes de código, agentes e aplicativos. {n(view.length)} grandes lançamentos de {n(companies)} empresas.{topLine}</>;
+    case "midia": {
+      const img = count(view, (item) => item.kind === "imagem");
+      const vid = count(view, (item) => item.kind === "video");
+      const aud = count(view, (item) => item.kind === "audio");
+      const cn = count(view, (item) => item.ecosystem === "ECOSSISTEMA CHINÊS");
+      return english
+        ? <>Models that make pictures, video, voices and music: {n(img)} for image, {n(vid)} for video and {n(aud)} for audio; {n(cn)} of them from Chinese companies.</>
+        : <>Modelos que criam imagens, vídeos, vozes e músicas: {n(img)} de imagem, {n(vid)} de vídeo e {n(aud)} de áudio; {n(cn)} deles de empresas chinesas.</>;
+    }
+    case "recentes": {
+      const range = periodRange("3m", todayIso);
+      const since = range ? formatDay(range.start, english) : "";
+      return english
+        ? <>Everything released since {since}, minor versions included: {n(view.length)} releases from {n(companies)} companies.{topLine}</>
+        : <>Tudo o que saiu desde {since}, com versões menores e atualizações: {n(view.length)} lançamentos de {n(companies)} empresas.{topLine}</>;
+    }
+    case "tudo": {
+      const firstMinor = view.filter((item) => item.level === 2).reduce((min, item) => (!min || item.date < min ? item.date : min), "").slice(0, 4);
+      const firstYear = view.reduce((min, item) => (!min || item.date < min ? item.date : min), "").slice(0, 4);
+      const note = firstMinor && firstMinor > firstYear
+        ? (english ? <> Before {firstMinor}, the curators recorded major releases only.</> : <> Antes de {firstMinor}, a curadoria registrou só os grandes lançamentos.</>)
+        : null;
+      return english
+        ? <>All {n(view.length)} curated releases from {n(companies)} companies, minor versions and updates included.{note}</>
+        : <>Todos os {n(view.length)} lançamentos curados, de {n(companies)} empresas, com versões menores e atualizações.{note}</>;
+    }
+    default:
+      if (companies === 1) {
+        return english
+          ? <>Your own cut: {n(view.length)} {view.length === 1 ? "release" : "releases"}, all from {view[0].company}.</>
+          : <>Recorte livre: {n(view.length)} {view.length === 1 ? "lançamento" : "lançamentos"}, {view.length === 1 ? "da" : "todos da"} empresa {view[0].company}.</>;
+      }
+      return english
+        ? <>Your own cut: {n(view.length)} {view.length === 1 ? "release" : "releases"} from {n(companies)} {companies === 1 ? "company" : "companies"}.{topLine}</>
+        : <>Recorte livre: {n(view.length)} {view.length === 1 ? "lançamento" : "lançamentos"} de {n(companies)} {companies === 1 ? "empresa" : "empresas"}.{topLine}</>;
+  }
+}
+
 /* Lançamento da planilha → item pronto para desenhar. As regras de identidade
    (nome canônico, cor, país, ecossistema) são as de panoramaData.ts, testadas
    em tests/panorama-data.test.mjs. */
@@ -295,19 +404,26 @@ function catalogToItem(model: PanoramaCatalogModel, config: PanoramaConfig): Tim
   };
 }
 
-type SavedLayers = { scope: TimelineFilters["scope"]; kinds: string[]; depth: TimelineDetail };
+type SavedLayers = { scope: TimelineFilters["scope"]; kinds: string[]; depth: TimelineDetail; period: string };
+
+/* Seis tipos marcados um a um são "todos": uma representação só ([]). */
+function normalKinds(kinds: string[]) {
+  return TIMELINE_KINDS.every((kind) => kinds.includes(kind.id)) ? [] : kinds;
+}
 
 /* Camadas guardadas na sessão; qualquer valor estranho volta ao padrão. */
 function readLayers(): SavedLayers {
-  const fallback: SavedLayers = { scope: defaultFilters().scope, kinds: defaultFilters().kinds || [], depth: DEFAULT_DETAIL };
+  const fallback: SavedLayers = { scope: defaultFilters().scope, kinds: defaultFilters().kinds || [], depth: DEFAULT_DETAIL, period: "" };
   try {
     const saved = JSON.parse(window.sessionStorage.getItem(LAYERS_KEY) || "null");
     if (!saved || typeof saved !== "object") return fallback;
     const kinds = Array.isArray(saved.kinds) ? saved.kinds.filter((kind: unknown) => TIMELINE_KINDS.some((entry) => entry.id === kind)) : fallback.kinds;
     return {
       scope: saved.scope === "todas" ? "todas" : "fronteira",
-      kinds,
+      kinds: normalKinds(kinds),
       depth: saved.depth === 2 || saved.depth === 3 ? saved.depth : 1,
+      /* Sessões antigas não tinham período: vale "Tudo". */
+      period: typeof saved.period === "string" && /^(?:3m|12m|\d{4})$/.test(saved.period) ? saved.period : "",
     };
   } catch {
     return fallback;
@@ -487,8 +603,8 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
   // ─── Filtros ───
   /* A escolha de empresas é um conjunto (o seletor tem caixas de seleção);
      ecossistema continua sendo uma escolha única por vez. */
-  const [filters, setFilters] = useState<TimelineFilters>(() => ({ ...defaultFilters(), scope: initialLayers.scope, kinds: initialLayers.kinds }));
-  useEffect(() => writeLayers({ scope: filters.scope, kinds: filters.kinds || [], depth }), [filters.scope, filters.kinds, depth]);
+  const [filters, setFilters] = useState<TimelineFilters>(() => ({ ...defaultFilters(), scope: initialLayers.scope, kinds: initialLayers.kinds, period: initialLayers.period }));
+  useEffect(() => writeLayers({ scope: filters.scope, kinds: filters.kinds || [], depth, period: filters.period || "" }), [filters.scope, filters.kinds, filters.period, depth]);
   /* "Hoje" único para período, facetas e novidades; volta a ser lido quando a
      aba fica visível de novo (quem deixa a página aberta de um dia para outro). */
   const [todayIso, setTodayIso] = useState(isoToday);
@@ -540,13 +656,16 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
      camadas (escopo, tipos, detalhe) têm o próprio controle e o "Voltar ao padrão". */
   const activeFilterCount = (filters.ecosystem ? 1 : 0) + filters.companies.length + (filters.period ? 1 : 0) + (filters.query.trim() ? 1 : 0);
   const hasActiveFilters = activeFilterCount > 0;
-  const defaultView = isDefaultView(filters, depth);
   const chooseScope = (scope: "fronteira" | "todas") => setFilter({ scope, companies: [] }, `scope:${scope}`);
-  const resetView = () => {
-    setFilters(defaultFilters());
-    setDepth(DEFAULT_DETAIL);
-    repositionForPeriod("");
-    trackEvent(english ? "panorama_filter_en" : "panorama_filter", { event_category: "filter", event_label: "reset-view" });
+  /* Recortes: um clique troca quem, tipos, detalhe e período de uma vez. A
+     fronteira é também o "voltar ao início". */
+  const story = storyOf(filters, depth);
+  const chooseStory = (id: TimelineStoryId) => {
+    const view = storyView(id);
+    setFilters(view.filters);
+    setDepth(view.detail);
+    repositionForPeriod(view.filters.period || "");
+    trackEvent(english ? "panorama_story_en" : "panorama_story", { event_category: "timeline", event_label: id });
   };
 
   // ─── Itens e trilhas ───
@@ -573,6 +692,8 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
   const hidden = useMemo(() => hiddenByScope(items, filters, todayIso), [items, filters, todayIso]);
 
   const filtered = useMemo(() => filterTimelineItems(items, filters, todayIso), [items, filters, todayIso]);
+  /* A frase do recorte conta o recorte inteiro: a busca só procura dentro dele. */
+  const storyItems = useMemo(() => (filters.query.trim() ? filterTimelineItems(items, { ...filters, query: "" }, todayIso) : filtered), [items, filters, filtered, todayIso]);
   /* A régua some quando a busca não acha nada; medição e arraste precisam
      religar no contêiner novo quando ela volta. */
   const rulerMounted = isDesktop && filtered.length > 0;
@@ -611,11 +732,8 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
   const months = useMemo(() => groupedByMonth(filtered, (year, monthIndex) => monthLabel(year, monthIndex, english)), [filtered, english]);
 
   // ─── "Hoje" e o alcance do eixo ───
-  const today = useMemo(() => {
-    const now = new Date();
-    const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-    return { iso, days: daysSinceEpoch(iso) };
-  }, []);
+  /* Mesmo "hoje" da frase, do período e da lista do celular. */
+  const today = useMemo(() => ({ iso: todayIso, days: daysSinceEpoch(todayIso) }), [todayIso]);
   const maxDays = useMemo(() => {
     /* +60 de folga à direita, como no Panorama: o último lançamento não pode
        encostar na margem, e o "hoje" também precisa caber no eixo. */
@@ -682,17 +800,28 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
   const selectPeriod = (id: string) => setFilter({ period: id }, `period:${id || "all"}`);
   useEffect(() => {
     if (!periodScroll || consumedPeriodScroll.current === periodScroll.seq) return;
-    consumedPeriodScroll.current = periodScroll.seq;
     const { start } = periodScroll;
     const frame = window.requestAnimationFrame(() => {
       const area = scrollRef.current;
       if (!area) return;
+      /* Consumido só quando a régua existe: sem ela, o pedido espera. */
+      consumedPeriodScroll.current = periodScroll.seq;
       const left = start ? Math.max(0, Math.round(daysSinceEpoch(start) * pxPerDay) - 16) : 0;
       const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       area.scrollTo({ left, behavior: smooth ? "smooth" : "auto" });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [periodScroll, pxPerDay]);
+  }, [periodScroll, pxPerDay, rulerMounted]);
+  /* Régua montada (ou remontada) com um período escolhido: sessão restaurada,
+     busca que zerou e voltou, celular virando computador. O contêiner novo
+     nasce no começo do eixo; reaplica zoom e rolagem uma vez por contêiner. */
+  const placedArea = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const area = scrollRef.current;
+    if (!rulerMounted || !area || !containerWidth || placedArea.current === area) return;
+    placedArea.current = area;
+    if (filters.period) repositionForPeriod(filters.period);
+  }, [rulerMounted, containerWidth]);
 
   /* Entrada das pílulas: só na régua padrão (na ampliada são 600+ grupos
      SVG) e só quando o conjunto visível muda. */
@@ -745,6 +874,9 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
   /* Mostra um lançamento: alarga as camadas só o necessário, limpa os recortes
      e localiza a pílula (rola, destaca e abre o detalhe). */
   const reveal = (item: TimelineItem) => {
+    /* Localizar limpa o período: a escala volta ao encaixe (a rolagem até a
+       pílula fica a cargo da localização). */
+    if (filters.period) setAutoFit(true);
     const next = revealFilters(item, filters, depth);
     setFilters(next.filters);
     setDepth(next.detail);
@@ -897,6 +1029,7 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
       const kindOk = (launch: PanoramaLaunch) => !kinds.length || kinds.includes(launch.kind || "linguagem");
       const keepKinds = own.some((launch) => launch.level <= depth && kindOk(launch));
       setFilters((current) => ({ ...current, ecosystem: "", query: "", period: "", companies: [company], kinds: keepKinds ? current.kinds : [] }));
+      if (filters.period) repositionForPeriod("");
       if (!keepKinds && !own.some((launch) => launch.level <= depth)) setDepth(2);
     }
     if (target) trackEvent(english ? "panorama_deep_link_en" : "panorama_deep_link", { event_category: "timeline", event_label: target.model });
@@ -998,94 +1131,70 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
   return (
     <div className="panorama-timeline" ref={rootRef}>
       {linkMissing && <p className="panorama-warnings" role="status">{english ? "This release is no longer available on the timeline." : "Este lançamento não está mais disponível na régua."}</p>}
-      {/* Barra de ferramentas única: busca à esquerda; Ecossistema como
-          controle segmentado; Empresas num botão com menu (a cauda longa não
-          cabe em chips); à direita, discretos, régua ampliada, zoom e
-          exportar. Os filtros ativos viram chips removíveis na linha de
-          baixo — o leitor vê o que está filtrando sem abrir menu nenhum. */}
-      {isDesktop ? (
-        <>
-        {/* Camadas: o que a régua mostra. A régua abre só com a camada principal
-            (marcos de linguagem dos laboratórios de fronteira) e o leitor liga
-            o resto aqui, uma camada por vez, vendo quantos lançamentos cada uma
-            acrescenta. Os recortes (busca, ecossistema, período) ficam na
-            fileira de baixo. */}
-        <div className="panorama-layers" role="group" aria-label={t.layersLabel}>
-          <span className="panorama-layers-title" aria-hidden="true">{t.show}</span>
-          <ScopeMenu filters={filters} options={options} english={english} onScope={chooseScope} onToggleCompany={toggleCompany} />
-          <span className="panorama-layers-sep" aria-hidden="true" />
-          <KindChips options={options.kinds} selected={filters.kinds || []} english={english} onToggle={toggleKind} onAll={() => setFilter({ kinds: [] }, "kinds:all")} />
-          <span className="panorama-layers-sep" aria-hidden="true" />
-          <DepthSegmented depth={depth} english={english} onSelect={chooseDepth} />
-          {!defaultView && (
-            <button type="button" className="panorama-reset-view" onClick={resetView}>
-              <RotateCcw size={14} aria-hidden="true" /> {t.resetView}
+      {/* Explorar (dez/2026): primeiro os recortes, cada um uma pergunta que a
+          régua responde, com a frase que diz o que se vê e quanto é; depois
+          uma linha só de ajustes finos, cada botão dizendo o estado atual.
+          Substitui a fileira "Mostrar", a barra de recortes e os dois
+          parágrafos de explicação que vinham antes da régua. */}
+      <section className={`panorama-explore${isDesktop ? "" : " panorama-explore--mobile"}`} aria-label={t.storiesLabel}>
+        <StoryBar active={story} english={english} onChoose={chooseStory} />
+        {/* A região de anúncio fica montada; só o conteúdo troca (e anima). */}
+        <p className="panorama-story-caption" aria-live="polite"><span key={story || "livre"}>{storyCaption(story, storyItems, english, todayIso)}</span></p>
+        {isDesktop ? (
+          /* Linha de ferramentas: a busca abre a linha (ir direto a um modelo),
+             depois os ajustes finos e, no fim, zoom e download. */
+          <div className="panorama-facets" role="group" aria-label={t.facetsLabel}>
+            <SearchBox
+              query={filters.query}
+              onChange={(value) => setFilters((current) => ({ ...current, query: value }))}
+              pool={everything}
+              depth={depth}
+              filters={filters}
+              english={english}
+              matches={filtered.length}
+              onPick={(item) => {
+                reveal(item);
+                trackEvent(english ? "panorama_search_go_en" : "panorama_search_go", { event_category: "timeline", event_label: `${item.company}:${item.model}` });
+              }}
+            />
+            <span className="panorama-facets-sep" aria-hidden="true" />
+            <ScopeMenu filters={filters} options={options} english={english} onScope={chooseScope} onToggleCompany={toggleCompany} />
+            <KindMenu options={options.kinds} selected={filters.kinds || []} english={english} onToggle={toggleKind} onOnly={(kind) => setFilter({ kinds: [kind] }, `kind-only:${kind}`)} onAll={() => setFilter({ kinds: [] }, "kinds:all")} />
+            <DepthMenu depth={depth} english={english} onSelect={chooseDepth} />
+            <RegionMenu options={options.ecosystems} selected={filters.ecosystem} english={english} onSelect={(value) => setFilter({ ecosystem: value }, `ecosystem:${value || "all"}`)} />
+            <PeriodMenu options={options.periods} selected={filters.period || ""} english={english} onSelect={selectPeriod} />
+          </div>
+        ) : (
+          <div className="panorama-filters panorama-filters--mobile" aria-label={english ? "Timeline filters" : "Filtros da linha do tempo"}>
+            <SearchBox
+              query={filters.query}
+              onChange={(value) => setFilters((current) => ({ ...current, query: value }))}
+              pool={everything}
+              depth={depth}
+              filters={filters}
+              english={english}
+              matches={filtered.length}
+              compact
+              onPick={reveal}
+            />
+            <button
+              ref={filterButtonRef}
+              type="button"
+              className="panorama-filter-toggle"
+              aria-expanded={mobileFiltersOpen}
+              onClick={() => {
+                setMobileFiltersOpen(true);
+                trackEvent(english ? "panorama_open_filters_en" : "panorama_open_filters", { event_category: "filter", event_label: "sheet" });
+              }}
+            >
+              <Filter size={15} aria-hidden="true" /> {t.filters}{activeFilterCount ? ` (${activeFilterCount})` : ""}
             </button>
-          )}
-        </div>
-        <div className="panorama-toolbar" aria-label={english ? "Timeline filters" : "Filtros da linha do tempo"}>
-          <SearchBox
-            query={filters.query}
-            onChange={(value) => setFilters((current) => ({ ...current, query: value }))}
-            pool={everything}
-            depth={depth}
-            filters={filters}
-            english={english}
-            onPick={(item) => {
-              reveal(item);
-              trackEvent(english ? "panorama_search_go_en" : "panorama_search_go", { event_category: "timeline", event_label: `${item.company}:${item.model}` });
-            }}
-          />
-          <div className="panorama-tool-group">
-            <span className="panorama-tool-label" id="panorama-ecosystem-label">{t.ecosystemLabel}</span>
-            <EcosystemSegmented options={options.ecosystems} selected={filters.ecosystem} english={english} onSelect={(value) => setFilter({ ecosystem: value }, `ecosystem:${value || "all"}`)} labelledBy="panorama-ecosystem-label" />
           </div>
-          <PeriodMenu options={options.periods} selected={filters.period || ""} english={english} onSelect={selectPeriod} />
-          <div className="panorama-toolbar-end">
-          <ToolbarPopover label={english ? "More options" : "Mais opções"} panelLabel={english ? "Timeline options" : "Opções da régua"} open={moreOpen} onOpenChange={setMoreOpen} className="panorama-more-options" controls>
-          <div className="panorama-toolbar-side">
-            <div className="panorama-zoom" role="group" aria-label={t.zoom}>
-              <button type="button" onClick={() => zoomBy(-1)} aria-label={t.zoomOut}><Minus size={15} aria-hidden="true" /></button>
-              <span className="panorama-zoom-value" aria-hidden="true">{zoomPercent}%</span>
-              <button type="button" onClick={() => zoomBy(1)} aria-label={t.zoomIn}><Plus size={15} aria-hidden="true" /></button>
-              <button type="button" className="panorama-zoom-fit" onClick={zoomFit}><Maximize2 size={14} aria-hidden="true" /> {t.zoomFit}</button>
-            </div>
-            <button type="button" data-pop-item onClick={exportCsv}><Download size={14} aria-hidden="true" /> {t.exportCsv}</button>
-            <button type="button" data-pop-item onClick={exportSvg}><FileDown size={14} aria-hidden="true" /> {t.exportSvg}</button>
-          </div>
-          </ToolbarPopover>
-          </div>
-        </div>
-        </>
-      ) : (
-        <div className="panorama-filters panorama-filters--mobile" aria-label={english ? "Timeline filters" : "Filtros da linha do tempo"}>
-          <SearchBox
-            query={filters.query}
-            onChange={(value) => setFilters((current) => ({ ...current, query: value }))}
-            pool={everything}
-            depth={depth}
-            filters={filters}
-            english={english}
-            onPick={reveal}
-          />
-          <button
-            ref={filterButtonRef}
-            type="button"
-            className="panorama-filter-toggle"
-            aria-expanded={mobileFiltersOpen}
-            onClick={() => {
-              setMobileFiltersOpen(true);
-              trackEvent(english ? "panorama_open_filters_en" : "panorama_open_filters", { event_category: "filter", event_label: "sheet" });
-            }}
-          >
-            <Filter size={15} aria-hidden="true" /> {t.filters}{activeFilterCount ? ` (${activeFilterCount})` : ""}
-          </button>
-        </div>
-      )}
+        )}
+      </section>
       {!isDesktop && <RetroButton year={retroYear} english={english} compact onOpen={() => openRetro("mobile")} />}
-      <p className="panorama-reading-key"><strong className="panorama-count" aria-live="polite">{t.showing(filtered.length, Math.max(everything.length, catalogTotal))}</strong><span aria-hidden="true"> · </span>{defaultView ? <>{t.defaultNote} </> : null}{isDesktop ? (english ? "Each point marks a release; lines connect labels to their date on the company track. The vertical ‘today’ marker shows the current date." : "Cada ponto marca um lançamento; as linhas ligam os rótulos à data na trilha da empresa. O marcador vertical “hoje” indica a data atual.") : (english ? "Dates refer to model releases. An orange dot indicates a recent addition to the spreadsheet." : "As datas são as dos lançamentos. Um ponto laranja indica adição recente à planilha.")}</p>
 
-      {hasActiveFilters && (
+      {!isDesktop && hasActiveFilters && (
         <ActiveFilters
           filters={filters}
           english={english}
@@ -1093,7 +1202,6 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
           onRemove={(patch, label) => setFilter(patch, label)}
         />
       )}
-
       {warnings.length > 0 && <p className="panorama-warnings">{warnings.join(" · ")}</p>}
 
       {/* Últimas adições: as linhas que a planilha recebeu/aprovou mais
@@ -1128,17 +1236,53 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
         </section>
       )}
 
-      {expanded && (
+      {/* Ferramentas da própria régua (legenda, zoom, baixar) ficam junto
+          dela, não no painel do que mostrar. */}
+      {isDesktop && filtered.length > 0 && (
+        <div className="panorama-ruler-tools">
+          {expanded ? <p className="panorama-legend">
+          <span className="panorama-legend-pill" aria-hidden="true" /> {t.legendCurated}
+          <span className="panorama-legend-pill panorama-legend-pill--dashed" aria-hidden="true" /> {depth >= 3 ? t.legendDashedCatalog : t.legendDashed}
+        </p> : <span />}
+        <div className="panorama-facets-end">
+          <div className="panorama-zoom" role="group" aria-label={t.zoom}>
+            <button type="button" onClick={() => zoomBy(-1)} aria-label={t.zoomOut} title={t.zoomOut}><Minus size={15} aria-hidden="true" /></button>
+            <span className="panorama-zoom-value" aria-hidden="true">{zoomPercent}%</span>
+            <button type="button" onClick={() => zoomBy(1)} aria-label={t.zoomIn} title={t.zoomIn}><Plus size={15} aria-hidden="true" /></button>
+            <button type="button" onClick={zoomFit} aria-label={t.zoomFit} title={t.zoomFit} disabled={autoFit}><Maximize2 size={14} aria-hidden="true" /></button>
+          </div>
+          <ToolbarPopover label={<><Download size={15} aria-hidden="true" />{t.download}</>} panelLabel={t.export} open={moreOpen} onOpenChange={setMoreOpen} className="panorama-download">
+            <button type="button" role="menuitem" data-pop-item className="panorama-pop-option" onClick={() => { exportCsv(); setMoreOpen(false); }}><Download size={14} aria-hidden="true" /> {t.exportCsv}</button>
+            <button type="button" role="menuitem" data-pop-item className="panorama-pop-option" onClick={() => { exportSvg(); setMoreOpen(false); }}><FileDown size={14} aria-hidden="true" /> {t.exportSvg}</button>
+          </ToolbarPopover>
+        </div>
+        </div>
+      )}
+      {!isDesktop && expanded && (
         <p className="panorama-legend">
           <span className="panorama-legend-pill" aria-hidden="true" /> {t.legendCurated}
-          <span className="panorama-legend-pill panorama-legend-pill--dashed" aria-hidden="true" /> {t.legendDashed}
+          <span className="panorama-legend-pill panorama-legend-pill--dashed" aria-hidden="true" /> {depth >= 3 ? t.legendDashedCatalog : t.legendDashed}
         </p>
       )}
 
       {filtered.length === 0 ? (
         <div className="panorama-state panorama-state--empty" role="status">
           <Search size={26} aria-hidden="true" />
-          <p>{t.empty}</p>
+          <p>{filters.query.trim() && story !== "tudo"
+            ? (english ? `Nothing matches “${filters.query.trim()}” in this view. Pick a result from the search list, or look across everything.` : `Nada com “${filters.query.trim()}” neste recorte. Escolha um resultado na lista da busca ou procure em tudo.`)
+            : t.empty}</p>
+          {/* A busca procura dentro do recorte; quando nada aparece, um clique
+              leva a mesma busca para o recorte "Tudo". */}
+          {filters.query.trim() && story !== "tudo" && (
+            <button type="button" onClick={() => {
+              const view = storyView("tudo");
+              setFilters({ ...view.filters, query: filters.query });
+              /* Quem já ligou o catálogo de APIs continua com ele. */
+              setDepth(Math.max(depth, view.detail) as TimelineDetail);
+              repositionForPeriod("");
+              trackEvent(english ? "panorama_story_en" : "panorama_story", { event_category: "timeline", event_label: "tudo:busca" });
+            }}>{english ? "Search everything" : "Procurar em tudo"}</button>
+          )}
         </div>
       ) : isDesktop ? (
         <DesktopRuler
@@ -1152,7 +1296,7 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
           headerOffset={headerOffset}
           texts={t}
           english={english}
-          legend={expanded ? { curated: t.legendCurated, dashed: t.legendDashed } : null}
+          legend={expanded ? { curated: t.legendCurated, dashed: depth >= 3 ? t.legendDashedCatalog : t.legendDashed } : null}
           newIds={newIds}
           scrollRef={scrollRef}
           svgRef={svgRef}
@@ -1233,7 +1377,7 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
 function RetroButton({ year, english, compact = false, onOpen }: { year: number; english: boolean; compact?: boolean; onOpen: () => void }) {
   return (
     <button type="button" className={`panorama-retro-button${compact ? " panorama-retro-button--compact" : ""}`} onClick={onOpen} aria-haspopup="dialog">
-      <Sparkles size={15} aria-hidden="true" />
+      <CalendarRange size={16} aria-hidden="true" />
       <span>{english ? `${year} in review` : `Retrospectiva ${year}`}</span>
       {compact && <small>{english ? "The year in AI, scene by scene" : "O ano da IA, cena por cena"} <span aria-hidden="true">→</span></small>}
     </button>
@@ -1265,7 +1409,7 @@ function ScopeMenu({ filters, options, english, onScope, onToggleCompany }: {
   const visible = needle
     ? options.companies.filter((option) => stripDiacritics(option.name.toLowerCase()).includes(needle))
     : options.companies;
-  const label = chosen.length ? t.scopeChosen(chosen.length) : scope === "fronteira" ? t.scopeFrontier : t.scopeAll;
+  const label = chosen.length === 1 ? chosen[0] : chosen.length ? t.scopeChosen(chosen.length) : scope === "fronteira" ? t.scopeFrontierShort : t.scopeAllShort;
   const close = () => {
     setOpen(false);
     setQuery("");
@@ -1278,9 +1422,9 @@ function ScopeMenu({ filters, options, english, onScope, onToggleCompany }: {
     <ToolbarPopover
       open={open}
       onOpenChange={(next) => (next ? setOpen(true) : close())}
-      label={<><span className="panorama-layer-kicker">{english ? "Who" : "Quem"}</span>{label}</>}
+      label={<><span className="panorama-layer-kicker">{t.companiesKicker}</span>{label}</>}
       panelLabel={t.scopeLabel}
-      className={`panorama-scope${chosen.length ? " is-filtering" : ""}`}
+      className={`panorama-scope${chosen.length ? " is-filtering" : ""}${!chosen.length && scope === "todas" ? " is-neutral" : ""}`}
     >
       <ul className="panorama-pop-list panorama-scope-presets">
         {presets.map((preset) => {
@@ -1344,71 +1488,221 @@ const KIND_GLYPHS: Partial<Record<string, typeof ImageIcon>> = {
 };
 const KIND_CHIP_GLYPHS: Record<string, typeof ImageIcon> = { linguagem: MessageSquareText, ...KIND_GLYPHS } as Record<string, typeof ImageIcon>;
 
-/* Tipos como botões sempre à vista (são só seis): ligado mostra quantos
-   lançamentos do tipo estão na régua; desligado, quantos entrariam ("+53").
-   Os números respeitam os outros filtros. */
-function KindChips({ options, selected, english, onToggle, onAll }: {
-  options: Array<{ name: string; count: number }>;
-  selected: string[];
+/* Recortes: seis portas de entrada, sempre à vista. O ativo fica cheio; um
+   ajuste fino que não bate com nenhum deixa todos vazados (recorte livre). */
+function StoryBar({ active, english, onChoose }: {
+  active: TimelineStoryId | "";
   english: boolean;
-  onToggle: (name: string) => void;
-  onAll: () => void;
+  onChoose: (id: TimelineStoryId) => void;
 }) {
   const t = texts(english);
-  const allOn = !selected.length;
   return (
-    <div className="panorama-kind-chips" role="group" aria-label={t.kindsLabel}>
-      {options.map((option) => {
-        const on = allOn || selected.includes(option.name);
-        const Glyph = KIND_CHIP_GLYPHS[option.name];
-        const onlyOne = on && !allOn && selected.length === 1;
+    <div className="panorama-stories-row">
+    <span className="panorama-explore-kicker" id="panorama-stories-kicker">{t.storiesKicker}</span>
+    {/* Grupo de rádio: uma parada de Tab (o recorte escolhido, ou o primeiro
+        no recorte livre); as setas escolhem o anterior e o próximo. */}
+    <div className="panorama-stories" role="radiogroup" aria-labelledby="panorama-stories-kicker" onKeyDown={(event) => {
+      const keys: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+      if (!(event.key in keys) && event.key !== "Home" && event.key !== "End") return;
+      event.preventDefault();
+      const group = event.currentTarget;
+      const current = TIMELINE_STORIES.findIndex((story) => story.id === active);
+      const last = TIMELINE_STORIES.length - 1;
+      const next = event.key === "Home" ? 0 : event.key === "End" ? last
+        : current < 0 ? (keys[event.key] > 0 ? 0 : last)
+        : (current + keys[event.key] + TIMELINE_STORIES.length) % TIMELINE_STORIES.length;
+      onChoose(TIMELINE_STORIES[next].id);
+      window.requestAnimationFrame(() => group.querySelectorAll<HTMLButtonElement>("[role='radio']")[next]?.focus());
+    }}>
+      {TIMELINE_STORIES.map((story, index) => {
+        const Icon = STORY_ICONS[story.id];
+        const on = active === story.id;
+        const tabStop = on || (!active && index === 0);
         return (
           <button
-            key={option.name}
+            key={story.id}
             type="button"
-            aria-pressed={on}
-            className={`panorama-kind-chip${on ? " is-on" : ""}`}
-            onClick={() => onToggle(option.name)}
-            aria-disabled={onlyOne || undefined}
-            title={onlyOne ? (english ? "At least one type stays on" : "Pelo menos um tipo fica ligado") : undefined}
+            role="radio"
+            aria-checked={on}
+            tabIndex={tabStop ? 0 : -1}
+            className={`panorama-story${on ? " is-active" : ""}`}
+            onClick={() => onChoose(story.id)}
           >
-            {Glyph && <Glyph size={14} aria-hidden="true" />}
-            <span>{kindLabel(option.name, english)}</span>
-            <small>{on ? option.count : `+${option.count}`}</small>
+            <Icon size={15} aria-hidden="true" />
+            <span>{t.stories[story.id]}</span>
           </button>
         );
       })}
-      {!allOn && (
-        <button type="button" className="panorama-kind-all" onClick={onAll}>{t.kindsAll}</button>
-      )}
+    </div>
     </div>
   );
 }
 
-/* Nível de detalhe: marcos; marcos e secundários; tudo e o catálogo da AA.
-   Uma escolha por vez, cada uma contém a anterior. */
-function DepthSegmented({ depth, english, onSelect }: {
+/* Tipos num menu com caixas de marcar: os recortes já apresentam os tipos;
+   aqui o leitor combina à vontade. Cada linha diz quantos lançamentos o tipo
+   tem dentro dos outros ajustes. */
+function KindMenu({ options, selected, english, onToggle, onOnly, onAll }: {
+  options: Array<{ name: string; count: number }>;
+  selected: string[];
+  english: boolean;
+  onToggle: (name: string) => void;
+  /* Com todos ligados, marcar um tipo é pedir só ele (ninguém espera que o
+     clique desligue os outros cinco um a um). */
+  onOnly: (name: string) => void;
+  onAll: () => void;
+}) {
+  const t = texts(english);
+  const [open, setOpen] = useState(false);
+  const allOn = !selected.length;
+  const label = allOn ? t.kindsAllShort : selected.length === 1 ? kindLabel(selected[0], english) : t.kindsSome(selected.length);
+  return (
+    <ToolbarPopover
+      open={open}
+      onOpenChange={setOpen}
+      label={<><span className="panorama-layer-kicker">{t.kindsKicker}</span>{label}</>}
+      panelLabel={t.kindsLabel}
+      className={`panorama-kinds${allOn ? " is-neutral" : ""}`}
+    >
+      <ul className="panorama-pop-list">
+        <li>
+          <button type="button" role="menuitemcheckbox" aria-checked={allOn} data-pop-item className={`panorama-pop-option panorama-pop-option--all${allOn ? " is-checked" : ""}`} onClick={onAll}>
+            <span className="panorama-pop-check" aria-hidden="true">{allOn && <Check size={13} />}</span>
+            <span>{t.kindsAll}</span>
+            <small>({options.reduce((sum, option) => sum + option.count, 0)})</small>
+          </button>
+        </li>
+        {options.map((option) => {
+          const on = !allOn && selected.includes(option.name);
+          const Glyph = KIND_CHIP_GLYPHS[option.name];
+          const onlyOne = on && selected.length === 1;
+          return (
+            <li key={option.name}>
+              <button
+                type="button"
+                role="menuitemcheckbox"
+                aria-checked={on}
+                data-pop-item
+                className={`panorama-pop-option${on ? " is-checked" : ""}`}
+                onClick={() => (allOn ? onOnly(option.name) : onToggle(option.name))}
+                aria-disabled={onlyOne || undefined}
+                title={onlyOne ? (english ? "At least one type stays on" : "Pelo menos um tipo fica ligado") : undefined}
+              >
+                <span className="panorama-pop-check" aria-hidden="true">{on && <Check size={13} />}</span>
+                {Glyph && <Glyph size={14} className="panorama-pop-glyph" aria-hidden="true" />}
+                <span>{kindLabel(option.name, english)}</span>
+                <small>({option.count})</small>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </ToolbarPopover>
+  );
+}
+
+/* Nível de detalhe: três escolhas que se contêm, com a explicação de cada uma
+   à vista no menu (e na folha do celular). */
+function DepthOptions({ depth, english, onSelect, onDone, inMenu = true }: {
+  depth: TimelineDetail;
+  english: boolean;
+  onSelect: (depth: TimelineDetail) => void;
+  onDone?: () => void;
+  /* Dentro de um menu (computador) ou como grupo de rádio (folha do celular). */
+  inMenu?: boolean;
+}) {
+  const t = texts(english);
+  return (
+    <ul className="panorama-pop-list panorama-depth-list" role={inMenu ? undefined : "radiogroup"} aria-label={inMenu ? undefined : t.depthLabel}>
+      {([1, 2, 3] as TimelineDetail[]).map((value) => {
+        const checked = depth === value;
+        return (
+          <li key={value} role={inMenu ? undefined : "none"}>
+            <button
+              type="button"
+              role={inMenu ? "menuitemradio" : "radio"}
+              aria-checked={checked}
+              data-pop-item
+              className={`panorama-pop-option panorama-scope-preset${checked ? " is-checked" : ""}`}
+              onClick={() => { onSelect(value); onDone?.(); }}
+            >
+              <span className="panorama-pop-radio" aria-hidden="true" />
+              <span className="panorama-scope-text">
+                <strong>{t.depth[value]}</strong>
+                <span>{t.depthHint[value]}</span>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function DepthMenu({ depth, english, onSelect }: {
   depth: TimelineDetail;
   english: boolean;
   onSelect: (depth: TimelineDetail) => void;
 }) {
   const t = texts(english);
+  const [open, setOpen] = useState(false);
   return (
-    <div className="panorama-segmented panorama-depth" role="radiogroup" aria-label={t.depthLabel}>
-      {([1, 2, 3] as TimelineDetail[]).map((value) => (
-        <button
-          type="button"
-          key={value}
-          role="radio"
-          aria-checked={depth === value}
-          title={t.depthHint[value]}
-          className={`panorama-segment${depth === value ? " is-active" : ""}`}
-          onClick={() => onSelect(value)}
-        >
-          {t.depth[value]}
-        </button>
-      ))}
-    </div>
+    <ToolbarPopover
+      open={open}
+      onOpenChange={setOpen}
+      label={<><span className="panorama-layer-kicker">{t.depthKicker}</span>{t.depthShort[depth]}</>}
+      panelLabel={t.depthLabel}
+      className="panorama-depth-menu"
+    >
+      <DepthOptions depth={depth} english={english} onSelect={onSelect} onDone={() => setOpen(false)} />
+    </ToolbarPopover>
+  );
+}
+
+/* Região (ecossistema): uma por vez. A régua já vem dividida por região; o
+   menu serve para olhar uma só. */
+function RegionMenu({ options, selected, english, onSelect }: {
+  options: Array<{ name: TimelineEcosystem; count: number }>;
+  selected: string;
+  english: boolean;
+  onSelect: (value: string) => void;
+}) {
+  const t = texts(english);
+  const [open, setOpen] = useState(false);
+  const entries: Array<{ value: TimelineEcosystem | ""; label: string; count: number }> = [
+    { value: "", label: t.regionAll, count: options.reduce((sum, option) => sum + option.count, 0) },
+    ...options.map((option) => ({ value: option.name, label: ecosystemLabel(option.name, english), count: option.count })),
+  ];
+  return (
+    <ToolbarPopover
+      open={open}
+      onOpenChange={setOpen}
+      label={<><span className="panorama-layer-kicker">{t.regionKicker}</span>{selected ? <><Flag code={ecosystemFlag(selected as TimelineEcosystem)} width={16} />{ecosystemShortLabel(selected as TimelineEcosystem, english)}</> : t.regionAllShort}</>}
+      panelLabel={t.filterEcosystem}
+      className={selected ? "is-filtering" : "is-neutral"}
+    >
+      <ul className="panorama-pop-list">
+        {entries.map((entry) => {
+          const checked = selected === entry.value;
+          return (
+            <li key={entry.value || "all"}>
+              <button
+                type="button"
+                role="menuitemradio"
+                aria-checked={checked}
+                data-pop-item
+                className={`panorama-pop-option${checked ? " is-checked" : ""}`}
+                onClick={() => { onSelect(entry.value); setOpen(false); }}
+              >
+                <span className="panorama-pop-radio" aria-hidden="true" />
+                {entry.value && <Flag code={ecosystemFlag(entry.value)} width={16} />}
+                <span>{entry.label}</span>
+                <small>({entry.count})</small>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </ToolbarPopover>
   );
 }
 
@@ -1420,7 +1714,7 @@ function missingLayers(item: TimelineItem, filters: TimelineFilters, depth: Time
   const kind = item.kind || "linguagem";
   if (kinds.length && !kinds.includes(kind)) reasons.push(kindLabel(kind, english));
   if (filters.scope === "fronteira" && !filters.companies.length && !isFrontierLab(item.company)) reasons.push(t.otherCompany);
-  if (item.level > depth) reasons.push(t.depth[item.level as TimelineDetail].replace(/^\+\s*/, ""));
+  if (item.level > depth) reasons.push(t.depthShort[item.level as TimelineDetail].replace(/^\+\s*/, ""));
   return reasons;
 }
 
@@ -1428,8 +1722,12 @@ function missingLayers(item: TimelineItem, filters: TimelineFilters, depth: Time
    abaixo procura em TODAS as camadas. Escolher um resultado (clique ou Enter)
    liga só o que falta para ele aparecer, rola até a pílula e abre o detalhe.
    Combobox ARIA: setas percorrem, Enter escolhe, Esc fecha. */
-function SearchBox({ query, onChange, pool, depth, filters, english, onPick }: {
+function SearchBox({ query, onChange, pool, depth, filters, english, matches, compact = false, onPick }: {
   query: string;
+  /* Celular: espaço curto, texto de exemplo curto. */
+  compact?: boolean;
+  /* Quantos lançamentos a busca deixa na régua (aparece só com texto digitado). */
+  matches?: number;
   onChange: (value: string) => void;
   pool: TimelineItem[];
   depth: TimelineDetail;
@@ -1493,8 +1791,9 @@ function SearchBox({ query, onChange, pool, depth, filters, english, onPick }: {
             else if (event.key === "Enter" && showList && results[active]) { event.preventDefault(); pick(results[active]); }
             else if (event.key === "Escape") setOpen(false);
           }}
-          placeholder={t.searchPlaceholder}
+          placeholder={compact ? t.searchPlaceholderShort : t.searchPlaceholder}
         />
+        {query.trim() && matches !== undefined && <small className="panorama-search-matches" aria-live="polite">{t.searchMatches(matches)}</small>}
       </label>
       {showList && (
         <ul className="panorama-search-results" id={listId} role="listbox" aria-label={t.searchGo}>
@@ -1621,7 +1920,14 @@ function ToolbarPopover({ label, panelLabel, open, onOpenChange, children, class
   };
 
   return (
-    <div className={`panorama-pop${className ? ` ${className}` : ""}`} ref={wrapRef}>
+    <div
+      className={`panorama-pop${className ? ` ${className}` : ""}`}
+      ref={wrapRef}
+      onBlur={(event) => {
+        /* Tab para fora fecha o painel (sem puxar o foco de volta). */
+        if (open && event.relatedTarget && !wrapRef.current?.contains(event.relatedTarget as Node)) onOpenChange(false);
+      }}
+    >
       <button
         ref={buttonRef}
         type="button"
@@ -1645,6 +1951,7 @@ function ToolbarPopover({ label, panelLabel, open, onOpenChange, children, class
    escolher, a régua aproxima e rola até o começo do recorte. */
 function periodLabel(id: string, english: boolean) {
   if (!id) return english ? "All time" : "Tudo";
+  if (id === "3m") return english ? "Last 3 months" : "Últimos 3 meses";
   if (id === "12m") return english ? "Last 12 months" : "Últimos 12 meses";
   return id;
 }
@@ -1659,13 +1966,12 @@ function PeriodMenu({ options, selected, english, onSelect }: {
   const [open, setOpen] = useState(false);
   return (
     <div className="panorama-tool-group">
-      <span className="panorama-tool-label">{t.periodLabel}</span>
       <ToolbarPopover
         open={open}
         onOpenChange={setOpen}
-        label={<>{selected ? periodLabel(selected, english) : t.periodLabel}</>}
+        label={<><span className="panorama-layer-kicker">{t.periodKicker}</span>{periodLabel(selected, english)}</>}
         panelLabel={t.periodLabel}
-        className={selected ? "is-filtering" : ""}
+        className={selected ? "is-filtering" : "is-neutral"}
       >
         <ul className="panorama-pop-list">
           {options.map((option) => {
@@ -1680,7 +1986,7 @@ function PeriodMenu({ options, selected, english, onSelect }: {
                   className={`panorama-pop-option${checked ? " is-checked" : ""}`}
                   onClick={() => { onSelect(option.id); setOpen(false); }}
                 >
-                  <span className="panorama-pop-check" aria-hidden="true">{checked && <Check size={13} />}</span>
+                  <span className="panorama-pop-radio" aria-hidden="true" />
                   <span>{periodLabel(option.id, english)}</span>
                   <small>({option.count})</small>
                 </button>
@@ -1793,10 +2099,10 @@ function FilterSheet({ options, filters, english, onSelect, onToggleCompany, onT
         </section>
         <section className="panorama-sheet-section">
           <span className="panorama-tool-label">{t.depthLabel}</span>
-          <DepthSegmented depth={depth} english={english} onSelect={onDepth} />
+          <DepthOptions depth={depth} english={english} onSelect={onDepth} inMenu={false} />
         </section>
         <section className="panorama-sheet-section">
-          <span className="panorama-tool-label">{t.ecosystemLabel}</span>
+          <span className="panorama-tool-label">{t.regionKicker}</span>
           <EcosystemSegmented options={options.ecosystems} selected={filters.ecosystem} english={english} onSelect={(value) => onSelect({ ecosystem: value }, `ecosystem:${value || "all"}`)} />
         </section>
         <section className="panorama-sheet-section">
@@ -1926,7 +2232,7 @@ function MobileList({ months, newIds, currentYear, hasActiveFilters, english, t,
                         <span className="panorama-card-body">
                           <span className="panorama-card-model">
                             {item.model}
-                            {item.level !== 1 && <em> · {item.level === 2 ? (english ? "secondary" : "secundário") : (english ? "catalog" : "catálogo")}</em>}
+                            {item.level !== 1 && <em> · {item.level === 2 ? (english ? "minor version" : "versão menor") : (english ? "API catalog" : "catálogo de APIs")}</em>}
                           </span>
                           <span className="panorama-card-meta">{item.company} · <time dateTime={item.date}>{formatDay(item.date, english)}</time>{newIds.has(item.id) && <span className="panorama-new-dot" role="img" aria-label={t.newBadge} />} · <Flag code={countryFlag(item.country) || ecosystemFlag(item.ecosystem)} width={14} /> {ecosystemLabel(item.ecosystem, english)}</span>
                         </span>
@@ -2229,7 +2535,7 @@ function PillGraphic({ placed, axisY, english, isNew, onOpen, enterDelay }: {
   const initials = companyInitials(item.company);
   const hitPad = isMarco ? 4 : 8;
   const levelSuffix = item.level === 2
-    ? (english ? " (secondary release)" : " (lançamento secundário)")
+    ? (english ? " (minor version)" : " (versão menor)")
     : item.level === 3 ? (english ? " (Artificial Analysis catalog)" : " (catálogo Artificial Analysis)") : "";
   const KindGlyph = hasKindIcon(item) ? KIND_GLYPHS[item.kind || ""] : undefined;
   const kindSuffix = hasKindIcon(item) ? ` · ${kindLabel(item.kind || "", english)}` : "";

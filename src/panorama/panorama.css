@@ -44,18 +44,6 @@
    gratuitas (.free2) têm raios próprios e ficam de fora. */
 .panorama-page :is(button, .panorama-segmented, .panorama-search, .panorama-pop-panel, .panorama-scroll, .panorama-year, .panorama-card):not(:where(.obs6 *, .free2 *, .panorama-segmented *, .panorama-toggle, .panorama-chip, .panorama-moved-notice *)) { border-radius: 8px; }
 .panorama-page .panorama-card { background: #fff; }
-.panorama-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
-.panorama-toolbar-end { display: flex; align-items: center; gap: 10px; margin-left: auto; }
-.panorama-toolbar > .panorama-search { flex: 1 1 180px; max-width: 260px; }
-.panorama-toolbar .panorama-tool-label { display: none; }
-.panorama-toolbar :is(.panorama-search, .panorama-segment, .panorama-pop-trigger) { min-height: 44px; }
-.panorama-more-options { margin-left: 0; }
-.panorama-more-options .panorama-pop-panel { right: 0; left: auto; }
-.panorama-more-options .panorama-toolbar-side { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 6px; }
-.panorama-more-options .panorama-toolbar-side > button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px; border: 0; background: #fff; color: var(--green-900); cursor: pointer; font: inherit; text-align: left; }
-.panorama-more-options .panorama-zoom { flex-wrap: wrap; }
-.panorama-more-options .panorama-zoom button { min-height: 44px; min-width: 44px; }
-.panorama-reading-key { margin: 8px 0 12px; font-size: .78rem; color: var(--muted); line-height: 1.5; }
 
 /* Últimos lançamentos: cinco cartões do mesmo tamanho, sem barra de rolagem.
    Cada cartão mostra selo, modelo, empresa e data; a descrição fica na dica
@@ -195,10 +183,6 @@
   .free2-section-head h2 { font-size: 1.25rem; }
 }
 
-@media (min-width: 900px) and (max-width: 1099px) {
-  .panorama-toolbar { gap: 8px; }
-  .panorama-segment { padding-inline: 8px; font-size: .74rem; }
-}
 
 /* Aviso de rota antiga (a aba "Como usar" virou o curso). */
 .pt-site-shell .panorama-moved-notice { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px var(--pt-page-gutter) 0; padding: 10px 14px; border: 1px solid var(--line, #d7dfdb); border-radius: 10px; background: var(--surface, #eef2ef); color: var(--ink, #17231f); font-size: 14px; animation: panorama-rise 260ms cubic-bezier(.2,.7,.2,1) both; }
@@ -209,7 +193,7 @@
 @media (prefers-reduced-motion: reduce) { .pt-site-shell .panorama-moved-notice { animation: none; } }
 
 /* ─── Linha do tempo (dez/2026): contagem, período, trilha em foco e entrada ─── */
-.panorama-reading-key .panorama-count { color: var(--ink, #17231f); font-weight: 700; font-variant-numeric: tabular-nums; }
+.panorama-count { color: var(--ink, #17231f); font-weight: 700; font-variant-numeric: tabular-nums; }
 .panorama-pop.is-filtering .panorama-pop-trigger { border-color: var(--green-700, #1d6650); color: var(--green-900, #123d31); background: #f2f7f4; }
 .panorama-period-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .panorama-period-chips small { opacity: .75; font-weight: 500; }
@@ -265,60 +249,103 @@
 /* Retrospectiva do ano: o botão que abre a peça especial. Verde-noite com um
    brilho que passa devagar (parado para quem pede menos movimento). O resto
    do visual mora em panorama/retro/retro.css, carregado só ao abrir. */
+/* Botão da Retrospectiva: verde do Observatório, com um calendário. Sem brilho,
+   gradiente ou reflexo animado, que lembravam botão de "IA mágica". */
 .panorama-retro-button {
-  position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px;
-  border: 0; border-radius: 999px !important; overflow: hidden; cursor: pointer;
-  background: linear-gradient(120deg, #0a382d, #0f513f 55%, #1d3f5f); color: #fff;
-  font: 700 .86rem Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: .01em; white-space: nowrap;
-  box-shadow: 0 8px 22px -12px rgba(10, 56, 45, .9), inset 0 0 0 1px rgba(203, 230, 217, .25);
-  transition: transform .2s ease, box-shadow .2s ease;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  border: 1px solid #123d31; border-radius: 999px !important; cursor: pointer;
+  background: #123d31; color: #fff;
+  font: 600 .86rem Inter, ui-sans-serif, system-ui, sans-serif; white-space: nowrap;
+  transition: background-color .2s ease;
 }
-.panorama-retro-button svg { color: #f2c14e; }
-.panorama-retro-button::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%);
-  transform: translateX(-120%); animation: panorama-retro-shine 5.5s ease-in-out 1.5s infinite;
-}
-.panorama-retro-button:hover { transform: translateY(-1px); box-shadow: 0 12px 26px -12px rgba(213, 107, 71, .9), inset 0 0 0 1px #d56b47; }
-.panorama-retro-button:focus-visible { outline: 3px solid #d56b47; outline-offset: 2px; }
+.panorama-retro-button svg { flex: none; color: #cbe6d9; }
+.panorama-retro-button:hover { background: #1d6650; }
+.panorama-retro-button:focus-visible { outline: 3px solid #c4552f; outline-offset: 2px; }
 .panorama-retro-button--compact { display: flex; width: 100%; min-height: 48px; margin: 0 0 10px; padding: 0 16px; border-radius: 12px !important; }
 .panorama-retro-button--compact small { margin-left: auto; font-weight: 500; font-size: .78rem; color: #cbe6d9; }
-@keyframes panorama-retro-shine { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
-@media (prefers-reduced-motion: reduce) { .panorama-retro-button::after { animation: none; display: none; } }
-.retro-boot { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: rgba(10, 56, 45, .92); color: #cbe6d9; }
+.retro-boot { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: #f7f6f1; color: #123d31; }
 .panorama-masthead .panorama-retro-button--masthead { align-self: center; margin-right: auto; min-height: 40px; text-decoration: none; }
 @media (max-width: 899px) { .panorama-masthead .panorama-retro-button--masthead { display: none; } }
 
-/* ─── Camadas da régua (dez/2026) ───
-   A fileira "Mostrar" diz o que está na régua e liga o resto: escopo de
-   empresas, tipos e nível de detalhe. Fica num painel claro acima dos
-   recortes, para não se confundir com eles. */
-.panorama-layers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #f5f8f6; }
-.panorama-layers-title { font-size: .66rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--green-900); padding-inline: 4px 2px; }
-.panorama-layers-sep { width: 1px; align-self: stretch; margin-block: 4px; background: var(--line); }
+/* ─── Explorar a régua (dez/2026) ───
+   Um painel só: recortes (pílulas, portas de entrada), a frase do recorte com
+   os números do momento e uma linha de ajustes finos (botões quadrados, cada
+   um dizendo o estado atual). Substitui a fileira "Mostrar" e os parágrafos
+   de explicação que empurravam a régua para baixo. */
+.panorama-explore { margin: 0 0 12px; padding: 12px 14px 10px; border: 1px solid var(--line); border-radius: 12px; background: #f5f8f6; }
+/* Recortes: um seletor (uma escolha por vez) com rótulo, no mesmo desenho do
+   seletor das IAs gratuitas: trilho branco, opção escolhida cheia. */
+.panorama-stories-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.panorama-explore-kicker { color: var(--green-900); font-size: .7rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+.panorama-stories { display: inline-flex; flex-wrap: wrap; gap: 2px; min-width: 0; padding: 4px; border: 1px solid #cfdad5; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(18, 61, 49, .06); }
+.panorama-page .panorama-story { display: inline-flex; flex: none; align-items: center; gap: 7px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px !important; background: transparent; color: #33463f; font: 650 .85rem Inter, ui-sans-serif, system-ui, sans-serif; white-space: nowrap; cursor: pointer; transition: background-color .18s ease, color .18s ease; }
+.panorama-story svg { flex: none; color: var(--green-700); transition: color .18s ease; }
+.panorama-story:hover { background: #eef4f1; color: var(--green-900); }
+.panorama-page .panorama-story.is-active { background: #123d31; color: #fff; }
+.panorama-story.is-active svg { color: #cbe6d9; }
+.panorama-story:focus-visible { outline: 3px solid var(--green-700); outline-offset: 2px; }
+.panorama-explore .panorama-searchbox { flex: 1 1 180px; min-width: 180px; max-width: 320px; }
+.panorama-explore .panorama-searchbox .panorama-search { min-height: 36px; background: #fff; }
+.panorama-search-matches { flex: none; color: var(--muted); font-size: .72rem; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.panorama-facets-sep { width: 1px; height: 24px; margin: 0 4px; background: var(--line); }
+.panorama-explore .panorama-story-caption { max-width: 980px; margin: 10px 2px; color: var(--ink); font-size: .95rem; line-height: 1.5; }
+.panorama-story-caption > span { display: block; animation: panorama-caption-in .32s cubic-bezier(.2,.7,.2,1) both; }
+.panorama-story-caption b { color: #123d31; font-weight: 750; font-variant-numeric: tabular-nums; }
+@keyframes panorama-caption-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+.panorama-facets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.panorama-facets .panorama-count { margin-right: 4px; font-size: .84rem; white-space: nowrap; }
+.panorama-facets .panorama-pop-trigger { min-height: 36px; padding: 4px 8px; font-size: .8rem; }
+/* Valor neutro (Todas, Todos, Tudo) mais leve; o que está restringindo fica em negrito. */
+.panorama-facets .is-neutral .panorama-pop-trigger { color: #4a5a54; font-weight: 500; }
+.panorama-facets .panorama-pop-trigger .panorama-flag { margin-right: -1px; }
+.panorama-ruler-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 6px; }
+.panorama-ruler-tools .panorama-legend { margin: 0; }
+.panorama-facets-end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.panorama-ruler-tools .panorama-zoom { gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.panorama-ruler-tools .panorama-zoom button { min-height: 30px; min-width: 30px; padding: 0 6px; justify-content: center; border: 0; border-radius: 6px; background: none; }
+.panorama-ruler-tools .panorama-zoom button:hover:not(:disabled) { background: #eef4f1; }
+.panorama-ruler-tools .panorama-zoom button:disabled { color: #83938d; cursor: default; }
+.panorama-ruler-tools .panorama-zoom-value { min-width: 40px; padding: 0 2px; text-align: center; font-variant-numeric: tabular-nums; }
+.panorama-download .panorama-pop-panel { right: 0; left: auto; width: 220px; }
+.panorama-download .panorama-pop-trigger { min-width: 38px; justify-content: center; }
+
 .panorama-layer-kicker { margin-right: 2px; color: var(--muted); font-weight: 600; }
-.panorama-layers .panorama-pop-trigger { min-height: 38px; }
-.panorama-scope .panorama-pop-panel { width: min(380px, calc(100vw - 40px)); max-height: min(70vh, 560px); }
+.panorama-scope .panorama-pop-panel, .panorama-depth-menu .panorama-pop-panel { width: min(380px, calc(100vw - 40px)); max-height: min(70vh, 560px); }
 .panorama-scope-presets { margin-bottom: 4px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
 .panorama-scope-preset { align-items: flex-start; }
 .panorama-scope-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .panorama-scope-text span { color: var(--muted); font-size: .75rem; font-weight: 500; line-height: 1.35; }
-.panorama-pop-radio { flex: 0 0 16px; width: 16px; height: 16px; margin-top: 2px; border: 1.5px solid var(--muted); border-radius: 50%; }
+.panorama-pop-radio { flex: 0 0 16px; width: 16px; height: 16px; border: 1.5px solid var(--muted); border-radius: 50%; }
+.panorama-scope-preset .panorama-pop-radio { margin-top: 2px; }
 .panorama-pop-option.is-checked .panorama-pop-radio { border-color: var(--green-700); box-shadow: inset 0 0 0 3.5px #fff; background: var(--green-700); }
+.panorama-pop-option--all { margin-bottom: 4px; border-bottom: 1px solid var(--line) !important; border-radius: 7px 7px 0 0 !important; }
+.panorama-pop-glyph { flex: none; color: var(--green-700); }
 .panorama-pop-heading { margin: 8px 8px 6px; font-size: .66rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 .panorama-frontier-tag { padding: 1px 6px; border-radius: 999px; background: var(--green-100); color: var(--green-900); font-size: .64rem; font-weight: 700; }
 
-.panorama-kind-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.panorama-kind-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 11px; border: 1px dashed #b9c6c0; border-radius: 999px; background: #fff; color: var(--muted); font-size: .8rem; font-weight: 650; white-space: nowrap; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
-.panorama-kind-chip small { color: var(--green-700); font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.panorama-kind-chip:hover { border-color: var(--green-700); color: var(--green-900); }
-.panorama-kind-chip.is-on { border: 1px solid var(--green-700); background: var(--green-100); color: var(--green-900); }
-.panorama-kind-chip.is-on small { color: var(--green-900); font-weight: 600; opacity: .75; }
-.panorama-kind-chip[aria-disabled="true"] { cursor: default; }
-.panorama-kind-all { padding: 4px 6px; border: 0; background: none; color: var(--green-800, #145a45); font-size: .76rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.panorama-depth .panorama-segment { min-height: 38px; }
-.panorama-reset-view { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; min-height: 38px; padding: 6px 10px; border: 0; border-radius: 8px; background: none; color: var(--green-900); font-size: .8rem; font-weight: 700; cursor: pointer; }
-.panorama-reset-view:hover { background: #e7efeb; }
+/* Celular: os recortes correm na horizontal, a frase fica e os ajustes
+   moram na folha "Filtros". */
+.panorama-explore--mobile { padding: 10px 0 8px; }
+.panorama-explore--mobile .panorama-stories-row, .panorama-explore--mobile .panorama-story-caption, .panorama-explore--mobile .panorama-filters--mobile { padding-inline: 12px; }
+.panorama-explore--mobile .panorama-stories-row { flex-wrap: nowrap; flex-direction: column; align-items: stretch; gap: 6px; }
+.panorama-explore--mobile .panorama-stories { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+.panorama-card-meta .panorama-new-dot { margin-left: 4px; }
+.panorama-explore--mobile .panorama-stories::-webkit-scrollbar { display: none; }
+.panorama-explore--mobile .panorama-story { min-height: 36px; padding: 0 12px; font-size: .82rem; }
+.panorama-explore--mobile .panorama-story-caption { min-height: 0; margin: 8px 0; font-size: .88rem; }
+.panorama-explore--mobile .panorama-filters--mobile { margin: 0; }
+.panorama-explore--mobile .panorama-searchbox { flex: 1 1 0; min-width: 0; max-width: none; }
+.panorama-explore--mobile .panorama-filter-toggle { flex: none; min-height: 40px; }
+.panorama-explore--mobile .panorama-search-results { width: calc(100vw - 48px); }
+@media (min-width: 900px) and (max-width: 1119px) {
+  .panorama-explore .panorama-searchbox { flex-basis: 100%; max-width: 360px; }
+  .panorama-facets-sep { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panorama-story, .panorama-story svg { transition: none; }
+  .panorama-story-caption > span { animation: none; }
+}
 
 /* Busca com sugestões em todas as camadas. */
 .panorama-searchbox { position: relative; flex: 1 1 220px; max-width: 320px; }
@@ -342,5 +369,5 @@
 .panorama-label--hidden { color: var(--green-900); font-weight: 700; font-size: 11px; }
 .panorama-sheet-hint { margin: 6px 0 0; color: var(--muted); font-size: .74rem; line-height: 1.4; }
 @media (prefers-reduced-motion: reduce) {
-  .panorama-kind-chip, .panorama-more-row-bg { transition: none; }
+  .panorama-more-row-bg { transition: none; }
 }

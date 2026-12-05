@@ -228,15 +228,15 @@ test("período, busca por empresa/impacto e contagens cruzadas", () => {
   const facets = timeline.facetOptions(items, { ...base, ecosystem: "ECOSSISTEMA CHINÊS" }, today);
   assert.deepEqual(facets.companies.map((c) => `${c.name}:${c.count}`), ["DeepSeek:2"], "empresas contam dentro do ecossistema escolhido");
   assert.equal(facets.ecosystems.find((e) => e.name === "ECOSSISTEMA NORTE-AMERICANO").count, 2, "o próprio menu ignora o próprio filtro");
-  assert.deepEqual(facets.periods.map((p) => p.id), ["", "12m"], "anos com menos de 3 lançamentos não viram opção");
+  assert.deepEqual(facets.periods.map((p) => p.id), ["", "3m", "12m"], "anos com menos de 3 lançamentos não viram opção");
   assert.ok(timeline.estimatePillWidth(item({ kind: "imagem", model: "Um modelo de imagem com nome longo" })) > timeline.estimatePillWidth(item({ kind: "linguagem", model: "Um modelo de imagem com nome longo" })), "ícone de tipo ganha espaço");
 });
 
 test("fronteiras do período, da busca no impacto e das facetas", () => {
   const base = { ecosystem: "", companies: [], query: "", kinds: [], period: "" };
-  /* Convenção: "12m" volta ao mesmo dia do ano anterior; em 29/02 isso vira
-     01/03 (o 28/02 do ano anterior fica de fora). Pontas inclusivas. */
-  assert.deepEqual(timeline.periodRange("12m", "2024-02-29"), { start: "2023-03-01", end: "2024-02-29" });
+  /* Convenção: "12m" volta ao mesmo dia do ano anterior; sem esse dia (29/02),
+     vale o último dia do mês (28/02), para nenhum dia ficar de fora. Pontas inclusivas. */
+  assert.deepEqual(timeline.periodRange("12m", "2024-02-29"), { start: "2023-02-28", end: "2024-02-29" });
   assert.deepEqual(timeline.periodRange("12m", "2026-06-01"), { start: "2025-06-01", end: "2026-06-01" });
   assert.deepEqual(timeline.periodRange("2025", "2026-06-01"), { start: "2025-01-01", end: "2025-12-31" });
   assert.equal(timeline.periodRange("", "2026-06-01"), null);
@@ -436,4 +436,36 @@ test("localizar um lançamento liga só as camadas que faltam e limpa os recorte
   assert.equal(frontier.detail, 3);
   // Todos os tipos ligados (lista vazia) não ganham lista explícita.
   assert.deepEqual(timeline.revealFilters(tool, { ...filters, kinds: [] }, 1).filters.kinds, []);
+});
+
+test("recortes: cada um é uma combinação das camadas e é reconhecido de volta", () => {
+  for (const story of timeline.TIMELINE_STORIES) {
+    const view = timeline.storyView(story.id);
+    assert.equal(timeline.storyOf(view.filters, view.detail), story.id, story.id);
+  }
+  const start = timeline.storyView("fronteira");
+  assert.deepEqual(start.filters, timeline.defaultFilters(), "a fronteira é a vista inicial");
+  assert.equal(start.detail, timeline.DEFAULT_DETAIL);
+  assert.equal(timeline.storyOf({ ...start.filters, query: "gpt" }, 1), "fronteira", "a busca não tira do recorte");
+  assert.equal(timeline.storyOf({ ...start.filters, companies: ["OpenAI"] }, 1), "", "escolher empresa vira recorte livre");
+  assert.equal(timeline.storyOf({ ...start.filters, ecosystem: "ECOSSISTEMA CHINÊS" }, 1), "");
+  assert.equal(timeline.storyOf({ ...start.filters, scope: "todas" }, 1), "rivais", "ligar as outras empresas leva ao recorte EUA × China");
+  const all = timeline.TIMELINE_KINDS.map((kind) => kind.id);
+  assert.equal(timeline.storyOf({ ...start.filters, scope: "todas", kinds: all }, 2), "tudo", "todos os tipos marcados um a um = todos");
+});
+
+test("período de 3 meses volta ao mesmo dia, três meses antes", () => {
+  assert.deepEqual(timeline.periodRange("3m", "2026-12-05"), { start: "2026-09-05", end: "2026-12-05" });
+  assert.deepEqual(timeline.periodRange("3m", "2026-02-15"), { start: "2025-11-15", end: "2026-02-15" });
+});
+
+test("revisão do Astra: fim de mês, contagem dos atalhos e o sexto tipo", () => {
+  assert.deepEqual(timeline.periodRange("3m", "2026-05-31"), { start: "2026-02-28", end: "2026-05-31" }, "31/05 não perde o fim de fevereiro");
+  assert.deepEqual(timeline.periodRange("3m", "2024-05-31"), { start: "2024-02-29", end: "2024-05-31" }, "ano bissexto");
+  const items = [item({ id: "a", company: "OpenAI" }), item({ id: "b", company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" })];
+  const options = timeline.facetOptions(items, { ...timeline.defaultFilters(), companies: ["Mistral"] });
+  assert.deepEqual(options.scopes, { fronteira: 1, todas: 2 }, "os atalhos limpam a escolha: contam sem ela");
+  const five = timeline.TIMELINE_KINDS.map((kind) => kind.id).filter((kind) => kind !== "outros");
+  const next = timeline.revealFilters(item({ kind: "outros" }), { ...timeline.defaultFilters(), kinds: five }, 1);
+  assert.deepEqual(next.filters.kinds, [], "ligar o sexto tipo vira 'todos'");
 });

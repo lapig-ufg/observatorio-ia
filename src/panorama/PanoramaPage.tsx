@@ -8,7 +8,7 @@ import { GuiaV6 } from "./guia/v6/GuiaV6";
 import { FreeTools } from "./FreeTools";
 import { loadPanoramaBenchmarks, loadPanoramaLaunches } from "../panoramaSource";
 import { formatPublicDate } from "../dateLabels";
-import { Sparkles } from "lucide-react";
+import { CalendarRange } from "lucide-react";
 import { retrospectiveYear } from "../panoramaRetrospective";
 import { isoToday } from "../panoramaTimeline";
 
@@ -132,7 +132,7 @@ export function PanoramaPage({ english = false }: { english?: boolean }) {
               href="#panorama?retrospectiva"
               onClick={() => trackEvent(english ? "panorama_retro_open_en" : "panorama_retro_open", { event_category: "retrospective", event_label: "masthead" })}
             >
-              <Sparkles size={15} aria-hidden="true" />
+              <CalendarRange size={16} aria-hidden="true" />
               <span>{english ? `${retrospectiveYear(isoToday()).year} in review` : `Retrospectiva ${retrospectiveYear(isoToday()).year}`}</span>
             </a>
           )}
@@ -151,7 +151,9 @@ export function PanoramaPage({ english = false }: { english?: boolean }) {
           <button type="button" onClick={() => setMovedNotice(false)} aria-label={english ? "Dismiss notice" : "Fechar aviso"}>×</button>
         </p>
       )}
-      <p className="panorama-tab-intro">{introductions[tab]}</p>
+      {/* Na linha do tempo, quem apresenta a régua é a frase do recorte, logo
+          acima dela; um parágrafo a mais aqui só empurrava a régua para baixo. */}
+      {tab !== "" && <p className="panorama-tab-intro">{introductions[tab]}</p>}
 
       {tab === "" ? <Timeline english={english} catalogTotal={context?.releases ?? 0} /> : tab === "guia" ? <GuiaV6 english={english} /> : <FreeTools english={english} referenceDate={context?.date} />}
       {tab === "guia" && <footer className="panorama-provenance panorama-page-source"><span>{english ? "Sources: Artificial Analysis, LMArena and Epoch AI · curation by LAPIG/UFG" : "Fontes: Artificial Analysis, LMArena e Epoch AI · curadoria LAPIG/UFG"}</span><a href={`${openOriginalUrl}guia.html`} target="_blank" rel="noreferrer">{english ? "Original Panorama" : "Panorama original"} ↗</a></footer>}

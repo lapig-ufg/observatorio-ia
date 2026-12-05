@@ -57,6 +57,43 @@ ferramentas, imagem etc.), preservando a régua completa desde nov/2022.
   do Panorama); antes caíam em Outros Países. Recraft e Moonvalley seguem sem país (fontes
   divergem), e a Ricursive também (sede não verificada). O Observatório lê o `data.js` publicado: muda depois do push do Panorama.
 
+## Recortes no lugar da fileira "Mostrar" (05/12/2026, publicado no Observatório)
+
+Pedido do Victor: a ferramenta de filtro era confusa ("Secundários", "Catálogo AA"), havia texto
+demais antes da régua (o parágrafo de introdução e o de "como ler") e ela precisava ajudar a contar
+uma história, não só filtrar. A vista inicial só com os principais modelos funcionava e ficou.
+
+- **Recortes** (`TIMELINE_STORIES` em `src/panoramaTimeline.ts`): A fronteira (vista inicial),
+  EUA × China, Agentes e ferramentas, Imagem, vídeo e áudio, Últimos 3 meses e Tudo. Cada um é só
+  uma combinação de quem, tipos, detalhe e período; `storyOf` reconhece o recorte de volta, e
+  qualquer ajuste fino que não bata vira "recorte livre". A busca não tira do recorte.
+- **Frase do recorte** (`storyCaption` em `Timeline.tsx`): uma frase por recorte, com os números
+  contados ao vivo no que está na régua (nada escrito à mão). Substitui os dois parágrafos.
+  "Tudo" avisaria que, antes de certo ano, a curadoria registrou só os grandes lançamentos: o aviso
+  é calculado (primeiro ano com secundário depois do primeiro ano da régua) e some sozinho com a
+  curadoria de 2022–2024, que trouxe secundários desde dez./2022. Não há gráfico de volume por mês.
+- **Ajustes finos numa linha:** contagem, Empresas, Tipos, Detalhe, Região, Período, zoom à vista
+  e Baixar. Detalhe sem jargão: "Só os grandes lançamentos", "Com versões menores", "Com o catálogo
+  completo de APIs", cada um com a explicação no menu.
+- Busca sem resultado no recorte oferece "Procurar em tudo". Período ganhou "Últimos 3 meses" (`3m`).
+- Segunda rodada (05/12/2026): o Victor aprovou a direção e pediu que os recortes parecessem opções
+  e que a busca tivesse lugar mais harmônico. Os recortes viraram um seletor rotulado ("Escolha um
+  recorte"); a busca abre a linha de ajustes; zoom, legenda e Baixar foram para junto da régua.
+  Revisões: Gemini 4 Neon (médio, visual) e GPT-6.2 Astra (alto, funcionamento). Corrigido do Astra:
+  período guardado na sessão e reaplicado quando a régua remonta; "Procurar em tudo" mantém o
+  catálogo; link de empresa devolve o encaixe; "3m"/"12m" no fim do mês usam o último dia válido;
+  contagem dos atalhos de empresas sem a escolha; seis tipos viram "todos"; setas no seletor de
+  recortes; menu fecha quando o foco sai. Ficou como está: o nome "EUA × China" (a frase diz
+  "norte-americanos", que inclui o Canadá).
+- O site original do Panorama ainda tem a fileira antiga: levar para lá depois do aval do Victor.
+- **Curadoria de 2022–2024 (05/12/2026)** e o efeito nos recortes: a régua do site lê a planilha ao
+  vivo, então as ~570 linhas novas entram sozinhas, e as frases contam o que estiver lá. O ano 2022
+  passa a ser opção de período (12 linhas públicas, antes só o ChatGPT). A frase da fronteira dizia
+  "laboratórios que já chegaram perto do melhor modelo do mundo"; pela mesma regra da ECI aplicada a
+  2023–2024, a Mistral (Mistral Large 2, a 3,5 pontos; Mistral Large, a 4,8) e a Microsoft (Phi-4, a
+  6,0) também chegaram, então a frase passou a dizer "em 2025 ou 2026", como a legenda da camada. A
+  lista dos 9 não mudou: mudá-la exige refazer a conta no `METODO.md` da régua (decisão do Victor).
+
 ## Entrega 2: compartilhar e navegar (próxima)
 
 Itens combinados, por retorno sobre esforço (ordem do Astra):

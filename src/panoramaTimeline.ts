@@ -322,6 +322,49 @@ export function isDefaultView(filters: TimelineFilters, detail: TimelineDetail) 
     && !filters.ecosystem && !filters.companies.length && !filters.query.trim() && !filters.period;
 }
 
+/* Recortes (dez/2026): pontos de partida prontos, cada um com uma pergunta e
+   a frase que a responde com os números do momento. São só combinações das
+   camadas de sempre (quem, tipos, detalhe, período); qualquer ajuste fino
+   depois deles vira "recorte livre". A fronteira é a vista inicial. */
+export type TimelineStoryId = "fronteira" | "rivais" | "agentes" | "midia" | "recentes" | "tudo";
+export type TimelineStory = { id: TimelineStoryId; scope: TimelineScope; kinds: string[]; detail: TimelineDetail; period: string };
+
+export const TIMELINE_STORIES: TimelineStory[] = [
+  { id: "fronteira", scope: "fronteira", kinds: [...DEFAULT_KINDS], detail: 1, period: "" },
+  { id: "rivais", scope: "todas", kinds: ["linguagem"], detail: 1, period: "" },
+  { id: "agentes", scope: "todas", kinds: ["ferramenta"], detail: 1, period: "" },
+  { id: "midia", scope: "todas", kinds: ["imagem", "video", "audio"], detail: 1, period: "" },
+  { id: "recentes", scope: "todas", kinds: [], detail: 2, period: "3m" },
+  { id: "tudo", scope: "todas", kinds: [], detail: 2, period: "" },
+];
+
+/* Filtros e detalhe de um recorte: limpa empresas, região e busca. */
+export function storyView(id: TimelineStoryId): { filters: TimelineFilters; detail: TimelineDetail } {
+  const story = TIMELINE_STORIES.find((entry) => entry.id === id) || TIMELINE_STORIES[0];
+  return {
+    filters: { ecosystem: "", companies: [], query: "", kinds: [...story.kinds], period: story.period, scope: story.scope },
+    detail: story.detail,
+  };
+}
+
+/* Qual recorte está na tela ("" = recorte livre). A busca digitada não tira
+   o leitor do recorte: ela só procura dentro dele. */
+export function storyOf(filters: TimelineFilters, detail: TimelineDetail): TimelineStoryId | "" {
+  if (filters.ecosystem || filters.companies.length) return "";
+  const kinds = filters.kinds || [];
+  const sameKinds = (wanted: string[]) => {
+    const all = TIMELINE_KINDS.length;
+    const on = kinds.length && kinds.length < all ? kinds : [];
+    const want = wanted.length && wanted.length < all ? wanted : [];
+    return on.length === want.length && want.every((kind) => on.includes(kind));
+  };
+  const story = TIMELINE_STORIES.find((entry) => entry.detail === detail
+    && entry.scope === (filters.scope || "todas")
+    && entry.period === (filters.period || "")
+    && sameKinds(entry.kinds));
+  return story ? story.id : "";
+}
+
 /* Menor alargamento das camadas que faz um item aparecer (busca, link direto,
    Retrospectiva): liga o tipo dele, troca para todas as empresas se ele não é
    de um laboratório de fronteira e sobe o detalhe até o nível dele. Os
@@ -336,7 +379,9 @@ export function revealFilters(target: TimelineItem, filters: TimelineFilters, de
       companies: [],
       query: "",
       period: "",
-      kinds: kinds.length && !kinds.includes(kind) ? [...kinds, kind] : kinds,
+      kinds: kinds.length && !kinds.includes(kind)
+        ? (TIMELINE_KINDS.every((entry) => entry.id === kind || kinds.includes(entry.id)) ? [] : [...kinds, kind])
+        : kinds,
       scope: filters.scope === "fronteira" && !isFrontierLab(target.company) ? "todas" : filters.scope,
     },
     detail: Math.max(detail, target.level) as TimelineDetail,
@@ -350,10 +395,16 @@ export function isoToday(now = new Date()) {
 /* Início e fim (inclusivos, ISO) de um período; null = sem recorte. */
 export function periodRange(period: string | undefined, today: string): { start: string; end: string } | null {
   if (!period) return null;
-  if (period === "12m") {
+  /* "3m", "12m": volta N meses a partir de hoje, no mesmo dia do mês. */
+  const months = /^(\d{1,2})m$/.exec(period);
+  if (months) {
     const [year, month, day] = today.split("-").map(Number);
-    const start = new Date(Date.UTC(year - 1, month - 1, day));
-    return { start: start.toISOString().slice(0, 10), end: today };
+    /* Mesmo dia, N meses antes; sem esse dia no mês de destino (31/05 → fev.),
+       vale o último dia dele, para nenhum dia do intervalo ficar de fora. */
+    const first = new Date(Date.UTC(year, month - 1 - Number(months[1]), 1));
+    const lastDay = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+    first.setUTCDate(Math.min(day, lastDay));
+    return { start: first.toISOString().slice(0, 10), end: today };
   }
   if (/^\d{4}$/.test(period)) return { start: `${period}-01-01`, end: `${period}-12-31` };
   return null;
@@ -415,16 +466,17 @@ export function facetOptions(items: TimelineItem[], filters: TimelineFilters, to
   for (const name of filters.companies) if (!companies.some((option) => option.name === name)) companies.push({ name, count: 0 });
   const kinds = filterOptions(subset("kinds")).kinds;
   const forPeriod = subset("period");
-  /* Ano com menos de 3 lançamentos (2022: só o ChatGPT) não vira opção. */
+  /* Ano com menos de 3 lançamentos não vira opção (a régua começa no ChatGPT, em 30/11/2022). */
   const perYear = new Map<string, number>();
   for (const item of items) perYear.set(item.date.slice(0, 4), (perYear.get(item.date.slice(0, 4)) || 0) + 1);
   const years = [...perYear.entries()].filter(([year, count]) => /^\d{4}$/.test(year) && count >= 3).map(([year]) => year).sort().reverse();
-  const periods = ["", "12m", ...years].map((id) => ({
+  const periods = ["", "3m", "12m", ...years].map((id) => ({
     id,
     count: id ? forPeriod.filter((item) => inPeriod(item, id, today)).length : forPeriod.length,
   }));
   /* Quantos lançamentos cada escopo mostraria com os demais filtros. */
-  const forScope = subset("scope");
+  /* Os atalhos limpam a escolha de empresas: contam sem ela. */
+  const forScope = subset(["scope", "companies"]);
   const scopes = {
     fronteira: forScope.filter((item) => FRONTIER.has(item.company)).length,
     todas: forScope.length,
