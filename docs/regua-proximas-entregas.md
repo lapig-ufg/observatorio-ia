@@ -32,6 +32,31 @@ conferidos nos dois sites. Onde está cada coisa:
 - arquitetura (status `restrito`, relógio aplicando revisões): `ARQUITETURA.md`, seções 3, 6 e 17;
 - código da régua padrão no Observatório: `Timeline.tsx`, filtro `level === 1`.
 
+## Camadas (04/12/2026, nos dois sites)
+
+Pedido do Victor: a régua abre com os principais modelos e o leitor liga o resto (outras empresas,
+ferramentas, imagem etc.), preservando a régua completa desde nov/2022.
+
+- **Vista inicial:** marcos de modelos de linguagem dos 9 laboratórios de fronteira (os que chegaram
+  a até 10 pontos do melhor modelo na ECI em 2025 ou 2026; `METODO.md`, seção 3, do Panorama).
+  Lista em `FRONTIER_LABS` (`src/panoramaTimeline.ts`): muda só se a conta de lá mudar.
+- **Fileira "Mostrar":** Quem (fronteira / todas / empresas escolhidas, que passam por cima do
+  escopo), tipos como botões sempre à vista (ligado mostra quantos estão na régua; desligado, quantos
+  entram, "+53"), nível de detalhe (marcos / + secundários / + catálogo AA) e "Voltar ao padrão".
+  Fica na sessão, como no Panorama.
+- **Na régua:** cada ecossistema termina com a fileira "+ N outras empresas · M lançamentos" (nomes
+  das maiores); Outros Países aparece só com ela. Um clique liga todas as empresas. Não vai para o SVG
+  exportado.
+- **Busca:** continua filtrando a régua e mostra sugestões de todas as camadas, dizendo o que vai
+  ligar; Enter ou clique liga só o que falta, rola até a pílula e abre o detalhe (item da entrega 2).
+- O site original do Panorama (`index.html` e `en/index.html`) tem as mesmas camadas, a fileira
+  e a busca (`renderCamadas`, `initBusca` e `revelar` em `assets/app.js`); lá a busca não filtra a
+  régua, só leva ao modelo, e o link do guia (`#emp=…&mod=…`) também liga as camadas que faltam.
+  A Meta ganhou trilha própria na régua padrão do Panorama.
+- Cadastro de países: 55 empresas da planilha ganharam país em `CREATOR_COUNTRY` (`assets/data.js`
+  do Panorama); antes caíam em Outros Países. Recraft e Moonvalley seguem sem país (fontes
+  divergem), e a Ricursive também (sede não verificada). O Observatório lê o `data.js` publicado: muda depois do push do Panorama.
+
 ## Entrega 2: compartilhar e navegar (próxima)
 
 Itens combinados, por retorno sobre esforço (ordem do Astra):

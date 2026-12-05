@@ -372,3 +372,68 @@ test("últimos lançamentos seguem a data de lançamento; a bolinha marca o que 
   assert.deepEqual(latest.map((entry) => entry.item.id), ["mais-recente", "recente"], "data futura e cadastro tardio não entram");
   assert.deepEqual(latest.map((entry) => entry.isNew), [true, false]);
 });
+
+/* Camadas (dez/2026): a régua abre com os marcos de linguagem dos 9
+   laboratórios de fronteira, e o leitor liga o resto. */
+test("camada padrão: marcos de linguagem dos laboratórios de fronteira", () => {
+  const items = [
+    item({ id: "a", company: "OpenAI" }),
+    item({ id: "b", company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" }),
+    item({ id: "c", company: "OpenAI", kind: "ferramenta" }),
+    item({ id: "d", company: "ByteDance", ecosystem: "ECOSSISTEMA CHINÊS", country: "China" }),
+  ];
+  const filters = timeline.defaultFilters();
+  assert.deepEqual(timeline.filterTimelineItems(items, filters).map((entry) => entry.id), ["a"]);
+  assert.equal(timeline.FRONTIER_LABS.length, 9);
+  assert.ok(timeline.isDefaultView(filters, 1));
+  assert.ok(!timeline.isDefaultView({ ...filters, scope: "todas" }, 1));
+  assert.ok(!timeline.isDefaultView(filters, 2));
+  // Empresa escolhida no menu passa por cima do escopo.
+  assert.deepEqual(timeline.filterTimelineItems(items, { ...filters, companies: ["Mistral"] }).map((entry) => entry.id), ["b"]);
+  // Todas as empresas.
+  assert.deepEqual(timeline.filterTimelineItems(items, { ...filters, scope: "todas" }).map((entry) => entry.id), ["a", "b", "d"]);
+  // Filtros montados à mão, sem escopo, continuam mostrando todas.
+  assert.equal(timeline.filterTimelineItems(items, { ecosystem: "", companies: [], query: "" }).length, 4);
+});
+
+test("facetas: o menu de empresas lista todas e o escopo conta os dois lados", () => {
+  const items = [
+    item({ id: "a", company: "OpenAI" }),
+    item({ id: "b", company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" }),
+    item({ id: "c", company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" }),
+  ];
+  const options = timeline.facetOptions(items, timeline.defaultFilters());
+  assert.deepEqual(options.companies.map((option) => option.name), ["Mistral", "OpenAI"]);
+  assert.deepEqual(options.scopes, { fronteira: 1, todas: 3 });
+});
+
+test("fileira de empresas escondidas: por ecossistema, só com a camada de fronteira", () => {
+  const items = [
+    item({ id: "a", company: "OpenAI" }),
+    item({ id: "b", company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" }),
+    item({ id: "c", company: "Microsoft" }),
+    item({ id: "d", company: "Microsoft", kind: "imagem" }),
+  ];
+  const hidden = timeline.hiddenByScope(items, timeline.defaultFilters());
+  assert.deepEqual(hidden["ECOSSISTEMA NORTE-AMERICANO"], { count: 1, companies: [{ name: "Microsoft", count: 1 }] });
+  assert.equal(hidden["OUTROS PAÍSES"].count, 1);
+  assert.equal(hidden["ECOSSISTEMA CHINÊS"], undefined);
+  assert.deepEqual(timeline.hiddenByScope(items, { ...timeline.defaultFilters(), scope: "todas" }), {});
+});
+
+test("localizar um lançamento liga só as camadas que faltam e limpa os recortes", () => {
+  const filters = { ...timeline.defaultFilters(), query: "cur", period: "2025" };
+  const tool = item({ id: "t", company: "Cursor", kind: "ferramenta", level: 2 });
+  const next = timeline.revealFilters(tool, filters, 1);
+  assert.deepEqual(next.filters.kinds, ["linguagem", "ferramenta"]);
+  assert.equal(next.filters.scope, "todas");
+  assert.equal(next.filters.query, "");
+  assert.equal(next.filters.period, "");
+  assert.equal(next.detail, 2);
+  const frontier = timeline.revealFilters(item({ id: "o", company: "OpenAI" }), filters, 3);
+  assert.equal(frontier.filters.scope, "fronteira");
+  assert.deepEqual(frontier.filters.kinds, ["linguagem"]);
+  assert.equal(frontier.detail, 3);
+  // Todos os tipos ligados (lista vazia) não ganham lista explícita.
+  assert.deepEqual(timeline.revealFilters(tool, { ...filters, kinds: [] }, 1).filters.kinds, []);
+});

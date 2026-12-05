@@ -1,37 +1,41 @@
 {
   "contadoEm": "2026-12-04",
   "criterio": "marcos e secundários com acesso público, 1º jan. a 4 dez.",
-  "ano2025": 53,
+  "ano2025": 472,
   "detalhe2025": {
     "porStatus": {
-      "publicado": 44,
-      "secundario": 9
+      "publicado": 146,
+      "secundario": 326
     },
     "porCategoria": {
       "reasoning": 3,
-      "ferramenta": 18,
+      "ferramenta": 106,
       "modelo": 28,
       "open-weight": 3,
-      "audio": 1
+      "audio": 68,
+      "outros": 29,
+      "linguagem": 157,
+      "video": 41,
+      "imagem": 37
     },
-    "empresas": 19
+    "empresas": 88
   },
-  "ano2026": 169,
+  "ano2026": 481,
   "detalhe2026": {
     "porStatus": {
-      "publicado": 102,
-      "secundario": 67
+      "publicado": 176,
+      "secundario": 305
     },
     "porCategoria": {
       "modelo": 78,
-      "imagem": 14,
+      "imagem": 45,
       "open-weight": 5,
-      "linguagem": 35,
-      "ferramenta": 17,
-      "audio": 12,
-      "video": 4,
-      "outros": 4
+      "linguagem": 130,
+      "ferramenta": 88,
+      "audio": 82,
+      "video": 34,
+      "outros": 19
     },
-    "empresas": 37
+    "empresas": 90
   }
 }
