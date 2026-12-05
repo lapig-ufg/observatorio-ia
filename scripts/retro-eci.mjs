@@ -105,6 +105,50 @@ async function main() {
     },
   };
 
+  // ─── Retrospectiva do site (versão de 05/12/2026) ───
+  // Com que modelo cada laboratório de fronteira abriu e com qual fecha o ano: o melhor modelo da
+  // empresa com nota na Epoch até 1º de janeiro e até o corte. `aberto`: pesos abertos.
+  const LABS = {
+    OpenAI: (o) => o === "OpenAI", Anthropic: (o) => o === "Anthropic",
+    Google: (o) => o.split(",").some((p) => p.trim().startsWith("Google")), xAI: (o) => o === "xAI",
+    Meta: (o) => o === "Meta AI", DeepSeek: (o) => o === "DeepSeek", Alibaba: (o) => o === "Alibaba",
+    "Moonshot AI": (o) => o === "Moonshot", "Zhipu AI": (o) => o.startsWith("Z.ai"),
+  };
+  const comAcesso = ({ aberto, ...m }) => ({ ...enxuto(m), aberto });
+  dados.labs = Object.entries(LABS).map(([empresa, ehDela]) => {
+    const dela = modelos.filter((m) => ehDela(m.org));
+    const abriu = melhor(dela.filter((m) => m.data <= INICIO));
+    const fecha = melhor(dela);
+    return { empresa, abriu: comAcesso(abriu), fecha: comAcesso(fecha), ganho: dif(fecha.eci, abriu.eci) };
+  }).sort((a, b) => b.fecha.eci - a.fecha.eci);
+  // Quem teve o melhor modelo (nota mais alta entre os de acesso público) em cada trecho do ano.
+  // Abertos entram na conta, mas nenhum chegou à frente.
+  const todos = recordes(() => true);
+  const lideranca = [];
+  for (const r of todos) {
+    const de = r.data < INICIO ? INICIO : r.data;
+    if (lideranca.at(-1)?.org !== r.org) lideranca.push({ org: r.org, de, modelos: [] });
+    lideranca.at(-1).modelos.push(r.nome);
+  }
+  lideranca.forEach((p, i) => { p.ate = lideranca[i + 1]?.de ?? CORTE; });
+  dados.lideranca = lideranca;
+  // As três primeiras hoje, cada uma com o seu melhor modelo.
+  dados.frenteHoje = ["Anthropic", "Google", "OpenAI"].map((empresa) => ({ empresa, ...enxuto(melhor(modelos.filter((m) => LABS[empresa](m.org)))) }))
+    .sort((a, b) => b.eci - a.eci);
+  // O Claude mais barato (Haiku) de janeiro e de hoje, contra o melhor modelo de janeiro.
+  dados.economico = { haikuJan: achar("Claude Haiku 4.5"), haikuHoje: achar("Claude Haiku 5.5"), melhorJan: enxuto(topoJan) };
+  // Abertos e pequenos na faixa do Opus 4.5 (o melhor da Anthropic em 1º de janeiro), e o melhor
+  // aberto de janeiro, para a comparação de tamanho. Parâmetros: fichas dos modelos (ver o doc).
+  dados.abertoPequeno = {
+    opus45: achar("Claude Opus 4.5"),
+    qwen38_27b: { ...achar("Qwen 3.8 27B"), bilhoes: 27 },
+    inkling2mini: { ...achar("Inkling 2 Mini"), bilhoes: 26.4 },
+    melhorAbertoJan: { ...enxuto(abertoJan), bilhoes: 671 },
+  };
+  // País de quem teve o melhor aberto em cada recorde do ano.
+  dados.abertosPaises = [...new Set(dados.curvas.aberto.map((r) => modelos.find((m) => m.nome === r.nome)?.org))];
+  dados.gpt4 = achar("GPT-4 (Mar 2023)");
+
   // Números que o roteiro usa. Se algum mudar, o roteiro tem de mudar junto.
   const esperado = {
     "fronteira jan (GPT-5.2 Pro)": [dados.fronteira.jan.nome + " " + dados.fronteira.jan.eci, "GPT-5.2 Pro 157.3"],

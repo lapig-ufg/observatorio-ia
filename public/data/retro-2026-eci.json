@@ -2,7 +2,7 @@
   "fonte": "Epoch AI, Epoch Capabilities Index (ECI), CC BY",
   "url": "https://epoch.ai/data/eci_scores.csv",
   "corte": "2026-12-04",
-  "gerado": "2026-12-04T15:07:48.364Z",
+  "gerado": "2026-12-05T10:19:27.650Z",
   "fronteira": {
     "jan": {
       "nome": "GPT-5.2 Pro",
@@ -426,5 +426,320 @@
       "data": "2026-11-20"
     },
     "qwen4": null
+  },
+  "labs": [
+    {
+      "empresa": "Anthropic",
+      "abriu": {
+        "nome": "Claude Opus 4.5",
+        "eci": 151.7,
+        "lo": 150.2,
+        "hi": 153.4,
+        "data": "2025-11-24",
+        "aberto": false
+      },
+      "fecha": {
+        "nome": "Claude Fable 5.2",
+        "eci": 172.9,
+        "lo": 169.5,
+        "hi": 176.5,
+        "data": "2026-11-09",
+        "aberto": false
+      },
+      "ganho": 21.2
+    },
+    {
+      "empresa": "Google",
+      "abriu": {
+        "nome": "Gemini 3 Pro",
+        "eci": 153,
+        "lo": 151.4,
+        "hi": 154.7,
+        "data": "2025-11-18",
+        "aberto": false
+      },
+      "fecha": {
+        "nome": "Gemini 4 Neon",
+        "eci": 171.6,
+        "lo": 168.3,
+        "hi": 175.3,
+        "data": "2026-11-18",
+        "aberto": false
+      },
+      "ganho": 18.6
+    },
+    {
+      "empresa": "OpenAI",
+      "abriu": {
+        "nome": "GPT-5.2 Pro",
+        "eci": 157.3,
+        "lo": 155,
+        "hi": 159.9,
+        "data": "2025-12-11",
+        "aberto": false
+      },
+      "fecha": {
+        "nome": "GPT-6.2 Astra",
+        "eci": 171.4,
+        "lo": 168.1,
+        "hi": 174.9,
+        "data": "2026-11-17",
+        "aberto": false
+      },
+      "ganho": 14.1
+    },
+    {
+      "empresa": "Meta",
+      "abriu": {
+        "nome": "Llama 4 Maverick",
+        "eci": 132.2,
+        "lo": 129.8,
+        "hi": 134.4,
+        "data": "2025-04-06",
+        "aberto": true
+      },
+      "fecha": {
+        "nome": "Muse Wonder",
+        "eci": 161.7,
+        "lo": 159.5,
+        "hi": 164.1,
+        "data": "2026-10-12",
+        "aberto": false
+      },
+      "ganho": 29.5
+    },
+    {
+      "empresa": "Moonshot AI",
+      "abriu": {
+        "nome": "Kimi K2 Thinking",
+        "eci": 145.4,
+        "lo": 143.6,
+        "hi": 147.3,
+        "data": "2025-11-06",
+        "aberto": true
+      },
+      "fecha": {
+        "nome": "Kimi K3.1 Pro",
+        "eci": 160.9,
+        "lo": 158.7,
+        "hi": 163.3,
+        "data": "2026-10-23",
+        "aberto": true
+      },
+      "ganho": 15.5
+    },
+    {
+      "empresa": "Alibaba",
+      "abriu": {
+        "nome": "Qwen3-235B-A22B-Thinking (Jul 2025)",
+        "eci": 143.3,
+        "lo": 141.4,
+        "hi": 145.1,
+        "data": "2025-07-25",
+        "aberto": true
+      },
+      "fecha": {
+        "nome": "Qwen4-Max",
+        "eci": 159.8,
+        "lo": 157.5,
+        "hi": 162.3,
+        "data": "2026-11-16",
+        "aberto": false
+      },
+      "ganho": 16.5
+    },
+    {
+      "empresa": "DeepSeek",
+      "abriu": {
+        "nome": "DeepSeek-V3.2",
+        "eci": 146.2,
+        "lo": 144.7,
+        "hi": 147.7,
+        "data": "2025-12-01",
+        "aberto": true
+      },
+      "fecha": {
+        "nome": "DeepSeek V4.1 Flash 1017",
+        "eci": 159.2,
+        "lo": 157.1,
+        "hi": 161.6,
+        "data": "2026-10-17",
+        "aberto": true
+      },
+      "ganho": 13
+    },
+    {
+      "empresa": "xAI",
+      "abriu": {
+        "nome": "Grok 4",
+        "eci": 146.9,
+        "lo": 145.5,
+        "hi": 148.3,
+        "data": "2025-07-09",
+        "aberto": false
+      },
+      "fecha": {
+        "nome": "Grok 4.6",
+        "eci": 157.6,
+        "lo": 155.7,
+        "hi": 159.8,
+        "data": "2026-08-12",
+        "aberto": false
+      },
+      "ganho": 10.7
+    },
+    {
+      "empresa": "Zhipu AI",
+      "abriu": {
+        "nome": "GLM-4.7",
+        "eci": 143.4,
+        "lo": 141.4,
+        "hi": 145.3,
+        "data": "2025-12-22",
+        "aberto": true
+      },
+      "fecha": {
+        "nome": "GLM-5.3",
+        "eci": 156.9,
+        "lo": 154.8,
+        "hi": 159.1,
+        "data": "2026-08-14",
+        "aberto": true
+      },
+      "ganho": 13.5
+    }
+  ],
+  "lideranca": [
+    {
+      "org": "OpenAI",
+      "de": "2026-01-01",
+      "modelos": [
+        "GPT-5.2 Pro",
+        "GPT-5.4",
+        "GPT-5.4 Pro",
+        "GPT-5.5 Pro"
+      ],
+      "ate": "2026-06-09"
+    },
+    {
+      "org": "Anthropic",
+      "de": "2026-06-09",
+      "modelos": [
+        "Claude Fable 5",
+        "Claude Opus 5",
+        "Claude Fable 5.1"
+      ],
+      "ate": "2026-09-03"
+    },
+    {
+      "org": "OpenAI",
+      "de": "2026-09-03",
+      "modelos": [
+        "GPT-6 Astra"
+      ],
+      "ate": "2026-11-09"
+    },
+    {
+      "org": "Anthropic",
+      "de": "2026-11-09",
+      "modelos": [
+        "Claude Fable 5.2"
+      ],
+      "ate": "2026-12-04"
+    }
+  ],
+  "frenteHoje": [
+    {
+      "empresa": "Anthropic",
+      "nome": "Claude Fable 5.2",
+      "eci": 172.9,
+      "lo": 169.5,
+      "hi": 176.5,
+      "data": "2026-11-09"
+    },
+    {
+      "empresa": "Google",
+      "nome": "Gemini 4 Neon",
+      "eci": 171.6,
+      "lo": 168.3,
+      "hi": 175.3,
+      "data": "2026-11-18"
+    },
+    {
+      "empresa": "OpenAI",
+      "nome": "GPT-6.2 Astra",
+      "eci": 171.4,
+      "lo": 168.1,
+      "hi": 174.9,
+      "data": "2026-11-17"
+    }
+  ],
+  "economico": {
+    "haikuJan": {
+      "nome": "Claude Haiku 4.5",
+      "eci": 142.7,
+      "lo": 141,
+      "hi": 144.4,
+      "data": "2025-10-15"
+    },
+    "haikuHoje": {
+      "nome": "Claude Haiku 5.5",
+      "eci": 160.1,
+      "lo": 157.9,
+      "hi": 162.5,
+      "data": "2026-10-07"
+    },
+    "melhorJan": {
+      "nome": "GPT-5.2 Pro",
+      "eci": 157.3,
+      "lo": 155,
+      "hi": 159.9,
+      "data": "2025-12-11"
+    }
+  },
+  "abertoPequeno": {
+    "opus45": {
+      "nome": "Claude Opus 4.5",
+      "eci": 151.7,
+      "lo": 150.2,
+      "hi": 153.4,
+      "data": "2025-11-24"
+    },
+    "qwen38_27b": {
+      "nome": "Qwen 3.8 27B",
+      "eci": 152.6,
+      "lo": 150.6,
+      "hi": 154.7,
+      "data": "2026-08-14",
+      "bilhoes": 27
+    },
+    "inkling2mini": {
+      "nome": "Inkling 2 Mini",
+      "eci": 151.7,
+      "lo": 149.8,
+      "hi": 153.6,
+      "data": "2026-11-20",
+      "bilhoes": 26.4
+    },
+    "melhorAbertoJan": {
+      "nome": "DeepSeek-V3.2",
+      "eci": 146.2,
+      "lo": 144.7,
+      "hi": 147.7,
+      "data": "2025-12-01",
+      "bilhoes": 671
+    }
+  },
+  "abertosPaises": [
+    "DeepSeek",
+    "Moonshot",
+    "Z.ai (Zhipu AI)"
+  ],
+  "gpt4": {
+    "nome": "GPT-4 (Mar 2023)",
+    "eci": 121.6,
+    "lo": 117.9,
+    "hi": 125,
+    "data": "2023-03-14"
   }
 }

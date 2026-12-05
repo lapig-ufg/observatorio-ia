@@ -284,7 +284,7 @@ Retrospectiva do site.
   `public/data/retro-2026-lancamentos.json` foi regenerado (472 × 481).
 - **O que os dados sustentam** (1º jan.–4 dez.): a régua registrou totais próximos (472 × 481, +2%;
   394 × 424 por empresa-dia, +8%), mais de um lançamento por dia nos dois anos; os 9 laboratórios
-  de fronteira quase dobraram as versões novas da linha principal (24 → 46, alta em 8 dos 9) e
+  de fronteira dobraram as versões novas da linha principal (23 → 46, alta em 8 dos 9) e
   bateram o próprio recorde na ECI mais vezes (25 → 41, com a mesma proporção de recordes entre os
   modelos medidos); os saltos grandes não aumentaram (mais de 5 pontos: 8 → 5; ganho mediano 3,9 →
   2,9); a fronteira continuou avançando, com estimativa central maior em 2026 (+11,8 × +15,5), mas
@@ -295,4 +295,196 @@ Retrospectiva do site.
   metade. A nova versão depende da revisão externa do método (GPT-6.2 Astra e Gemini 4 Neon) e da
   escolha do Victor.
 - **Site:** a Retrospectiva interativa já toca as cenas do vídeo (commit f5ad79d). Falta o MP4 final
-  em `public/retro/retrospectiva-2026.mp4`.
+  em `public/retro/retrospectiva-2026.mp4`. (Superado pela versão 4: o site não usa mais o vídeo.)
+
+## 10. Versão 2: a régua e o benchmark do Panorama no vídeo (04/12/2026, noite)
+
+Pedido do Victor: o vídeo precisa mostrar a riqueza do Panorama, tanto da linha do tempo quanto do
+benchmark, e o desenho geral precisa melhorar.
+
+**Cenas novas**
+- **Cena 9, "A linha do tempo" (11 s)**, no lugar da antiga cena da quantidade (cena 8, removida):
+  os 481 lançamentos de 2026 viram 481 pontos, um por lançamento, na cor da empresa, empilhados por
+  semana em três faixas (América do Norte, China, outros países), com a mesma regra de ecossistema e
+  cor da linha do tempo do site. Um cursor varre o ano e as contagens sobem ao vivo. Depois entram as
+  comparações com 2025 (206 → 201, −2%; 99 → 125, +26%; 167 → 155, −7%) e o destaque da Alibaba, a
+  empresa que mais lançou (44; Google 41). Título: "2026 teve 481 lançamentos de IA, e a China foi
+  quem mais cresceu". O total de 2025 (472) vai na linha explicativa: o ritmo geral se manteve.
+- **Cena 10, "Os testes" (10,5 s)**: melhor nota de um modelo com acesso público em 1º de janeiro
+  (lançado até 31/12/2025) e em 4 de dezembro, na Epoch AI (Capabilities & benchmarking, CC BY):
+  FrontierMath nível 4, 46% (GPT-5.2 Pro) → 100% (GPT-6.1 Sol, Claude Fable 5.2 e GPT-6.2 Astra);
+  ARC-AGI-2, 54,2% (GPT-5.2 Pro) → 95,8% (GPT-6.2 Astra); Remote Labor Index, 3,8% (Claude Opus
+  4.5) → 41,3% (Claude Fable 5.2). Título: "Testes difíceis estão quase gabaritados. Trabalho real,
+  ainda não". Fora da comparação: Claude Mythos (restrito), versões de pré-lançamento e o
+  co-matemático do Google DeepMind. Ficaram de fora o xadrez (60% → 83%, não é "quase gabaritado")
+  e a montagem de móveis (a linha de acaso é 30%).
+
+**Desenho**
+- Capa e encerramento com a régua do ano ao fundo (o ano inteiro numa pilha só, desenhada da esquerda
+  para a direita); o vídeo abre e fecha com a mesma imagem.
+- Conteúdo centrado entre o título e as fontes (`.rv-corpo`), em vez de meia tela vazia embaixo;
+  cartões, barras e lista de agentes maiores.
+
+**Ordem e duração**: capa (3,5) → linha do tempo (11) → agentes (8,5) → fechados × abertos (9,5) →
+empresas (8) → testes (10,5) → rival aberto (8,5) → encerramento (5,5) = 65 s, acima do limite de
+60 s de um story. A cena 5 (Humanity's Last Exam) saiu da ordem do vídeo, mas fica na Retrospectiva
+do site, que não tem limite de tempo. Decisão pendente do Victor: dividir em dois stories ou cortar.
+
+**Dados e como regenerar**
+```
+node scripts/retro-lancamentos.mjs     # régua: contagens, ecossistemas, empresas e os 481 pontos
+node scripts/retro-testes.mjs          # testes: baixa benchmark_data.zip da Epoch e grava retro-2026-testes.json
+node scripts/retro-video-gravar.mjs --cenas 1,9,6,2,3,10,4,7 --saida work/retro-video/completo-v2
+```
+Vídeo: `work/retro-video/completo-v2/video.mp4`.
+
+## 11. Versão 3 (04/12/2026, noite)
+
+Retorno do Victor sobre a versão 2: a cena depois da capa (481 lançamentos, China) "sobra a
+quantidade"; o bom seria a quantidade de lançamentos dos modelos de fronteira, comparando os anos.
+A frase final não ficou boa, e o vídeo está lento.
+
+- **Cena 11, "Laboratórios de ponta" (8 s)**, no lugar da cena 9, que saiu do vídeo e do site.
+  Uma linha por laboratório de fronteira (os 9 do `METODO.md` da régua, seção 3: EUA em cima, China
+  embaixo), com cada versão nova da linha principal na data da régua: 2025 em círculo vazado, 2026 em
+  ponto cheio na cor da empresa. Contagem por laboratório (OpenAI 6 → 7, Anthropic 4 → 7, Google
+  2 → 6, xAI 3 → 5, Meta 1 → 4, DeepSeek 3 → 2, Alibaba 1 → 5, Moonshot 2 → 5, Zhipu 2 → 5) e total
+  24 → 46 (depois da curadoria de 2022–2024: DeepSeek 2 → 2 e total 23 → 46; ver 12d). Fecha com "Mais versões, passos menores": o ganho mediano dos recordes próprios na ECI caiu
+  de 3,9 para 2,9 pontos (seção 5, itens 2 e 3 do método). As versões vêm da tabela
+  `2026-12-04-niveis-decisoes.tsv` (tipo `versao`), cruzada com a data da régua por
+  `scripts/retro-lancamentos.mjs` (opção `--niveis`).
+- **Frase final**: "Em 2026, a IA não deu saltos maiores. Deu muito mais saltos." Retoma a cena
+  11 e se apoia no método (a cadência subiu; os grandes saltos não aumentaram).
+- **Ritmo**: as cenas antigas tocam 1,35 vez mais rápido (`acelerar` em `cenas.tsx`; animação e
+  pausas encolhem juntas). A cena 11 já foi escrita no ritmo novo.
+- Ordem: capa → laboratórios de ponta → agentes → fechados × abertos → empresas → testes → rival
+  aberto → encerramento. Vídeo em `work/retro-video/completo-v3/video.mp4`.
+
+## 12. Versão 4: a Retrospectiva refeita para o site (05/12/2026)
+
+Retorno do Victor sobre a versão 3: muito texto, mal escolhido e sem contexto; o gráfico das 9
+empresas com um ponto por lançamento "ficou péssimo"; faltavam curiosidades de verdade. Ele sugeriu
+focar no site (o formato de vídeo atrapalhou a ideia), dar respiro (uma coisa por vez), evitar jargão
+e explicar até o que é um modelo aberto. E o botão da Retrospectiva parecia botão de IA.
+
+**O que mudou**
+- **O site deixou de tocar os quadros do vídeo.** As telas são componentes próprios e responsivos
+  (`src/panorama/retro/telas.tsx`), em fundo claro no tom do Panorama, com a entrada dos elementos
+  em CSS. O vídeo (`src/retroVideo/`, `retro-video.html`) fica como estava e não é mais a base do
+  site; o botão "Baixar o vídeo para stories" saiu.
+- **Textos** em `src/panorama/retro/textos.ts` (português e inglês). Redação do Gemini 4 Hydrogen
+  Medium (skill `escrever-texto`) a partir do briefing com os fatos conferidos, em
+  `C:\Users\amara\pesquisas-2026-12-05\retrospectiva\` (BRIEFING.md e TEXTOS.md); revisão frase a
+  frase. Correções feitas: "o dobro" virou "quase o dobro"/"em média, um por semana" (23 → 46);
+  "duas fecharam o melhor modelo" saiu (ambíguo); títulos que só descreviam viraram conclusão.
+- **Botão** da Retrospectiva no Panorama: ícone de calendário (`CalendarRange`) no lugar do brilho
+  (`Sparkles`), fundo verde liso, sem gradiente nem reflexo animado.
+
+**Roteiro (11 telas)**
+
+| # | Tela | Mensagem | Visual | Fonte |
+|---|---|---|---|---|
+| 1 | Capa | 2026 na inteligência artificial | as 46 versões novas de 2026 como traços | — |
+| 2 | O ritmo | as 9 principais empresas passaram a lançar, em média, um modelo novo por semana (23 → 46; em 2025, um a cada duas semanas) | duas faixas, um traço por versão | régua, revisão de 04/12 |
+| 3 | A liderança | OpenAI e Anthropic alternaram o 1º lugar (OpenAI até 9/6, Anthropic até 3/9, OpenAI até 9/11, Anthropic); hoje três empatam na margem de erro | barra do ano na cor de quem liderava; três pontos com faixa de erro | ECI |
+| 4 | Começo e fim | com que modelo cada uma das 9 começou e termina o ano | halteres (início vazado, hoje cheio; losango = aberto) | ECI |
+| 5 | Provas difíceis | FrontierMath nível 4: 46% → 100%; ARC-AGI-2: 54% → 96% | barras janeiro + ganho | Epoch |
+| 6 | Trabalho real | Remote Labor Index: 4 → 41 entregas aceitas em cada 100 | 100 quadradinhos | Epoch (Scale AI e CAIS) |
+| 7 | O modelo barato | Claude Haiku 5.5 (160,1) no nível do GPT-5.2 Pro (157,3), o melhor de 1º de janeiro | três pontos com faixa de erro | ECI |
+| 8 | Aberto e pequeno | o que é fechado e aberto; Qwen 3.8 27B (152,6) e Inkling 2 Mini (151,7) no nível do Claude Opus 4.5 (151,7) | dois cartões e três pontos | ECI |
+| 9 | O tamanho | o Qwen 3.8 27B é 25 vezes menor que o DeepSeek-V3.2 (671 bilhões), o melhor aberto de janeiro, e faz mais pontos (152,6 × 146,2) | barras de parâmetros | ECI e fichas |
+| 10 | A distância | os abertos subiram junto, sem encurtar a distância (11 → 12); o melhor aberto foi chinês o ano todo | duas escadas | ECI |
+| 11 | Em resumo | quatro números (46, 41, 27 bi, 12) e o botão para a linha do tempo de 2026 | lista | — |
+
+**Decisão a confirmar com o Victor:** a tela 8 usa o Qwen 3.8 27B e o Inkling 2 Mini, que têm nota
+direta no ECI, e não o Qwen4-35B-A3B da versão anterior, que ainda não tem nota na Epoch (a
+comparação dele era indireta). Quando a Epoch publicar o Qwen4, ele pode entrar na tela.
+
+**Dados novos** em `public/data/retro-2026-eci.json` (gerados por `scripts/retro-eci.mjs`):
+`labs` (melhor modelo de cada laboratório em 1º de janeiro e no corte, com `aberto`), `lideranca`,
+`frenteHoje`, `economico`, `abertoPequeno` (parâmetros das fichas: Qwen 3.8 27B 27B, Inkling 2 Mini
+26,4B, DeepSeek-V3.2 671B), `abertosPaises` e `gpt4`. O ECI foi baixado de novo em 05/12/2026 e os
+números do roteiro conferem.
+
+**Garimpo que ficou de fora** (varredura de todos os testes da Epoch, melhor nota em janeiro × hoje):
+METR (horizonte de tarefas) só tem dados até abril; SimpleQA Verified (66,8% → 94,0%), ProofBench
+(36% → 100%), Mystery Game Puzzles (29% → 95%) e GSO (27,5% → 88,2%) são bons, mas pediriam
+explicação longa. A xAI parte do Grok 4 na tela 4 porque o Grok 4.1 não tem nota na Epoch.
+
+### 12b. Ajustes depois do retorno do Victor (05/12/2026)
+
+O Victor aprovou a direção e manteve o Qwen 3.8 27B na tela 8. Pedidos e o que mudou:
+- **Provas difíceis:** a barra cinza + laranja parecia dividir 100% entre duas coisas. Agora cada
+  teste tem duas barras separadas, "janeiro" e "agora", cada uma de 0 a 100%.
+- **Capa:** voltaram as bolinhas (ele preferia aos traços): os 481 lançamentos de 2026 na régua,
+  uma bolinha cada, empilhados por semana na cor da empresa (cinza claro para quem não tem cor no
+  Panorama), com a legenda "Cada bolinha é um dos 481 lançamentos…". Dados: `regua2026` em
+  `retro-2026-lancamentos.json`.
+- **Celular primeiro:** cada tela cabe em 390 × 844 sem rolar (títulos e linhas mais compactos;
+  pontos com nome e valor na mesma linha; empresas numa linha só). A nota de fonte fica recolhida em
+  "Fontes e ressalvas +" no celular e inteira no computador. A barra da liderança ganhou legenda de
+  empresas no celular, onde os nomes não cabem nos trechos.
+- **Trabalho real:** a legenda dizia "41 aceitos agora" ao lado de 37 quadrados laranja; agora diz
+  "+37 aceitos a mais agora (41 no total)".
+- **Capturas para revisão:** `scripts/retro-capturas.mjs` tira uma captura de cada tela, no celular
+  e no computador, depois da animação (mesmos `PLAYWRIGHT_CORE` e `CHROMIUM` do gravador).
+
+### 12c. Revisão do Gemini 4 Neon high e o que mudou (05/12/2026)
+
+Pedido e resposta em `C:\Users\amara\pesquisas-2026-12-05\retrospectiva\revisao-neon\`
+(PEDIDO.md, REVISAO.md, capturas). Capturas da versão revista em `..\capturas-v2\`; folha das 12
+telas no celular em `work/retro-site-celular.png`.
+
+**Aplicado**
+- **Agentes (tela nova, 3ª):** "Oito das 9 principais empresas lançaram agentes, IAs que executam
+  tarefas". Regra: o primeiro agente novo de cada empresa em 2026 na régua (versões novas de agentes
+  antigos não contam), com o mês do primeiro acesso público: Claude Cowork (jan.), Codex app (fev.),
+  Grok Build e Antigravity 2.0 (mai.), Kimi Work (jun.), Muse Code e DeepSeek Harness (ago.), Qwen
+  Code (nov.). A Zhipu AI não tem agente registrado. A lista antiga do vídeo (sete agentes, "seis
+  empresas") ficou errada depois da revisão da régua: Kimi Work, Qwen Code e o Muse da Meta entraram.
+- **Ritmo:** "Juntas, as 9 principais empresas…" (não cada uma) e o bloco "Mais versões, passos
+  menores" (avanço típico de 3,9 para 2,9 pontos quando a empresa superou o próprio recorde).
+- **Liderança:** legenda "OpenAI (ChatGPT)" e "Anthropic (Claude)"; logos só onde cabem.
+- **Pontos com margem de erro** (telas 4, 6 e 9): legenda "nota estimada" e "margem de erro",
+  unidade "pontos", e a referência virou a faixa da margem de erro do modelo de referência (a linha no
+  ponto central fazia o Haiku 5.5 parecer melhor que o GPT-5.2 Pro).
+- **Começo e fim:** só a pílula "aberto" marca o modelo aberto (saiu o losango); cabeçalho "ganho no
+  ano" e unidade; o apoio diz que na Meta e na Alibaba o melhor modelo deixou de ser aberto.
+- **Aberto e tamanho:** a tela 6 mostra a empresa de cada modelo, não o tamanho; "parâmetros" só
+  aparece na tela 7, que explica o termo. As barras de tamanho medem parâmetros (em destaque), os
+  pontos vão no cabeçalho; entrou o Inkling 2 Mini.
+- **Provas:** "Um teste feito para a IA errar foi gabaritado; outro chegou a 96%"; o nome em
+  português em destaque ("Matemática de pesquisa", "Quebra-cabeças de figuras") e o do teste embaixo.
+- **Distância:** colchete com abas em janeiro, texto com fundo, unidade "pontos".
+- **Capa:** sem "em dez telas"; legenda das bolinhas sem "na cor da empresa".
+- **Fechamento:** 46 (versões novas), 8 (empresas com agentes), 41 (em 100 trabalhos), 25× (menor);
+  "Ver 2026 na linha do tempo" virou o botão principal e "Rever do início" o secundário.
+- Anel de foco mais discreto; traços do ritmo mais finos.
+
+**Não aplicado**
+- "A China ganhou espaço, puxada pela Alibaba" (481 lançamentos por região): é a tela de quantidade
+  geral que o Victor rejeitou na versão 2.
+- Fundir as telas do aberto e do tamanho: o Victor quer essa história bem explicada, uma ideia por tela.
+- Tirar a tela do modelo barato: ficou, mas longe da tela do aberto (o Neon apontou que as duas
+  seguidas repetiam o mesmo gráfico).
+
+**Ordem (12 telas):** capa → ritmo → agentes → liderança → começo e fim → aberto → tamanho →
+distância → modelo barato → provas → trabalho real → em resumo.
+
+### 12d. Efeito da curadoria de 2022–2024 (05/12/2026)
+
+A régua ganhou 2022 (desde o ChatGPT), 2023 e 2024 com o método de 2025 e 2026 (relatório em
+`C:\Users\amara\pesquisas-2026-12-05\regua-2022-2024\RELATORIO.md`; revisão
+`2026-12-05-anos-2022-2024` no repositório da régua). O que isso muda aqui:
+- **Ritmo (tela 2):** o DeepSeek-R1-Lite-Preview (20/11/2024, público no chat) abre a versão R1;
+  o R1 de 20/01/2025 continua marco, mas pela N6 (pesos abertos), e deixa de ser versão nova de
+  2025. Total de 2025 nos 9 de fronteira: **23** (era 24); DeepSeek 2 → 2. O texto diz "contra 23
+  em 2025"; "quase o dobro" e "em 2025, um a cada duas semanas" continuam valendo.
+- **Total de 2025 (1º jan.–4 dez.):** saem o Firefly Video Model (já usável em out./2024) e o Jamba
+  Mini 1.6 (uma linha só com o Large, como o Jamba 1.5); entram o JASCO (Meta, 14/01) e o Runway
+  Frames (17/01). Saldo zero: 472 × 481 continua. Conferido com `scripts/retro-lancamentos.mjs`
+  depois que o relógio aplicou a revisão na planilha (ver o `contadoEm` do JSON).
+- **Agentes (tela 3):** a regra é o primeiro agente novo de cada empresa em 2026; nenhum agente
+  achado em 2022–2024 é da mesma família de um desses (o CodeGeeX da Zhipu, de 2022, não muda a
+  frase "a Zhipu AI não tem agente registrado" em 2026).
+- **Telas da ECI e capa:** não dependem da régua de anos anteriores; nada muda.
