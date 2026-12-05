@@ -1,0 +1,174 @@
+{
+  "collection": "medium",
+  "start": "2026-12-05",
+  "end": "2026-12-05",
+  "reviewedAt": "2026-12-05",
+  "dateBasis": "included",
+  "expectedCount": 68,
+  "title": {
+    "pt": "Agentes sob verificação, custos dos modelos e evidência em pesquisa",
+    "en": "Verifying agents, model costs and research evidence"
+  },
+  "method": {
+    "pt": "A fila observada em 05/12/2026 às 19h34min23s de Brasília tinha 70 candidatos capturados de 28/11 a 05/12. A coleta tem precisão de dia. Todos os originais foram lidos em sessão autenticada. Foram 68 inclusões e duas exclusões por duplicação editorial comprovada. O recorte é a data de incorporação ao Observatório. As publicações originais vão de 20/08 a 04/12/2026 e mantêm suas datas. As contagens descrevem a fila observada, e a observação não mede a distribuição de temas em todo o Medium.",
+    "en": "The queue observed on 5 December 2026 at 19:34:23 Brasília time contained 70 candidates collected from 28 November to 5 December. Collection dates have day-level precision. All originals were read in the authenticated session. The review added 68 articles and excluded two verified editorial duplicates. The edition is dated by inclusion in the Observatory. The original articles date from 20 August to 4 December 2026 and retain their publication dates. Counts describe the observed queue. They do not estimate the distribution of topics across Medium."
+  },
+  "summary": {
+    "pt": "Agentes, RAG e aplicações (26) e estratégia, mercado e impactos (18) concentram 44 dos 68 textos. Nas aplicações, os casos mais informativos mostram diferenças entre declarar sucesso e confirmar resultado, entre acrescentar contexto e recuperar contexto útil e entre delegar etapas e comprovar o resultado. Os comparativos de modelos põem desempenho, custos e licenciamento no mesmo quadro. Em matemática e criptografia, ensaios e explicações retomam alegações de avanço e examinam o que foi mostrado nas condições de cada teste. Artigos de opinião e previsões foram atribuídos aos autores. Notícias de fornecedores, demonstrações e experimentos de escopo restrito oferecem evidências diferentes sobre adoção e desempenho.",
+    "en": "Agents, RAG and applications (26) and strategy, market and impacts (18) account for 44 of 68 articles. Applications illustrate the differences between reporting and confirming success, adding context and retrieving useful context, and delegating steps and verifying results. Model comparisons consider performance, costs and licensing together. In mathematics and cryptography, essays and explainers revisit claims of advances and examine what was demonstrated under each set of conditions. Opinions and forecasts are attributed to their authors. Vendor announcements, demonstrations and small-scale experiments offer different kinds of evidence about adoption and performance."
+  },
+  "topics": [
+    {
+      "title": {
+        "pt": "Fundamentos técnicos de IA",
+        "en": "Technical foundations of AI"
+      },
+      "summary": {
+        "pt": "Um protótipo de teclado combina previsão de caracteres com decisões sobre latência, calibração e ergonomia. Outro texto propõe uma representação por transporte geométrico e invariância. O primeiro oferece um caso de implementação com alcance restrito. O segundo formula uma hipótese que ainda exige comparação empírica.",
+        "en": "One keyboard prototype combines character prediction with decisions about latency, calibration and ergonomics. Another article proposes a representation based on geometric transport and invariance. The prototype offers a narrow implementation case. The second text presents a hypothesis that needs comparative evidence."
+      },
+      "sourceIds": [
+        "medium-b85ad0074618",
+        "medium-bdb367e8caf8"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Transformers e mecanismos de atenção",
+        "en": "Transformers and attention mechanisms"
+      },
+      "summary": {
+        "pt": "A análise de modelos com camadas reutilizadas separa economia de armazenamento de pesos de computação em inferência, memória e tempo por resposta. As contas dependem do hardware, da repetição das camadas e do volume de uso. Uma rede menor em parâmetros não implica, por si só, menor demanda do centro de dados.",
+        "en": "The analysis of models that reuse layers separates weight-storage savings from inference computation, memory and response time. Its estimates depend on hardware, repeated computation and usage volume. A lower parameter count alone does not establish lower data-center demand."
+      },
+      "sourceIds": [
+        "medium-f1282675e612"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Modelos de linguagem e IA generativa",
+        "en": "Language models and generative AI"
+      },
+      "summary": {
+        "pt": "Os glossários ligam conceitos como inferência, quantização e cache a escolhas práticas. As análises sobre raciocínio e marcas em texto mostram por que uma explicação plausível ou um sinal estatístico exige evidência independente. Em IA clínica, a coluna diferencia propostas regulatórias, anúncios e avaliações. Benchmarks e relatos de fornecedores não medem efetividade no cuidado real.",
+        "en": "Glossaries connect inference, quantization and caching to practical choices. Discussions of reasoning and text watermarking show why plausible explanations and statistical signals need independent evidence. In clinical AI, a column distinguishes regulatory proposals, announcements and evaluations. Benchmarks and vendor reports do not measure effectiveness in real care."
+      },
+      "sourceIds": [
+        "medium-7600bb2667de",
+        "medium-7607d4b1f9e1",
+        "medium-fd6062aeac14",
+        "medium-36688d993a48",
+        "medium-9bc31ca15bed",
+        "medium-a618b2033021",
+        "medium-12746a2a1d9c"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Agentes, RAG e aplicações",
+        "en": "Agents, RAG and applications"
+      },
+      "summary": {
+        "pt": "Nas 26 publicações, a questão recorrente é quando adicionar um agente, uma ferramenta ou uma etapa de verificação. Testes relatados com contexto de repositório, extração de recibos, reservas simuladas e coordenação multiagente usam métricas distintas. O resultado declarado deve ser conferido no código, nos dados ou no estado externo. Os artigos sobre MCP e habilidades reutilizáveis discutem integração, acionamento e permissões, com benefícios dependentes da tarefa.",
+        "en": "Across 26 articles, a recurring question is when to add an agent, a tool or a verification stage. Reported tests on repository context, receipt extraction, simulated bookings and multi-agent coordination use different metrics. Claims of task completion should be checked against code, data or external state. Articles on MCP and reusable skills discuss integration, activation and permissions, with benefits that depend on the task."
+      },
+      "sourceIds": [
+        "medium-1994a6680f97",
+        "medium-54aa96e074e9",
+        "medium-dcdcde6a02e1",
+        "medium-710374adc34b",
+        "medium-76456ae77f62",
+        "medium-023679b74a77",
+        "medium-810b4ed82d50",
+        "medium-d0243ac4ef40",
+        "medium-1d08ab58fcca",
+        "medium-e6d5953d1c83",
+        "medium-b0d4c419277d",
+        "medium-847169dcb113",
+        "medium-df8867a47f8e",
+        "medium-becf2631dce8",
+        "medium-c25b7ce34bcb",
+        "medium-3ee9740ffe23",
+        "medium-9df0fce7301f",
+        "medium-70eebe4a9c76",
+        "medium-30bedd34fa5e",
+        "medium-b88bf0886836",
+        "medium-d79d711a5bc3",
+        "medium-dd65caaa0903",
+        "medium-dfb19f987831",
+        "medium-deb1e2449043",
+        "medium-b847542156c4",
+        "medium-1fa6d16e83ce"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Dados, vetores e gestão do conhecimento",
+        "en": "Data, vectors and knowledge management"
+      },
+      "summary": {
+        "pt": "Os dois casos partem de problemas diferentes. Um examina como registrar proveniência, versão e validade quando pacotes de conhecimento circulam entre ferramentas. O outro usa um modelo para propor mapeamentos de esquemas, sujeitos a validação antes da importação determinística. As escolhas favorecem auditoria. Os testes descritos cobrem poucos pacotes ou esquemas selecionados.",
+        "en": "The two cases start with different problems. One examines provenance, versioning and validity when knowledge bundles move across tools. The other uses a model to propose schema mappings that are checked before deterministic import. Both choices support auditing. The reported tests cover a small number of bundles or selected schemas."
+      },
+      "sourceIds": [
+        "medium-abf53b11d8d3",
+        "medium-e0583969697d"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Estratégia, mercado e impactos",
+        "en": "Strategy, market and impacts"
+      },
+      "summary": {
+        "pt": "Ensaios sobre investimento, trabalho e previsões para 2027 discutem retorno sobre capital, requalificação e limites para a autonomia. As análises de lançamentos mostram que acesso aos pesos, licença e custo de operação são questões distintas. Textos sobre criptografia separam descobertas matemáticas, complexidade em teoria e ameaça prática a sistemas em uso. A edição reúne argumentos e avaliações publicadas por terceiros, com graus de evidência distintos.",
+        "en": "Essays on investment, work and 2027 forecasts discuss returns on capital, reskilling and limits on autonomy. Release analyses show that access to weights, licensing and operating cost are separate questions. Cryptography articles distinguish mathematical discoveries, theoretical complexity and practical threats to deployed systems. The edition brings together arguments and third-party evaluations with different levels of evidence."
+      },
+      "sourceIds": [
+        "medium-09724a47ef0c",
+        "medium-41b281938797",
+        "medium-f0a4a68e6c04",
+        "medium-6df07d44ad76",
+        "medium-cfb089204a68",
+        "medium-1de22e218df3",
+        "medium-3575a4a0eac4",
+        "medium-b60eac583d06",
+        "medium-9938a2edebe0",
+        "medium-8eef8666e98d",
+        "medium-86238f181fd7",
+        "medium-bdd60f94b295",
+        "medium-b0beefc378db",
+        "medium-4a5a3bb45bed",
+        "medium-050d94e45faa",
+        "medium-05831d9786f4",
+        "medium-cf1c79c48f37",
+        "medium-489df336b1c8"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Aprendizado, pesquisa e produtividade",
+        "en": "Learning, research and productivity"
+      },
+      "summary": {
+        "pt": "Os textos de produtividade trazem fluxos com notebooks, visualizações e artefatos. Entrevistas e ensaios de formação discutem portfólio, pensamento próprio e verificação de respostas. Nos casos de matemática, os autores relatam ou examinam alegações de provas assistidas por IA. A discussão distingue conferir passos em um verificador formal, confirmar que o enunciado corresponde ao problema e avaliar a prova com especialistas.",
+        "en": "Productivity articles cover notebooks, visualizations and artifacts. Interviews and training essays discuss portfolios, independent thought and response checking. In the mathematics cases, authors report or examine claims of AI-assisted proofs. The discussion distinguishes checking steps in a formal verifier, confirming that the statement matches the problem and obtaining expert assessment."
+      },
+      "sourceIds": [
+        "medium-128ccb92fa1c",
+        "medium-c78d983782b8",
+        "medium-b96b946b5928",
+        "medium-36342208374b",
+        "medium-c1de47f0243e",
+        "medium-633091d91e51",
+        "medium-ec952989cfab",
+        "medium-ba858fde5c3d",
+        "medium-37199f53997e",
+        "medium-22dd0dfc6be0",
+        "medium-b18c7a7cfbed",
+        "medium-5756adf2654b"
+      ]
+    }
+  ]
+}
