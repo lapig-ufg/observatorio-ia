@@ -93,6 +93,16 @@ uma história, não só filtrar. A vista inicial só com os principais modelos f
   2023–2024, a Mistral (Mistral Large 2, a 3,5 pontos; Mistral Large, a 4,8) e a Microsoft (Phi-4, a
   6,0) também chegaram, então a frase passou a dizer "em 2025 ou 2026", como a legenda da camada. A
   lista dos 9 não mudou: mudá-la exige refazer a conta no `METODO.md` da régua (decisão do Victor).
+- **Revisão do GPT-6.2 Astra high depois da publicação** (05/12/2026, resposta em
+  `C:\Users\amara\pesquisas-2026-12-05\revisao-publicacao\REVISAO.md`). Corrigido: todo ano com
+  lançamento vira opção de período (2022 sumia por ter menos de 3 marcos) e o ano escolhido fica no
+  menu mesmo quando a camada não tem nada nele; "Procurar em tudo" não aparece mais quando o
+  catálogo de APIs já mostra tudo (ficava num ciclo sem efeito); a grade trimestral cai em abril,
+  julho e outubro (caía em maio, agosto e novembro); a frase de "Imagem, vídeo e áudio" diz "para
+  criar e para transcrever" (o Whisper é marco). Fica para depois: no celular, "Tudo" monta ~1.600
+  cartões mesmo nos anos recolhidos, e no computador a régua chega a ~30 mil px de altura (montar
+  por ano sob demanda); links antigos com a data corrigida pela curadoria (ex.: DeepSeek-V2) caem
+  no aviso de "não encontrado".
 
 ## Entrega 2: compartilhar e navegar (próxima)
 

@@ -482,8 +482,10 @@ A régua ganhou 2022 (desde o ChatGPT), 2023 e 2024 com o método de 2025 e 2026
   em 2025"; "quase o dobro" e "em 2025, um a cada duas semanas" continuam valendo.
 - **Total de 2025 (1º jan.–4 dez.):** saem o Firefly Video Model (já usável em out./2024) e o Jamba
   Mini 1.6 (uma linha só com o Large, como o Jamba 1.5); entram o JASCO (Meta, 14/01) e o Runway
-  Frames (17/01). Saldo zero: 472 × 481 continua. Conferido com `scripts/retro-lancamentos.mjs`
-  depois que o relógio aplicou a revisão na planilha (ver o `contadoEm` do JSON).
+  Frames (17/01). Saldo zero: 472 × 481 continua. Regerado com `scripts/retro-lancamentos.mjs`
+  depois que o relógio aplicou a revisão na planilha (05/12/2026, 15h27): a composição de 2025
+  muda (áudio 68 → 69, imagem 37 → 38, vídeo 41 → 40, linguagem 157 → 156; por ecossistema
+  284/125/63 → 285/125/62), mas nenhuma tela usa esses detalhes.
 - **Agentes (tela 3):** a regra é o primeiro agente novo de cada empresa em 2026; nenhum agente
   achado em 2022–2024 é da mesma família de um desses (o CodeGeeX da Zhipu, de 2022, não muda a
   frase "a Zhipu AI não tem agente registrado" em 2026).
