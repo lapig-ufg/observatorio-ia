@@ -93,6 +93,13 @@ uma história, não só filtrar. A vista inicial só com os principais modelos f
   2023–2024, a Mistral (Mistral Large 2, a 3,5 pontos; Mistral Large, a 4,8) e a Microsoft (Phi-4, a
   6,0) também chegaram, então a frase passou a dizer "em 2025 ou 2026", como a legenda da camada. A
   lista dos 9 não mudou: mudá-la exige refazer a conta no `METODO.md` da régua (decisão do Victor).
+  **Atualizado no mesmo dia:** o Victor pediu a decisão pelo critério, discutida com o GPT-6.2 Astra
+  high. A camada virou "laboratórios de fronteira e sua história" (seção 3b do `METODO.md` da régua):
+  os 9 que chegaram a até 10 pontos do líder nos últimos 24 meses, com toda a história, mais quem
+  chegou tão perto em cada ano (a Mistral em 2023 e 2024). Data de abertura ao público e restritos
+  fora (a Microsoft fica a 11,9). Código: `FRONTIER_BY_YEAR` e `isFrontierItem` em
+  `src/panoramaTimeline.ts`, usados no filtro, nas contagens, na fileira de ocultos e no "localizar".
+  A Retrospectiva tem a lista fixa dos 9 em `scripts/retro-lancamentos.mjs`. Vista inicial: 138.
 - **Revisão do GPT-6.2 Astra high depois da publicação** (05/12/2026, resposta em
   `C:\Users\amara\pesquisas-2026-12-05\revisao-publicacao\REVISAO.md`). Corrigido: todo ano com
   lançamento vira opção de período (2022 sumia por ter menos de 3 marcos) e o ano escolhido fica no

@@ -379,7 +379,7 @@ test("últimos lançamentos seguem a data de lançamento; a bolinha marca o que 
 test("camada padrão: marcos de linguagem dos laboratórios de fronteira", () => {
   const items = [
     item({ id: "a", company: "OpenAI" }),
-    item({ id: "b", company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" }),
+    item({ id: "b", date: "2025-05-15", company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" }),
     item({ id: "c", company: "OpenAI", kind: "ferramenta" }),
     item({ id: "d", company: "ByteDance", ecosystem: "ECOSSISTEMA CHINÊS", country: "China" }),
   ];
@@ -400,8 +400,8 @@ test("camada padrão: marcos de linguagem dos laboratórios de fronteira", () =>
 test("facetas: o menu de empresas lista todas e o escopo conta os dois lados", () => {
   const items = [
     item({ id: "a", company: "OpenAI" }),
-    item({ id: "b", company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" }),
-    item({ id: "c", company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" }),
+    item({ id: "b", date: "2025-05-15", company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" }),
+    item({ id: "c", date: "2025-05-15", company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" }),
   ];
   const options = timeline.facetOptions(items, timeline.defaultFilters());
   assert.deepEqual(options.companies.map((option) => option.name), ["Mistral", "OpenAI"]);
@@ -411,7 +411,7 @@ test("facetas: o menu de empresas lista todas e o escopo conta os dois lados", (
 test("fileira de empresas escondidas: por ecossistema, só com a camada de fronteira", () => {
   const items = [
     item({ id: "a", company: "OpenAI" }),
-    item({ id: "b", company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" }),
+    item({ id: "b", date: "2025-05-15", company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" }),
     item({ id: "c", company: "Microsoft" }),
     item({ id: "d", company: "Microsoft", kind: "imagem" }),
   ];
@@ -463,10 +463,26 @@ test("período de 3 meses volta ao mesmo dia, três meses antes", () => {
 test("revisão do Astra: fim de mês, contagem dos atalhos e o sexto tipo", () => {
   assert.deepEqual(timeline.periodRange("3m", "2026-05-31"), { start: "2026-02-28", end: "2026-05-31" }, "31/05 não perde o fim de fevereiro");
   assert.deepEqual(timeline.periodRange("3m", "2024-05-31"), { start: "2024-02-29", end: "2024-05-31" }, "ano bissexto");
-  const items = [item({ id: "a", company: "OpenAI" }), item({ id: "b", company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" })];
+  const items = [item({ id: "a", company: "OpenAI" }), item({ id: "b", date: "2025-05-15", company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" })];
   const options = timeline.facetOptions(items, { ...timeline.defaultFilters(), companies: ["Mistral"] });
   assert.deepEqual(options.scopes, { fronteira: 1, todas: 2 }, "os atalhos limpam a escolha: contam sem ela");
   const five = timeline.TIMELINE_KINDS.map((kind) => kind.id).filter((kind) => kind !== "outros");
   const next = timeline.revealFilters(item({ kind: "outros" }), { ...timeline.defaultFilters(), kinds: five }, 1);
   assert.deepEqual(next.filters.kinds, [], "ligar o sexto tipo vira 'todos'");
+});
+
+test("camada de fronteira por ano: a Mistral entra só em 2023 e 2024", () => {
+  const mistral = (id, date) => item({ id, date, company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" });
+  const items = [mistral("m23", "2023-12-08"), mistral("m24", "2024-07-24"), mistral("m25", "2025-12-02"), item({ id: "z", date: "2025-07-28", company: "Zhipu AI", ecosystem: "ECOSSISTEMA CHINÊS", country: "China" })];
+  const filters = timeline.defaultFilters();
+  assert.deepEqual(timeline.filterTimelineItems(items, filters).map((entry) => entry.id), ["m23", "m24", "z"], "grupo recente com toda a história; Mistral só nos anos em que chegou perto");
+  assert.ok(timeline.isFrontierItem({ company: "Mistral", date: "2024-02-26" }));
+  assert.ok(!timeline.isFrontierItem({ company: "Mistral", date: "2026-10-06" }));
+  assert.ok(!timeline.isFrontierItem({ company: "Microsoft", date: "2024-12-12" }), "Phi-4 fica a 11,9 com o o1 aberto em 05/12/2024");
+  assert.equal(timeline.facetOptions(items, filters).scopes.fronteira, 3);
+  const hidden = timeline.hiddenByScope(items, filters);
+  assert.deepEqual(hidden["OUTROS PAÍSES"], { count: 1, companies: [{ name: "Mistral", count: 1 }] }, "a Mistral de 2025 fica na fileira de ocultos");
+  assert.equal(timeline.revealFilters(items[2], filters, 1).filters.scope, "todas", "localizar a Mistral de 2025 abre todas as empresas");
+  assert.equal(timeline.revealFilters(items[1], filters, 1).filters.scope, "fronteira", "a de 2024 já está na camada");
+  assert.deepEqual(timeline.frontierByYearCompanies(), [{ company: "Mistral", years: ["2023", "2024"] }]);
 });

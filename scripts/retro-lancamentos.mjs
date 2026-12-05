@@ -9,9 +9,12 @@
 // com a data da régua.
 // Uso: node scripts/retro-lancamentos.mjs [--arquivo dump-gviz.js] [--datajs data.js] [--niveis niveis-decisoes.tsv]
 import { readFile, writeFile } from "node:fs/promises";
-import { FRONTIER_LABS } from "../src/panoramaTimeline.ts";
 import { canonicalCompany, companyColor, companyEcosystem, panoramaConfigFromDataJs, PANORAMA_SITE } from "../src/panoramaData.ts";
 
+// Grupo fixo da edição 2026: os 9 laboratórios de fronteira da comparação 2025 × 2026 (METODO.md da
+// régua, seção 3). Fica aqui, e não importado da régua, para que uma mudança na camada do site não
+// altere uma comparação já publicada quando este arquivo for regerado.
+const FRONTIER_LABS = ["OpenAI", "Anthropic", "Google", "xAI", "Meta", "DeepSeek", "Alibaba", "Moonshot AI", "Zhipu AI"];
 const PLANILHA = "1RsaiSCZBTUB4XTSj_mVbNgsLSHpky7wsjKltZboDaPA";
 const URL = `https://docs.google.com/spreadsheets/d/${PLANILHA}/gviz/tq?sheet=Lancamentos&tqx=responseHandler:cb`;
 const CORTE = "12-04";

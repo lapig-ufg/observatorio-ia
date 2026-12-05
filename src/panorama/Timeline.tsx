@@ -30,7 +30,9 @@ import {
   DEFAULT_DETAIL,
   ECOSYSTEM_ORDER,
   FRONTIER_LABS,
+  frontierByYearCompanies,
   hiddenByScope,
+  isFrontierItem,
   isFrontierLab,
   revealFilters,
   storyOf,
@@ -121,6 +123,17 @@ const GROUP_STYLE: Record<TimelineEcosystem, { bg: string; accent: string }> = {
 
 type Texts = ReturnType<typeof texts>;
 
+/* "2023 e 2024" / "2023 and 2024". */
+function joinList(values: string[], english: boolean) {
+  if (values.length < 2) return values.join("");
+  return `${values.slice(0, -1).join(", ")} ${english ? "and" : "e"} ${values[values.length - 1]}`;
+}
+
+/* Quem entra na camada só em alguns anos: "Mistral (2023 e 2024)". */
+function frontierByYearText(english: boolean) {
+  return joinList(frontierByYearCompanies().map(({ company, years }) => `${company} (${joinList(years, english)})`), english);
+}
+
 function texts(english: boolean) {
   return {
     loading: english ? "Loading the timeline…" : "Carregando a linha do tempo…",
@@ -163,7 +176,7 @@ function texts(english: boolean) {
     depthKicker: english ? "Detail" : "Detalhe",
     regionKicker: english ? "Region" : "Região",
     periodKicker: english ? "Period" : "Período",
-    scopeFrontierShort: english ? `${FRONTIER_LABS.length} frontier labs` : `${FRONTIER_LABS.length} de fronteira`,
+    scopeFrontierShort: english ? "Frontier labs" : "De fronteira",
     scopeAllShort: english ? "All" : "Todas",
     kindsAllShort: english ? "All" : "Todos",
     kindsSome: (count: number) => english ? `${count} types` : `${count} tipos`,
@@ -174,9 +187,13 @@ function texts(english: boolean) {
     scopeFrontier: english ? "Frontier labs" : "Laboratórios de fronteira",
     scopeAll: english ? "All companies" : "Todas as empresas",
     scopeChosen: (count: number) => english ? `${count} ${count === 1 ? "company" : "companies"}` : `${count} ${count === 1 ? "empresa" : "empresas"}`,
-    scopeFrontierHint: english
-      ? "The 9 labs that came within 10 points of the world's best model on the ECI index (Epoch AI) in 2025 or 2026."
-      : "Os 9 que chegaram a até 10 pontos do melhor modelo do mundo no índice ECI (Epoch AI) em 2025 ou 2026.",
+    /* Regra em panoramaTimeline.ts (FRONTIER_LABS e FRONTIER_BY_YEAR). */
+    scopeFrontierHint: (() => {
+      const byYear = frontierByYearText(english);
+      return english
+        ? `The ${FRONTIER_LABS.length} labs that came within 10 points of the leader on the ECI index (Epoch AI) in the last 24 months, with their whole history: ${FRONTIER_LABS.join(", ")}.${byYear ? ` Each year also includes any lab that came that close in that year: ${byYear}.` : ""}`
+        : `Os ${FRONTIER_LABS.length} laboratórios que chegaram a até 10 pontos do líder no índice ECI (Epoch AI) nos últimos 24 meses, com toda a sua história: ${FRONTIER_LABS.join(", ")}.${byYear ? ` Em cada ano, entra também quem chegou tão perto naquele ano: ${byYear}.` : ""}`;
+    })(),
     scopeAllHint: english ? "Every company on the timeline, in every country." : "Todas as empresas da régua, de todos os países.",
     scopePick: english ? "Or pick companies" : "Ou escolha empresas",
     kindsAll: english ? "All types" : "Todos os tipos",
@@ -303,9 +320,11 @@ function storyCaption(story: TimelineStoryId | "", view: TimelineItem[], english
     case "fronteira": {
       const year = todayIso.slice(0, 4);
       const thisYear = inYear(year).length;
+      const byYear = frontierByYearText(english);
+      const extraCount = frontierByYearCompanies().length;
       return english
-        ? <>The major language models from the {FRONTIER_LABS.length} labs that came close to the world’s best model in 2025 or 2026: {n(view.length)} since ChatGPT, {n(thisYear)} of them in {year}.</>
-        : <>Os grandes modelos de linguagem dos {FRONTIER_LABS.length} laboratórios que chegaram perto do melhor modelo do mundo em 2025 ou 2026: {n(view.length)} desde o ChatGPT, {n(thisYear)} deles em {year}.</>;
+        ? <>The major language models from the {FRONTIER_LABS.length} labs that came close to the leader in the last 24 months, with their whole history{byYear ? <>, and from {byYear}, in the years {extraCount === 1 ? "it" : "they"} came close too</> : null}: {n(view.length)} since ChatGPT, {n(thisYear)} of them in {year}.</>
+        : <>Os grandes modelos de linguagem dos {FRONTIER_LABS.length} laboratórios que chegaram perto do líder nos últimos 24 meses, com toda a sua história{byYear ? <>, e {extraCount === 1 ? "da" : "de"} {byYear}, quando também {extraCount === 1 ? "chegou" : "chegaram"} perto</> : null}: {n(view.length)} desde o ChatGPT, {n(thisYear)} deles em {year}.</>;
     }
     case "rivais": {
       const year = inYear(latestYear);
@@ -1420,7 +1439,7 @@ function ScopeMenu({ filters, options, english, onScope, onToggleCompany }: {
     setQuery("");
   };
   const presets: Array<{ id: "fronteira" | "todas"; name: string; hint: string; count: number }> = [
-    { id: "fronteira", name: t.scopeFrontier, hint: `${t.scopeFrontierHint} ${FRONTIER_LABS.join(", ")}.`, count: options.scopes.fronteira },
+    { id: "fronteira", name: t.scopeFrontier, hint: t.scopeFrontierHint, count: options.scopes.fronteira },
     { id: "todas", name: t.scopeAll, hint: t.scopeAllHint, count: options.scopes.todas },
   ];
   return (
@@ -1718,7 +1737,7 @@ function missingLayers(item: TimelineItem, filters: TimelineFilters, depth: Time
   const kinds = filters.kinds || [];
   const kind = item.kind || "linguagem";
   if (kinds.length && !kinds.includes(kind)) reasons.push(kindLabel(kind, english));
-  if (filters.scope === "fronteira" && !filters.companies.length && !isFrontierLab(item.company)) reasons.push(t.otherCompany);
+  if (filters.scope === "fronteira" && !filters.companies.length && !isFrontierItem(item)) reasons.push(t.otherCompany);
   if (item.level > depth) reasons.push(t.depthShort[item.level as TimelineDetail].replace(/^\+\s*/, ""));
   return reasons;
 }

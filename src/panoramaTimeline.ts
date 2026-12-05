@@ -265,17 +265,39 @@ export function buildTimelineGroups(items: TimelineItem[], labels: TimelineGroup
 
 // ─── Camadas: o que a régua mostra antes de qualquer recorte ───
 
-/* Laboratórios de fronteira: os que tiveram, em 2025 ou 2026, um modelo a até
-   10 pontos do melhor modelo do mundo no índice ECI (Epoch AI) no dia do
-   lançamento. É o mesmo grupo da análise 2025 × 2026 da régua
-   (`automation/revisao/METODO.md`, seção 3, no repositório do Panorama): o 10º
-   colocado, ByteDance, fica a 11,8 pontos. Mudar a lista exige refazer a conta
-   lá, não escolher aqui. */
+/* Laboratórios de fronteira e sua história (regra de 05/12/2026, no
+   `automation/revisao/METODO.md` do repositório do Panorama, seção 3b, com a
+   tabela de evidência por laboratório e ano):
+   - grupo recente: quem teve um modelo público a até 10 pontos do líder no
+     índice ECI (Epoch AI), no dia da abertura ao público, nos 24 meses até o
+     corte (04/12/2026). A camada mostra a história inteira deles. O 10º,
+     ByteDance, fica a 11,8; a Microsoft, a 11,9 (Phi-4, com o o1 aberto em
+     05/12/2024).
+   - por ano: quem chegou a até 10 pontos do líder naquele ano civil entra na
+     camada só naquele ano. Ano sem modelo medido não qualifica.
+   A lista se recalcula com `automation/revisao/analise/camada.py`; mudar à mão
+   exige refazer a conta lá, não escolher aqui. */
 export const FRONTIER_LABS = ["OpenAI", "Anthropic", "Google", "xAI", "Meta", "DeepSeek", "Alibaba", "Moonshot AI", "Zhipu AI"];
 const FRONTIER = new Set(FRONTIER_LABS);
+export const FRONTIER_BY_YEAR: Record<string, string[]> = { "2023": ["Mistral"], "2024": ["Mistral"] };
 
+/* Empresa do grupo recente (o selo "fronteira" no menu de empresas). */
 export function isFrontierLab(company: string) {
   return FRONTIER.has(company);
+}
+
+/* O lançamento entra na camada de fronteira: empresa do grupo recente ou
+   empresa que chegou perto do líder no ano do lançamento. Filtro, contagens,
+   busca e fileira de ocultos usam esta função. */
+export function isFrontierItem(item: Pick<TimelineItem, "company" | "date">) {
+  return FRONTIER.has(item.company) || Boolean(FRONTIER_BY_YEAR[item.date.slice(0, 4)]?.includes(item.company));
+}
+
+/* Quem entra por ano, fora do grupo recente: [{ company, years }]. */
+export function frontierByYearCompanies(): Array<{ company: string; years: string[] }> {
+  const byCompany = new Map<string, string[]>();
+  for (const [year, companies] of Object.entries(FRONTIER_BY_YEAR)) for (const company of companies) byCompany.set(company, [...(byCompany.get(company) || []), year]);
+  return [...byCompany.entries()].map(([company, years]) => ({ company, years: years.sort() }));
 }
 
 /* Quem aparece: os laboratórios de fronteira ou todas as empresas. Escolher
@@ -382,7 +404,7 @@ export function revealFilters(target: TimelineItem, filters: TimelineFilters, de
       kinds: kinds.length && !kinds.includes(kind)
         ? (TIMELINE_KINDS.every((entry) => entry.id === kind || kinds.includes(entry.id)) ? [] : [...kinds, kind])
         : kinds,
-      scope: filters.scope === "fronteira" && !isFrontierLab(target.company) ? "todas" : filters.scope,
+      scope: filters.scope === "fronteira" && !isFrontierItem(target) ? "todas" : filters.scope,
     },
     detail: Math.max(detail, target.level) as TimelineDetail,
   };
@@ -433,7 +455,7 @@ type FilterKey = "ecosystem" | "companies" | "kinds" | "period" | "query" | "sco
 
 /* Empresas escolhidas no menu passam por cima do escopo. */
 function inScope(item: TimelineItem, filters: TimelineFilters) {
-  return filters.scope !== "fronteira" || filters.companies.length > 0 || FRONTIER.has(item.company);
+  return filters.scope !== "fronteira" || filters.companies.length > 0 || isFrontierItem(item);
 }
 
 function passes(item: TimelineItem, filters: TimelineFilters, needle: string, today: string, skipKeys?: FilterKey | FilterKey[]) {
@@ -480,7 +502,7 @@ export function facetOptions(items: TimelineItem[], filters: TimelineFilters, to
   /* Os atalhos limpam a escolha de empresas: contam sem ela. */
   const forScope = subset(["scope", "companies"]);
   const scopes = {
-    fronteira: forScope.filter((item) => FRONTIER.has(item.company)).length,
+    fronteira: forScope.filter((item) => isFrontierItem(item)).length,
     todas: forScope.length,
   };
   return { ecosystems: byEcosystem, companies, kinds, periods, scopes };
@@ -497,7 +519,7 @@ export function hiddenByScope(items: TimelineItem[], filters: TimelineFilters, t
   const needle = stripDiacritics(filters.query.trim().toLowerCase());
   const result: Partial<Record<TimelineEcosystem, HiddenCompanies>> = {};
   for (const ecosystem of ECOSYSTEM_ORDER) {
-    const hidden = items.filter((item) => item.ecosystem === ecosystem && !FRONTIER.has(item.company) && passes(item, filters, needle, today, "scope"));
+    const hidden = items.filter((item) => item.ecosystem === ecosystem && !isFrontierItem(item) && passes(item, filters, needle, today, "scope"));
     if (!hidden.length) continue;
     result[ecosystem] = { count: hidden.length, companies: filterOptions(hidden).companies };
   }
