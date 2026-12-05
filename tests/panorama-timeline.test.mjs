@@ -473,7 +473,13 @@ test("revisão do Astra: fim de mês, contagem dos atalhos e o sexto tipo", () =
 
 test("camada de fronteira por ano: a Mistral entra só em 2023 e 2024", () => {
   const mistral = (id, date) => item({ id, date, company: "Mistral", ecosystem: "OUTROS PAÍSES", country: "França" });
-  const items = [mistral("m23", "2023-12-08"), mistral("m24", "2024-07-24"), mistral("m25", "2025-12-02"), item({ id: "z", date: "2025-07-28", company: "Zhipu AI", ecosystem: "ECOSSISTEMA CHINÊS", country: "China" })];
+  const items = [
+    mistral("m23", "2023-12-08"),
+    mistral("m24", "2024-07-24"),
+    mistral("m25", "2025-12-02"),
+    item({ id: "u", date: "2025-05-02", company: "Upstage", ecosystem: "OUTROS PAÍSES", country: "Coreia do Sul" }),
+    item({ id: "z", date: "2025-07-28", company: "Zhipu AI", ecosystem: "ECOSSISTEMA CHINÊS", country: "China" }),
+  ];
   const filters = timeline.defaultFilters();
   assert.deepEqual(timeline.filterTimelineItems(items, filters).map((entry) => entry.id), ["m23", "m24", "z"], "grupo recente com toda a história; Mistral só nos anos em que chegou perto");
   assert.ok(timeline.isFrontierItem({ company: "Mistral", date: "2024-02-26" }));
@@ -481,7 +487,8 @@ test("camada de fronteira por ano: a Mistral entra só em 2023 e 2024", () => {
   assert.ok(!timeline.isFrontierItem({ company: "Microsoft", date: "2024-12-12" }), "Phi-4 fica a 11,9 com o o1 aberto em 05/12/2024");
   assert.equal(timeline.facetOptions(items, filters).scopes.fronteira, 3);
   const hidden = timeline.hiddenByScope(items, filters);
-  assert.deepEqual(hidden["OUTROS PAÍSES"], { count: 1, companies: [{ name: "Mistral", count: 1 }] }, "a Mistral de 2025 fica na fileira de ocultos");
+  assert.deepEqual(hidden["OUTROS PAÍSES"], { count: 1, companies: [{ name: "Upstage", count: 1 }] }, "a fileira de ocultos só lista quem não está na régua");
+  assert.ok(!hidden["OUTROS PAÍSES"].companies.some((company) => company.name === "Mistral"), "a Mistral de 2025 não volta para 'outras empresas'");
   assert.equal(timeline.revealFilters(items[2], filters, 1).filters.scope, "todas", "localizar a Mistral de 2025 abre todas as empresas");
   assert.equal(timeline.revealFilters(items[1], filters, 1).filters.scope, "fronteira", "a de 2024 já está na camada");
   assert.deepEqual(timeline.frontierByYearCompanies(), [{ company: "Mistral", years: ["2023", "2024"] }]);

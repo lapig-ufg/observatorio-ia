@@ -513,13 +513,20 @@ export type HiddenCompanies = { count: number; companies: Array<{ name: string; 
 /* O que a camada de fronteira esconde em cada ecossistema, com os demais
    filtros valendo: alimenta a fileira "+ outras empresas" no fim de cada
    grupo, para a régua continuar mostrando que o resto existe. Vazio quando
-   o escopo já é "todas" ou quando há empresas escolhidas. */
+   o escopo já é "todas" ou quando há empresas escolhidas.
+
+   Só entram empresas que NÃO estão na régua neste recorte. Uma empresa com
+   história na camada (a Mistral em 2023 e 2024) pode ter lançamentos fora
+   dela (2025–2026); esses lançamentos continuam existindo, mas a empresa já
+   está desenhada, então não volta na fileira "outras empresas". */
 export function hiddenByScope(items: TimelineItem[], filters: TimelineFilters, today = isoToday()): Partial<Record<TimelineEcosystem, HiddenCompanies>> {
   if (filters.scope !== "fronteira" || filters.companies.length) return {};
   const needle = stripDiacritics(filters.query.trim().toLowerCase());
   const result: Partial<Record<TimelineEcosystem, HiddenCompanies>> = {};
   for (const ecosystem of ECOSYSTEM_ORDER) {
-    const hidden = items.filter((item) => item.ecosystem === ecosystem && !isFrontierItem(item) && passes(item, filters, needle, today, "scope"));
+    const inView = items.filter((item) => item.ecosystem === ecosystem && passes(item, filters, needle, today, "scope"));
+    const visibleCompanies = new Set(inView.filter((item) => isFrontierItem(item)).map((item) => item.company));
+    const hidden = inView.filter((item) => !isFrontierItem(item) && !visibleCompanies.has(item.company));
     if (!hidden.length) continue;
     result[ecosystem] = { count: hidden.length, companies: filterOptions(hidden).companies };
   }

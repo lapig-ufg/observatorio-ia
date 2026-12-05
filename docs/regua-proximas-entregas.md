@@ -100,6 +100,8 @@ uma história, não só filtrar. A vista inicial só com os principais modelos f
   fora (a Microsoft fica a 11,9). Código: `FRONTIER_BY_YEAR` e `isFrontierItem` em
   `src/panoramaTimeline.ts`, usados no filtro, nas contagens, na fileira de ocultos e no "localizar".
   A Retrospectiva tem a lista fixa dos 9 em `scripts/retro-lancamentos.mjs`. Vista inicial: 138.
+  A fileira "+ outras empresas" ficou só com quem não está na régua: a Mistral de 2025–2026 não
+  aparece mais ali, porque a empresa já tem trilha em 2023–2024 (corrigido em 05/12/2026).
 - **Revisão do GPT-6.2 Astra high depois da publicação** (05/12/2026, resposta em
   `C:\Users\amara\pesquisas-2026-12-05\revisao-publicacao\REVISAO.md`). Corrigido: todo ano com
   lançamento vira opção de período (2022 sumia por ter menos de 3 marcos) e o ano escolhido fica no
