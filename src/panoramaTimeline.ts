@@ -466,10 +466,12 @@ export function facetOptions(items: TimelineItem[], filters: TimelineFilters, to
   for (const name of filters.companies) if (!companies.some((option) => option.name === name)) companies.push({ name, count: 0 });
   const kinds = filterOptions(subset("kinds")).kinds;
   const forPeriod = subset("period");
-  /* Ano com menos de 3 lançamentos não vira opção (a régua começa no ChatGPT, em 30/11/2022). */
-  const perYear = new Map<string, number>();
-  for (const item of items) perYear.set(item.date.slice(0, 4), (perYear.get(item.date.slice(0, 4)) || 0) + 1);
-  const years = [...perYear.entries()].filter(([year, count]) => /^\d{4}$/.test(year) && count >= 3).map(([year]) => year).sort().reverse();
+  /* Todo ano com algum lançamento na camada vira opção (a régua começa no
+     ChatGPT, em 30/11/2022); o ano escolhido continua no menu mesmo se a
+     camada nova não tiver nada nele, para o leitor ver e desfazer o filtro. */
+  const yearSet = new Set(items.map((item) => item.date.slice(0, 4)).filter((year) => /^\d{4}$/.test(year)));
+  if (filters.period && /^\d{4}$/.test(filters.period)) yearSet.add(filters.period);
+  const years = [...yearSet].sort().reverse();
   const periods = ["", "3m", "12m", ...years].map((id) => ({
     id,
     count: id ? forPeriod.filter((item) => inPeriod(item, id, today)).length : forPeriod.length,

@@ -228,7 +228,7 @@ test("período, busca por empresa/impacto e contagens cruzadas", () => {
   const facets = timeline.facetOptions(items, { ...base, ecosystem: "ECOSSISTEMA CHINÊS" }, today);
   assert.deepEqual(facets.companies.map((c) => `${c.name}:${c.count}`), ["DeepSeek:2"], "empresas contam dentro do ecossistema escolhido");
   assert.equal(facets.ecosystems.find((e) => e.name === "ECOSSISTEMA NORTE-AMERICANO").count, 2, "o próprio menu ignora o próprio filtro");
-  assert.deepEqual(facets.periods.map((p) => p.id), ["", "3m", "12m"], "anos com menos de 3 lançamentos não viram opção");
+  assert.deepEqual(facets.periods.map((p) => p.id), ["", "3m", "12m", "2026", "2025"], "todo ano com lançamento vira opção, do mais recente ao mais antigo");
   assert.ok(timeline.estimatePillWidth(item({ kind: "imagem", model: "Um modelo de imagem com nome longo" })) > timeline.estimatePillWidth(item({ kind: "linguagem", model: "Um modelo de imagem com nome longo" })), "ícone de tipo ganha espaço");
 });
 
@@ -260,8 +260,9 @@ test("fronteiras do período, da busca no impacto e das facetas", () => {
     item({ id: "5", date: "2025-03-10", company: "B" }),
   ];
   const facets = timeline.facetOptions(years, { ...base, companies: ["Sumida"] }, "2025-06-01");
-  assert.ok(facets.periods.some((p) => p.id === "2025"), "3 lançamentos no ano viram opção");
-  assert.ok(!facets.periods.some((p) => p.id === "2024"), "2 não viram");
+  assert.ok(facets.periods.some((p) => p.id === "2025") && facets.periods.some((p) => p.id === "2024"), "todo ano com lançamento vira opção (a régua começa em 2022)");
+  const escolhido = timeline.facetOptions(years, { ...base, period: "2022" }, "2025-06-01");
+  assert.deepEqual(escolhido.periods.find((p) => p.id === "2022"), { id: "2022", count: 0 }, "o ano escolhido fica no menu mesmo sem nada na camada");
   assert.deepEqual(facets.companies.find((c) => c.name === "Sumida"), { name: "Sumida", count: 0 }, "empresa marcada fica no menu mesmo com zero");
 });
 

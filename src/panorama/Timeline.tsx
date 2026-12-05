@@ -326,8 +326,8 @@ function storyCaption(story: TimelineStoryId | "", view: TimelineItem[], english
       const aud = count(view, (item) => item.kind === "audio");
       const cn = count(view, (item) => item.ecosystem === "ECOSSISTEMA CHINÊS");
       return english
-        ? <>Models that make pictures, video, voices and music: {n(img)} for image, {n(vid)} for video and {n(aud)} for audio; {n(cn)} of them from Chinese companies.</>
-        : <>Modelos que criam imagens, vídeos, vozes e músicas: {n(img)} de imagem, {n(vid)} de vídeo e {n(aud)} de áudio; {n(cn)} deles de empresas chinesas.</>;
+        ? <>Image, video and audio models, for creating and for transcribing: {n(img)} for image, {n(vid)} for video and {n(aud)} for audio; {n(cn)} of them from Chinese companies.</>
+        : <>Modelos de imagem, vídeo e áudio, para criar e para transcrever: {n(img)} de imagem, {n(vid)} de vídeo e {n(aud)} de áudio; {n(cn)} deles de empresas chinesas.</>;
     }
     case "recentes": {
       const range = periodRange("3m", todayIso);
@@ -660,6 +660,10 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
   /* Recortes: um clique troca quem, tipos, detalhe e período de uma vez. A
      fronteira é também o "voltar ao início". */
   const story = storyOf(filters, depth);
+  /* "Procurar em tudo" só aparece quando o clique amplia algo: com o catálogo
+     de APIs ligado (detalhe 3), "Tudo" já está na tela mesmo sem ser
+     reconhecido como recorte, e o botão ficava num ciclo sem efeito. */
+  const canWiden = Boolean(filters.query.trim()) && storyOf(filters, Math.min(depth, 2) as TimelineDetail) !== "tudo";
   const chooseStory = (id: TimelineStoryId) => {
     const view = storyView(id);
     setFilters(view.filters);
@@ -937,10 +941,11 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
 
   const quarterTicks = useMemo(() => {
     const ticks: number[] = [];
-    for (const { days: yearDays } of yearTicks) {
-      for (let quarter = 1; quarter <= 3; quarter += 1) {
-        const date = new Date(Date.UTC(Number(PANORAMA_EPOCH.slice(0, 4)), 0, 1) + (yearDays + quarter * 92) * 86_400_000);
-        const days = daysSinceEpoch(`${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}-01`);
+    /* 1º de abril, julho e outubro de cada ano (antes: deslocamento somado a
+       partir de 1º/01/2022, que caía em maio, agosto e novembro). */
+    for (const { year } of yearTicks) {
+      for (const month of ["04", "07", "10"]) {
+        const days = daysSinceEpoch(`${year}-${month}-01`);
         if (days > 0 && days <= maxDays) ticks.push(days);
       }
     }
@@ -1268,12 +1273,12 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
       {filtered.length === 0 ? (
         <div className="panorama-state panorama-state--empty" role="status">
           <Search size={26} aria-hidden="true" />
-          <p>{filters.query.trim() && story !== "tudo"
+          <p>{canWiden
             ? (english ? `Nothing matches “${filters.query.trim()}” in this view. Pick a result from the search list, or look across everything.` : `Nada com “${filters.query.trim()}” neste recorte. Escolha um resultado na lista da busca ou procure em tudo.`)
             : t.empty}</p>
           {/* A busca procura dentro do recorte; quando nada aparece, um clique
               leva a mesma busca para o recorte "Tudo". */}
-          {filters.query.trim() && story !== "tudo" && (
+          {canWiden && (
             <button type="button" onClick={() => {
               const view = storyView("tudo");
               setFilters({ ...view.filters, query: filters.query });

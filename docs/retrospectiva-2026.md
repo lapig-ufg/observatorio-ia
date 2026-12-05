@@ -488,3 +488,20 @@ A régua ganhou 2022 (desde o ChatGPT), 2023 e 2024 com o método de 2025 e 2026
   achado em 2022–2024 é da mesma família de um desses (o CodeGeeX da Zhipu, de 2022, não muda a
   frase "a Zhipu AI não tem agente registrado" em 2026).
 - **Telas da ECI e capa:** não dependem da régua de anos anteriores; nada muda.
+
+### 12e. Revisão do GPT-6.2 Astra high depois da publicação (05/12/2026)
+
+Pedido e resposta em `C:\Users\amara\pesquisas-2026-12-05\revisao-publicacao\` (PEDIDO.md e
+REVISAO.md, 13 achados). Conferidos um a um; aplicados:
+- **Agentes:** o Qwen Code 1.0 Preview (Alibaba) e o Antigravity 2.0 (Google) são versões de
+  produtos de 2025 (tipo `versao` nas decisões de 04/12), e a própria regra da tela exclui versões.
+  Com a regra igual para todos: o Google entra pelo Antigravity CLI (19/05, cliente novo, como o
+  Codex app da OpenAI), e a Alibaba sai. Título e resumo: **sete** das 9 (era oito). A Zhipu segue
+  sem agente registrado; o AutoClaw (mar./2026, citado pelo Astra) não está na régua e fica para a
+  próxima curadoria. O vídeo (`src/retroVideo/`) não foi refeito.
+- **Resumo:** "ao nível do Claude Opus 4.5, o melhor Claude de janeiro" (o melhor Claude de hoje
+  tem 172,9); "41 em cada 100 projetos do teste tiveram a entrega aceita".
+
+Ficou como está, por ora: empilhar traços de versões do mesmo dia na tela do ritmo (46 e 23 viram
+41 e 22 posições), abrir a Retrospectiva sem depender da planilha, o ano da edição pelo relógio do
+visitante (só muda em dez./2027) e "empate" na liderança (o apoio já diz "dentro da margem de erro").
