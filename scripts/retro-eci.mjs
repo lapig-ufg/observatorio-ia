@@ -121,6 +121,17 @@ async function main() {
     const fecha = melhor(dela);
     return { empresa, abriu: comAcesso(abriu), fecha: comAcesso(fecha), ganho: dif(fecha.eci, abriu.eci) };
   }).sort((a, b) => b.fecha.eci - a.fecha.eci);
+  // Versão nova da régua lançada depois do melhor modelo com nota e que a Epoch ainda não avaliou
+  // (ex.: GLM-5.4, 23/11/2026). A tela mostra o nome dela ao lado, para o leitor não achar que a
+  // empresa parou no modelo com nota. Versão que já tem nota, mesmo menor (ex.: Grok 4.7), não entra.
+  const normal = (n) => n.toLowerCase().replace(/[\s\-_.]/g, "");
+  const comNota = new Set(lerCsv(texto).map((r) => normal(r["Display name"] || r.Model)));
+  const lanc = JSON.parse(await readFile(new URL("../public/data/retro-2026-lancamentos.json", import.meta.url), "utf8"));
+  for (const l of dados.labs) {
+    const depois = lanc.fronteira.versoes2026.filter((v) => v.c === l.empresa && v.d > l.fecha.data && v.d <= CORTE);
+    const semNota = depois.filter((v) => ![...comNota].some((n) => n.startsWith(normal(v.m)))).at(-1);
+    if (semNota) l.semNota = { nome: semNota.m, data: semNota.d };
+  }
   // Quem teve o melhor modelo (nota mais alta entre os de acesso público) em cada trecho do ano.
   // Abertos entram na conta, mas nenhum chegou à frente.
   const todos = recordes(() => true);

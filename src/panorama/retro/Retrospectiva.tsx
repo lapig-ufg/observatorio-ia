@@ -16,7 +16,7 @@ import { trackEvent } from "../../analytics";
 import type { PanoramaBenchmarks, PanoramaConfig, PanoramaLaunch } from "../../panoramaData";
 import { retrospectiveYear, type RetroLaunch } from "../../panoramaRetrospective";
 import { carregarRetro, type DadosRetro } from "./dados";
-import { TELAS } from "./telas";
+import { TELAS, termoAcabouDeFechar } from "./telas";
 import { textos } from "./textos";
 import "./retro.css";
 
@@ -136,6 +136,7 @@ export default function Retrospectiva({ english, config, today, onClose, onOpenA
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) { go(index + (dx < 0 ? 1 : -1), "swipe"); return; }
     if (Math.abs(dx) > 8 || Math.abs(dy) > 8 || Date.now() - start.time > 450) return;
     if ((event.target as Element).closest(INTERACTIVE)) return;
+    if (termoAcabouDeFechar()) return;
     if (window.getSelection()?.toString()) return;
     const box = event.currentTarget.getBoundingClientRect();
     go(index + (event.clientX - box.left < box.width * 0.3 ? -1 : 1), "tap");

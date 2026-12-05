@@ -4,7 +4,8 @@
    com `prefers-reduced-motion`, tudo aparece já no lugar. */
 
 import { Download, Lock } from "lucide-react";
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { companyColor, type PanoramaConfig } from "../../panoramaData";
 import { CompanyMark } from "../CompanyMark";
 import { empresaDe, fracao, nomeDe, noAnoDe, type DadosRetro, type Modelo, type Versao } from "./dados";
@@ -71,6 +72,81 @@ function Meses({ d, en }: { d: DadosRetro; en: boolean }) {
   );
 }
 
+/* ─── "Pontos": o que são, num toque ───
+   A palavra fica sublinhada com um "?" ao lado. Passar o mouse, focar ou tocar
+   abre uma explicação curta com três referências numa régua (GPT-4, o melhor de
+   janeiro, o melhor de hoje). Assim a explicação está em toda tela que usa a
+   nota, sem repetir o parágrafo em cada uma. */
+let fechouEm = 0;
+/* Toque fora para fechar a explicação não deve também avançar a cena. */
+export const termoAcabouDeFechar = () => Date.now() - fechouEm < 700;
+
+export function TermoPontos({ t, rotulo }: { t: Textos; rotulo?: string }) {
+  const [pos, setPos] = useState<{ x: number; y: number; acima: boolean; largura: number } | null>(null);
+  const botao = useRef<HTMLButtonElement>(null);
+  const caixa = useRef<HTMLDivElement>(null);
+  const fixo = useRef(false);
+  const id = useId();
+  const abrir = () => {
+    const r = botao.current!.getBoundingClientRect();
+    const largura = Math.min(320, window.innerWidth - 24);
+    const x = Math.max(12, Math.min(r.left + r.width / 2 - largura / 2, window.innerWidth - largura - 12));
+    const acima = r.bottom + 230 > window.innerHeight && r.top > 230;
+    setPos({ x, y: acima ? window.innerHeight - r.top + 8 : r.bottom + 8, acima, largura });
+  };
+  const fechar = () => { fixo.current = false; setPos(null); };
+  useEffect(() => {
+    if (!pos) return;
+    const fora = (e: PointerEvent) => {
+      const alvo = e.target as Node;
+      if (botao.current?.contains(alvo) || caixa.current?.contains(alvo)) return;
+      fechouEm = Date.now();
+      fechar();
+    };
+    const tecla = (e: KeyboardEvent) => { if (e.key === "Escape") { e.stopPropagation(); fechar(); botao.current?.focus(); } };
+    const sair = () => fechar();
+    const palco = botao.current?.closest(".retro-stage");
+    window.addEventListener("pointerdown", fora, true);
+    window.addEventListener("keydown", tecla, true);
+    window.addEventListener("resize", sair);
+    palco?.addEventListener("scroll", sair, { passive: true });
+    return () => {
+      window.removeEventListener("pointerdown", fora, true);
+      window.removeEventListener("keydown", tecla, true);
+      window.removeEventListener("resize", sair);
+      palco?.removeEventListener("scroll", sair);
+    };
+  }, [pos]);
+  const [a, b] = [115, 180];
+  const onde = (v: number) => `${((v - a) / (b - a)) * 100}%`;
+  const alvo = botao.current?.closest(".retro") ?? null;
+  return (
+    <span className="rt-termo-casca">
+      <button ref={botao} type="button" className="rt-termo" aria-expanded={!!pos} aria-controls={pos ? id : undefined}
+        onClick={() => { if (pos && fixo.current) fechar(); else { fixo.current = true; abrir(); } }}
+        onMouseEnter={(e) => { if (!pos && e.nativeEvent instanceof MouseEvent) abrir(); }}
+        onMouseLeave={() => { if (!fixo.current) setPos(null); }}
+        onFocus={() => { if (!pos) abrir(); }}
+        onBlur={(e) => { if (!caixa.current?.contains(e.relatedTarget as Node)) fechar(); }}>
+        <span>{rotulo ?? t.comum.pontos}</span><i aria-hidden="true">?</i>
+      </button>
+      {pos && alvo && createPortal(
+        <div ref={caixa} id={id} role="tooltip" data-retro-keep="" className={`rt-termo-pop${pos.acima ? " is-acima" : ""}`}
+          style={{ left: pos.x, width: pos.largura, ...(pos.acima ? { bottom: pos.y } : { top: pos.y }) }}>
+          <p>{t.comum.pontosExplica}</p>
+          <div className="rt-termo-regua" aria-hidden="true">
+            <span className="rt-termo-linha" />
+            {t.comum.pontosRefs.map(([v, nome], i) => (
+              <span key={v} className={`rt-termo-ref rt-termo-ref--${i}`} style={{ left: onde(v) }}><b>{v}</b><small>{nome}</small></span>
+            ))}
+          </div>
+        </div>,
+        alvo,
+      )}
+    </span>
+  );
+}
+
 /* ─── Pontos com margem de erro, numa régua comum ─── */
 
 type LinhaPonto = { chave: string; nome: string; sub: string; m: Modelo; empresa: string };
@@ -104,7 +180,7 @@ function Pontos({ linhas, eixo, passo, referencia, ctx, inicio = 3 }: {
           {marcas.map((v) => <span key={v} style={{ left: pos(v) }}>{v}</span>)}
           {referencia && <em className="rt-ref-rotulo" style={{ left: pos((referencia.lo + referencia.hi) / 2) }}>{referencia.rotulo}</em>}
         </div>
-        <div className="rt-pl-unidade">{ctx.t.comum.pontos}</div>
+        <div className="rt-pl-unidade"><TermoPontos t={ctx.t} /></div>
       </div>
       <p className="rt-pl-legenda rt-in" style={atraso(inicio + linhas.length)} aria-hidden="true">
         <span><i className="rt-pl-amostra-ponto" /> {ctx.t.comum.nota}</span>
@@ -161,20 +237,64 @@ const capa: Tela = {
   ),
 };
 
-/* ─── 2. O ritmo: versões novas dos 9 laboratórios, 2025 × 2026 ─── */
+/* ─── 2. O ritmo: versões novas dos 9 laboratórios, 2025 × 2026 ───
+   Uma bolinha por versão nova, no dia em que saiu e na altura do total do ano
+   até ali: as duas escadas mostram o ritmo, e as retas tracejadas dão a régua
+   ("1 por semana", "1 a cada 2 semanas"). 2025 vai no calendário de 2026. */
 
-function Faixa({ ano, versoes, ctx, comeco }: { ano: number; versoes: Versao[]; ctx: Ctx; comeco: number }) {
+function Acumulado({ ctx }: { ctx: Ctx }) {
   const { d, t, en } = ctx;
+  const estreito = useEstreito();
+  const [W, H, L, R, T, B] = estreito ? [360, 212, 26, 58, 8, 22] : [680, 236, 30, 74, 12, 26];
+  const semanas = (Date.parse(d.corte) - Date.parse(d.inicio)) / 6048e5;
+  const topo = 50;
+  const x = (data: string) => L + fracao(data, d.inicio, d.corte) * (W - L - R);
+  const y = (n: number) => T + (1 - n / topo) * (H - T - B);
+  const r = estreito ? 2.6 : 3.1;
+  const anos = [[2025, d.versoes.ano2025], [2026, d.versoes.ano2026]] as const;
+  const guia = (porSemana: number) => ({ x1: x(d.inicio), y1: y(0), x2: x(d.corte), y2: y(semanas * porSemana) });
+  const angulo = (porSemana: number) => { const g = guia(porSemana); return (Math.atan2(g.y2 - g.y1, g.x2 - g.x1) * 180) / Math.PI; };
+  const rotuloGuia = (porSemana: number, f: number, texto: string, abaixo: boolean) => {
+    const g = guia(porSemana);
+    const px = g.x1 + (g.x2 - g.x1) * f, py = g.y1 + (g.y2 - g.y1) * f;
+    return <text className="rt-ac-guia-rotulo" transform={`translate(${px} ${py}) rotate(${angulo(porSemana)})`} y={abaixo ? 13 : -6}>{texto}</text>;
+  };
+  const marcas = estreito ? [0, 25, 50] : [0, 10, 20, 30, 40, 50];
+  const cadaMes = estreito ? 3 : 2;
   return (
-    <div className={`rt-faixa rt-faixa--${ano} rt-in`} style={atraso(comeco)}>
-      <p className="rt-faixa-rotulo"><b>{ano}</b> <strong>{versoes.length}</strong> <span>{t.ritmo.versoes}</span></p>
-      <div className="rt-faixa-trilho" role="img" aria-label={`${ano}: ${versoes.length} ${t.ritmo.versoes}`}>
-        {versoes.map((v) => {
-          const f = fracao(noAnoDe(v.d, 2026), d.inicio, d.corte);
-          return <span key={v.m} className="rt-tique" title={`${v.m} (${v.c}), ${dataCurta(v.d, en)}`} style={{ left: `${f * 100}%`, "--d": `${0.45 + comeco * 0.12 + f * 1.3}s` } as Vars} />;
-        })}
-      </div>
-    </div>
+    <svg className="rt-ac" viewBox={`0 0 ${W} ${H}`} role="img"
+      aria-label={anos.map(([ano, v]) => `${ano}: ${v.length} ${t.ritmo.versoes}`).join("; ")}>
+      {marcas.map((n) => (
+        <g key={n} className="rt-ac-grade"><line x1={L} x2={x(d.corte)} y1={y(n)} y2={y(n)} /><text x={L - 6} y={y(n) + 4}>{n}</text></g>
+      ))}
+      {MESES[en ? "en" : "pt"].map((m, i) => i % cadaMes === 0 && (
+        <text key={m} className="rt-ac-mes" x={x(`2026-${String(i + 1).padStart(2, "0")}-01`)} y={H - 6}>{m}</text>
+      ))}
+      <line className="rt-ac-guia" {...guia(1)} />
+      <line className="rt-ac-guia" {...guia(0.5)} />
+      {rotuloGuia(1, estreito ? 0.2 : 0.17, t.ritmo.porSemana, false)}
+      {rotuloGuia(0.5, estreito ? 0.62 : 0.66, t.ritmo.porDuas, true)}
+      {anos.map(([ano, versoes], k) => {
+        const lista = [...versoes].sort((p, q) => p.d.localeCompare(q.d));
+        const ultimo = lista.at(-1)!;
+        return (
+          <g key={ano} className={`rt-ac-ano rt-ac-ano--${ano}`}>
+            {lista.map((v, i) => {
+              const data = noAnoDe(v.d, 2026);
+              const f = fracao(data, d.inicio, d.corte);
+              return (
+                <circle key={v.m + v.d} cx={x(data)} cy={y(i + 1)} r={r} style={{ "--d": `${0.5 + k * 1.5 + f * 1.4}s` } as Vars}>
+                  <title>{`${v.m} (${v.c}), ${dataCurta(v.d, en)} ${v.d.slice(0, 4)}`}</title>
+                </circle>
+              );
+            })}
+            <text className="rt-ac-total" x={x(noAnoDe(ultimo.d, 2026)) + 9} y={y(lista.length) + 6} style={{ "--d": `${0.5 + k * 1.5 + 1.5}s` } as Vars}>
+              <tspan className="rt-ac-total-n">{lista.length}</tspan><tspan dx="4">{ano}</tspan>
+            </text>
+          </g>
+        );
+      })}
+    </svg>
   );
 }
 
@@ -184,18 +304,20 @@ const ritmo: Tela = {
   render: (ctx) => (
     <Moldura classe="ritmo" tx={ctx.t.ritmo} t={ctx.t}>
       <div className="rt-ritmo">
-        <Faixa ano={2025} versoes={ctx.d.versoes.ano2025} ctx={ctx} comeco={3} />
-        <Faixa ano={2026} versoes={ctx.d.versoes.ano2026} ctx={ctx} comeco={5} />
-        <Meses d={ctx.d} en={ctx.en} />
-        <p className="rt-legenda rt-in" style={atraso(6)}><span className="rt-tique-amostra" aria-hidden="true" /> {ctx.t.ritmo.traco}</p>
-        <div className="rt-passos rt-in" style={atraso(7)}>
+        <p className="rt-ac-legenda rt-in" style={atraso(3)}>
+          <span className="rt-ac-chave rt-ac-chave--2026"><i aria-hidden="true" /><b>2026</b> <strong>{ctx.d.versoes.ano2026.length}</strong> {ctx.t.ritmo.versoes}</span>
+          <span className="rt-ac-chave rt-ac-chave--2025"><i aria-hidden="true" /><b>2025</b> <strong>{ctx.d.versoes.ano2025.length}</strong> {ctx.t.ritmo.versoes}</span>
+          <small className="rt-ac-explica">{ctx.t.ritmo.bolinha}</small>
+        </p>
+        <div className="rt-in" style={atraso(4)}><Acumulado ctx={ctx} /></div>
+        <div className="rt-passos rt-in" style={atraso(6)}>
           <p className="rt-subtitulo">{ctx.t.ritmo.passos}</p>
           <p className="rt-passos-nums">
             <span><b>2025</b> <strong>{umaCasa(3.9, ctx.en)}</strong></span>
             <span aria-hidden="true">→</span>
             <span><b>2026</b> <strong>{umaCasa(2.9, ctx.en)}</strong></span>
           </p>
-          <p className="rt-obs">{ctx.t.ritmo.passosDesc}</p>
+          <p className="rt-obs">{ctx.t.ritmo.passosDesc} <TermoPontos t={ctx.t} />.</p>
         </div>
       </div>
     </Moldura>
@@ -296,14 +418,15 @@ const empresas: Tela = {
                   <span className="rt-hb-ini" style={{ left: `${pos(l.abriu.eci)}%` }} title={`${l.abriu.nome}: ${umaCasa(l.abriu.eci, en)}`} />
                   <span className="rt-hb-fim" style={{ left: `${pos(l.fecha.eci)}%`, "--d": `${0.9 + i * 0.06}s` } as Vars} title={`${l.fecha.nome}: ${umaCasa(l.fecha.eci, en)}`} />
                 </div>
-                <p className="rt-hb-nomes">{nome(l.abriu)} <span aria-hidden="true">→</span> {nome(l.fecha)}</p>
+                <p className="rt-hb-nomes">{nome(l.abriu)} <span aria-hidden="true">→</span> {nome(l.fecha)}
+                  {l.semNota && <span className="rt-hb-semnota"> · {t.empresas.semNota(l.semNota.nome)}<span className="rt-hb-semnota-data"> {t.empresas.lancadoEm(dataCurta(l.semNota.data, en))}</span></span>}</p>
               </li>
             );
           })}
         </ol>
         <div className="rt-hb-linha rt-hb-linha--eixo" aria-hidden="true">
           <div className="rt-hb-trilho">{[130, 140, 150, 160, 170].map((v) => <span key={v} style={{ left: `${pos(v)}%` }}>{v}</span>)}</div>
-          <span className="rt-hb-unidade">{t.comum.pontos}</span>
+          <span className="rt-hb-unidade"><TermoPontos t={t} /></span>
         </div>
       </Moldura>
     );
@@ -413,7 +536,9 @@ const aberto: Tela = {
   },
 };
 
-/* ─── 9. O tamanho ─── */
+/* ─── 9. O tamanho ───
+   Duas medidas lado a lado para cada modelo: capacidade (a nota, num trecho da
+   régua de pontos) e tamanho (barra proporcional aos parâmetros). */
 
 const tamanho: Tela = {
   id: "tamanho",
@@ -421,21 +546,41 @@ const tamanho: Tela = {
   render: ({ d, t, en }) => {
     const p = d.abertoPequeno;
     const maior = p.melhorAbertoJan.bilhoes!;
+    const [a, b] = [140, 160];
+    const onde = (v: number) => `${((v - a) / (b - a)) * 100}%`;
+    const linhas = [[p.melhorAbertoJan, t.tamanho.jan], [p.qwen38_27b, t.tamanho.hoje], [p.inkling2mini, t.tamanho.hoje2]] as const;
     return (
       <Moldura classe="tamanho" tx={t.tamanho} t={t}>
         <div className="rt-tam">
-          {[[p.melhorAbertoJan, t.tamanho.jan], [p.qwen38_27b, t.tamanho.hoje], [p.inkling2mini, t.tamanho.hoje2]].map(([m, quando], i) => {
-            const mm = m as typeof p.qwen38_27b;
-            return (
-              <div key={mm.nome} className="rt-tam-linha rt-in" style={atraso(3 + i * 1.5)}>
-                <p className="rt-tam-nome"><b>{mm.nome}</b> <span>· {umaCasa(mm.eci, en)} {t.tamanho.pontos} · {quando as string}</span></p>
-                <div className="rt-tam-fila">
-                  <span className="rt-tam-barra" style={{ width: `${(mm.bilhoes! / maior) * 100}%`, "--d": `${0.6 + i * 0.45}s` } as Vars} />
-                </div>
-                <b className="rt-tam-valor">{t.tamanho.bilhoes(mm.bilhoes!)}</b>
+          <div className="rt-tam-cab rt-in" style={atraso(3)}>
+            <span />
+            <span><b>{t.tamanho.capacidade}</b> · <TermoPontos t={t} />, {t.tamanho.capacidadeDesc}</span>
+            <span><b>{t.tamanho.tamanho}</b> · {t.tamanho.tamanhoDesc}</span>
+          </div>
+          {linhas.map(([m, quando], i) => (
+            <div key={m.nome} className={`rt-tam-linha rt-tam-linha--${i ? "hoje" : "jan"} rt-in`} style={atraso(4 + i)}>
+              <p className="rt-tam-nome"><b>{m.nome}</b><span>{quando}</span></p>
+              <div className="rt-tam-med rt-tam-med--cap" role="img" aria-label={`${t.tamanho.capacidade}: ${umaCasa(m.eci, en)} ${t.tamanho.pontos}`}>
+                <small className="rt-tam-rot" aria-hidden="true">{t.tamanho.capacidade}</small>
+                <span className="rt-tam-escala" aria-hidden="true">
+                  <i className="rt-tam-ponto" style={{ left: onde(m.eci), "--d": `${0.6 + i * 0.35}s` } as Vars} />
+                </span>
+                <b className="rt-tam-valor">{umaCasa(m.eci, en)} <small>{t.tamanho.pontos}</small></b>
               </div>
-            );
-          })}
+              <div className="rt-tam-med rt-tam-med--tam" role="img" aria-label={`${t.tamanho.tamanho}: ${t.tamanho.bilhoes(m.bilhoes!)} ${t.tamanho.tamanhoDesc}`}>
+                <small className="rt-tam-rot" aria-hidden="true">{t.tamanho.tamanho}</small>
+                <span className="rt-tam-fila" aria-hidden="true">
+                  <span className="rt-tam-barra" style={{ width: `${(m.bilhoes! / maior) * 100}%`, "--d": `${0.8 + i * 0.35}s` } as Vars} />
+                </span>
+                <b className="rt-tam-valor">{t.tamanho.bilhoes(m.bilhoes!)}</b>
+              </div>
+            </div>
+          ))}
+          <div className="rt-tam-linha rt-tam-linha--eixo" aria-hidden="true">
+            <span />
+            <span className="rt-tam-eixo">{[140, 150, 160].map((v) => <span key={v} style={{ left: onde(v) }}>{v}</span>)}</span>
+            <span />
+          </div>
         </div>
       </Moldura>
     );
@@ -485,6 +630,20 @@ function GraficoDistancia({ d, t, en }: { d: DadosRetro; t: Textos; en: boolean 
       <path className="rt-dist-a" d={degraus(a)} pathLength={1} />
       {f.map((r) => <circle key={r.nome} className="rt-dist-pf" cx={x(r.data)} cy={y(r.eci)} r={4}><title>{`${r.nome} (${empresaDe(r.org)}), ${umaCasa(r.eci, en)}`}</title></circle>)}
       {a.map((r) => <circle key={r.nome} className="rt-dist-pa" cx={x(r.data)} cy={y(r.eci)} r={4}><title>{`${r.nome} (${empresaDe(r.org)}), ${umaCasa(r.eci, en)}`}</title></circle>)}
+      {/* O nível do melhor aberto de hoje, puxado até onde o melhor fechado já o tinha passado */}
+      {(() => {
+        const nivel = a.at(-1)!;
+        const passou = f.find((r) => r.eci > nivel.eci)!;
+        const xa = x(passou.data), yn = y(nivel.eci);
+        return (
+          <g className="rt-dist-abril">
+            <line x1={xa} x2={x(nivel.data)} y1={yn} y2={yn} />
+            <circle cx={xa} cy={yn} r={3.5} />
+            {/* No celular o rótulo cruzaria a linha do aberto; o texto de apoio já diz o mesmo. */}
+            {!estreito && <text x={xa + 6} y={yn + 15}><tspan>{t.distancia.abril[0]}</tspan><tspan x={xa + 6} dy="13">{t.distancia.abril[1]}</tspan></text>}
+          </g>
+        );
+      })()}
       {/* Distância em janeiro e hoje */}
       <g className="rt-dist-chave rt-dist-chave--jan">
         <path d={`M ${L + 18} ${y(f[0].eci) + 6} h -6 V ${y(a[0].eci) - 6} h 6`} />
@@ -506,27 +665,60 @@ const distancia: Tela = {
       <p className="rt-dist-legenda rt-in" style={atraso(3)} aria-hidden="true">
         <span><i className="rt-dist-chip rt-dist-chip--f" /> {t.distancia.fechado}</span>
         <span><i className="rt-dist-chip rt-dist-chip--a" /> {t.distancia.aberto}</span>
+        <span className="rt-dist-termo"><TermoPontos t={t} rotulo={t.comum.oQueSao} /></span>
       </p>
       <GraficoDistancia d={d} t={t} en={en} />
     </Moldura>
   ),
 };
 
-/* ─── 11. Em resumo ─── */
+/* ─── 11. Em resumo ───
+   Quatro cartões, cada um com o número, a frase e uma miniatura do gráfico da
+   cena de onde ele vem (ritmo, agentes, trabalho real, tamanho). */
+
+function Mini({ i, d }: { i: number; d: DadosRetro }) {
+  if (i === 0) {
+    const [a, b] = [d.versoes.ano2025.length, d.versoes.ano2026.length];
+    return (
+      <span className="rt-mini rt-mini--barras" aria-hidden="true">
+        <span><small>2025</small><i style={{ width: `${(a / b) * 100}%`, "--d": ".5s" } as Vars} /></span>
+        <span><small>2026</small><i className="is-hot" style={{ "--d": ".7s" } as Vars} /></span>
+      </span>
+    );
+  }
+  if (i === 1) return <span className="rt-mini rt-mini--bolas" aria-hidden="true">{Array.from({ length: 9 }, (_, k) => <i key={k} className={k < 7 ? "is-hot" : ""} style={{ "--d": `${0.7 + k * 0.05}s` } as Vars} />)}</span>;
+  if (i === 2) {
+    const rli = d.testes.find((x) => x.chave === "rli");
+    const jan = Math.round(rli?.jan.nota ?? 4), agora = Math.round(rli?.hoje.nota ?? 41);
+    return <span className="rt-mini rt-mini--grade" aria-hidden="true">{Array.from({ length: 100 }, (_, k) => <i key={k} className={k < jan ? "is-jan" : k < agora ? "is-hot" : ""} />)}</span>;
+  }
+  const p = d.abertoPequeno;
+  const lado = Math.sqrt(p.qwen38_27b.bilhoes! / p.melhorAbertoJan.bilhoes!);
+  return (
+    <span className="rt-mini rt-mini--areas" aria-hidden="true">
+      <i />
+      <i className="is-hot" style={{ width: `${lado * 100}%` }} />
+    </span>
+  );
+}
 
 const fim: Tela = {
   id: "fim",
   titulo: (t) => t.fim.titulo,
-  render: ({ t }) => (
+  render: ({ d, t }) => (
     <article className="rt-tela rt-tela--fim">
       <p className="rt-rotulo rt-in" style={atraso(0)}>{t.fim.rotulo}</p>
       <h2 className="rt-titulo rt-in" style={atraso(1)}>{t.fim.titulo}</h2>
       <ul className="rt-resumo">
         {t.fim.linhas.map(([n, texto], i) => (
-          <li key={i} className="rt-in" style={atraso(2 + i)}><b>{n}</b><span>{texto}</span></li>
+          <li key={i} className="rt-resumo-cartao rt-in" style={atraso(2 + i * 0.7)}>
+            <b className="rt-resumo-num">{n}</b>
+            <Mini i={i} d={d} />
+            <span className="rt-resumo-texto">{texto}</span>
+          </li>
         ))}
       </ul>
-      <Nota texto={t.fim.nota} t={t} i={7} />
+      <Nota texto={t.fim.nota} t={t} i={6} />
     </article>
   ),
 };

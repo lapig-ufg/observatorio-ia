@@ -1,9 +1,10 @@
 import { formatPublicDate } from "../dateLabels";
-import { ArrowUpRight, AudioLines, Bot, CalendarClock, CalendarDays, CalendarRange, Check, ChevronDown, Clapperboard, CornerDownLeft, Download, Earth, FileDown, Filter, FlaskConical, Image as ImageIcon, Layers, LoaderCircle, Maximize2, MessageSquareText, Minus, Mountain, Plus, RefreshCw, Search, Wrench, X } from "lucide-react";
+import { ArrowUpRight, AudioLines, Bot, CalendarClock, CalendarDays, Check, ChevronDown, Clapperboard, CornerDownLeft, Download, Earth, FileDown, Filter, FlaskConical, Image as ImageIcon, Layers, LoaderCircle, Maximize2, MessageSquareText, Minus, Mountain, Plus, RefreshCw, Search, Wrench, X } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { trackEvent } from "../analytics";
 import { CompanyMark } from "./CompanyMark";
 import { PanoramaSkeleton } from "./EditorialShared";
+import { RetroIcone } from "./RetroIcone";
 import { Flag, FlagInSvg, countryFlag, ecosystemFlag } from "./Flag";
 import {
   PANORAMA_EPOCH,
@@ -1401,7 +1402,7 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
 function RetroButton({ year, english, compact = false, onOpen }: { year: number; english: boolean; compact?: boolean; onOpen: () => void }) {
   return (
     <button type="button" className={`panorama-retro-button${compact ? " panorama-retro-button--compact" : ""}`} onClick={onOpen} aria-haspopup="dialog">
-      <CalendarRange size={16} aria-hidden="true" />
+      <RetroIcone />
       <span>{english ? `${year} in review` : `Retrospectiva ${year}`}</span>
       {compact && <small>{english ? "The year in AI, scene by scene" : "O ano da IA, cena por cena"} <span aria-hidden="true">→</span></small>}
     </button>

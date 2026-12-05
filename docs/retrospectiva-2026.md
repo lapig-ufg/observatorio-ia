@@ -507,3 +507,29 @@ REVISAO.md, 13 achados). Conferidos um a um; aplicados:
 Ficou como está, por ora: empilhar traços de versões do mesmo dia na tela do ritmo (46 e 23 viram
 41 e 22 posições), abrir a Retrospectiva sem depender da planilha, o ano da edição pelo relógio do
 visitante (só muda em dez./2027) e "empate" na liderança (o apoio já diz "dentro da margem de erro").
+
+## 13. Ajustes depois da revisão do Victor (05/12/2026)
+
+- **Botão:** o calendário virou a subida do ano em miniatura (`src/panorama/RetroIcone.tsx`): uma
+  escada que se desenha e termina num ponto coral que pulsa uma vez. Roda três vezes ao abrir a
+  página e para desenhada; o passar do mouse desenha de novo; parado com menos movimento. Sem
+  brilho nem partículas (regra de 05/12: nada com cara de "IA mágica").
+- **Ritmo:** os traços em duas faixas viraram bolinhas acumuladas no ano, uma por versão, com as
+  retas "1 por semana" e "1 a cada 2 semanas". 2026 segue a primeira, 2025 a segunda: o título
+  aparece no gráfico. Isso também resolve o empilhamento de versões do mesmo dia (seção 12). O
+  mês a mês foi descartado: com 0 a 8 versões por mês, a comparação ficava ruidosa (mar. e out.
+  empatam ou invertem) e escondia a duplicação.
+- **Zhipu:** o GLM-5.4 (23/11) ainda não tem nota na Epoch. `scripts/retro-eci.mjs` agora marca,
+  por regra, a versão da régua lançada depois do melhor modelo com nota e que a Epoch não avaliou
+  (`labs[].semNota`); a tela mostra "GLM-5.4: ainda sem nota" ao lado. Versão avaliada com nota
+  menor (Grok 4.7) não entra. Nenhum número do roteiro mudou ao regerar.
+- **Pontos:** em toda tela com a nota da Epoch, a palavra "pontos" tem um "?" que abre (mouse,
+  foco ou toque) uma explicação curta e uma régua com três referências: GPT-4 (2023) 122, melhor
+  em janeiro 157, melhor hoje 173. Na distância, a tradução intuitiva: o melhor aberto de hoje
+  (160,9) ainda não chega aonde o melhor fechado estava em abril (GPT-5.5 Pro, 162,7, 23/04),
+  com linha pontilhada no gráfico (rótulo só no computador).
+- **Tamanho:** título sem "um desses"; cada modelo mostra capacidade (pontos) e tamanho
+  (parâmetros) lado a lado.
+- **Resumo:** quatro cartões com o número junto da frase e uma miniatura do gráfico de origem.
+- No celular (375 × 812) todas as telas cabem sem rolar; empresas e liderança já passavam um
+  pouco antes destes ajustes e foram apertadas. O vídeo (`src/retroVideo/`) não foi refeito.

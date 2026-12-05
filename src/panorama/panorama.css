@@ -246,11 +246,10 @@
   .panorama-page > :is(.panorama-timeline, .panorama-guide, .panorama-free, .panorama-skeleton) { animation: none; }
 }
 
-/* Retrospectiva do ano: o botão que abre a peça especial. Verde-noite com um
-   brilho que passa devagar (parado para quem pede menos movimento). O resto
-   do visual mora em panorama/retro/retro.css, carregado só ao abrir. */
-/* Botão da Retrospectiva: verde do Observatório, com um calendário. Sem brilho,
-   gradiente ou reflexo animado, que lembravam botão de "IA mágica". */
+/* Botão da Retrospectiva: verde do Observatório, com a subida do ano em
+   miniatura no lugar do ícone. Sem brilho, gradiente ou reflexo animado, que
+   lembravam botão de "IA mágica". O resto do visual mora em
+   panorama/retro/retro.css, carregado só ao abrir. */
 .panorama-retro-button {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
   border: 1px solid #123d31; border-radius: 999px !important; cursor: pointer;
@@ -259,6 +258,28 @@
   transition: background-color .2s ease;
 }
 .panorama-retro-button svg { flex: none; color: #cbe6d9; }
+/* Ícone animado (RetroIcone.tsx): a subida do melhor modelo no ano se desenha,
+   o ponto do fim pulsa uma vez. Três vezes ao abrir a página, depois fica
+   desenhado; o passar do mouse desenha de novo. Nada de brilho ou reflexo. */
+.retro-icone { overflow: visible; }
+.retro-icone path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.retro-icone-base { stroke: rgba(203, 230, 217, .35); stroke-width: 1; }
+.retro-icone-escada { stroke: #cbe6d9; stroke-width: 1.7; stroke-dasharray: 1; animation: retro-desenha 6s cubic-bezier(.45, 0, .2, 1) .8s 3 both; }
+.retro-icone-ponto { fill: #e8835f; transform-box: fill-box; transform-origin: center; animation: retro-chega 6s ease .8s 3 both; }
+.retro-icone-onda { fill: none; stroke: #e8835f; stroke-width: 1.2; transform-box: fill-box; transform-origin: center; opacity: 0; animation: retro-onda 6s ease-out .8s 3 both; }
+.panorama-retro-button:hover .retro-icone-escada { animation: retro-desenha-de-novo 1.4s cubic-bezier(.45, 0, .2, 1) both; }
+.panorama-retro-button:hover .retro-icone-ponto { animation: retro-chega-de-novo 1.4s ease both; }
+.panorama-retro-button:hover .retro-icone-onda { animation: retro-onda-de-novo 1.4s ease-out both; }
+@keyframes retro-desenha { 0% { stroke-dashoffset: 1; } 22%, 90% { stroke-dashoffset: 0; opacity: 1; } 97% { stroke-dashoffset: 0; opacity: 0; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes retro-chega { 0%, 20% { transform: scale(0); } 26% { transform: scale(1.25); } 30%, 100% { transform: scale(1); } }
+@keyframes retro-onda { 0%, 24% { opacity: 0; transform: scale(1); } 26% { opacity: .9; } 40%, 100% { opacity: 0; transform: scale(2.8); } }
+@keyframes retro-desenha-de-novo { from { stroke-dashoffset: 1; } 70%, to { stroke-dashoffset: 0; } }
+@keyframes retro-chega-de-novo { 0%, 66% { transform: scale(0); } 80% { transform: scale(1.25); } to { transform: scale(1); } }
+@keyframes retro-onda-de-novo { 0%, 76% { opacity: 0; transform: scale(1); } 80% { opacity: .9; } to { opacity: 0; transform: scale(2.8); } }
+@media (prefers-reduced-motion: reduce) {
+  .retro-icone-escada, .retro-icone-ponto, .retro-icone-onda,
+  .panorama-retro-button:hover :is(.retro-icone-escada, .retro-icone-ponto, .retro-icone-onda) { animation: none; }
+}
 .panorama-retro-button:hover { background: #1d6650; }
 .panorama-retro-button:focus-visible { outline: 3px solid #c4552f; outline-offset: 2px; }
 .panorama-retro-button--compact { display: flex; width: 100%; min-height: 48px; margin: 0 0 10px; padding: 0 16px; border-radius: 12px !important; }

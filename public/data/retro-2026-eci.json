@@ -2,7 +2,7 @@
   "fonte": "Epoch AI, Epoch Capabilities Index (ECI), CC BY",
   "url": "https://epoch.ai/data/eci_scores.csv",
   "corte": "2026-12-04",
-  "gerado": "2026-12-05T10:19:27.650Z",
+  "gerado": "2026-12-05T19:48:25.344Z",
   "fronteira": {
     "jan": {
       "nome": "GPT-5.2 Pro",
@@ -606,7 +606,11 @@
         "data": "2026-08-14",
         "aberto": true
       },
-      "ganho": 13.5
+      "ganho": 13.5,
+      "semNota": {
+        "nome": "GLM-5.4",
+        "data": "2026-11-23"
+      }
     }
   ],
   "lideranca": [

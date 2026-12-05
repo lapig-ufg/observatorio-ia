@@ -8,7 +8,7 @@ import { GuiaV6 } from "./guia/v6/GuiaV6";
 import { FreeTools } from "./FreeTools";
 import { loadPanoramaBenchmarks, loadPanoramaLaunches } from "../panoramaSource";
 import { formatPublicDate } from "../dateLabels";
-import { CalendarRange } from "lucide-react";
+import { RetroIcone } from "./RetroIcone";
 import { retrospectiveYear } from "../panoramaRetrospective";
 import { isoToday } from "../panoramaTimeline";
 
@@ -132,7 +132,7 @@ export function PanoramaPage({ english = false }: { english?: boolean }) {
               href="#panorama?retrospectiva"
               onClick={() => trackEvent(english ? "panorama_retro_open_en" : "panorama_retro_open", { event_category: "retrospective", event_label: "masthead" })}
             >
-              <CalendarRange size={16} aria-hidden="true" />
+              <RetroIcone />
               <span>{english ? `${retrospectiveYear(isoToday()).year} in review` : `Retrospectiva ${retrospectiveYear(isoToday()).year}`}</span>
             </a>
           )}

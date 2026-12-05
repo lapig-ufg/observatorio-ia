@@ -5,7 +5,7 @@
 
 export type Modelo = { nome: string; eci: number; lo: number; hi: number; data: string; aberto?: boolean; bilhoes?: number; org?: string };
 export type Versao = { d: string; c: string; m: string };
-export type Lab = { empresa: string; abriu: Modelo; fecha: Modelo; ganho: number };
+export type Lab = { empresa: string; abriu: Modelo; fecha: Modelo; ganho: number; semNota?: { nome: string; data: string } };
 export type Trecho = { org: string; de: string; ate: string; modelos: string[] };
 export type Teste = { chave: string; nome: string; jan: { nota: number; modelos: string[] }; hoje: { nota: number; modelos: string[] } };
 
