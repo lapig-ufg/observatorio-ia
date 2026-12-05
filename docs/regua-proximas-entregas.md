@@ -102,6 +102,9 @@ uma história, não só filtrar. A vista inicial só com os principais modelos f
   A Retrospectiva tem a lista fixa dos 9 em `scripts/retro-lancamentos.mjs`. Vista inicial: 138.
   A fileira "+ outras empresas" ficou só com quem não está na régua: a Mistral de 2025–2026 não
   aparece mais ali, porque a empresa já tem trilha em 2023–2024 (corrigido em 05/12/2026).
+  A bolinha de novidade passou a exigir duas coisas: linha recente na planilha **e** lançamento
+  recente. A curadoria de 2022–2024 pode ter entrado ontem, mas não marca modelos antigos como
+  novos; a janela continua sendo de 14 dias.
 - **Revisão do GPT-6.2 Astra high depois da publicação** (05/12/2026, resposta em
   `C:\Users\amara\pesquisas-2026-12-05\revisao-publicacao\REVISAO.md`). Corrigido: todo ano com
   lançamento vira opção de período (2022 sumia por ter menos de 3 marcos) e o ano escolhido fica no

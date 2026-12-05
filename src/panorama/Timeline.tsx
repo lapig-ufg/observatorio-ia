@@ -235,8 +235,8 @@ function texts(english: boolean) {
     exportCsv: english ? "Export CSV" : "Exportar CSV",
     exportSvg: english ? "Export SVG" : "Exportar SVG",
     news: english ? "Latest releases" : "Últimos lançamentos",
-    newsNewSr: english ? " — some recently added" : " — alguns adicionados recentemente",
-    newBadge: english ? "recently added to the spreadsheet" : "adição recente à planilha",
+    newsNewSr: english ? " — some are new" : " — alguns são novos",
+    newBadge: english ? "recent release" : "lançamento recente",
     locateHint: english ? "Locate on the timeline" : "Localizar na régua",
     sourceLink: english ? "source ↗" : "fonte ↗",
     today: english ? "today" : "hoje",
@@ -1229,8 +1229,10 @@ export function Timeline({ english = false, catalogTotal = 0 }: { english?: bool
       )}
       {warnings.length > 0 && <p className="panorama-warnings">{warnings.join(" · ")}</p>}
 
-      {/* Últimas adições: as linhas que a planilha recebeu/aprovou mais
-          recentemente. Clicar localiza na régua (rola até a pílula, dá o flash
+      {/* Últimos lançamentos: os mais recentes pela data de lançamento. A
+          bolinha marca o que é novidade de verdade: lançamento recente e linha
+          que entrou na planilha há pouco — a curadoria histórica não volta
+          como "novo". Clicar localiza na régua (rola até a pílula, dá o flash
           e abre o detalhe); "fonte" abre a referência sem disparar a busca. */}
       {isDesktop && additions.length > 0 && (
         <section className="panorama-news" aria-labelledby="panorama-news-title">
@@ -2610,9 +2612,10 @@ function PillGraphic({ placed, axisY, english, isNew, onOpen, enterDelay }: {
       {KindGlyph && (
         <KindGlyph x={x + width - spec.endPad - KIND_ICON_W + 3} y={(isMarco ? y + 9 : cy) - 5.5} width={11} height={11} strokeWidth={2.2} color={item.color} className="panorama-pill-kind" aria-hidden="true" />
       )}
-      {/* Pontinho âmbar: a planilha adicionou esta linha há menos de 14 dias
-          (`NOVIDADES_DOT_DAYS`) — o mesmo aviso das Últimas adições. */}
-      {isNew && <circle cx={x + width - 9} cy={isMarco ? y + 23 : cy} r="3" fill="#d98324"><title>{english ? "Recent addition" : "Adição recente"}</title></circle>}
+      {/* Pontinho âmbar: lançamento recente numa linha que a planilha recebeu
+          há menos de 14 dias (`NOVIDADES_DOT_DAYS`) — o mesmo aviso dos
+          Últimos lançamentos. */}
+      {isNew && <circle cx={x + width - 9} cy={isMarco ? y + 23 : cy} r="3" fill="#d98324"><title>{english ? "Recent release" : "Lançamento recente"}</title></circle>}
     </g>
   );
 }

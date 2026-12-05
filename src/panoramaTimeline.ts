@@ -583,19 +583,35 @@ export function groupedByMonth(items: TimelineItem[], monthLabel: (year: number,
 /* Idade máxima (em dias) para o ponto âmbar de "novo" (`NOVIDADES_DOT_DAYS`
    no Panorama). */
 export const NOVIDADES_DOT_DAYS = 14;
+const DAY_MS = 86_400_000;
+
+/* A bolinha "novo" exige duas coisas: a linha entrou na planilha há pouco E o
+   lançamento também é recente. Sem a segunda condição, a curadoria histórica
+   de 2022–2024 marcaria modelos antigos como novidade só por ter chegado
+   agora. Compara dias de calendário (UTC), não milissegundos, para o corte de
+   14 dias ser inclusivo. */
+export function isNewRelease(item: TimelineItem, nowMs: number) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(item.date)) return false;
+  const today = isoToday(new Date(nowMs));
+  const age = Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${item.date}T00:00:00Z`)) / DAY_MS);
+  return age >= 0 && age <= NOVIDADES_DOT_DAYS;
+}
 
 export type TimelineAddition = {
   item: TimelineItem;
   /* Momento efetivo da adição: `updatedAt` da planilha, caindo para a data do
      lançamento quando a linha nunca foi tocada pela aprovação/automação. */
   addedMs: number;
+  /* Linha recente na planilha E lançamento recente (ver `isNewRelease`). */
   isNew: boolean;
 };
 
 /* "Últimas adições" são as linhas que a planilha recebeu/aprovou mais
    recentemente (`updatedAt`), NÃO os lançamentos de data mais recente — uma
-   retificação de 2024 pode ter entrado ontem. Sem `updatedAt` (catálogo,
-   linha antiga), vale a data do lançamento. */
+   retificação de 2024 pode ter entrado ontem. A bolinha "novo", porém, só
+   aparece quando o lançamento também é recente: a curadoria histórica não
+   volta como novidade. Sem `updatedAt` (catálogo, linha antiga), vale a data
+   do lançamento. */
 export function latestAdditions(items: TimelineItem[], count: number, nowMs: number): TimelineAddition[] {
   const addedMs = (item: TimelineItem) => {
     if (item.updatedAt && item.updatedAt > 0) return item.updatedAt;
@@ -607,14 +623,18 @@ export function latestAdditions(items: TimelineItem[], count: number, nowMs: num
     .filter((addition) => addition.addedMs > 0)
     .sort((left, right) => right.addedMs - left.addedMs || left.item.id.localeCompare(right.item.id))
     .slice(0, count)
-    .map((addition) => ({ ...addition, isNew: nowMs - addition.addedMs <= NOVIDADES_DOT_DAYS * 86_400_000 }))
+    .map((addition) => ({
+      ...addition,
+      isNew: nowMs - addition.addedMs <= NOVIDADES_DOT_DAYS * DAY_MS && isNewRelease(addition.item, nowMs),
+    }))
     // Seleciona por adição primeiro; só a apresentação usa o lançamento.
     .sort((left, right) => right.item.date.localeCompare(left.item.date) || left.item.id.localeCompare(right.item.id));
 }
 
 /* "Últimos lançamentos": os mais recentes pela DATA DE LANÇAMENTO. Um
    lançamento antigo cadastrado hoje não entra aqui só por ter chegado agora;
-   a bolinha "novo" continua dizendo o que entrou na planilha há pouco. */
+   a bolinha "novo" exige as duas coisas: linha recente na planilha e
+   lançamento recente. */
 export function latestReleases(items: TimelineItem[], count: number, nowMs: number): TimelineAddition[] {
   const addedMs = (item: TimelineItem) => item.updatedAt && item.updatedAt > 0 ? item.updatedAt : Date.parse(`${item.date}T00:00:00Z`) || 0;
   // Dia local, o mesmo de "Últimos 12 meses": às 22h em Brasília um
@@ -624,7 +644,11 @@ export function latestReleases(items: TimelineItem[], count: number, nowMs: numb
     .filter((item) => /^\d{4}-\d{2}-\d{2}$/.test(item.date) && item.date <= today)
     .sort((left, right) => right.date.localeCompare(left.date) || left.id.localeCompare(right.id))
     .slice(0, count)
-    .map((item) => ({ item, addedMs: addedMs(item), isNew: nowMs - addedMs(item) <= NOVIDADES_DOT_DAYS * 86_400_000 }));
+    .map((item) => ({
+      item,
+      addedMs: addedMs(item),
+      isNew: nowMs - addedMs(item) <= NOVIDADES_DOT_DAYS * DAY_MS && isNewRelease(item, nowMs),
+    }));
 }
 
 // ─── Zoom ───

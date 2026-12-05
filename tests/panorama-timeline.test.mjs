@@ -301,28 +301,34 @@ test("últimas adições preservam seleção por updatedAt e exibem por lançame
   const day = 86_400_000;
   const now = Date.parse("2026-10-15T00:00:00Z");
   const items = [
-    item({ id: "recente", date: "2024-03-10", updatedAt: now - 2 * day }),
+    item({ id: "recente", date: "2026-10-14", updatedAt: now - 2 * day }),
+    item({ id: "antigo-curadoria", date: "2024-03-10", updatedAt: now - day }),
     item({ id: "velho", date: "2026-09-01", updatedAt: now - 90 * day }),
-    item({ id: "sem-updated", date: "2026-08-01", updatedAt: 0 }),
+    item({ id: "sem-updated", date: "2026-10-13", updatedAt: 0 }),
     item({ id: "catalogo", date: "2026-07-01" }),
   ];
   // Primeiro escolhe as adições recentes; só então ordena por lançamento.
-  const additions = timeline.latestAdditions(items, 4, now);
-  assert.deepEqual(additions.map((addition) => addition.item.id), ["velho", "sem-updated", "catalogo", "recente"]);
-  assert.deepEqual(additions.map((addition) => addition.isNew), [false, false, false, true]);
+  const additions = timeline.latestAdditions(items, 5, now);
+  assert.deepEqual(additions.map((addition) => addition.item.id), ["recente", "sem-updated", "velho", "catalogo", "antigo-curadoria"]);
+  assert.deepEqual(additions.map((addition) => addition.isNew), [true, true, false, false, false]);
   // Contagem e empate por id (mesmo updatedAt não muda a ordem visível).
-  assert.deepEqual(timeline.latestAdditions(items, 2, now).map((addition) => addition.item.id), ["sem-updated", "recente"]);
+  assert.deepEqual(timeline.latestAdditions(items, 2, now).map((addition) => addition.item.id), ["recente", "antigo-curadoria"]);
   const tied = [
     item({ id: "b", updatedAt: now - day }),
     item({ id: "a", updatedAt: now - day }),
   ];
   assert.deepEqual(timeline.latestAdditions(tied, 2, now).map((addition) => addition.item.id), ["a", "b"]);
-  // O ponto âmbar vale só para adições com menos de 14 dias.
+  // O ponto âmbar vale só para adições com menos de 14 dias...
   assert.equal(timeline.NOVIDADES_DOT_DAYS, 14);
-  const edge = timeline.latestAdditions([item({ id: "exato", updatedAt: now - 14 * day })], 1, now);
+  const edge = timeline.latestAdditions([item({ id: "exato", date: "2026-10-10", updatedAt: now - 14 * day })], 1, now);
   assert.equal(edge[0].isNew, true, "14 dias contam como novo (corte inclusivo do Panorama)");
-  const beyond = timeline.latestAdditions([item({ id: "fora", updatedAt: now - 15 * day })], 1, now);
+  const beyond = timeline.latestAdditions([item({ id: "fora", date: "2026-10-10", updatedAt: now - 15 * day })], 1, now);
   assert.equal(beyond[0].isNew, false);
+  // ...e só quando o lançamento em si também é recente.
+  const oldCurated = timeline.latestAdditions([item({ id: "curadoria", date: "2024-03-10", updatedAt: now - day })], 1, now);
+  assert.equal(oldCurated[0].isNew, false, "modelo antigo da curadoria não ganha a bolinha");
+  const future = timeline.latestAdditions([item({ id: "futuro", date: "2026-10-20", updatedAt: now - day })], 1, now);
+  assert.equal(future[0].isNew, false, "lançamento futuro não é novidade");
 });
 
 test("iniciais da empresa sem logo: DS, OC e primeira letra", () => {
@@ -360,7 +366,7 @@ test("CSV sai ordenado, com acento escapado e o nível de curadoria", () => {
   assert.equal(lines[2], '2026-02-01,OpenAI,Beta,"Com ""vírgula"", acento e\nquebra",https://example.com,secundário');
 });
 
-test("últimos lançamentos seguem a data de lançamento; a bolinha marca o que entrou há pouco", () => {
+test("últimos lançamentos seguem a data de lançamento; a bolinha marca lançamento recente, não linha nova", () => {
   const day = 86_400_000;
   const now = Date.parse("2026-10-19T12:00:00Z");
   const items = [
@@ -369,9 +375,9 @@ test("últimos lançamentos seguem a data de lançamento; a bolinha marca o que 
     item({ id: "mais-recente", date: "2026-10-18", updatedAt: now - 2 * day }),
     item({ id: "futuro", date: "2026-12-01", updatedAt: now }),
   ];
-  const latest = timeline.latestReleases(items, 2, now);
-  assert.deepEqual(latest.map((entry) => entry.item.id), ["mais-recente", "recente"], "data futura e cadastro tardio não entram");
-  assert.deepEqual(latest.map((entry) => entry.isNew), [true, false]);
+  const latest = timeline.latestReleases(items, 3, now);
+  assert.deepEqual(latest.map((entry) => entry.item.id), ["mais-recente", "recente", "antigo-cadastrado-hoje"], "data futura e cadastro tardio não entram");
+  assert.deepEqual(latest.map((entry) => entry.isNew), [true, false, false], "a curadoria antiga não ganha a bolinha");
 });
 
 /* Camadas (dez/2026): a régua abre com os marcos de linguagem dos 9
