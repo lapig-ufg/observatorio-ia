@@ -3,6 +3,8 @@
    do Panorama) e scripts/retro-testes.mjs (testes da Epoch). Corte: 4/12/2026.
    Fontes e regras: docs/retrospectiva-2026.md. */
 
+import { assetUrl } from "../../catalog";
+
 export type Modelo = { nome: string; eci: number; lo: number; hi: number; data: string; aberto?: boolean; bilhoes?: number; org?: string };
 export type Versao = { d: string; c: string; m: string };
 export type Lab = { empresa: string; abriu: Modelo; fecha: Modelo; ganho: number; semNota?: { nome: string; data: string } };
@@ -28,8 +30,7 @@ export type DadosRetro = {
 };
 
 export async function carregarRetro(sinal?: AbortSignal): Promise<DadosRetro> {
-  const base = import.meta.env.BASE_URL + "data/";
-  const ler = (nome: string) => fetch(base + nome, { signal: sinal }).then((r) => {
+  const ler = (nome: string) => fetch(assetUrl(`data/${nome}`), { signal: sinal }).then((r) => {
     if (!r.ok) throw new Error(`${nome}: ${r.status}`);
     return r.json();
   });

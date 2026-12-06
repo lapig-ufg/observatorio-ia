@@ -11,6 +11,36 @@ const compiled = ts.transpileModule(source, {
 }).outputText;
 const retro = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
 
+test("os três arquivos dos gráficos são carregados na raiz do site nos dois idiomas", async (context) => {
+  const moduleUrl = (path, rewrite = (code) => code) => {
+    const code = ts.transpileModule(fs.readFileSync(path, "utf8"), {
+      compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+    }).outputText.replaceAll("import.meta.env", '({ DEV: false, BASE_URL: "./" })');
+    return `data:text/javascript;base64,${Buffer.from(rewrite(code)).toString("base64")}`;
+  };
+  const catalog = moduleUrl("src/catalog.ts");
+  const { carregarRetro } = await import(moduleUrl("src/panorama/retro/dados.ts", (code) =>
+    code.replace('"../../catalog"', JSON.stringify(catalog))));
+  const base = "https://lapig-ufg.github.io/observatorio-ia/";
+  const names = ["retro-2026-eci.json", "retro-2026-lancamentos.json", "retro-2026-testes.json"];
+  const requested = context.mock.method(globalThis, "fetch", async (url) => {
+    const name = names.find((candidate) => url === `${base}data/${candidate}`);
+    assert.ok(name, `Arquivo de dados fora da raiz do site: ${url}`);
+    return new Response(fs.readFileSync(`public/data/${name}`));
+  });
+  try {
+    for (const locale of ["", "en/"]) {
+      globalThis.window = { location: new URL(`${base}${locale}#panorama?retrospectiva`) };
+      const data = await carregarRetro();
+      assert.ok(data.regua2026.length > 0);
+      assert.ok(data.testes.length > 0);
+    }
+    assert.equal(requested.mock.callCount(), 6);
+  } finally {
+    delete globalThis.window;
+  }
+});
+
 const US = "ECOSSISTEMA NORTE-AMERICANO";
 const CN = "ECOSSISTEMA CHINÊS";
 
