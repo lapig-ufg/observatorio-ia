@@ -52,14 +52,13 @@ export function featuredManifest(source) {
     if (!ts.isArrayLiteralExpression(links)) throw new Error('Featured links must be an array');
     for (const link of links.elements) add(title, link);
   }
-  // O link rápido ("Acessar o curso") é a entrada mais visível da edição e
-  // também precisa entrar no painel; se repetir um cartão, o href é descartado.
+  // Os links rápidos também entram no painel, deduplicados por href.
   const quick = prop(pt, 'quick');
   if (!ts.isArrayLiteralExpression(quick)) throw new Error('Featured quick links must be an array');
   for (const link of quick.elements) add(string(prop(link, 'label')), link);
   if (!materials.length || new Set(materials.map(x => x.href)).size !== materials.length) throw new Error('Featured materials missing or duplicated');
   for (const material of materials) {
-    if (!['audio', 'presentation', 'document', 'survey', 'lesson'].includes(material.kind) || !/^(https:\/\/|#)/.test(material.href)) throw new Error('Invalid featured material');
+    if (!['audio', 'presentation', 'document', 'survey', 'lesson', 'panorama'].includes(material.kind) || !/^(https:\/\/|#)/.test(material.href)) throw new Error('Invalid featured material');
   }
   return {schemaVersion: 1, edition: string(prop(pt, 'title')), startsOn, editionAliases: [string(prop(en, 'title'))], materials};
 }

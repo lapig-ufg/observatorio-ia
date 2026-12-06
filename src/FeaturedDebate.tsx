@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, FileText, Headphones, Presentation, TableProperties, Network } from "lucide-react";
+import { ArrowUpRight, ChartNoAxesCombined, FileText, Headphones, Presentation, TableProperties, Network } from "lucide-react";
 import { trackEvent } from "./analytics";
 import { assetUrl } from "./catalog";
 import { radarDateWindow } from "./radarPeriod";
 
 type Language = "pt" | "en";
-type MaterialKind = "audio" | "presentation" | "document" | "survey" | "lesson";
+type MaterialKind = "audio" | "presentation" | "document" | "survey" | "lesson" | "panorama";
 
 const courseLinks = {
   overview: "https://lapig-ufg.github.io/observatorio-ia/do-chat-ao-agente/",
@@ -268,6 +268,8 @@ const cnpqEditions = {
 
 const retrospectiveLinks = {
   pdf: "https://drive.google.com/file/d/1aoCpePe2_taST5z83PEbUaegnBjRTC5S/view",
+  panoramaPt: "https://lapig-ufg.github.io/observatorio-ia/#panorama?retrospectiva",
+  panoramaEn: "https://lapig-ufg.github.io/observatorio-ia/en/#panorama?retrospectiva",
 } as const;
 
 const retrospectiveEditions = {
@@ -283,7 +285,10 @@ const retrospectiveEditions = {
     explore: "Oito dimensões da retrospectiva",
     first: "O ensaio reúne registros da Folha de S.Paulo, do Medium, do acervo audiovisual e do Panorama de modelos do Observatório, bem como políticas editoriais, normas brasileiras e notícias do início de dezembro.",
     second: "Os acervos têm recortes e ritmos de coleta diferentes. O texto explicita os limites das contagens, distingue interpretação de fatos reportados e declara como a IA foi usada na preparação.",
-    quick: [{ kind: "document", label: "Ler a retrospectiva (PDF)", href: retrospectiveLinks.pdf }],
+    quick: [
+      { kind: "document", label: "Ler a retrospectiva (PDF)", href: retrospectiveLinks.pdf },
+      { kind: "panorama", label: "Explorar os gráficos do Panorama", href: retrospectiveLinks.panoramaPt },
+    ],
     cards: [
       { meta: "Agentes", title: "Os modelos ganharam mãos", description: "Da conversa à execução de tarefas com ferramentas. O texto discute autonomia, verificação e supervisão.", links: [] },
       { meta: "Pesos abertos", title: "Quem paga a conta?", description: "O ensaio examina como nuvem, infraestrutura, customização e política industrial sustentam a abertura dos pesos.", links: [] },
@@ -306,7 +311,10 @@ const retrospectiveEditions = {
     explore: "Eight dimensions of the review",
     first: "The essay draws on Folha de S.Paulo, Medium, the Observatory’s audiovisual collection and AI Model Panorama, along with editorial policies, Brazilian regulations and news from early December.",
     second: "The collections cover different periods and were assembled at different rates. The essay explains the limits of its counts, distinguishes interpretation from reported facts and discloses how AI was used in its preparation.",
-    quick: [{ kind: "document", label: "Read the review (Portuguese PDF)", href: retrospectiveLinks.pdf }],
+    quick: [
+      { kind: "document", label: "Read the review (Portuguese PDF)", href: retrospectiveLinks.pdf },
+      { kind: "panorama", label: "Explore the Panorama charts", href: retrospectiveLinks.panoramaEn },
+    ],
     cards: [
       { meta: "Agents", title: "Models gained hands", description: "From conversation to carrying out tasks with tools. The essay discusses autonomy, verification and supervision.", links: [] },
       { meta: "Open weights", title: "Who pays the bill?", description: "The essay examines how cloud services, infrastructure, customisation and industrial policy support open weights.", links: [] },
@@ -342,6 +350,7 @@ export function featuredPeriod(language: Language) {
 }
 
 function MaterialIcon({ kind }: { kind: MaterialKind }) {
+  if (kind === "panorama") return <ChartNoAxesCombined size={15} aria-hidden="true" />;
   if (kind === "audio") return <Headphones size={15} aria-hidden="true" />;
   if (kind === "presentation") return <Presentation size={15} aria-hidden="true" />;
   if (kind === "document") return <FileText size={15} aria-hidden="true" />;
@@ -371,9 +380,8 @@ export function FeaturedDebate({ language, weeklyBadge = false }: { language: La
 
   const trackMaterial = (material: MaterialKind, label: string, href: string) => {
     trackEvent("open_featured_material", { event_category: "content", event_label: label, material, featured_edition: edition.title, language });
-    // O GA4 só emite o evento automático "click" para links externos. O curso
-    // fica no mesmo domínio, então enviamos o mesmo evento à mão para o painel
-    // de audiência conseguir contar cada material do destaque.
+    // O GA4 só emite o evento automático "click" para links externos.
+    // Registre também os acessos aos materiais do próprio Observatório.
     if (href.startsWith(`${window.location.origin}/`)) {
       trackEvent("click", { link_url: href, link_domain: window.location.hostname, link_text: label, outbound: false });
     }

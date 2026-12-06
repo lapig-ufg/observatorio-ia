@@ -20,10 +20,15 @@ test("os destaques mudam à meia-noite pelo horário de Brasília", async () => 
   assert.equal(featuredEdition(new Date("2026-12-06T03:00:00.000Z")), "retrospective");
 });
 
-test("destaque bilíngue apresenta a portaria e preserva as edições anteriores", () => {
+test("destaque bilíngue abre os gráficos no idioma da edição e preserva as edições anteriores", () => {
   const feature = fs.readFileSync("src/FeaturedDebate.tsx", "utf8");
   const pt = fs.readFileSync("src/App.tsx", "utf8") + fs.readFileSync("src/PortalHome.tsx", "utf8");
   const en = fs.readFileSync("src/AppEnglish.tsx", "utf8") + fs.readFileSync("src/PortalHome.tsx", "utf8");
+
+  assert.ok(feature.includes('panoramaPt: "https://lapig-ufg.github.io/observatorio-ia/#panorama?retrospectiva"'));
+  assert.ok(feature.includes('panoramaEn: "https://lapig-ufg.github.io/observatorio-ia/en/#panorama?retrospectiva"'));
+  assert.ok(feature.includes('label: "Explorar os gráficos do Panorama", href: retrospectiveLinks.panoramaPt'));
+  assert.ok(feature.includes('label: "Explore the Panorama charts", href: retrospectiveLinks.panoramaEn'));
 
   assert.match(feature, /28 nov a 5 dez 2026/);
   assert.match(feature, /Nov 28–Dec 5, 2026/);

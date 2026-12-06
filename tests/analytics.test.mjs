@@ -16,6 +16,10 @@ test('published manifest includes every current material with its actual kind an
     kind: 'document',
     title: 'Ler a retrospectiva (PDF)',
     href: 'https://drive.google.com/file/d/1aoCpePe2_taST5z83PEbUaegnBjRTC5S/view',
+  }, {
+    kind: 'panorama',
+    title: 'Explorar os gráficos do Panorama',
+    href: 'https://lapig-ufg.github.io/observatorio-ia/#panorama?retrospectiva',
   }]);
   assert.throws(() => featuredManifest(source.replaceAll('kind: "document"', 'kind: "unknown"')), /Invalid featured/);
   assert.throws(() => featuredManifest(source.replaceAll('href:', 'missingHref:')), /Missing featured/);
