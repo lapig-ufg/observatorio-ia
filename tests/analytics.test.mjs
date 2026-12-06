@@ -20,6 +20,14 @@ test('published manifest includes every current material with its actual kind an
     kind: 'panorama',
     title: 'Explorar os gráficos do Panorama',
     href: 'https://lapig-ufg.github.io/observatorio-ia/#panorama?retrospectiva',
+  }, {
+    kind: 'presentation',
+    title: 'Ver a apresentação (12 slides)',
+    href: 'https://drive.google.com/file/d/1LOfr_rFcIDjp9yyQLBhRFiw5Ot1bC0FG/view',
+  }, {
+    kind: 'audio',
+    title: 'Ouvir o podcast (17 min)',
+    href: 'https://drive.google.com/file/d/1zWtY4ZLJPxaRMn3SKddFDcq47EkMIM8O/view',
   }]);
   assert.throws(() => featuredManifest(source.replaceAll('kind: "document"', 'kind: "unknown"')), /Invalid featured/);
   assert.throws(() => featuredManifest(source.replaceAll('href:', 'missingHref:')), /Missing featured/);

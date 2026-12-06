@@ -270,6 +270,8 @@ const retrospectiveLinks = {
   pdf: "https://drive.google.com/file/d/1aoCpePe2_taST5z83PEbUaegnBjRTC5S/view",
   panoramaPt: "https://lapig-ufg.github.io/observatorio-ia/#panorama?retrospectiva",
   panoramaEn: "https://lapig-ufg.github.io/observatorio-ia/en/#panorama?retrospectiva",
+  slides: "https://drive.google.com/file/d/1LOfr_rFcIDjp9yyQLBhRFiw5Ot1bC0FG/view",
+  audio: "https://drive.google.com/file/d/1zWtY4ZLJPxaRMn3SKddFDcq47EkMIM8O/view",
 } as const;
 
 const retrospectiveEditions = {
@@ -288,6 +290,8 @@ const retrospectiveEditions = {
     quick: [
       { kind: "document", label: "Ler a retrospectiva (PDF)", href: retrospectiveLinks.pdf },
       { kind: "panorama", label: "Explorar os gráficos do Panorama", href: retrospectiveLinks.panoramaPt },
+      { kind: "presentation", label: "Ver a apresentação (12 slides)", href: retrospectiveLinks.slides },
+      { kind: "audio", label: "Ouvir o podcast (17 min)", href: retrospectiveLinks.audio },
     ],
     cards: [
       { meta: "Agentes", title: "Os modelos ganharam mãos", description: "Da conversa à execução de tarefas com ferramentas. O texto discute autonomia, verificação e supervisão.", links: [] },
@@ -314,6 +318,8 @@ const retrospectiveEditions = {
     quick: [
       { kind: "document", label: "Read the review (Portuguese PDF)", href: retrospectiveLinks.pdf },
       { kind: "panorama", label: "Explore the Panorama charts", href: retrospectiveLinks.panoramaEn },
+      { kind: "presentation", label: "View the slides (Portuguese PDF)", href: retrospectiveLinks.slides },
+      { kind: "audio", label: "Listen in Portuguese (17 min)", href: retrospectiveLinks.audio },
     ],
     cards: [
       { meta: "Agents", title: "Models gained hands", description: "From conversation to carrying out tasks with tools. The essay discusses autonomy, verification and supervision.", links: [] },
