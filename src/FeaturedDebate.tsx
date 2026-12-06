@@ -282,8 +282,8 @@ const retrospectiveEditions = {
     eyebrow: "Balanço de 2026",
     title: "Retrospectiva IA 2026",
     lead: "Em 2026, os modelos de IA passaram a executar tarefas com ferramentas e mais desenvolvedores disponibilizaram os pesos de seus modelos. A retrospectiva acompanha como essas mudanças repercutiram na pesquisa, na educação, no trabalho e nas disputas por segurança, soberania e infraestrutura.",
-    imageAlt: "Linha do tempo em português com acontecimentos de 2026, agrupados por tema, de janeiro a dezembro.",
-    imageCredit: "Linha do tempo da retrospectiva · Observatório UFG-IA",
+    imageAlt: "Uma mão articulada move uma peça sobre um livro aberto, entre um laboratório, um chip e um centro de dados.",
+    imageCredit: "Ilustração editorial gerada com IA · Observatório UFG-IA",
     explore: "Oito dimensões da retrospectiva",
     first: "O ensaio reúne registros da Folha de S.Paulo, do Medium, do acervo audiovisual e do Panorama de modelos do Observatório, bem como políticas editoriais, normas brasileiras e notícias do início de dezembro.",
     second: "Os acervos têm recortes e ritmos de coleta diferentes. O texto explicita os limites das contagens, distingue interpretação de fatos reportados e declara como a IA foi usada na preparação.",
@@ -310,8 +310,8 @@ const retrospectiveEditions = {
     eyebrow: "2026 in review",
     title: "AI in 2026: A Year in Review",
     lead: "In 2026, AI models began carrying out tasks with tools, and more developers made model weights available. This review follows what those changes meant for research, education, work and debates over security, sovereignty and infrastructure.",
-    imageAlt: "Portuguese timeline of AI events from January to December 2026, grouped by theme.",
-    imageCredit: "Timeline from the Portuguese report · UFG-AI Observatory",
+    imageAlt: "An articulated hand moves a piece on an open book, surrounded by a laboratory, a chip and a data centre.",
+    imageCredit: "AI-generated editorial illustration · UFG-AI Observatory",
     explore: "Eight dimensions of the review",
     first: "The essay draws on Folha de S.Paulo, Medium, the Observatory’s audiovisual collection and AI Model Panorama, along with editorial policies, Brazilian regulations and news from early December.",
     second: "The collections cover different periods and were assembled at different rates. The essay explains the limits of its counts, distinguishes interpretation from reported facts and discloses how AI was used in its preparation.",
@@ -339,7 +339,7 @@ const coverImages = {
   course: { src: "do-chat-ao-agente/assets/img/domino.jpg", width: 1600, height: 900 },
   education: { src: "covers/ia-educacao-brasileira-2026-11-22-1280.webp", small: "covers/ia-educacao-brasileira-2026-11-22-640.webp", width: 1280, height: 720 },
   cnpq: { src: "covers/ia-pesquisa-cnpq-2026-11-29-1280.webp", small: "covers/ia-pesquisa-cnpq-2026-11-29-640.webp", width: 1280, height: 720 },
-  retrospective: { src: "covers/retrospectiva-ia-2026-linha-do-tempo.webp", width: 1344, height: 1346 },
+  retrospective: { src: "covers/retrospectiva-ia-2026-ilustracao-1280.webp", small: "covers/retrospectiva-ia-2026-ilustracao-640.webp", width: 1280, height: 853 },
 } as const;
 
 export function featuredEdition(now = new Date()) {
