@@ -91,6 +91,22 @@ const ecosystemFeaturedInitiatives: Initiative[] = [
 
 const featuredHistory = [
   {
+    "date": "28 de novembro a 5 de dezembro de 2026",
+    "source": "CNPq e Conselho Nacional de Educação · curadoria do Observatório UFG-IA",
+    "title": "IA na pesquisa e no ensino",
+    "summary": "A edição aproxima a Portaria CNPq nº 3.004/2026 das diretrizes do CNE para a educação pelo princípio da responsabilidade humana. Reúne os textos oficiais, uma apresentação, um artigo de opinião da Eos e um podcast.",
+    "links": [
+      { "label": "Ler a portaria no DOU (PDF)", "href": "https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?jornal=600&pagina=1&data=18/11/2026&captchafield=firstAccess" },
+      { "label": "PDF da portaria no Drive", "href": "https://drive.google.com/file/d/1LWnSH0xonnHMDB1-XuGaspggNciwu1C4/view" },
+      { "label": "Ver a apresentação (PDF)", "href": "https://drive.google.com/file/d/1QIekZMgybBVzZkaYGpQY4ZdkIsSuw-ud/view" },
+      { "label": "Ler a resolução no MEC Normas", "href": "https://mecnormas.mec.gov.br/pesquisa/detalhar/15979" },
+      { "label": "Ver a síntese do Observatório", "href": "https://lapig-ufg.github.io/observatorio-ia/?item=documento-cne-cp-parecer-15-2026#item" },
+      { "label": "Ler na Eos (em inglês)", "href": "https://eos.org/opinions/seven-ways-to-use-llms-in-the-earth-and-space-sciences/" },
+      { "label": "Ouvir o podcast (24 min)", "href": "https://drive.google.com/file/d/1IFDhg_KEOEeP2UK0twbCASNxUgGT1Wik/view" }
+    ],
+    "eventLabel": "ia-pesquisa-ensino-cnpq-20261128"
+  },
+  {
     "date": "20 a 28 de novembro de 2026",
     "source": "Conselho Nacional de Educação · curadoria do Observatório UFG-IA",
     "title": "IA na educação brasileira",

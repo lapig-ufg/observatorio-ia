@@ -9,21 +9,15 @@ const bootstrap = readFileSync('public/analytics-bootstrap.js', 'utf8');
 test('published manifest includes every current material with its actual kind and destination', () => {
   const m = featuredManifest(source);
   assert.equal(m.schemaVersion, 1);
-  assert.equal(m.startsOn, '2026-11-28');
-  assert.equal(m.edition, 'IA na pesquisa e no ensino');
-  assert.deepEqual(m.editionAliases, ['AI in research and education']);
-  assert.deepEqual(m.materials.map(x => x.kind), ['document', 'document', 'presentation', 'document', 'document', 'document', 'audio']);
-  assert.deepEqual(m.materials.map(x => x.title), ['Portaria CNPq nº 3.004/2026', 'Portaria CNPq nº 3.004/2026', 'Guia prático: IA na pesquisa científica', 'Resolução CNE/CP nº 1/2026', 'Resolução CNE/CP nº 1/2026', 'Seven Ways to Use LLMs in the Earth and Space Sciences', 'Regras de IA na educação e ciência']);
-  assert.deepEqual(m.materials.map(x => x.href), [
-    'https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?jornal=600&pagina=1&data=18/11/2026&captchafield=firstAccess',
-    'https://drive.google.com/file/d/1LWnSH0xonnHMDB1-XuGaspggNciwu1C4/view',
-    'https://drive.google.com/file/d/1QIekZMgybBVzZkaYGpQY4ZdkIsSuw-ud/view',
-    'https://mecnormas.mec.gov.br/pesquisa/detalhar/15979',
-    'https://lapig-ufg.github.io/observatorio-ia/?item=documento-cne-cp-parecer-15-2026#item',
-    'https://eos.org/opinions/seven-ways-to-use-llms-in-the-earth-and-space-sciences/',
-    'https://drive.google.com/file/d/1IFDhg_KEOEeP2UK0twbCASNxUgGT1Wik/view',
-  ]);
-  assert.throws(() => featuredManifest(source.replaceAll('kind: "audio"', 'kind: "unknown"')), /Invalid featured/);
+  assert.equal(m.startsOn, '2026-12-06');
+  assert.equal(m.edition, 'Retrospectiva IA 2026');
+  assert.deepEqual(m.editionAliases, ['AI in 2026: A Year in Review']);
+  assert.deepEqual(m.materials, [{
+    kind: 'document',
+    title: 'Ler a retrospectiva (PDF)',
+    href: 'https://drive.google.com/file/d/1aoCpePe2_taST5z83PEbUaegnBjRTC5S/view',
+  }]);
+  assert.throws(() => featuredManifest(source.replaceAll('kind: "document"', 'kind: "unknown"')), /Invalid featured/);
   assert.throws(() => featuredManifest(source.replaceAll('href:', 'missingHref:')), /Missing featured/);
 });
 

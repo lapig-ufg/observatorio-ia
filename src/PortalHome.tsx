@@ -19,7 +19,8 @@ export function PortalHome({ english = false, articles, initiatives, catalog, er
   const recentArticles = useMemo(() => selectRecentAdditions(articles, (left, right) => catalogDate(right.includedAt) - catalogDate(left.includedAt) || newestFirst(left, right), article => article.type === "link-video" && !!videoThumbnail(article.originalUrl)), [articles]);
   const edition = featuredEdition();
   const previousHighlights = featuredHistory.filter(item => {
-    if (item.eventLabel === "ia-educacao-brasileira-20261120") return edition === "cnpq";
+    if (item.eventLabel === "ia-pesquisa-ensino-cnpq-20261128") return edition === "retrospective";
+    if (item.eventLabel === "ia-educacao-brasileira-20261120") return edition === "cnpq" || edition === "retrospective";
     if (item.eventLabel === "do-chat-ao-agente-20261115") return edition !== "course";
     return true;
   });

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import test from "node:test";
 import ts from "typescript";
 
-test("o destaque do CNPq fica disponível no sábado pelo horário de Brasília", async () => {
+test("os destaques mudam à meia-noite pelo horário de Brasília", async () => {
   const compilerOptions = { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 };
   const compile = (name) => ts.transpileModule(fs.readFileSync(`src/${name}`, "utf8"), { compilerOptions }).outputText;
   const moduleUrl = (source) => `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`;
@@ -16,6 +16,8 @@ test("o destaque do CNPq fica disponível no sábado pelo horário de Brasília"
   const { featuredEdition } = await import(moduleUrl(feature));
   assert.equal(featuredEdition(new Date("2026-11-28T02:59:59.999Z")), "education");
   assert.equal(featuredEdition(new Date("2026-11-28T03:00:00.000Z")), "cnpq");
+  assert.equal(featuredEdition(new Date("2026-12-06T02:59:59.999Z")), "cnpq");
+  assert.equal(featuredEdition(new Date("2026-12-06T03:00:00.000Z")), "retrospective");
 });
 
 test("destaque bilíngue apresenta a portaria e preserva as edições anteriores", () => {

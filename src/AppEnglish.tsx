@@ -145,6 +145,22 @@ const ecosystemInitiativeTranslationsEnglish: Record<string, Pick<Initiative, "n
 
 const featuredHistoryEnglish = [
   {
+    "date": "Nov 28–Dec 5, 2026",
+    "source": "Brazil’s CNPq and National Council of Education · UFG-AI Observatory curation",
+    "title": "AI in research and education",
+    "summary": "The edition connects CNPq Ordinance No. 3,004/2026 with Brazil’s education guidelines through their emphasis on human responsibility. It includes the official texts, slides, an Eos opinion piece and a podcast.",
+    "links": [
+      { "label": "Read the ordinance in the Official Gazette (Portuguese PDF)", "href": "https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?jornal=600&pagina=1&data=18/11/2026&captchafield=firstAccess" },
+      { "label": "Open the ordinance in Drive (Portuguese PDF)", "href": "https://drive.google.com/file/d/1LWnSH0xonnHMDB1-XuGaspggNciwu1C4/view" },
+      { "label": "View the slides (Portuguese PDF)", "href": "https://drive.google.com/file/d/1QIekZMgybBVzZkaYGpQY4ZdkIsSuw-ud/view" },
+      { "label": "Read the resolution at MEC Normas (Portuguese)", "href": "https://mecnormas.mec.gov.br/pesquisa/detalhar/15979" },
+      { "label": "See the Observatory’s English summary", "href": "https://lapig-ufg.github.io/observatorio-ia/en/?item=documento-cne-cp-parecer-15-2026#item" },
+      { "label": "Read in Eos", "href": "https://eos.org/opinions/seven-ways-to-use-llms-in-the-earth-and-space-sciences/" },
+      { "label": "Listen in Portuguese (24 min)", "href": "https://drive.google.com/file/d/1IFDhg_KEOEeP2UK0twbCASNxUgGT1Wik/view" }
+    ],
+    "eventLabel": "ia-pesquisa-ensino-cnpq-20261128"
+  },
+  {
     "date": "Nov 20–28, 2026",
     "source": "Brazil’s National Council of Education · UFG-AI Observatory curation",
     "title": "AI in Brazilian education",

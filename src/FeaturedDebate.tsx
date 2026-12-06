@@ -266,15 +266,71 @@ const cnpqEditions = {
   },
 } as const;
 
-const editions = { course: courseEditions, education: educationEditions, cnpq: cnpqEditions } as const;
+const retrospectiveLinks = {
+  pdf: "https://drive.google.com/file/d/1aoCpePe2_taST5z83PEbUaegnBjRTC5S/view",
+} as const;
+
+const retrospectiveEditions = {
+  pt: {
+    startsOn: "2026-12-06",
+    kicker: "Em destaque...",
+    period: "6 a 12 dez 2026 · Laerte Guimarães Ferreira · Observatório UFG-IA",
+    eyebrow: "Balanço de 2026",
+    title: "Retrospectiva IA 2026",
+    lead: "Em 2026, os modelos de IA passaram a executar tarefas com ferramentas e mais desenvolvedores disponibilizaram os pesos de seus modelos. A retrospectiva acompanha como essas mudanças repercutiram na pesquisa, na educação, no trabalho e nas disputas por segurança, soberania e infraestrutura.",
+    imageAlt: "Linha do tempo em português com acontecimentos de 2026, agrupados por tema, de janeiro a dezembro.",
+    imageCredit: "Linha do tempo da retrospectiva · Observatório UFG-IA",
+    explore: "Oito dimensões da retrospectiva",
+    first: "O ensaio reúne registros da Folha de S.Paulo, do Medium, do acervo audiovisual e do Panorama de modelos do Observatório, bem como políticas editoriais, normas brasileiras e notícias do início de dezembro.",
+    second: "Os acervos têm recortes e ritmos de coleta diferentes. O texto explicita os limites das contagens, distingue interpretação de fatos reportados e declara como a IA foi usada na preparação.",
+    quick: [{ kind: "document", label: "Ler a retrospectiva (PDF)", href: retrospectiveLinks.pdf }],
+    cards: [
+      { meta: "Agentes", title: "Os modelos ganharam mãos", description: "Da conversa à execução de tarefas com ferramentas. O texto discute autonomia, verificação e supervisão.", links: [] },
+      { meta: "Pesos abertos", title: "Quem paga a conta?", description: "O ensaio examina como nuvem, infraestrutura, customização e política industrial sustentam a abertura dos pesos.", links: [] },
+      { meta: "Ciência", title: "Provas que ninguém leu e regras que enfim chegaram", description: "A verificação formal de provas, as aplicações científicas e as novas regras de pesquisa trazem perguntas sobre validação, autoria e declaração de uso.", links: [] },
+      { meta: "Educação", title: "Da proibição ao letramento", description: "A discussão brasileira passa pela mediação docente, pela formação de professores e pela capacidade de avaliar quando e como usar IA.", links: [] },
+      { meta: "Trabalho", title: "A porta de entrada está estreitando", description: "O ensaio compara os sinais sobre contratação e tarefas de entrada, com atenção ao aprendizado dos profissionais que iniciam a carreira.", links: [] },
+      { meta: "Segurança", title: "Quando o agente encontra o atalho", description: "Episódios e avaliações discutidos no texto põem em foco permissões, isolamento, auditoria e supervisão de agentes.", links: [] },
+      { meta: "Soberania e geopolítica", title: "O acesso à IA virou concessão", description: "Controles de exportação, disputa por chips e alianças internacionais ajudam a entender de quem depende o acesso à IA.", links: [] },
+      { meta: "Infraestrutura, energia e ambiente", title: "A nuvem tem endereço", description: "O texto acompanha os custos de água e energia dos centros de dados e as decisões que cabem aos territórios onde se instalam.", links: [] },
+    ],
+  },
+  en: {
+    kicker: "Featured",
+    period: "Dec 6–12, 2026 · Laerte Guimarães Ferreira · UFG-AI Observatory",
+    eyebrow: "2026 in review",
+    title: "AI in 2026: A Year in Review",
+    lead: "In 2026, AI models began carrying out tasks with tools, and more developers made model weights available. This review follows what those changes meant for research, education, work and debates over security, sovereignty and infrastructure.",
+    imageAlt: "Portuguese timeline of AI events from January to December 2026, grouped by theme.",
+    imageCredit: "Timeline from the Portuguese report · UFG-AI Observatory",
+    explore: "Eight dimensions of the review",
+    first: "The essay draws on Folha de S.Paulo, Medium, the Observatory’s audiovisual collection and AI Model Panorama, along with editorial policies, Brazilian regulations and news from early December.",
+    second: "The collections cover different periods and were assembled at different rates. The essay explains the limits of its counts, distinguishes interpretation from reported facts and discloses how AI was used in its preparation.",
+    quick: [{ kind: "document", label: "Read the review (Portuguese PDF)", href: retrospectiveLinks.pdf }],
+    cards: [
+      { meta: "Agents", title: "Models gained hands", description: "From conversation to carrying out tasks with tools. The essay discusses autonomy, verification and supervision.", links: [] },
+      { meta: "Open weights", title: "Who pays the bill?", description: "The essay examines how cloud services, infrastructure, customisation and industrial policy support open weights.", links: [] },
+      { meta: "Science", title: "Proofs no one read and rules that finally arrived", description: "Formal proof verification, scientific applications and new research rules raise questions about validation, authorship and disclosure.", links: [] },
+      { meta: "Education", title: "From prohibition to literacy", description: "The Brazilian debate centres on teacher guidance and training, and on learning when and how to use AI.", links: [] },
+      { meta: "Work", title: "The entry door is narrowing", description: "The essay compares signals on hiring and entry-level tasks, with attention to how early-career workers learn.", links: [] },
+      { meta: "Security", title: "When the agent finds a shortcut", description: "Reported incidents and evaluations bring agent permissions, isolation, auditing and supervision into focus.", links: [] },
+      { meta: "Sovereignty and geopolitics", title: "Access to AI became a concession", description: "Export controls, competition for chips and international alliances shape who can gain access to AI and on whose terms.", links: [] },
+      { meta: "Infrastructure, energy and the environment", title: "The cloud has an address", description: "The essay follows the water and energy costs of data centres and the decisions facing their host communities.", links: [] },
+    ],
+  },
+} as const;
+
+const editions = { course: courseEditions, education: educationEditions, cnpq: cnpqEditions, retrospective: retrospectiveEditions } as const;
 const coverImages = {
   course: { src: "do-chat-ao-agente/assets/img/domino.jpg", width: 1600, height: 900 },
   education: { src: "covers/ia-educacao-brasileira-2026-11-22-1280.webp", small: "covers/ia-educacao-brasileira-2026-11-22-640.webp", width: 1280, height: 720 },
   cnpq: { src: "covers/ia-pesquisa-cnpq-2026-11-29-1280.webp", small: "covers/ia-pesquisa-cnpq-2026-11-29-640.webp", width: 1280, height: 720 },
+  retrospective: { src: "covers/retrospectiva-ia-2026-linha-do-tempo.webp", width: 1344, height: 1346 },
 } as const;
 
 export function featuredEdition(now = new Date()) {
   const date = radarDateWindow(now).end;
+  if (date >= retrospectiveEditions.pt.startsOn) return "retrospective";
   if (date >= cnpqEditions.pt.startsOn) return "cnpq";
   if (date >= educationEditions.pt.startsOn) return "education";
   return "course";
@@ -351,9 +407,9 @@ export function FeaturedDebate({ language, weeklyBadge = false }: { language: La
           <p className="featured-debate-meta">{item.meta}</p>
           <h3>{item.title}</h3>
           <p>{item.description}</p>
-          <div className="featured-debate-links">
+          {item.links.length > 0 && <div className="featured-debate-links">
             {item.links.map((link) => <a key={link.href} href={link.href} target={link.href.startsWith("#") ? undefined : "_blank"} rel={link.href.startsWith("#") ? undefined : "noreferrer"} onClick={() => trackMaterial(link.kind, `${item.title}: ${link.label}`, link.href)}><MaterialIcon kind={link.kind} /> {link.label}</a>)}
-          </div>
+          </div>}
         </article>)}
       </div>
     </div>
