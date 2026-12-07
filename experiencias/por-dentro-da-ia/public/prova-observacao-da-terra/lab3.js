@@ -150,8 +150,23 @@ window.recorte.then(rc => {
   }
   $('#l3ModoRef')?.addEventListener('click', () => definirModo('ref'));
   $('#l3ModoInsp')?.addEventListener('click', () => definirModo('insp'));
-  document.addEventListener('item-ativo', e => { if (String(e.detail).startsWith('3')) definirModo(e.detail === '3c' ? 'insp' : 'ref'); });
+  let itemAtual = '';
+  document.addEventListener('item-ativo', e => {
+    const q = String(e.detail || '');
+    if (!q.startsWith('3')) return;
+    const mudou = !!itemAtual && q !== itemAtual;
+    const anterior = itemAtual;
+    itemAtual = q;
+    if (mudou && (q === '3a' || q === '3b')) {
+      ref = -1; insp = -1; sim = null; limiar = 0.94;
+    } else if (mudou && q === '3c' && /^3[ab]$/.test(anterior)) {
+      insp = -1; // só limpa o ponto ao vir de a ou b; voltando de d ou e ele fica
+    }
+    const modos = $('.l3-modos'); if (modos) modos.hidden = q !== '3c'; // Inspecionar só serve no item c
+    definirModo(q === '3c' ? 'insp' : 'ref');
+  });
 
+  { const atual = document.querySelector('#q3 .q.ativo'); const modos = $('.l3-modos'); if (modos) modos.hidden = !atual || atual.dataset.q !== '3c'; }
   window.l3Escolher = k => { ref = k; insp = -1; sim = rc.similaridade(k); desenhar(); };
   window.l3Inspecionar = k => { definirModo('insp'); insp = k; desenhar(); };
   definirModo('ref');

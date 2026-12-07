@@ -24,14 +24,25 @@
     const lbl = $('#frLabelBusca');
     if (lbl) {
       lbl.innerHTML = itemAtivo === '2b'
-        ? '<span class="etapa">2</span>Escreva o contrário da descrição (armadilha)'
-        : '<span class="etapa">2</span>Escreva a busca com outras palavras';
+        ? 'Escreva o contrário da descrição (armadilha)'
+        : 'Escreva a busca com outras palavras';
     }
     if (ultimo) mostrarVeredito();
   }
   document.addEventListener('item-ativo', e => {
     const q = String(e.detail || '');
-    if (q === '2a' || q === '2b') { itemAtivo = q; atualizarMissao(); }
+    if (q === '2a' || q === '2b') {
+      const mudou = q !== itemAtivo;
+      itemAtivo = q;
+      if (mudou) {
+        alvo = -1;
+        itens.forEach(l => l.classList.remove('escolhida'));
+        const inp = $('#frBusca'); if (inp) inp.value = '';
+        limparBusca();
+        atualizarAviso();
+      }
+      atualizarMissao();
+    }
   });
 
   // escolher a descrição-alvo

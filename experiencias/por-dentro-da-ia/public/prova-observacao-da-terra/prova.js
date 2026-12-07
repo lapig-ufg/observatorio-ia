@@ -10,9 +10,25 @@ dados.textos = dados.textos || {};
 dados.resultados = dados.resultados || {};
 // respostas da antiga Questão 4, que virou os itens 3d, 2c e 3e
 [['4a', '3d'], ['4b', '2c'], ['4c', '3e']].forEach(([v, n]) => { if (dados.textos[v] && !dados.textos[n]) dados.textos[n] = dados.textos[v]; delete dados.textos[v]; });
-if (!/^0\.\d{5}$/.test(dados.semente || '')) {
-  dados.semente = '0.' + String(10000 + crypto.getRandomValues(new Uint32Array(1))[0] % 90000);
+// O recorte sai da matrícula por uma conta fixa: a mesma matrícula abre sempre o mesmo recorte,
+// em qualquer computador, e a página não guarda lista nenhuma de alunos.
+const SAL = 'obs4128';
+const soDigitos = m => String(m || '').replace(/\D/g, '');
+function hashTexto(t) {
+  let h = 0x811c9dc5;
+  for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b) >>> 0; h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35) >>> 0; h ^= h >>> 16;
+  return h >>> 0;
 }
+function sementeDaMatricula(m) {
+  const d = soDigitos(m);
+  if (d.length < 6) return null;
+  const h = hashTexto(SAL + d);
+  return '0.' + (10008 + 12 * (Math.floor(h / 12) % 7490) + h % 12); // o resto por 12 é o recorte
+}
+dados.semente = sementeDaMatricula(dados.textos.matricula);
+if (!dados.semente) delete dados.textos.matricula;
+document.documentElement.classList.toggle('sem-matricula', !dados.semente);
 let avisou = false;
 function salvar() {
   try { localStorage.setItem(CHAVE, JSON.stringify(dados)); }
@@ -174,6 +190,26 @@ $$('.q').forEach(div => {
 
 // ---------- telas e roteiro ----------
 const itemCompleto = d => !!((dados.textos[d.dataset.q] || '').trim()) && (!d.dataset.res || !!dados.resultados[d.dataset.q]);
+const itemOpcional = d => d.hasAttribute('data-opcional');
+function motivoBloqueio(d) {
+  const faltaRes = d.dataset.res && !dados.resultados[d.dataset.q];
+  const faltaTxt = !(dados.textos[d.dataset.q] || '').trim();
+  if (faltaRes && faltaTxt) return `Complete o item ${d.dataset.q.slice(1)}) antes de avançar: clique em “Registrar resultado” e escreva sua resposta.`;
+  if (faltaRes) return `Falta clicar no botão amarelo “Registrar resultado” no item ${d.dataset.q.slice(1)}) antes de avançar.`;
+  if (faltaTxt) return `Falta escrever sua resposta no item ${d.dataset.q.slice(1)}) antes de avançar.`;
+  return '';
+}
+function itemLiberado(d) {
+  if (!d || itemOpcional(d)) return true;
+  const rot = d.closest('.roteiro');
+  const itens = $$('.q', rot);
+  const idx = itens.indexOf(d);
+  for (let k = 0; k < idx; k++) if (!itemOpcional(itens[k]) && !itemCompleto(itens[k])) return false;
+  return true;
+}
+function primeiroPendente(rot) {
+  return $$('.q', rot).find(d => !itemOpcional(d) && !itemCompleto(d)) || null;
+}
 const nomeTela = t => t ? ($(`.telas a[data-tela="${t.id}"] b`)?.textContent.trim() || '') : '';
 // título das duas colunas, igual em todas as questões
 $$('.tela-corpo').forEach(c => {
@@ -192,11 +228,21 @@ $$('.roteiro').forEach(rot => {
     h.append(b);
   }
   const abas = document.createElement('div'); abas.className = 'r-abas'; abas.setAttribute('role', 'tablist');
+  const navAviso = document.createElement('p'); navAviso.className = 'nav-aviso'; navAviso.setAttribute('role', 'status');
   itens.forEach(d => {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.alvo = d.dataset.q;
-    b.innerHTML = `${d.dataset.q.slice(1)})<i aria-hidden="true">✓</i>`;
+    b.innerHTML = `${d.dataset.q.slice(1)})<i aria-hidden="true">✓</i><em class="cadeado" aria-hidden="true">🔒</em>`;
     b.setAttribute('role', 'tab'); b.setAttribute('aria-label', 'Item ' + d.dataset.q.slice(1));
-    b.onclick = () => ativarItem(d.dataset.q);
+    b.onclick = () => {
+      if (!itemLiberado(d)) {
+        const pend = primeiroPendente(rot);
+        navAviso.textContent = pend ? motivoBloqueio(pend) : 'Complete o item anterior antes de avançar.';
+        if (pend && !pend.classList.contains('ativo')) ativarItem(pend.dataset.q);
+        return;
+      }
+      navAviso.textContent = '';
+      ativarItem(d.dataset.q);
+    };
     abas.append(b);
   });
   const corpo = document.createElement('div'); corpo.className = 'r-corpo';
@@ -207,18 +253,41 @@ $$('.roteiro').forEach(rot => {
   const prox = document.createElement('button'); prox.type = 'button'; prox.className = 'botao bt-prox';
   nav.append(ant, prox);
   abas.append(pos);
-  rot.append(h, abas, corpo, nav);
+  rot.append(h, abas, corpo, navAviso, nav);
   const atual = () => itens.findIndex(d => d.classList.contains('ativo'));
-  ant.onclick = () => { const i = atual(); if (i > 0) ativarItem(itens[i - 1].dataset.q); else if (tela.previousElementSibling) location.hash = '#' + tela.previousElementSibling.id; };
-  prox.onclick = () => { const i = atual(); if (i < itens.length - 1) ativarItem(itens[i + 1].dataset.q); else if (tela.nextElementSibling) location.hash = '#' + tela.nextElementSibling.id; };
+  ant.onclick = () => { navAviso.textContent = ''; const i = atual(); if (i > 0) ativarItem(itens[i - 1].dataset.q); else if (tela.previousElementSibling) location.hash = '#' + tela.previousElementSibling.id; };
+  prox.onclick = () => {
+    const i = atual();
+    const dAtual = itens[i];
+    if (dAtual && !itemOpcional(dAtual) && !itemCompleto(dAtual)) {
+      navAviso.textContent = motivoBloqueio(dAtual);
+      const faltaRes = dAtual.dataset.res && !dados.resultados[dAtual.dataset.q];
+      const foco = faltaRes ? $('.bt-registrar', dAtual) : $('textarea', dAtual);
+      foco?.focus();
+      return;
+    }
+    navAviso.textContent = '';
+    if (i < itens.length - 1) ativarItem(itens[i + 1].dataset.q);
+    else if (tela.nextElementSibling) location.hash = '#' + tela.nextElementSibling.id;
+  };
   rot.atualizarNav = () => {
     const i = atual(), tAnt = tela.previousElementSibling, tProx = tela.nextElementSibling;
+    const dAtual = itens[i];
+    const bloqueado = dAtual && !itemOpcional(dAtual) && !itemCompleto(dAtual);
     ant.textContent = i > 0 ? `← Anterior: item ${itens[i - 1].dataset.q.slice(1)})` : (tAnt ? `← ${nomeTela(tAnt)}` : '');
     ant.hidden = !ant.textContent;
     prox.textContent = i < itens.length - 1 ? `Próximo: item ${itens[i + 1].dataset.q.slice(1)}) →` : (tProx ? `Ir para ${nomeTela(tProx)} →` : '');
     prox.hidden = !prox.textContent;
+    prox.classList.toggle('travado', !!bloqueado);
+    if (!bloqueado) navAviso.textContent = '';
     pos.textContent = `${i + 1} de ${itens.length}`;
     corpo.scrollTop = 0;
+  };
+  rot.atualizarTrava = () => {
+    const i = atual(), dAtual = itens[i];
+    const bloqueado = dAtual && !itemOpcional(dAtual) && !itemCompleto(dAtual);
+    prox.classList.toggle('travado', !!bloqueado);
+    if (!bloqueado) navAviso.textContent = '';
   };
 });
 // pop-up do exemplo da Q2
@@ -252,7 +321,14 @@ function marcarTelas() {
     const itens = t ? $$('.q:not([data-opcional])', t) : [];
     a.classList.toggle('feita', itens.length > 0 && itens.every(itemCompleto));
   });
-  $$('.r-abas button').forEach(b => { const d = $(`.q[data-q="${b.dataset.alvo}"]`); b.classList.toggle('feito', itemCompleto(d)); });
+  $$('.r-abas button').forEach(b => {
+    const d = $(`.q[data-q="${b.dataset.alvo}"]`);
+    const lib = itemLiberado(d);
+    b.classList.toggle('feito', itemCompleto(d));
+    b.classList.toggle('travada', !lib);
+    b.setAttribute('aria-disabled', lib ? 'false' : 'true');
+  });
+  $$('.roteiro').forEach(r => r.atualizarTrava && r.atualizarTrava());
 }
 function mostrarTela() {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -264,8 +340,11 @@ function mostrarTela() {
   $$('.telas a').forEach(a => a.classList.toggle('atual', a.dataset.tela === tela.id));
   const rot = $('.roteiro', tela);
   if (rot) {
-    const alvo = item || ($$('.q.ativo', rot)[0]?.dataset.q) || ($$('.q', rot).find(d => !itemCompleto(d)) || $('.q', rot))?.dataset.q;
-    if (alvo) ativarItem(alvo);
+    const dPedido = item ? $(`.q[data-q="${item}"]`, rot) : null;
+    const dAtivo = $$('.q.ativo', rot)[0];
+    const dPadrao = primeiroPendente(rot) || $('.q', rot);
+    const escolhido = (dPedido && itemLiberado(dPedido)) ? dPedido : (dAtivo && itemLiberado(dAtivo)) ? dAtivo : dPadrao;
+    if (escolhido) ativarItem(escolhido.dataset.q);
   }
   window.scrollTo(0, 0);
   document.dispatchEvent(new CustomEvent('tela-ativa', { detail: tela.id }));
@@ -316,11 +395,11 @@ function atualizar(el) {
 function carregarTextos() {
   $$('[data-campo]').forEach(el => { el.value = dados.textos[el.dataset.campo] || ''; if (el.closest('.q')) atualizar(el); });
   $$('[data-espelho]').forEach(e => { e.textContent = dados.textos[e.dataset.espelho] || ''; });
-  $$('.semente').forEach(e => { e.textContent = dados.semente.slice(2); });
+  $$('.semente').forEach(e => { e.textContent = dados.semente ? dados.semente.slice(2) : ''; });
 }
 document.addEventListener('input', e => {
   const el = e.target.closest('[data-campo]');
-  if (!el) return;
+  if (!el || el.dataset.campo === 'matricula') return; // a matrícula só vale ao clicar em Abrir meu recorte
   dados.textos[el.dataset.campo] = el.value;
   $$(`[data-espelho="${el.dataset.campo}"]`).forEach(x => { x.textContent = el.value; });
   salvar(); atualizar(el); pendencias(); marcarTelas();
@@ -394,19 +473,19 @@ $('#abrir').onchange = async e => {
   if (!arq) return;
   try {
     const d = JSON.parse(await arq.text());
-    if (!d || typeof d.textos !== 'object' || !d.textos || !/^0\.\d{5}$/.test(d.semente || '')) throw new Error('formato');
+    if (!d || typeof d.textos !== 'object' || !d.textos || !sementeDaMatricula(d.textos.matricula)) throw new Error('formato');
     if (Object.keys(dados.textos).length && !confirm('Isso troca as respostas desta página pelas da cópia. Continuar?')) return;
     const textos = {};
     $$('[data-campo]').forEach(el => { const v = d.textos[el.dataset.campo]; if (typeof v === 'string') textos[el.dataset.campo] = v; });
     const resultados = {};
     for (const [q, r] of Object.entries(d.resultados || {})) if ($(`.q[data-q="${q}"][data-res]`) && r && typeof r === 'object') resultados[q] = r;
-    dados = { textos, resultados, semente: d.semente };
+    dados = { textos, resultados, semente: sementeDaMatricula(textos.matricula) };
     salvar();
     for (const q of new Set([...Object.keys(imagens), ...Object.keys(d.imagens || {})])) {
       const u = (d.imagens || {})[q];
       await imgGravar(q, typeof u === 'string' && u.startsWith('data:image/jpeg;base64,') ? u : null).catch(() => {});
     }
-    location.reload(); // recarrega para abrir o recorte do sorteio da cópia
+    location.reload(); // recarrega para abrir o recorte da matrícula da cópia
   } catch (err) {
     $('#avisoEntrega').textContent = 'Esse arquivo não é uma cópia das respostas desta prova.';
   }
@@ -417,6 +496,167 @@ new MutationObserver(ms => ms.forEach(m => {
   const el = m.target.nodeType === 1 ? m.target : m.target.parentElement;
   if (el && el.classList.contains('r-aviso')) el.classList.toggle('ok', el.textContent.startsWith('Registrado'));
 })).observe(document.body, { subtree: true, childList: true, characterData: true });
+
+// ---------- matrícula e recorte ----------
+(function () {
+  const inp = $('input[data-campo="matricula"]'), bt = $('#btMatricula'), av = $('#avisoMatricula');
+  if (!inp || !bt) return;
+  const travar = () => {
+    const ok = !!dados.semente;
+    inp.readOnly = ok;
+    bt.textContent = ok ? 'Trocar matrícula' : 'Abrir meu recorte';
+    bt.classList.toggle('sec', ok);
+  };
+  inp.value = dados.textos.matricula || '';
+  travar();
+  inp.addEventListener('input', () => { av.textContent = ''; });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); bt.click(); } });
+  bt.onclick = async () => {
+    if (inp.readOnly) { inp.readOnly = false; bt.textContent = 'Abrir meu recorte'; bt.classList.remove('sec'); inp.select(); inp.focus(); return; }
+    const nova = soDigitos(inp.value), s = sementeDaMatricula(nova);
+    if (!s) { av.textContent = 'Digite a sua matrícula do SIGAA (pelo menos 6 números).'; return; }
+    if (s === dados.semente) { inp.value = nova; travar(); return; }
+    const temResultados = Object.keys(dados.resultados).length > 0;
+    if (temResultados && !confirm('Outra matrícula abre outro recorte. Os resultados registrados nas questões serão apagados (as respostas escritas ficam). Continuar?')) {
+      inp.value = dados.textos.matricula || ''; travar(); return;
+    }
+    if (temResultados) {
+      for (const q of Object.keys(dados.resultados)) await imgGravar(q, null).catch(() => {});
+      dados.resultados = {};
+    }
+    dados.textos.matricula = nova; dados.semente = s;
+    salvar();
+    location.reload();
+  };
+  // nas telas das questões, sem matrícula aparece só o aviso
+  $$('.tela').forEach(t => {
+    if (t.id === 'inicio' || t.id === 'entrega') return;
+    const p = document.createElement('p'); p.className = 'pede-matricula';
+    p.innerHTML = 'Para abrir esta questão, preencha a sua matrícula na tela <a href="#inicio">Início</a> e clique em <b>Abrir meu recorte</b>. O recorte de satélite das questões depende da matrícula.';
+    t.prepend(p);
+  });
+})();
+
+// ---------- Tutorial interativo (? Dúvida) ----------
+const ROTEIROS_TOUR = {
+  inicio: [
+    { sel: '.c-aluno', titulo: 'Identificação', texto: 'Preencha seu nome e sua matrícula e clique em Abrir meu recorte. As questões só abrem depois disso. Nome e matrícula saem no topo do PDF.' },
+    { sel: '.c-recorte', titulo: 'Seu recorte', texto: 'A sua matrícula define uma área real de 3,2 km no Cerrado. É sempre a mesma, em qualquer computador. Suas respostas devem se basear nos mapas desse recorte.' },
+    { sel: '.telas', titulo: 'Navegação por telas', texto: 'Cada questão fica numa tela própria. Um ✓ aparece na aba quando todos os itens daquela questão estão completos.' },
+    { sel: '#inicio a.botao', titulo: 'Comece pela Questão 1', texto: 'Clique aqui para iniciar. Você pode abrir este botão “? Dúvida” em qualquer questão para ver o que cada parte faz.' }
+  ],
+  q1: [
+    { sel: '#lab1 .l1-barra fieldset:first-of-type', titulo: '1. Escolha os dados de entrada', texto: 'Alterna entre 2 bandas do Sentinel-2 (vermelho e infravermelho) e os 64 números do AlphaEarth.' },
+    { sel: '#lab1 .contador', titulo: '2. Neurônios na camada oculta', texto: 'Use − e + para mudar quantos neurônios a rede tem. Ao avançar de item, a tela limpa automaticamente.' },
+    { sel: '#lab1 .l1-treino', titulo: '3. Treinar e conferir o acerto', texto: 'Clique em Treinar e compare a barra amarela (rede) com a barra cinza (chute fixo) logo abaixo.' },
+    { sel: '#lab1 .b-mapas', titulo: 'Os 3 mapas', texto: 'À esquerda está o satélite; no meio, o gabarito do MapBiomas; à direita, onde a rede acertou (amarelo) ou errou (vermelho/azul).' },
+    { sel: '#q1 .roteiro', titulo: 'Painel de itens à direita', texto: 'Siga os passos 1, 2 e 3. Você só libera o próximo item depois de clicar em Registrar resultado (botão amarelo) e escrever sua resposta.' }
+  ],
+  q2: [
+    { sel: '#frases .fr-carga', titulo: 'Carregar o modelo', texto: 'Clique aqui uma vez para baixar o modelo de embeddings (~120 MB). Ele roda direto no seu navegador.' },
+    { sel: '#frases .fr-lista', titulo: '1. Escolha uma descrição', texto: 'Clique na paisagem que você quer testar. A busca não pode repetir palavras da descrição escolhida.' },
+    { sel: '#frases .fr-busca', titulo: '2. Escreva a busca e veja o ranking', texto: 'No item a, descreva a paisagem com outras palavras. No item b, escreva o contrário dela para tentar enganar o modelo.' },
+    { sel: '#q2 .bt-exemplo', titulo: 'Veja um exemplo', texto: 'Se ficar em dúvida sobre o que digitar, abra este pop-up com dois casos ilustrativos.' },
+    { sel: '#q2 .roteiro', titulo: 'Registre e responda', texto: 'Quando a busca cumprir o objetivo do item, clique no botão amarelo Registrar resultado e escreva sua resposta para liberar o próximo item.' }
+  ],
+  q3: [
+    { sel: '#lab3 .l3-mapas', titulo: 'Clique no mapa', texto: 'Clique em qualquer pixel na imagem do satélite ou no gabarito do MapBiomas. Os pixels parecidos acendem em amarelo.' },
+    { sel: '#lab3 .l3-modos', titulo: 'Modo do clique', texto: 'Use “Referência” para escolher o pixel base (itens a e b) e “Inspecionar” para marcar um ponto de erro sem trocar a referência (item c).' },
+    { sel: '#lab3 .limiar', titulo: 'Ajuste o limiar', texto: 'Arraste a barra para acender mais ou menos pixels e observe os dois cartões abaixo mudando ao vivo.' },
+    { sel: '#q3 .roteiro', titulo: 'Siga a ordem dos itens', texto: 'Registre o resultado no botão amarelo e escreva sua resposta em cada aba para desbloquear a próxima.' }
+  ],
+  extra: [
+    { sel: '#extra .gee', titulo: 'Nome e coordenadas', texto: 'Copie as coordenadas de um ponto em Goiânia no Google Maps e cole aqui junto com o nome do lugar.' },
+    { sel: '#copiar', titulo: 'Copiar o script pronto', texto: 'A página preenche o script do Earth Engine automaticamente com seu lugar e número de sorteio. Cole no Code Editor e clique em Run.' },
+    { sel: '#extra .roteiro', titulo: 'Resposta e captura', texto: 'Escreva sua análise e anexe a captura do mapa com o painel (pode colar com Ctrl+V direto no campo de resposta). Este extra é opcional.' }
+  ],
+  entrega: [
+    { sel: '#falta', titulo: 'Lista de conferência', texto: 'Aqui aparecem todos os itens pendentes com links diretos. Quando ficar verde, sua prova está completa.' },
+    { sel: '#pdf', titulo: 'Gerar o PDF', texto: 'Clique aqui, escolha “Salvar como PDF” e envie o arquivo no SIGAA dentro do prazo.' },
+    { sel: '#baixar', titulo: 'Trocar de computador', texto: 'Use este botão para baixar uma cópia .json das suas respostas e abrir em outro computador se precisar.' }
+  ]
+};
+let tourEl = null, tourPassos = [], tourIdx = 0;
+function fecharTour() {
+  if (!tourEl) return;
+  tourEl.backdrop.remove(); tourEl.foco.remove(); tourEl.caixa.remove();
+  window.removeEventListener('resize', posicionarTour);
+  window.removeEventListener('scroll', posicionarTour, true);
+  document.removeEventListener('keydown', teclaTour);
+  tourEl = null;
+}
+function teclaTour(e) {
+  if (e.key === 'Escape') fecharTour();
+  else if (e.key === 'ArrowRight') irPassoTour(tourIdx + 1);
+  else if (e.key === 'ArrowLeft') irPassoTour(tourIdx - 1);
+}
+function posicionarTour() {
+  if (!tourEl) return;
+  const passo = tourPassos[tourIdx];
+  const alvo = $(passo.sel);
+  if (!alvo) return;
+  const r = alvo.getBoundingClientRect(), pad = 6;
+  const top = Math.max(4, r.top - pad), left = Math.max(4, r.left - pad);
+  const w = Math.min(window.innerWidth - left - 4, r.width + 2 * pad);
+  const h = Math.min(window.innerHeight - top - 4, r.height + 2 * pad);
+  Object.assign(tourEl.foco.style, { top: top + 'px', left: left + 'px', width: w + 'px', height: h + 'px' });
+  const cx = tourEl.caixa, cw = Math.min(340, window.innerWidth - 24);
+  cx.style.width = cw + 'px';
+  const ch = cx.offsetHeight || 180;
+  let ct = r.bottom + 14, cl = Math.min(Math.max(12, r.left), window.innerWidth - cw - 12);
+  if (ct + ch > window.innerHeight - 12) ct = r.top - ch - 14;
+  if (ct < 12) {
+    ct = Math.max(12, Math.min(window.innerHeight - ch - 12, r.top));
+    cl = r.right + 14 + cw <= window.innerWidth - 12 ? r.right + 14 : Math.max(12, r.left - cw - 14);
+  }
+  Object.assign(cx.style, { top: ct + 'px', left: cl + 'px' });
+}
+function irPassoTour(i) {
+  if (i < 0 || i >= tourPassos.length) { fecharTour(); return; }
+  tourIdx = i;
+  const passo = tourPassos[tourIdx], alvo = $(passo.sel);
+  if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+  tourEl.caixa.innerHTML =
+    `<div class="tour-topo"><span>Passo ${tourIdx + 1} de ${tourPassos.length}</span><button type="button" class="link tour-x" aria-label="Fechar tutorial">Fechar</button></div>` +
+    `<h3>${passo.titulo}</h3><p>${passo.texto}</p>` +
+    `<div class="tour-acoes">` +
+      `<button type="button" class="botao sec tour-ant" ${tourIdx === 0 ? 'hidden' : ''}>← Anterior</button>` +
+      `<button type="button" class="botao tour-prox">${tourIdx === tourPassos.length - 1 ? 'Entendi ✓' : 'Próximo →'}</button>` +
+    `</div>`;
+  $('.tour-x', tourEl.caixa).onclick = fecharTour;
+  $('.tour-ant', tourEl.caixa).onclick = () => irPassoTour(tourIdx - 1);
+  $('.tour-prox', tourEl.caixa).onclick = () => irPassoTour(tourIdx + 1);
+  posicionarTour();
+  setTimeout(posicionarTour, 260);
+}
+function iniciarTutorial() {
+  fecharTour();
+  const tela = $('.tela.ativa');
+  const id = tela ? tela.id : 'inicio';
+  const base = ROTEIROS_TOUR[id] || [];
+  const visiveis = base.filter(p => {
+    const el = $(p.sel);
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+  });
+  if (tela && tela.classList.contains('sem-ferramenta')) {
+    visiveis.unshift({ sel: `#${id} .q.ativo .lembrete`, titulo: 'Seus resultados anteriores', texto: 'Neste item não há ferramenta: compare aqui os resultados que você já registrou antes de responder.' });
+  }
+  tourPassos = visiveis.filter(p => { const el = $(p.sel); return el && el.getBoundingClientRect().width > 0; });
+  if (!tourPassos.length) return;
+  const backdrop = document.createElement('div'); backdrop.className = 'tour-backdrop'; backdrop.onclick = fecharTour;
+  const foco = document.createElement('div'); foco.className = 'tour-foco';
+  const caixa = document.createElement('div'); caixa.className = 'tour-caixa'; caixa.setAttribute('role', 'dialog'); caixa.setAttribute('aria-label', 'Tutorial da tela');
+  document.body.append(backdrop, foco, caixa);
+  tourEl = { backdrop, foco, caixa };
+  window.addEventListener('resize', posicionarTour);
+  window.addEventListener('scroll', posicionarTour, true);
+  document.addEventListener('keydown', teclaTour);
+  irPassoTour(0);
+}
+$('#btDuvida')?.addEventListener('click', iniciarTutorial);
+window.addEventListener('hashchange', fecharTour);
 
 carregarTextos(); salvar();
 $$('.q[data-res]').forEach(d => mostrarResultado(d.dataset.q));

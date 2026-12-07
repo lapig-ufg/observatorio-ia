@@ -10,7 +10,8 @@ window.CLASSES = {
   5: { nome: 'outros', cor: '#8a8f87' }
 };
 window.recorte = (async () => {
-  const sem = typeof dados === 'object' && /^0\.\d{5}$/.test(dados.semente || '') ? +dados.semente.slice(2) : 12345;
+  if (typeof dados !== 'object' || !/^0\.\d{5}$/.test(dados.semente || '')) return new Promise(() => {});
+  const sem = +dados.semente.slice(2);
   const lista = await (await fetch('recortes/recortes.json')).json();
   const info = lista[sem % lista.length];
   const [buf, img] = await Promise.all([

@@ -30,6 +30,8 @@ b{font-weight:700}
 .telas a.atual small{color:var(--suave)}
 .telas a.feita b::after{content:' ✓';color:var(--pasto)}
 .telas a.atual.feita b::after{color:var(--nativa)}
+.bt-duvida{flex:none;background:transparent;color:var(--pasto);border:1.5px solid var(--pasto);border-radius:4px;padding:.38rem .7rem;font:700 .86rem/1 "Atkinson Hyperlegible",sans-serif;cursor:pointer;white-space:nowrap}
+.bt-duvida:hover{background:var(--pasto);color:var(--tinta)}
 
 /* ---------- telas ---------- */
 main{padding:0}
@@ -69,6 +71,9 @@ main{padding:0}
 .r-abas button:hover{background:var(--papel)}
 .r-abas button i{font-style:normal;color:var(--nativa);display:none}
 .r-abas button.feito i{display:inline}
+.r-abas button .cadeado{font-style:normal;font-size:.72rem;display:none;margin-left:.05rem}
+.r-abas button.travada{opacity:.55;border-style:dashed;cursor:not-allowed}
+.r-abas button.travada .cadeado{display:inline}
 .r-abas button.ativa{background:var(--tinta);color:#fff}
 .r-abas button.ativa i{color:var(--pasto)}
 .r-corpo{flex:1;overflow-y:auto;padding:.9rem 1.1rem 1rem;min-height:0}
@@ -93,6 +98,20 @@ main{padding:0}
 .r-nav .botao{padding:.6rem .75rem;font-size:.88rem;white-space:nowrap}
 .r-pos{margin-left:auto;font-size:.8rem;color:var(--suave);white-space:nowrap;align-self:center}
 .r-nav .bt-prox{margin-left:auto}
+.r-nav .bt-prox.travado{opacity:.68;background:#5b6961}
+.nav-aviso{flex:none;margin:0;padding:.45rem 1.1rem;background:#fbe9e4;border-top:1px solid #e4b5a7;color:#8a2e17;font-size:.82rem;font-weight:700;line-height:1.35}
+.nav-aviso:empty{display:none}
+
+/* ---------- Tutorial interativo (? Dúvida) ---------- */
+.tour-backdrop{position:fixed;inset:0;background:transparent;z-index:90}
+.tour-foco{position:fixed;z-index:91;border:3px solid var(--pasto);border-radius:6px;box-shadow:0 0 0 9999px rgba(15,24,19,.56),0 0 0 6px rgba(224,165,38,.38);pointer-events:none;transition:top .2s ease,left .2s ease,width .2s ease,height .2s ease}
+.tour-caixa{position:fixed;z-index:92;background:var(--folha);color:var(--tinta);border:2px solid var(--tinta);border-radius:8px;padding:.9rem 1rem;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.tour-topo{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--suave);margin-bottom:.35rem}
+.tour-caixa h3{margin:0 0 .35rem;font:750 1.05rem/1.2 Archivo,sans-serif}
+.tour-caixa p{margin:0 0 .8rem;font-size:.9rem;line-height:1.45;color:#2c3a32}
+.tour-acoes{display:flex;gap:.5rem;align-items:center}
+.tour-acoes .tour-prox{margin-left:auto}
+.tour-acoes .botao{padding:.5rem .8rem;font-size:.85rem}
 .exemplo{margin-top:.9rem;font-size:.9rem;color:#2c3a32}
 .exemplo summary{cursor:pointer;color:var(--agua);text-decoration:underline}
 .exemplo p{margin:.4rem 0 0;padding:.5rem .7rem;border:1px dashed var(--suave);border-radius:4px}
@@ -139,6 +158,17 @@ code{font:.9em/1.3 ui-monospace,Consolas,monospace;background:var(--fundo2);padd
 .c-aluno{display:grid;grid-template-columns:2fr 1fr;gap:1rem}
 .c-aluno label{font-size:.85rem;color:var(--suave)}
 .c-recorte{margin:.8rem 0 0;font-size:.9rem;color:var(--suave)}
+.c-aluno{grid-template-columns:3fr 2fr}
+.c-mat{display:flex;gap:.5rem;align-items:flex-end}
+.c-mat input{flex:1;min-width:0}
+.c-mat input[readonly]{background:var(--papel);color:var(--tinta);font-weight:700}
+.c-mat .botao{flex:none;padding:.6rem .8rem;font-size:.88rem;white-space:nowrap}
+#avisoMatricula{margin-top:.4rem}
+.so-sem-mat,.pede-matricula{display:none}
+.sem-matricula .so-sem-mat{display:inline;color:var(--erro);font-weight:700}
+.sem-matricula .so-com-mat{display:none}
+.sem-matricula .tela:not(#inicio):not(#entrega) > :not(.pede-matricula){display:none!important}
+.sem-matricula .pede-matricula{display:block;max-width:40rem;margin:3rem auto;padding:1.2rem 1.4rem;background:var(--folha);border:2px solid var(--tinta);border-radius:6px;font-size:1.05rem;line-height:1.5}
 .impresso{display:none}
 .prazo{background:#f6e2a8;padding:0 .3rem}
 .folha h1{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:800;line-height:1.08;margin:0 0 .6rem}
@@ -340,7 +370,7 @@ dialog.exemplo-dialog::backdrop{background:rgba(23,37,30,.5)}
 /* ---------- PDF ---------- */
 @media print{
   body{background:#fff;font-size:10.5pt}
-  .aviso-celular,.telas,.topo-id,.topo-voltar,.ferramenta,.r-abas,.painel-tit,.q-cab,.passo-tit,.r-nav,.exemplo,.faca,.registro,.como,.sumario,.folha .explica,.folha .botao,.acao,#entrega,#extra:not(.respondido),.resultado.vazio,.r-tirar,.img p,.img input,.img button,textarea,.c-aluno,.tela-cab .explica,.bt-exemplo,dialog{display:none!important}
+  .aviso-celular,.telas,.topo-id,.topo-voltar,.bt-duvida,.nav-aviso,.tour-backdrop,.tour-foco,.tour-caixa,.ferramenta,.r-abas,.painel-tit,.q-cab,.passo-tit,.r-nav,.exemplo,.faca,.registro,.como,.sumario,.folha .explica,.folha .botao,.acao,#entrega,#extra:not(.respondido),.resultado.vazio,.r-tirar,.img p,.img input,.img button,textarea,.c-aluno,.tela-cab .explica,.bt-exemplo,dialog{display:none!important}
   .topo{position:static;background:none;color:#000;height:auto;padding:0}.topo-id{max-width:none;color:#000}.topo-id b{color:#000}
   .tela{display:block!important;padding:0;margin-top:.6rem;max-width:none}
   .folha{border:0;padding:0;margin:0}.cabecalho{margin-bottom:.4rem}
@@ -358,3 +388,30 @@ dialog.exemplo-dialog::backdrop{background:rgba(23,37,30,.5)}
   .copia{display:block}.img{border:0;padding:0}.img img{max-height:8.5cm;width:auto}.img:not(:has(img)){display:none}
 }
 @page{size:A4;margin:12mm}
+
+/* ---------- painel de itens mais compacto (07/12/2026) ---------- */
+:root{--rot:26rem}
+.q-cab{font-size:1.05rem;margin-bottom:.35rem}
+.passo-tit{margin:.6rem 0 .25rem;font-size:.78rem}
+.faca{border-left:0;border-radius:4px;padding:.5rem .7rem;font-size:.92rem;line-height:1.4}
+.registro{flex-direction:row;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;margin-bottom:.4rem}
+.registro .r-aviso{flex:1 1 100%}
+.roteiro .q>.resultado.vazio{display:none}
+@media screen{.roteiro .q>.resultado img{max-height:8.5rem;width:auto;max-width:100%}}
+.r-abas button.travada{opacity:1;border-style:solid;border-color:#b9c3bc;color:#8b968f;cursor:pointer}
+.r-abas button .cadeado{display:none!important}
+.r-nav .bt-prox.travado{opacity:1;background:var(--tinta)}
+
+/* Q3: números embaixo dos mapas; ponto inspecionado logo abaixo dos botões (07/12/2026) */
+.lab3{grid-template-columns:minmax(0,1fr) 14rem;grid-template-areas:"tit tit" "mapas lado" "res lado";row-gap:.7rem}
+.lab3>.painel-tit{grid-area:tit}
+.l3-mapas{grid-area:mapas}
+.l3-lado{grid-area:lado}
+.l3-res{grid-area:res;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.4rem 1.1rem;border-top:1px solid var(--linha);padding-top:.6rem}
+.l3-res:has(.resumo3:empty){display:none}
+.l3-res .l3-metricas{margin:.35rem 0 0}
+.l3-comp .barra{margin-top:0}
+.l3-modos[hidden]{display:none}
+.l3-insp{background:#fdf1f6;font-weight:400}
+@media screen and (min-width:1201px){.l3-mapas canvas{max-height:calc(100vh - var(--topo) - 17rem)}}
+@media screen and (max-width:760px){.lab3{grid-template-areas:"tit" "mapas" "lado" "res"}.l3-res{grid-template-columns:1fr}}

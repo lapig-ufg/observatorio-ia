@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=30">
+<link rel="stylesheet" href="estilo.css?v=33">
 </head>
 <body>
 <p class="aviso-celular" role="note">Esta prova foi feita para tela de computador. No celular as ferramentas não cabem: abra no computador para fazer.</p>
@@ -24,6 +24,7 @@
     <a href="#extra" data-tela="extra"><b>Extra</b><small>opcional · +1,0</small></a>
     <a href="#entrega" data-tela="entrega"><b>Entrega</b><small>PDF</small></a>
   </nav>
+  <button type="button" class="bt-duvida" id="btDuvida" aria-label="Abrir tutorial desta tela">? Dúvida</button>
 </header>
 
 <main>
@@ -46,14 +47,15 @@
       </dl>
       <div class="c-aluno">
         <label>Nome<input type="text" data-campo="nome" autocomplete="name"></label>
-        <label>Matrícula<input type="text" data-campo="matricula" inputmode="numeric" autocomplete="off"></label>
+        <label>Matrícula<span class="c-mat"><input type="text" data-campo="matricula" inputmode="numeric" autocomplete="off"><button type="button" class="botao" id="btMatricula">Abrir meu recorte</button></span></label>
       </div>
+      <p class="r-aviso" id="avisoMatricula" role="alert"></p>
       <p class="impresso">Nome: <span data-espelho="nome"></span> · Matrícula: <span data-espelho="matricula"></span></p>
-      <p class="c-recorte">Recorte sorteado: nº <b class="recorte-num">…</b>, perto de <span class="recorte-nome">…</span> (sorteio <span class="semente"></span>)</p>
+      <p class="c-recorte"><span class="so-com-mat">Seu recorte: nº <b class="recorte-num">…</b>, perto de <span class="recorte-nome">…</span> (sorteio <span class="semente"></span>)</span><span class="so-sem-mat">Seu recorte aparece aqui depois que você preencher a matrícula e clicar em <b>Abrir meu recorte</b>.</span></p>
       <p class="sem-recorte r-aviso" hidden role="alert">Não foi possível carregar o recorte de satélite. Confira sua conexão ou abra a prova pelo endereço publicado (não como arquivo local).</p>
     </div>
 
-    <p class="explica" data-texto="inicio-explica">Você vai testar na prática como modelos de IA comparam pixels de imagens de satélite e frases. Para as questões de mapa, você recebe por sorteio um recorte de 3,2 km de lado no Cerrado, visto na seca de 2024.</p>
+    <p class="explica" data-texto="inicio-explica">Você vai testar na prática como modelos de IA comparam pixels de imagens de satélite e frases. Para as questões de mapa, você recebe, pela sua matrícula, um recorte de 3,2 km de lado no Cerrado, visto na seca de 2024.</p>
 
     <div class="como">
       <figure class="esquema" aria-label="Como é cada tela">
@@ -87,15 +89,15 @@
   <div class="tela-corpo">
     <div id="lab1" class="ferramenta lab1">
       <div class="l1-barra">
-        <fieldset><legend><span class="etapa">1</span>Entrada da rede</legend>
+        <fieldset><legend>Entrada da rede</legend>
           <label><input type="radio" name="l1Tipo" value="cor"> 2 bandas do Sentinel-2 <small>(vermelho e infravermelho próximo)</small></label>
           <label><input type="radio" name="l1Tipo" value="aef"> 64 números do AlphaEarth</label>
         </fieldset>
-        <fieldset><legend><span class="etapa">2</span>Neurônios na camada oculta</legend>
+        <fieldset><legend>Neurônios na camada oculta</legend>
           <div class="contador"><button type="button" id="l1Menos" aria-label="Tirar um neurônio">−</button><output id="l1Neu">0</output><button type="button" id="l1Mais" aria-label="Pôr um neurônio">+</button></div>
         </fieldset>
         <div class="l1-treino">
-          <p class="l1-passo"><span class="etapa">3</span>Treine a rede</p>
+          <p class="l1-passo">Treine a rede</p>
           <button class="botao" type="button" id="l1Treinar">Treinar</button>
           <div class="progresso" aria-hidden="true"><i id="l1Progresso"></i></div>
           <p class="epoca">Rodada <span id="l1Epoca">0</span> de 200 · <button class="link" type="button" id="l1Sortear">recomeçar</button></p>
@@ -133,7 +135,7 @@
       <p class="fr-carga"><button class="botao" type="button" id="frCarregar">Carregar o modelo</button> <span id="frEstado" role="status">Cerca de 120 MB, só na primeira vez.</span></p>
       <div class="fr-cols">
         <div>
-          <p class="fr-titulo"><span class="etapa">1</span>Clique na descrição que você quer testar</p>
+          <p class="fr-titulo">Clique na descrição que você quer testar</p>
           <ol class="fr-lista">
             <li>Lavoura de soja colhida, com a terra exposta e seca.</li>
             <li>Mata fechada na beira do córrego.</li>
@@ -147,7 +149,7 @@
         </div>
         <div>
           <div class="fr-busca">
-            <label for="frBusca" id="frLabelBusca"><span class="etapa">2</span>Escreva a busca com outras palavras</label>
+            <label for="frBusca" id="frLabelBusca">Escreva a busca com outras palavras</label>
             <div><input type="text" id="frBusca" disabled autocomplete="off"><button class="botao" type="button" id="frBuscar" disabled>Buscar</button></div>
             <p class="fr-dica">A busca não pode repetir palavras da descrição escolhida. Artigos, preposições, “sem”, “não” e “nunca” podem.</p>
             <p id="frRepetidas" role="status"></p>
@@ -226,18 +228,19 @@
         <figure><figcaption>Gabarito (MapBiomas)</figcaption><canvas id="l3Ref" width="640" height="640" aria-label="Mapa do MapBiomas; clique num pixel"></canvas><p class="leg"><i class="ch" style="--c:#e0a526"></i>pasto <i class="ch" style="--c:#2e6b3c"></i>nativa <i class="ch" style="--c:#b5679b"></i>lavoura <i class="ch" style="--c:#2b6ca3"></i>água <i class="ch" style="--c:#8a8f87"></i>outros</p></figure>
       </div>
       <div class="l3-lado">
-        <p class="l1-passo"><span class="etapa">1</span>Escolha no mapa</p>
+        <p class="l1-passo">Escolha no mapa</p>
         <div class="l3-modos" role="group" aria-label="O que o clique no mapa faz">
           <button type="button" id="l3ModoRef" class="ativo"><span class="l3-r" aria-hidden="true"></span> Referência</button>
           <button type="button" id="l3ModoInsp"><span class="l3-q" aria-hidden="true"></span> Inspecionar</button>
         </div>
         <p id="l3Clique" class="l3-clique"></p>
-        <label class="limiar"><span><span class="etapa">2</span>Ajuste o limiar</span> <output id="l3LimiarTxt">0,94</output><input type="range" id="l3Limiar" min="0.85" max="0.99" step="0.01" value="0.94"><span class="l3-ext"><span>acende mais</span><span>acende menos</span></span></label>
-        <div id="l3Resumo" class="resumo3" aria-live="polite"></div>
-        <div id="l3Barra" class="barra"></div>
-        <ul id="l3Legenda" class="legenda"></ul>
-        <p id="l3Insp" class="l3-insp"></p>
+        <p id="l3Insp" class="l3-insp" aria-live="polite"></p>
+        <label class="limiar"><span>Ajuste o limiar</span> <output id="l3LimiarTxt">0,94</output><input type="range" id="l3Limiar" min="0.85" max="0.99" step="0.01" value="0.94"><span class="l3-ext"><span>acende mais</span><span>acende menos</span></span></label>
         <p id="l3Mouse" class="l3-mouse" aria-live="off"></p>
+      </div>
+      <div class="l3-res">
+        <div id="l3Resumo" class="resumo3" aria-live="polite"></div>
+        <div class="l3-comp"><div id="l3Barra" class="barra"></div><ul id="l3Legenda" class="legenda"></ul></div>
       </div>
     </div>
     <aside class="roteiro" aria-label="Roteiro da Questão 3">
@@ -293,10 +296,10 @@
   </div>
 </section>
 </main>
-<script src="prova.js?v=30"></script>
-<script src="recorte.js?v=30"></script>
-<script src="lab1.js?v=30"></script>
-<script src="frases.js?v=30"></script>
-<script src="lab3.js?v=30"></script>
+<script src="prova.js?v=33"></script>
+<script src="recorte.js?v=33"></script>
+<script src="lab1.js?v=33"></script>
+<script src="frases.js?v=33"></script>
+<script src="lab3.js?v=33"></script>
 </body>
 </html>

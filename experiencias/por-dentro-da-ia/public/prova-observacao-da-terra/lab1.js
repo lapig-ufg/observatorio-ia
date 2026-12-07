@@ -345,6 +345,19 @@ window.recorte.then(rc => {
   // medição para o gabarito
   window.l1Medir = (t, n, tent = 0) => { tipo = t; neu = n; reinicios = tent; montarX(); reiniciar(); while (epoca < EPOCAS) epocaDeTreino(); medir(); tentativas.push({ tipo, neu, acerto }); mostrarTentativas(); desenhar(); return { acerto, chute }; };
 
+  // ao trocar de item dentro da Q1, limpa o treino anterior e prepara a ferramenta
+  let itemAtual = '';
+  document.addEventListener('item-ativo', e => {
+    const q = String(e.detail || '');
+    if (!q.startsWith('1') || q === itemAtual) return;
+    const mudou = !!itemAtual;
+    itemAtual = q;
+    if (!mudou) return;
+    if (q === '1a') { tipo = 'cor'; neu = 0; montarX(); reiniciar(); }
+    else if (q === '1b') { tipo = 'cor'; neu = 1; montarX(); reiniciar(); }
+    else if (q === '1c') { tipo = 'aef'; neu = 0; montarX(); reiniciar(); }
+  });
+
   desenharFixos(); montarX(); reiniciar();
   raiz.classList.add('pronto');
 });
