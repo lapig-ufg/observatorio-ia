@@ -9,11 +9,19 @@ window.CLASSES = {
   4: { nome: 'água', cor: '#2b6ca3' },
   5: { nome: 'outros', cor: '#8a8f87' }
 };
+const RECORTE_FIXO = {
+  11493: '10', 13942: '03', 17176: '05', 17861: '06', 36099: '06', 41827: '08', 43698: '07',
+  53798: '03', 57558: '08', 58299: '07', 59157: '10', 65621: '09', 73534: '05', 75529: '02',
+  80339: '10', 82699: '08', 84912: '02', 88514: '03', 93563: '05', 94712: '09', 95768: '09'
+};
 window.recorte = (async () => {
   if (typeof dados !== 'object' || !/^0\.\d{5}$/.test(dados.semente || '')) return new Promise(() => {});
   const sem = +dados.semente.slice(2);
-  const lista = await (await fetch('recortes/recortes.json')).json();
-  const info = lista[sem % lista.length];
+  const lista = await (await fetch('recortes/recortes.json', { cache: 'no-cache' })).json();
+  // Recorte fixo de cada aluno da turma (07/12/2026), pelo número do sorteio, que não revela a matrícula:
+  // cada recorte junta graduação e pós-graduação. A lista aluno → recorte está no gabarito.
+  // Matrícula fora da lista cai na conta pelo resto da divisão.
+  const fixo = RECORTE_FIXO[sem], info = (fixo && lista.find(r => r.id === fixo)) || lista[sem % lista.length];
   const [buf, img] = await Promise.all([
     fetch(`recortes/${info.id}.bin`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }),
     new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = `recortes/${info.id}.jpg`; })
