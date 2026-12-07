@@ -84,6 +84,7 @@ main{padding:0}
 .q-cab span{display:none;font:400 .78rem/1.3 "Atkinson Hyperlegible",sans-serif;color:var(--suave);text-transform:uppercase;letter-spacing:.05em}
 .passo-tit{margin:.75rem 0 .3rem;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--suave)}
 .q-cab+.passo-tit{margin-top:0}
+.passo-tit .ir-ferr{display:none;margin-left:.8rem;font-size:.85rem;font-weight:600;text-transform:none;letter-spacing:0}
 .passo-tit .etapa{text-transform:none}
 .faca{margin:0 0 .4rem;padding:.55rem .75rem;background:var(--papel);border-left:4px solid var(--tinta);border-radius:0 4px 4px 0;font-size:.95rem;line-height:1.45}
 .registro{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.6rem}
@@ -359,6 +360,7 @@ dialog.exemplo-dialog::backdrop{background:rgba(23,37,30,.5)}
   .tela-corpo{grid-template-columns:1fr}.roteiro{position:static;height:auto;max-height:none}.r-corpo{overflow:visible}
   .lab1{grid-template-columns:1fr;grid-template-areas:"tit" "ctl" "mapas" "baixo"}.l1-barra{border-right:0;padding-right:0}
   .b-mapas canvas,.l3-mapas canvas{max-height:none;width:100%}
+  .passo-tit .ir-ferr{display:inline}
 }
 @media screen and (max-width:760px){
   .topo{flex-wrap:wrap;height:auto;padding:.6rem 1rem}.telas{margin-left:0}

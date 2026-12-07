@@ -152,7 +152,14 @@ $$('.q').forEach(div => {
   const pergunta = $('.pergunta', div); pergunta.id = 'enun-' + q;
   const faca = $('.faca', div);
   let n = 0;
-  if (faca) faca.before(passoTit(++n, 'Na ferramenta'));
+  if (faca) {
+    const p = passoTit(++n, 'Na ferramenta');
+    // telas até 1200 px: a ferramenta fica acima dos itens; este botão leva até ela
+    const ir = document.createElement('button'); ir.type = 'button'; ir.className = 'link ir-ferr'; ir.textContent = '↑ ir para a ferramenta';
+    ir.onclick = () => { const f = $('.ferramenta', div.closest('.tela')); f && f.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+    p.append(ir);
+    faca.before(p);
+  }
   if (div.dataset.res) {
     const faz = document.createElement('div'); faz.className = 'registro';
     const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'botao bt-registrar'; bt.textContent = 'Registrar resultado';
@@ -255,7 +262,9 @@ $$('.roteiro').forEach(rot => {
   abas.append(pos);
   rot.append(h, abas, corpo, navAviso, nav);
   const atual = () => itens.findIndex(d => d.classList.contains('ativo'));
-  ant.onclick = () => { navAviso.textContent = ''; const i = atual(); if (i > 0) ativarItem(itens[i - 1].dataset.q); else if (tela.previousElementSibling) location.hash = '#' + tela.previousElementSibling.id; };
+  // telas até 1200 px (itens embaixo da ferramenta): ao trocar de item, mostra o começo do novo item
+  const mostrarInicio = () => { if (matchMedia('screen and (max-width:1200px)').matches) rot.scrollIntoView({ block: 'start' }); };
+  ant.onclick = () => { navAviso.textContent = ''; const i = atual(); if (i > 0) { ativarItem(itens[i - 1].dataset.q); mostrarInicio(); } else if (tela.previousElementSibling) location.hash = '#' + tela.previousElementSibling.id; };
   prox.onclick = () => {
     const i = atual();
     const dAtual = itens[i];
@@ -267,7 +276,7 @@ $$('.roteiro').forEach(rot => {
       return;
     }
     navAviso.textContent = '';
-    if (i < itens.length - 1) ativarItem(itens[i + 1].dataset.q);
+    if (i < itens.length - 1) { ativarItem(itens[i + 1].dataset.q); mostrarInicio(); }
     else if (tela.nextElementSibling) location.hash = '#' + tela.nextElementSibling.id;
   };
   rot.atualizarNav = () => {
@@ -318,7 +327,9 @@ function ativarItem(q) {
 function marcarTelas() {
   $$('.telas a').forEach(a => {
     const t = $('#' + a.dataset.tela);
-    const itens = t ? $$('.q:not([data-opcional])', t) : [];
+    // tela só com itens opcionais (Extra): ganha ✓ quando todos estão completos
+    let itens = t ? $$('.q:not([data-opcional])', t) : [];
+    if (t && !itens.length) itens = $$('.q', t);
     a.classList.toggle('feita', itens.length > 0 && itens.every(itemCompleto));
   });
   $$('.r-abas button').forEach(b => {
@@ -425,7 +436,7 @@ function pendencias() {
 
 // ---------- Extra: script do Earth Engine preenchido ----------
 const montarScript = async () => {
-  const r = await fetch('gee.js'); if (!r.ok) throw new Error(r.status);
+  const r = await fetch('gee.js', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status);
   let s = await r.text();
   const nome = ($('#gNome')?.value || '').trim().replace(/['\\]/g, '');
   const nums = ($('#gCoord')?.value || '').match(/-?\d+(?:[.,]\d+)?/g);
@@ -494,10 +505,11 @@ $('#abrir').onchange = async e => {
   }
 };
 
-// avisos das ferramentas: verde quando registrou, vermelho quando falta algo
+// avisos do "Registrar resultado": verde quando registrou, vermelho quando falta algo
+// (só dentro de .registro; os outros avisos, como o do "Copiar o script", escolhem a cor sozinhos)
 new MutationObserver(ms => ms.forEach(m => {
   const el = m.target.nodeType === 1 ? m.target : m.target.parentElement;
-  if (el && el.classList.contains('r-aviso')) el.classList.toggle('ok', el.textContent.startsWith('Registrado'));
+  if (el && el.classList.contains('r-aviso') && el.closest('.registro')) el.classList.toggle('ok', el.textContent.startsWith('Registrado'));
 })).observe(document.body, { subtree: true, childList: true, characterData: true });
 
 // ---------- matrícula e recorte ----------

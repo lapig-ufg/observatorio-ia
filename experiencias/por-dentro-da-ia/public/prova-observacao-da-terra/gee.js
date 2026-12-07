@@ -19,6 +19,11 @@ var aef = ee.ImageCollection('GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL');
 
 function num(v, casas) { return Number(v).toFixed(casas).replace('.', ','); }
 function coord(c) { return '[' + c[0].toFixed(5) + ', ' + c[1].toFixed(5) + ']'; }
+// anel de tamanho fixo na tela, visível de perto e de longe
+function marcador(geom, cor) {
+  return ee.FeatureCollection([ee.Feature(geom)])
+    .style({color: cor, pointSize: 7, pointShape: 'circle', width: 3, fillColor: '00000000'});
+}
 
 var painel = ui.Panel({style: {position: 'bottom-left', width: '340px', maxHeight: '85%'}});
 Map.add(painel);
@@ -61,7 +66,7 @@ function analisa(bandas, valores, nomeMunicipio) {
   Map.addLayer(sim, {min: 0.5, max: 1, palette: PALETA}, 'Similaridade', false, 0.8);
   Map.addLayer(sim.gte(LIMIAR).selfMask(), {palette: ['f0aa14']}, 'Parecidos (limiar ' + num(LIMIAR, 2) + ')', true, 0.75);
   Map.addLayer(ee.Image().byte().paint(ee.FeatureCollection([ee.Feature(municipio)]), 1, 2), {palette: ['ffffff']}, 'Limite de ' + nomeMunicipio);
-  Map.addLayer(ponto, {color: 'ff2d6f'}, NOME);
+  Map.addLayer(marcador(ponto, 'ff2d6f'), {}, NOME);
 
   // 1) Área acima de cada limiar
   titulo('Quanto de ' + nomeMunicipio + ' é parecido com a referência');
@@ -90,7 +95,7 @@ function analisa(bandas, valores, nomeMunicipio) {
     rotuloPontos.setValue(fc.features.map(function(f, i) {
       var c = f.geometry.coordinates;
       itens.push({label: 'Ponto ' + (i + 1), value: i});
-      Map.addLayer(ee.Geometry.Point(c), {color: '00e5ff'}, 'Ponto ' + (i + 1));
+      Map.addLayer(marcador(ee.Geometry.Point(c), '00e5ff'), {}, 'Ponto ' + (i + 1));
       return 'Ponto ' + (i + 1) + ': ' + coord(c) + '\n   o mapa diz ' +
         (f.properties.classe === 1 ? 'PARECIDO' : 'DIFERENTE') + ' (' + num(f.properties.sim, 2) + ')';
     }).join('\n'));
@@ -98,7 +103,9 @@ function analisa(bandas, valores, nomeMunicipio) {
       Map.centerObject(ee.Geometry.Point(fc.features[i].geometry.coordinates), 18);
     }}));
     painel.add(ui.Button('Voltar ao meu lugar', function() { Map.centerObject(ponto, 12); }));
-    escreve('Dica: para ver a imagem por baixo, desligue a camada amarela em Layers.', {color: '555555', fontSize: '12px'});
+    escreve('Dica: para ver a imagem por baixo, desligue a camada amarela em Layers. ' +
+      'Se acenderam poucos hectares, o amarelo quase some na cidade inteira: use "Ir até um ponto..." para ver de perto.',
+      {color: '555555', fontSize: '12px'});
   });
 }
 
