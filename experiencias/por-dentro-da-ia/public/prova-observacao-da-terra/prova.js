@@ -508,7 +508,9 @@ $('#abrir').onchange = async e => {
     $$('[data-campo]').forEach(el => { const v = d.textos[el.dataset.campo]; if (typeof v === 'string') textos[el.dataset.campo] = v; });
     const resultados = {};
     for (const [q, r] of Object.entries(d.resultados || {})) if ($(`.q[data-q="${q}"][data-res]`) && r && typeof r === 'object') resultados[q] = r;
-    dados = { textos, resultados, formato: 2, semente: sementeDaMatricula(textos.matricula) };
+    const tutoriais = {};
+    for (const t of ['q1', 'q2', 'q3', 'q4', 'extra']) if (d.tutoriais && d.tutoriais[t] === true) tutoriais[t] = true;
+    dados = { textos, resultados, formato: 2, tutoriais, semente: sementeDaMatricula(textos.matricula) };
     salvar();
     for (const q of new Set([...Object.keys(imagens), ...Object.keys(d.imagens || {})])) {
       const u = (d.imagens || {})[q];
@@ -580,7 +582,7 @@ const ROTEIROS_TOUR = {
     { sel: '#lab1 .contador', titulo: '2. Neurônios na camada oculta', texto: 'Use − e + para mudar quantos neurônios a rede tem. Ao avançar de item, a tela limpa automaticamente.' },
     { sel: '#lab1 .l1-treino', titulo: '3. Treinar e conferir o acerto', texto: 'Clique em Treinar e compare a barra amarela (rede) com a barra cinza (chute fixo) logo abaixo.' },
     { sel: '#lab1 .b-mapas', titulo: 'Os 3 mapas', texto: 'À esquerda está o satélite; no meio, o gabarito do MapBiomas; à direita, onde a rede acertou (amarelo) ou errou (vermelho/azul).' },
-    { sel: '#q1 .roteiro', titulo: 'Painel de itens à direita', texto: 'Siga os passos 1, 2 e 3. Você só libera o próximo item depois de clicar em Registrar resultado (botão amarelo) e escrever sua resposta.' }
+    { sel: '#q1 .roteiro', titulo: 'Painel de itens', texto: 'Fica à direita da ferramenta (em tela estreita, logo abaixo dela). Siga os passos 1, 2 e 3. Você só libera o próximo item depois de clicar em Registrar resultado (botão amarelo) e escrever sua resposta.' }
   ],
   q2: [
     { sel: '#frases .fr-carga', titulo: 'Carregar o modelo', texto: 'Clique aqui uma vez para baixar o modelo de embeddings (~120 MB). Ele roda direto no seu navegador.' },
