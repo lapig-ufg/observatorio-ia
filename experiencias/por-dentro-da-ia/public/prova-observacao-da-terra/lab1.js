@@ -347,17 +347,18 @@ window.recorte.then(rc => {
 
   // ao trocar de item dentro da Q1, limpa o treino anterior e prepara a ferramenta
   let itemAtual = '';
-  document.addEventListener('item-ativo', e => {
-    const q = String(e.detail || '');
+  function aplicarItem(q, inicial) {
     if (!q.startsWith('1') || q === itemAtual) return;
     const mudou = !!itemAtual;
     itemAtual = q;
-    if (!mudou) return;
+    if (!mudou && !inicial) return;
     if (q === '1a') { tipo = 'cor'; neu = 0; montarX(); reiniciar(); }
     else if (q === '1b') { tipo = 'cor'; neu = 1; montarX(); reiniciar(); }
     else if (q === '1c') { tipo = 'aef'; neu = 0; montarX(); reiniciar(); }
-  });
+  }
+  document.addEventListener('item-ativo', e => aplicarItem(String(e.detail || ''), false));
 
   desenharFixos(); montarX(); reiniciar();
+  { const atual = document.querySelector('#q1 .q.ativo'); if (atual) aplicarItem(atual.dataset.q, true); }
   raiz.classList.add('pronto');
 });

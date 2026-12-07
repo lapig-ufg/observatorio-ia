@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=40">
+<link rel="stylesheet" href="estilo.css?v=41">
 </head>
 <body>
 <p class="aviso-celular" role="note">Esta prova foi feita para tela de computador. No celular as ferramentas não cabem: abra no computador para fazer.</p>
@@ -222,12 +222,12 @@
 
 <!-- ============ QUESTÃO 3 ============ -->
 <section class="tela" id="q3">
-  <header class="tela-cab"><span class="q-num"><small>Questão</small>3</span><div><h2 data-texto="q3-titulo">O AlphaEarth acha pixels parecidos</h2><p class="explica" data-texto="q3-explica">Nesta questão, a ferramenta compara os 64 números do AlphaEarth de um único pixel com todo o recorte, sem treino nenhum. Os pixels com similaridade acima do limiar acendem em amarelo. Nos três itens, você vai medir o pasto com um pixel, achar onde o mapa erra e decidir se usaria esse resultado.</p></div><span class="pts">2,5 pontos</span></header>
+  <header class="tela-cab"><span class="q-num"><small>Questão</small>3</span><div><h2 data-texto="q3-titulo">O AlphaEarth acha pixels parecidos</h2><p class="explica" data-texto="q3-explica">Nesta questão, a ferramenta compara os 64 números do AlphaEarth de um único pixel com todo o recorte, sem treino nenhum. Os pixels com similaridade acima do limiar acendem na <b>cor da classe do pixel clicado</b> (por exemplo: amarelo para pasto, lilás para lavoura, verde para vegetação nativa). Nos três itens, você vai medir o pasto com um pixel, achar onde o mapa erra e decidir se usaria esse resultado.</p></div><span class="pts">2,5 pontos</span></header>
   <div class="tela-corpo">
     <div id="lab3" class="ferramenta lab3">
       <div class="l3-mapas">
-        <figure><figcaption>Imagem do satélite e pixels que acenderam</figcaption><canvas id="l3Mapa" width="640" height="640" aria-label="Imagem do recorte; clique num pixel"></canvas></figure>
-        <figure><figcaption>Gabarito (MapBiomas)</figcaption><canvas id="l3Ref" width="640" height="640" aria-label="Mapa do MapBiomas; clique num pixel"></canvas><p class="leg"><i class="ch" style="--c:#e0a526"></i>pasto <i class="ch" style="--c:#2e6b3c"></i>nativa <i class="ch" style="--c:#b5679b"></i>lavoura <i class="ch" style="--c:#2b6ca3"></i>água <i class="ch" style="--c:#8a8f87"></i>outros</p></figure>
+        <figure><figcaption>Parecidos no AlphaEarth (cor da classe clicada)</figcaption><canvas id="l3Mapa" width="640" height="640" aria-label="Imagem do recorte; clique num pixel"></canvas><p class="leg" id="l3MapaLeg">Os pixels parecidos acendem na cor da classe clicada.</p></figure>
+        <figure><figcaption>Gabarito do MapBiomas (classes reais)</figcaption><canvas id="l3Ref" width="640" height="640" aria-label="Mapa do MapBiomas; clique num pixel"></canvas><p class="leg"><i class="ch" style="--c:#e0a526"></i>pasto <i class="ch" style="--c:#2e6b3c"></i>vegetação nativa <i class="ch" style="--c:#b5679b"></i>lavoura <i class="ch" style="--c:#2b6ca3"></i>água <i class="ch" style="--c:#8a8f87"></i>outros</p></figure>
       </div>
       <div class="l3-lado">
         <p class="l1-passo">Escolha no mapa</p>
@@ -246,8 +246,8 @@
       </div>
     </div>
     <aside class="roteiro" aria-label="Roteiro da Questão 3">
-      <div class="q" data-q="3a" data-res="1" data-sub="Pixel de pasto e limiar"><p class="faca" data-texto="3a-faca">Clique num pixel de pasto no meio de uma mancha (o gabarito ajuda a achar). Mova o limiar para ver o amarelo crescer e encolher, deixe no valor escolhido e registre.</p><p class="pergunta" data-texto="3a-pergunta">Que limiar você escolheu e por quê? Use a tabela para explicar o que acontece com a pureza e a cobertura quando o limiar sobe. Olhando a imagem, o que mais acendeu além do pasto e por que isso aconteceu?</p><details class="exemplo"><summary>Ver um exemplo de resposta</summary><p data-texto="q3-exemplo">Em outro recorte, escolhi o limiar 0,92, que acendeu 30% do recorte com 70% de pureza e 60% de cobertura. Na minha tabela, subir o limiar aumentou a pureza e derrubou a cobertura, então 0,92 equilibrou os dois. Além do pasto, acendeu bastante lavoura colhida, porque na seca as duas são áreas abertas e secas.</p></details></div>
-      <div class="q" data-q="3b" data-res="1" data-sub="Onde mapa e gabarito discordam"><p class="faca" data-texto="3b-faca">No modo Inspecionar, clique num ponto onde o amarelo e o gabarito discordam: um lugar que acendeu sem ser pasto, ou que é pasto e não acendeu. Depois, registre o resultado (a página não aceita pontos em que os dois concordam).</p><p class="pergunta" data-texto="3b-pergunta">Olhando a imagem, o que existe nesse ponto? Quem errou ali, o AlphaEarth com esse limiar ou o MapBiomas, e por quê?</p></div>
+      <div class="q" data-q="3a" data-res="1" data-sub="Pixel de pasto e limiar"><p class="faca" data-texto="3a-faca">Clique num pixel de pasto no meio de uma mancha (o gabarito ajuda a achar). Mova o limiar para ver a área acesa crescer e encolher, deixe no valor escolhido e registre.</p><p class="pergunta" data-texto="3a-pergunta">Que limiar você escolheu e por quê? Use a tabela para explicar o que acontece com a pureza e a cobertura quando o limiar sobe. Olhando a imagem, o que mais acendeu além do pasto e por que isso aconteceu?</p><details class="exemplo"><summary>Ver um exemplo de resposta</summary><p data-texto="q3-exemplo">Em outro recorte, escolhi o limiar 0,92, que acendeu 30% do recorte com 70% de pureza e 60% de cobertura. Na minha tabela, subir o limiar aumentou a pureza e derrubou a cobertura, então 0,92 equilibrou os dois. Além do pasto, acendeu bastante lavoura colhida, porque na seca as duas são áreas abertas e secas.</p></details></div>
+      <div class="q" data-q="3b" data-res="1" data-sub="Onde mapa e gabarito discordam"><p class="faca" data-texto="3b-faca">No modo Inspecionar, clique num ponto onde o mapa aceso e o gabarito discordam: um lugar que acendeu sem ser pasto, ou que é pasto e não acendeu. Depois, registre o resultado (a página não aceita pontos em que os dois concordam).</p><p class="pergunta" data-texto="3b-pergunta">Olhando a imagem, o que existe nesse ponto? Quem errou ali, o AlphaEarth com esse limiar ou o MapBiomas, e por quê?</p></div>
       <div class="q" data-q="3c" data-ver="1c,3a" data-sub="Você usaria esse mapa?"><p class="pergunta" data-texto="3c-pergunta">Os mesmos 64 números foram usados de dois jeitos: uma rede treinada com milhares de pixels classificados (1c) e um único pixel de referência (3a). Comparando os dois mapas (e não os números, que medem coisas diferentes), qual marcou melhor o pasto e por quê? Qual deles você usaria para medir a área de pasto do recorte e o que conferiria antes de confiar no número?</p></div>
     </aside>
   </div>
@@ -306,10 +306,10 @@
   </div>
 </section>
 </main>
-<script src="prova.js?v=40"></script>
-<script src="recorte.js?v=40"></script>
-<script src="lab1.js?v=40"></script>
-<script src="frases.js?v=40"></script>
-<script src="lab3.js?v=40"></script>
+<script src="prova.js?v=41"></script>
+<script src="recorte.js?v=41"></script>
+<script src="lab1.js?v=41"></script>
+<script src="frases.js?v=41"></script>
+<script src="lab3.js?v=41"></script>
 </body>
 </html>

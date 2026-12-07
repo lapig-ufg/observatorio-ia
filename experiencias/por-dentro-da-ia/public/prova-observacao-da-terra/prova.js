@@ -8,6 +8,7 @@ let dados = {};
 try { dados = JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { dados = {}; }
 dados.textos = dados.textos || {};
 dados.resultados = dados.resultados || {};
+dados.tutoriais = dados.tutoriais || {};
 // Questão 3 antiga, com 5 itens (até 07/12/2026): o ponto inspecionado (3c) vira o item b, as respostas
 // de 3d e 3e juntam no item c e o antigo 3b (outra classe) sai. A imagem do 3c é movida mais abaixo.
 // Roda uma vez só: depois disso o formato fica marcado como 2. (A antiga migração 4a→3d saiu em
@@ -31,8 +32,7 @@ function hashTexto(t) {
   h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b) >>> 0; h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35) >>> 0; h ^= h >>> 16;
   return h >>> 0;
 }
-// Trocas pedidas pelo professor (07/12/2026), pelo hash da matrícula para não expor a matrícula:
-// duas alunas trocam de prova (recorte e sorteio). A lista aluno → recorte está no gabarito.
+// Ajustes pontuais de semente.
 const TROCAS = { 2608631030: '0.82699', 2639398891: '0.53798' };
 function sementeDaMatricula(m) {
   const d = soDigitos(m);
@@ -633,8 +633,13 @@ function posicionarTour() {
   const w = Math.min(window.innerWidth - left - 4, r.width + 2 * pad);
   const h = Math.min(window.innerHeight - top - 4, r.height + 2 * pad);
   Object.assign(tourEl.foco.style, { top: top + 'px', left: left + 'px', width: w + 'px', height: h + 'px' });
-  const cx = tourEl.caixa, cw = Math.min(340, window.innerWidth - 24);
-  cx.style.width = cw + 'px';
+  const cx = tourEl.caixa;
+  if (window.innerWidth <= 760) {
+    Object.assign(cx.style, { top: 'auto', bottom: '12px', left: '12px', right: '12px', width: 'auto' });
+    return;
+  }
+  const cw = Math.min(340, window.innerWidth - 24);
+  Object.assign(cx.style, { bottom: 'auto', right: 'auto', width: cw + 'px' });
   const ch = cx.offsetHeight || 180;
   let ct = r.bottom + 14, cl = Math.min(Math.max(12, r.left), window.innerWidth - cw - 12);
   if (ct + ch > window.innerHeight - 12) ct = r.top - ch - 14;
@@ -642,6 +647,8 @@ function posicionarTour() {
     ct = Math.max(12, Math.min(window.innerHeight - ch - 12, r.top));
     cl = r.right + 14 + cw <= window.innerWidth - 12 ? r.right + 14 : Math.max(12, r.left - cw - 14);
   }
+  ct = Math.max(12, Math.min(window.innerHeight - ch - 12, ct));
+  cl = Math.max(12, Math.min(window.innerWidth - cw - 12, cl));
   Object.assign(cx.style, { top: ct + 'px', left: cl + 'px' });
 }
 function irPassoTour(i) {
@@ -691,8 +698,19 @@ function iniciarTutorial() {
   document.addEventListener('keydown', teclaTour);
   irPassoTour(0);
 }
-$('#btDuvida')?.addEventListener('click', iniciarTutorial);
+$('#btDuvida')?.addEventListener('click', () => iniciarTutorial());
 window.addEventListener('hashchange', fecharTour);
+// mostra o tutorial automaticamente na primeira visita a cada questão (depois só pelo botão ? Dúvida)
+const TELAS_AUTO_TOUR = new Set(['q1', 'q2', 'q3', 'q4', 'extra']);
+document.addEventListener('tela-ativa', e => {
+  const id = String(e.detail || '');
+  if (!dados.semente || !TELAS_AUTO_TOUR.has(id)) return;
+  if (dados.tutoriais && dados.tutoriais[id]) return;
+  dados.tutoriais = dados.tutoriais || {};
+  dados.tutoriais[id] = true;
+  salvar();
+  setTimeout(() => { if ($('.tela.ativa')?.id === id) iniciarTutorial(); }, 180);
+});
 
 carregarTextos(); salvar();
 $$('.q[data-res]').forEach(d => mostrarResultado(d.dataset.q));

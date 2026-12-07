@@ -30,8 +30,9 @@ window.recorte.then(rc => {
     const x = cMapa.getContext('2d'), W = cMapa.width;
     x.imageSmoothingEnabled = true; x.drawImage(rc.img, 0, 0, W, W);
     if (sim) {
+      const rgb = hex(CLASSES[C[ref]].cor);
       const im = camada.getContext('2d').createImageData(N, N);
-      for (let k = 0; k < P; k++) if (sim[k] >= limiar) im.data.set([240, 170, 20, 165], k * 4);
+      for (let k = 0; k < P; k++) if (sim[k] >= limiar) im.data.set([rgb[0], rgb[1], rgb[2], 185], k * 4);
       camada.getContext('2d').putImageData(im, 0, 0);
       x.imageSmoothingEnabled = false; x.drawImage(camada, 0, 0, W, W);
     }
@@ -56,8 +57,14 @@ window.recorte.then(rc => {
   function resumo() {
     const caixa = $('#l3Resumo'), barra = $('#l3Barra'), leg = $('#l3Legenda');
     barra.innerHTML = ''; leg.innerHTML = '';
-    if (!sim) { caixa.innerHTML = '<p class="l3-vazio">Clique num pixel de um dos mapas para escolher a referência.</p>'; $('#l3Insp').textContent = ''; return; }
-    const { cont, n, cobertura, pureza } = contar(), cl = nomeClasse(ref);
+    const legMapa = $('#l3MapaLeg');
+    if (!sim) {
+      caixa.innerHTML = '<p class="l3-vazio">Clique num pixel de um dos mapas para escolher a referência.</p>';
+      if (legMapa) legMapa.innerHTML = 'Os pixels parecidos acendem na cor da classe clicada.';
+      $('#l3Insp').textContent = ''; return;
+    }
+    const { cont, n, cobertura, pureza } = contar(), cl = nomeClasse(ref), cor = CLASSES[C[ref]].cor;
+    if (legMapa) legMapa.innerHTML = `<i class="ch" style="--c:${cor}"></i>parecidos com <b>${cl}</b> <span class="l3-r" aria-hidden="true"></span> referência` + (modo === 'insp' ? ` <span class="l3-q" aria-hidden="true"></span> inspecionado` : '');
     caixa.innerHTML =
       `<p>Referência <span class="l3-r" aria-hidden="true"></span>: col. ${col(ref)}, lin. ${lin(ref)}, <b>${cl}</b> no MapBiomas.</p>` +
       `<p>Acenderam <b>${pct(n / P)}</b> do recorte (${Math.round(n * HA).toLocaleString('pt-BR')} ha).</p>` +
@@ -101,8 +108,8 @@ window.recorte.then(rc => {
     x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
     x.drawImage(cMapa, g, g, s, s); x.drawImage(cRef, 2 * g + s, g, s, s);
     x.fillStyle = '#17251e'; x.font = '15px "Atkinson Hyperlegible", sans-serif';
-    x.fillText('Imagem com os pixels que acenderam (amarelo)', g, s + g + 18);
-    x.fillText('Gabarito (MapBiomas)', 2 * g + s, s + g + 18);
+    x.fillText(`Parecidos no AlphaEarth (cor de ${nomeClasse(ref)})`, g, s + g + 18);
+    x.fillText('Gabarito do MapBiomas (classes reais)', 2 * g + s, s + g + 18);
     return c.toDataURL('image/jpeg', 0.88);
   }
   window.registradores['3'] = async q => {
@@ -111,13 +118,13 @@ window.recorte.then(rc => {
     if (q === '3a' && C[ref] !== 2) return `O item a pede uma referência de pasto. A sua é ${nomeClasse(ref)} no gabarito.`;
     const { cont, n, cobertura, pureza } = contar(), cl = nomeClasse(ref);
     if (q === '3b') {
-      if (insp < 0) return 'No modo Inspecionar, clique num ponto em que o amarelo e o gabarito discordem antes de registrar.';
+      if (insp < 0) return 'No modo Inspecionar, clique num ponto em que o mapa aceso e o gabarito discordem antes de registrar.';
       const aceso = sim[insp] >= limiar, daClasse = C[insp] === C[ref];
       if (aceso === daClasse) {
         const motivo = aceso
           ? `o pixel acendeu e o MapBiomas diz que ele é ${cl}, a mesma classe da referência.`
           : `o pixel não acendeu e o MapBiomas diz que ele é ${nomeClasse(insp)}, outra classe.`;
-        return `O item b pede um ponto em que o amarelo e o gabarito discordem. Neste ponto, ${motivo} Escolha outro ponto.`;
+        return `O item b pede um ponto em que o mapa aceso e o gabarito discordem. Neste ponto, ${motivo} Escolha outro ponto.`;
       }
     }
     const linhas = [];
@@ -161,8 +168,7 @@ window.recorte.then(rc => {
   $('#l3ModoRef')?.addEventListener('click', () => definirModo('ref'));
   $('#l3ModoInsp')?.addEventListener('click', () => definirModo('insp'));
   let itemAtual = '';
-  document.addEventListener('item-ativo', e => {
-    const q = String(e.detail || '');
+  function aplicarItem(q) {
     if (!q.startsWith('3')) return;
     const mudou = !!itemAtual && q !== itemAtual;
     const anterior = itemAtual;
@@ -179,10 +185,10 @@ window.recorte.then(rc => {
     }
     const modos = $('.l3-modos'); if (modos) modos.hidden = q !== '3b'; // Inspecionar só serve no item b
     definirModo(q === '3b' ? 'insp' : 'ref');
-  });
+  }
+  document.addEventListener('item-ativo', e => aplicarItem(String(e.detail || '')));
 
-  { const atual = document.querySelector('#q3 .q.ativo'); const modos = $('.l3-modos'); if (modos) modos.hidden = !atual || atual.dataset.q !== '3b'; }
   window.l3Escolher = k => { ref = k; insp = -1; sim = rc.similaridade(k); desenhar(); };
   window.l3Inspecionar = k => { definirModo('insp'); insp = k; desenhar(); };
-  definirModo('ref');
+  { const atual = document.querySelector('#q3 .q.ativo'); if (atual) aplicarItem(atual.dataset.q); else { const modos = $('.l3-modos'); if (modos) modos.hidden = true; definirModo('ref'); } }
 });
