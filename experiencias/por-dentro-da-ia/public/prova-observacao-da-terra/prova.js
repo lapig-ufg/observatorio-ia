@@ -8,11 +8,11 @@ let dados = {};
 try { dados = JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { dados = {}; }
 dados.textos = dados.textos || {};
 dados.resultados = dados.resultados || {};
-// respostas da antiga Questão 4, que virou os itens 3d, 2c e 3e
-[['4a', '3d'], ['4b', '2c'], ['4c', '3e']].forEach(([v, n]) => { if (dados.textos[v] && !dados.textos[n]) dados.textos[n] = dados.textos[v]; delete dados.textos[v]; });
-// Questão 3 antiga, com 5 itens (07/12/2026): o ponto inspecionado (3c) vira o item b, as respostas
+// Questão 3 antiga, com 5 itens (até 07/12/2026): o ponto inspecionado (3c) vira o item b, as respostas
 // de 3d e 3e juntam no item c e o antigo 3b (outra classe) sai. A imagem do 3c é movida mais abaixo.
-const q3Antiga = '3d' in dados.textos || '3e' in dados.textos || !!dados.resultados['3c'];
+// Roda uma vez só: depois disso o formato fica marcado como 2. (A antiga migração 4a→3d saiu em
+// 07/12/2026: a Questão 4 nova usa a chave 4a, e a migração apagava a resposta a cada recarga.)
+const q3Antiga = dados.formato !== 2 && ('3d' in dados.textos || '3e' in dados.textos || !!dados.resultados['3c']);
 if (q3Antiga) {
   dados.textos['3b'] = dados.textos['3c'] || '';
   if (dados.resultados['3c']) dados.resultados['3b'] = dados.resultados['3c']; else delete dados.resultados['3b'];
@@ -20,6 +20,7 @@ if (q3Antiga) {
   dados.textos['3c'] = [dados.textos['3d'], dados.textos['3e']].filter(t => (t || '').trim()).join('\n\n');
   delete dados.textos['3d']; delete dados.textos['3e'];
 }
+dados.formato = 2;
 // O recorte sai da matrícula por uma conta fixa: a mesma matrícula abre sempre o mesmo recorte,
 // em qualquer computador, e a página não guarda lista nenhuma de alunos.
 const SAL = 'obs4128';
@@ -30,10 +31,14 @@ function hashTexto(t) {
   h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b) >>> 0; h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35) >>> 0; h ^= h >>> 16;
   return h >>> 0;
 }
+// Trocas pedidas pelo professor (07/12/2026), pelo hash da matrícula para não expor a matrícula:
+// duas alunas trocam de prova (recorte e sorteio). A lista aluno → recorte está no gabarito.
+const TROCAS = { 2608631030: '0.82699', 2639398891: '0.53798' };
 function sementeDaMatricula(m) {
   const d = soDigitos(m);
   if (d.length < 6) return null;
   const h = hashTexto(SAL + d);
+  if (TROCAS[h]) return TROCAS[h];
   return '0.' + (10008 + 12 * (Math.floor(h / 12) % 7490) + h % 12); // o resto por 12 é o recorte
 }
 dados.semente = sementeDaMatricula(dados.textos.matricula);
@@ -503,7 +508,7 @@ $('#abrir').onchange = async e => {
     $$('[data-campo]').forEach(el => { const v = d.textos[el.dataset.campo]; if (typeof v === 'string') textos[el.dataset.campo] = v; });
     const resultados = {};
     for (const [q, r] of Object.entries(d.resultados || {})) if ($(`.q[data-q="${q}"][data-res]`) && r && typeof r === 'object') resultados[q] = r;
-    dados = { textos, resultados, semente: sementeDaMatricula(textos.matricula) };
+    dados = { textos, resultados, formato: 2, semente: sementeDaMatricula(textos.matricula) };
     salvar();
     for (const q of new Set([...Object.keys(imagens), ...Object.keys(d.imagens || {})])) {
       const u = (d.imagens || {})[q];
