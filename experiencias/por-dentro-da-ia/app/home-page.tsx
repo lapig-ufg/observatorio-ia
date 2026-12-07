@@ -11,15 +11,15 @@ export function ClassesHome() {
       <div className="classes-shell">
         <section className="classes-hero">
           <div className="classes-hero-copy">
-            <p className="eyebrow">AULAS INTERATIVAS · LAPIG / UFG</p>
+            <p className="eyebrow">ENSINO · AULAS E LABORATÓRIOS · LAPIG / UFG</p>
             <h1>
               Por dentro da IA
               <br />
-              <em>Duas aulas independentes.</em>
+              <em>Aulas interativas e prática guiada.</em>
             </h1>
             <p className="lead">
-              Escolha o assunto que quer abrir. Cada aula tem seu próprio percurso, com explicações, figuras e
-              laboratórios que rodam no navegador.
+              Escolha o percurso ou laboratório que quer abrir. Cada módulo tem explicações, figuras e playgrounds que
+              rodam direto no navegador.
             </p>
           </div>
         </section>
@@ -27,12 +27,12 @@ export function ClassesHome() {
         <section className="classes-path" aria-labelledby="classes-path-title">
           <div className="classes-path-head">
             <div>
-              <p className="mini-label">aulas disponíveis</p>
+              <p className="mini-label">ensino e prática</p>
               <h2 id="classes-path-title">Escolha o assunto que quer abrir.</h2>
             </div>
             <p>
-              As aulas estão ordenadas do nível mais fundamental ao mais avançado, mas não dependem uma da outra. Você
-              pode começar por qualquer card.
+              Os percursos são independentes: duas aulas conceituais (do nível fundamental ao avançado) e a prova prática
+              da disciplina de IA para Observação da Terra.
             </p>
           </div>
 
@@ -91,6 +91,32 @@ export function ClassesHome() {
               </div>
               <span className="class-cta">Abrir aula 2 <i>→</i></span>
             </a>
+
+            <a className="class-card is-earth" href="prova-observacao-da-terra/">
+              <div className="class-card-top">
+                <span className="class-number">03</span>
+                <span className="class-badge is-earth">Prática guiada · Prova</span>
+              </div>
+              <h3>IA na Observação da Terra</h3>
+              <p className="class-subtitle">Do pixel ao embedding no Cerrado</p>
+              <p className="class-description">
+                Treine uma rede neural em recortes reais do Sentinel-2 e AlphaEarth, teste um modelo real de embeddings
+                de frases no navegador e explore pixels parecidos no Cerrado.
+              </p>
+              <ul className="class-topics">
+                <li>Sentinel-2 e MapBiomas</li>
+                <li>rede neural em pasto</li>
+                <li>embeddings de frases</li>
+                <li>AlphaEarth (64 números)</li>
+                <li>Earth Engine (extra)</li>
+              </ul>
+              <div className="class-meta">
+                <span>3 playgrounds reais</span>
+                <span>12 recortes no Cerrado</span>
+                <span>gera PDF</span>
+              </div>
+              <span className="class-cta">Abrir prova prática <i>→</i></span>
+            </a>
           </div>
         </section>
 
@@ -100,17 +126,17 @@ export function ClassesHome() {
             <h2>Leia, mexa, execute.</h2>
           </div>
           <div className="classes-how-grid">
-            <div><span>1</span><b>Escolha uma aula</b><p>Os dois percursos são autônomos. Cada card abre a aula completa, sem exigir a outra.</p></div>
-            <div><span>2</span><b>Execute o playground</b><p>Os scripts rodam no navegador. Você pode editar pesos, amostras, ativações e épocas.</p></div>
-            <div><span>3</span><b>Siga no seu ritmo</b><p>Quando um capítulo precisa de um cálculo anterior, o próprio playground mostra o que fazer.</p></div>
+            <div><span>1</span><b>Escolha um módulo</b><p>Os percursos são autônomos. Cada card abre a aula ou a prática completa, sem exigir a outra.</p></div>
+            <div><span>2</span><b>Execute o playground</b><p>Tudo roda direto no navegador. Você pode editar pesos, testar buscas, ajustar limiares e observar o resultado.</p></div>
+            <div><span>3</span><b>Siga no seu ritmo</b><p>Cada laboratório guia o passo a passo e mostra imediatamente o efeito das suas escolhas.</p></div>
           </div>
         </section>
 
         <footer className="classes-footer">
-          <span>Por dentro da IA · LAPIG / UFG</span>
+          <span>Ensino · Por dentro da IA · LAPIG / UFG</span>
           <p>
-            Material didático. Os números das aulas são inventados, fixos e calculados localmente; não são parâmetros
-            reais de um modelo de linguagem.
+            Material didático. As aulas de Redes Neurais e Transformers usam números didáticos locais; a prova prática
+            usa recortes reais de 2024 (Sentinel-2, MapBiomas e AlphaEarth) e modelo público de embeddings no navegador.
           </p>
           <a href={OBSERVATORY_URL}>Observatório UFG-IA →</a>
         </footer>

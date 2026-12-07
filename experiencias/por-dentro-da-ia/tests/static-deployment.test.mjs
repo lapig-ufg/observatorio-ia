@@ -21,6 +21,8 @@ test("all built local assets resolve under the GitHub Pages project path", () =>
     assert.doesNotMatch(html, /<!--app-html-->|\/app\/main\.tsx|_next\/|chatgpt-auth/, file);
   }
   assert.ok(existsSync("dist/og.png"));
+  assert.ok(existsSync("dist/prova-observacao-da-terra/index.html"));
+  assert.ok(existsSync("dist/prova-observacao-da-terra/recortes/recortes.json"));
   assert.match(readFileSync("dist/index.html", "utf8"), /https:\/\/lapig-ufg.github.io\/observatorio-ia\/por-dentro-da-ia\//);
   assert.match(readFileSync("dist/transformers/index.html", "utf8"), /https:\/\/lapig-ufg.github.io\/observatorio-ia\/por-dentro-da-ia\/transformers\//);
   assert.match(readFileSync("dist/redes-neurais/index.html", "utf8"), /https:\/\/lapig-ufg.github.io\/observatorio-ia\/por-dentro-da-ia\/redes-neurais\//);

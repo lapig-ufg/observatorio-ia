@@ -11,31 +11,36 @@ async function page(path) {
 
 const plain = (html) => html.replace(/<!--.*?-->/g, "").replace(/<[^>]+>/g, "");
 
-test("serves the hub with two independent classes ordered by complexity", async () => {
+test("serves the hub with two independent classes and the Earth observation exam", async () => {
   const response = await page("../dist/index.html");
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /^text\/html/);
   const html = await response.text();
   const text = plain(html);
   assert.match(html, /<html lang="pt-BR">/);
-  assert.equal((html.match(/class="class-card /g) || []).length, 2);
+  assert.equal((html.match(/class="class-card /g) || []).length, 3);
   assert.ok(html.includes('href="redes-neurais/"'));
   assert.ok(html.includes('href="transformers/"'));
+  assert.ok(html.includes('href="prova-observacao-da-terra/"'));
   for (const phrase of [
-    "Duas aulas independentes.",
-    "aulas disponíveis",
+    "Aulas interativas e prática guiada.",
+    "ensino e prática",
     "Nível fundamental",
     "Nível avançado",
+    "Prática guiada · Prova",
     "Redes neurais",
     "Transformers",
+    "IA na Observação da Terra",
     "Do neurônio ao aprendizado",
     "Da frase ao próximo token",
+    "Do pixel ao embedding no Cerrado",
     "Observatório",
     "Edição de Halloween",
   ]) {
     assert.ok(text.includes(phrase), phrase);
   }
   assert.ok(text.indexOf("Redes neurais") < text.lastIndexOf("Transformers"));
+  assert.ok(text.indexOf("Transformers") < text.lastIndexOf("IA na Observação da Terra"));
   assert.ok(html.includes('class="lesson-header"'));
   assert.ok(html.includes("brand/observatorio-coruja.svg"));
   assert.doesNotMatch(html, /classes-hero-figure|classes-hero-facts|classes-connector|header-actions|site-course/);

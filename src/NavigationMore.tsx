@@ -10,7 +10,7 @@ export function NavigationMore({ english = false }: { english?: boolean }) {
     return () => { document.removeEventListener("pointerdown", closeOutside); document.removeEventListener("keydown", escape); };
   }, []);
   return <details className="navigation-more" ref={ref}><summary>{english ? "More" : "Mais"}</summary><div onClick={() => ref.current?.removeAttribute("open")}>
-    <a href={assetUrl("por-dentro-da-ia/")}>{english ? "Inside AI · interactive classes (PT)" : "Por dentro da IA · aulas interativas"}</a>
+    <a href={assetUrl("por-dentro-da-ia/")}>{english ? "Teaching · Inside AI & labs (PT)" : "Ensino · Por dentro da IA e laboratórios"}</a>
     <a href="https://forms.gle/X2GC9MbrgaPWKHnJ9" target="_blank" rel="noreferrer">{english ? "Participate: how do you use AI? (PT)" : "Participe: como você usa a IA?"}</a>
   </div></details>;
 }

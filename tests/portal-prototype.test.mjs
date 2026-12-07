@@ -25,7 +25,7 @@ test("featured sections follow the navigation, target pages and accept a fifth s
   const extended = [...portalNavigation, next];
   assert.equal(featuredPortalSections(extended).length, 6);
   assert.equal(featuredPortalSections(extended)[5], next.featured);
-  assert.equal(portalNavigation.length, 6);
+  assert.equal(portalNavigation.length, 7);
 });
 
 test("hero metrics omit pending values and a lone initiative, with real localized counts", () => {
@@ -53,12 +53,13 @@ test("initiative count uses the same editorial combination as the page and previ
   assert.deepEqual({ incoming, featured }, original);
 });
 
-test("PT menu and sitemap share five sections with explicit product routes", () => {
-  assert.deepEqual(portalNavigation.map(section => section.label), ["Panorama", "Levantamentos", "Acervo", "Atualidade", "IA na UFG", "Sobre"]);
+test("PT menu and sitemap share seven sections with explicit product routes", () => {
+  assert.deepEqual(portalNavigation.map(section => section.label), ["Panorama", "Levantamentos", "Acervo", "Ensino", "Atualidade", "IA na UFG", "Sobre"]);
   assert.deepEqual(portalNavigation[0].links.map(link => link.href), ["#panorama", "#panorama/guia", "#panorama/gratuitos"]);
-  assert.deepEqual(portalNavigation[2].links.map(link => link.href), ["#acervo", "#leituras-em-ia", "por-dentro-da-ia/", "do-chat-ao-agente/"]);
   assert.deepEqual(portalNavigation[1].links.map(link => link.href), ["#levantamentos/politicas-ia", "#levantamentos/ia-propria"]);
-  assert.deepEqual(portalNavigation[3].links.map(link => link.href), ["#em-destaque", "#ia-como-noticia-diaria"]);
+  assert.deepEqual(portalNavigation[2].links.map(link => link.href), ["#acervo", "#leituras-em-ia"]);
+  assert.deepEqual(portalNavigation[3].links.map(link => link.href), ["por-dentro-da-ia/", "por-dentro-da-ia/prova-observacao-da-terra/", "do-chat-ao-agente/"]);
+  assert.deepEqual(portalNavigation[4].links.map(link => link.href), ["#em-destaque", "#ia-como-noticia-diaria"]);
   for (const section of portalNavigation) for (const link of section.links || []) assert.ok(link.description && link.event);
   const source = fs.readFileSync("src/PortalNavigation.tsx", "utf8");
   assert.equal((source.match(/portalNavigation.map/g) || []).length, 2);

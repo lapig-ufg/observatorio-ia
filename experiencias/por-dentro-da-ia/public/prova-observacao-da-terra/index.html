@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova final · Entendendo e Usando IA para o Processo e Análise de Dados de Observação da Terra</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=30">
+</head>
+<body>
+<p class="aviso-celular" role="note">Esta prova foi feita para tela de computador. No celular as ferramentas não cabem: abra no computador para fazer.</p>
+
+<header class="topo">
+  <p class="topo-id"><a class="topo-voltar" href="../">← Ensino · Observatório UFG-IA</a><b>Prova final</b> <span>Entendendo e Usando IA para o Processo e Análise de Dados de Observação da Terra · UFG</span></p>
+  <nav class="telas" aria-label="Telas da prova">
+    <a href="#inicio" data-tela="inicio"><b>Início</b><small>instruções</small></a>
+    <a href="#q1" data-tela="q1"><b>Questão 1</b><small>Rede neural · 2,0</small></a>
+    <a href="#q2" data-tela="q2"><b>Questão 2</b><small>Frases · 3,0</small></a>
+    <a href="#q3" data-tela="q3"><b>Questão 3</b><small>Pixels parecidos · 5,0</small></a>
+    <a href="#extra" data-tela="extra"><b>Extra</b><small>opcional · +1,0</small></a>
+    <a href="#entrega" data-tela="entrega"><b>Entrega</b><small>PDF</small></a>
+  </nav>
+</header>
+
+<main>
+<!-- ============ INÍCIO ============ -->
+<section class="tela" id="inicio">
+  <div class="folha">
+    <div class="cabecalho">
+      <p class="c-inst">Universidade Federal de Goiás</p>
+      <h1 class="c-titulo">Prova final</h1>
+      <p class="c-disc">Entendendo e Usando IA para o Processo e Análise de Dados de Observação da Terra</p>
+      <p class="c-prof"><b>Professores:</b><br>
+        Prof. Dr. Laerte Guimarães Ferreira Júnior<br>
+        Doutorando Bernard Silva de Oliveira<br>
+        Tiago Gonçalves Maia Geraldine<br>
+        Mestrando Victor Alves Rodrigues Amaral</p>
+      <dl class="c-dados">
+        <div><dt>Modalidade</dt><dd>Para fazer em casa</dd></div>
+        <div><dt>Valor</dt><dd>10,0 pontos (+1,0 extra)</dd></div>
+        <div><dt>Entrega</dt><dd>PDF no SIGAA até 23h59 de 07/12/2026</dd></div>
+      </dl>
+      <div class="c-aluno">
+        <label>Nome<input type="text" data-campo="nome" autocomplete="name"></label>
+        <label>Matrícula<input type="text" data-campo="matricula" inputmode="numeric" autocomplete="off"></label>
+      </div>
+      <p class="impresso">Nome: <span data-espelho="nome"></span> · Matrícula: <span data-espelho="matricula"></span></p>
+      <p class="c-recorte">Recorte sorteado: nº <b class="recorte-num">…</b>, perto de <span class="recorte-nome">…</span> (sorteio <span class="semente"></span>)</p>
+      <p class="sem-recorte r-aviso" hidden role="alert">Não foi possível carregar o recorte de satélite. Confira sua conexão ou abra a prova pelo endereço publicado (não como arquivo local).</p>
+    </div>
+
+    <p class="explica" data-texto="inicio-explica">Você vai testar na prática como modelos de IA comparam pixels de imagens de satélite e frases. Para as questões de mapa, você recebe por sorteio um recorte de 3,2 km de lado no Cerrado, visto na seca de 2024.</p>
+
+    <div class="como">
+      <figure class="esquema" aria-label="Como é cada tela">
+        <div class="e-ferr"><b>Ferramenta</b><span>você mexe aqui</span></div>
+        <div class="e-rot"><b>Itens</b><span>a) b) c)</span><i>1 Na ferramenta</i><i class="e-reg">2 Registrar resultado</i><i>3 Responda</i><i class="e-nav">Anterior · Próximo</i></div>
+        <figcaption>Cada questão é uma tela: a ferramenta à esquerda e, à direita, os itens, um de cada vez.</figcaption>
+      </figure>
+      <ol class="instrucoes" data-texto="inicio-instrucoes">
+        <li>Use a barra no topo para navegar entre as telas e os botões <b>Anterior</b> / <b>Próximo</b> para avançar nos itens. Um ✓ marca cada item e questão completos.</li>
+        <li>Em cada item prático, siga os 3 passos: mexa na ferramenta, clique no botão amarelo <b>Registrar resultado</b> (guarda imagens e números) e escreva sua resposta.</li>
+        <li>Tudo roda neste navegador, sem instalar nada (só a <b>Questão 2</b> baixa ~120 MB na primeira vez, e o <b>Extra</b> opcional usa o Google Earth Engine).</li>
+        <li>Suas respostas ficam salvas aqui (não use aba anônima). Você pode usar IA, mas a nota vem dos resultados do seu recorte e das suas buscas. Ao terminar, gere o PDF na tela <b>Entrega</b> e envie no SIGAA.</li>
+      </ol>
+    </div>
+
+    <table class="sumario">
+      <tbody>
+        <tr><td>1</td><td><a href="#q1" data-ttl="q1">Uma rede neural aprende a achar pasto</a></td><td>2,0</td></tr>
+        <tr><td>2</td><td><a href="#q2" data-ttl="q2">Um modelo compara frases pelo sentido</a></td><td>3,0</td></tr>
+        <tr><td>3</td><td><a href="#q3" data-ttl="q3">O AlphaEarth acha pixels parecidos</a></td><td>5,0</td></tr>
+        <tr><td>+</td><td><a href="#extra">Extra: lugares parecidos em Goiânia (opcional)</a></td><td>+1,0</td></tr>
+      </tbody>
+    </table>
+    <p><a class="botao" href="#q1">Começar pela Questão 1</a></p>
+  </div>
+</section>
+
+<!-- ============ QUESTÃO 1 ============ -->
+<section class="tela" id="q1">
+  <header class="tela-cab"><span class="q-num"><small>Questão</small>1</span><div><h2 data-texto="q1-titulo">Uma rede neural aprende a achar pasto</h2><p class="explica" data-texto="q1-explica">Você vai treinar uma rede neural para separar o pasto do resto do seu recorte. Ela aprende com metade dos pixels e é testada na outra metade, comparando a resposta com o gabarito do MapBiomas. A entrada pode ser 2 das 13 bandas do Sentinel-2 ou os 64 números do AlphaEarth, um <i>embedding</i>: uma lista de números que resume um ano de imagens de vários satélites.</p></div><span class="pts">2,0 pontos</span></header>
+  <div class="tela-corpo">
+    <div id="lab1" class="ferramenta lab1">
+      <div class="l1-barra">
+        <fieldset><legend><span class="etapa">1</span>Entrada da rede</legend>
+          <label><input type="radio" name="l1Tipo" value="cor"> 2 bandas do Sentinel-2 <small>(vermelho e infravermelho próximo)</small></label>
+          <label><input type="radio" name="l1Tipo" value="aef"> 64 números do AlphaEarth</label>
+        </fieldset>
+        <fieldset><legend><span class="etapa">2</span>Neurônios na camada oculta</legend>
+          <div class="contador"><button type="button" id="l1Menos" aria-label="Tirar um neurônio">−</button><output id="l1Neu">0</output><button type="button" id="l1Mais" aria-label="Pôr um neurônio">+</button></div>
+        </fieldset>
+        <div class="l1-treino">
+          <p class="l1-passo"><span class="etapa">3</span>Treine a rede</p>
+          <button class="botao" type="button" id="l1Treinar">Treinar</button>
+          <div class="progresso" aria-hidden="true"><i id="l1Progresso"></i></div>
+          <p class="epoca">Rodada <span id="l1Epoca">0</span> de 200 · <button class="link" type="button" id="l1Sortear">recomeçar</button></p>
+        </div>
+        <div class="medidor" aria-live="polite">
+          <div class="m-linha"><span>Acerto da rede</span><b id="l1Acerto">—</b><div class="m-trilho"><i id="l1BarAcerto" class="m-rede"></i></div></div>
+          <div class="m-linha"><span>Chute fixo (sempre <span id="l1Regra"></span>)</span><b id="l1Chute">—</b><div class="m-trilho"><i id="l1BarChute" class="m-chute"></i></div></div>
+        </div>
+        <div class="tentativas"><p>Suas tentativas</p><p id="l1SemTentativa" class="vazia">Nenhuma ainda.</p><ol id="l1Tentativas"></ol></div>
+      </div>
+      <div class="b-mapas">
+        <figure><figcaption>Imagem do satélite</figcaption><canvas id="l1Img" width="640" height="640"></canvas></figure>
+        <figure><figcaption>Gabarito (MapBiomas)</figcaption><canvas id="l1Ref" width="640" height="640"></canvas><p class="leg"><i class="ch" style="--c:#e0a526"></i>pasto <i class="ch" style="--c:#2e6b3c"></i>nativa <i class="ch" style="--c:#b5679b"></i>lavoura <i class="ch" style="--c:#2b6ca3"></i>água <i class="ch" style="--c:#8a8f87"></i>outros</p></figure>
+        <figure><figcaption>Resposta da rede</figcaption><canvas id="l1Rede" width="640" height="640"></canvas><p class="leg"><i class="ch" style="--c:#e0a526"></i>pasto certo <i class="ch" style="--c:#d24a2c"></i>pasto a mais <i class="ch" style="--c:#1f78c8"></i>pasto que faltou</p></figure>
+      </div>
+      <div class="l1-baixo">
+        <figure><canvas id="l1Graf" width="400" height="250"></canvas><p class="leg" id="l1GrafLeg">Cada ponto é um pixel, na cor do gabarito. Fundo amarelo: onde a rede diz “pasto”. Tracejado: a reta de cada neurônio.</p></figure>
+        <figure><canvas id="l1Diag" width="300" height="200"></canvas><p class="leg">A rede. Amarelo puxa para “pasto”; azul, para “não é pasto”.</p></figure>
+      </div>
+    </div>
+    <aside class="roteiro" aria-label="Roteiro da Questão 1">
+      <div class="q" data-q="1a" data-res="1"><p class="faca" data-texto="1a-faca">Escolha as 2 bandas do Sentinel-2, deixe a camada oculta com 0 neurônios, clique em Treinar e registre.</p><p class="pergunta" data-texto="1a-pergunta">Compare o acerto da rede com o chute fixo (a barra cinza, de quem responde sempre a mesma coisa). Depois escolha um lugar do mapa em que a rede errou e diga o que o gabarito mostra ali.</p><details class="exemplo"><summary>Ver um exemplo de resposta</summary><p data-texto="q1-exemplo">Em outro recorte, com 2 bandas e 0 neurônios, a rede acertou 62%, contra 58% de quem responde sempre “não é pasto”. Ela marcou como pasto boa parte da lavoura colhida.</p></details></div>
+      <div class="q" data-q="1b" data-res="1" data-ver="1a"><p class="faca" data-texto="1b-faca">Mantendo as 2 bandas, teste pelo menos 3 quantidades diferentes de neurônios até 6 (por exemplo: 1, 2, 4 e 6), clicando em Treinar a cada passo. As tentativas ficam anotadas. No fim, registre.</p><p class="pergunta" data-texto="1b-pergunta">Quanto a camada oculta melhorou o acerto em relação ao item a? O que aconteceu ao pôr mais neurônios?</p></div>
+      <div class="q" data-q="1c" data-res="1"><p class="faca" data-texto="1c-faca">Troque a entrada para os 64 números do AlphaEarth, volte para 0 neurônios, clique em Treinar e registre.</p><p class="pergunta" data-texto="1c-pergunta">Qual foi o acerto da rede, e em que lugares do mapa ela ainda erra?</p></div>
+      <div class="q" data-q="1d" data-ver="1b,1c"><p class="pergunta" data-texto="1d-pergunta">Comparando os itens b e c: o que a rede teve de aprender sozinha com as 2 bandas, e o que ela já recebeu pronto nos 64 números do AlphaEarth?</p></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ QUESTÃO 2 ============ -->
+<section class="tela" id="q2">
+  <header class="tela-cab"><span class="q-num"><small>Questão</small>2</span><div><h2 data-texto="q2-titulo">Um modelo compara frases pelo sentido</h2><p class="explica" data-texto="q2-explica">Este modelo transforma cada frase em 384 números (um <i>embedding</i>, como o AlphaEarth faz com os pixels) e ordena as oito descrições da mais parecida para a menos parecida com a sua busca. Você vai fazer <b>duas missões</b> sem repetir palavras da descrição escolhida: no <b>item a</b>, encontrar uma paisagem usando outras palavras; no <b>item b</b>, montar uma <b>armadilha do contrário</b> para ver o modelo se enganar. No <b>item c</b>, você compara os dois resultados.</p></div><span class="pts">3,0 pontos</span></header>
+  <div class="tela-corpo">
+    <div id="frases" class="ferramenta fr">
+      <p class="fr-carga"><button class="botao" type="button" id="frCarregar">Carregar o modelo</button> <span id="frEstado" role="status">Cerca de 120 MB, só na primeira vez.</span></p>
+      <div class="fr-cols">
+        <div>
+          <p class="fr-titulo"><span class="etapa">1</span>Clique na descrição que você quer testar</p>
+          <ol class="fr-lista">
+            <li>Lavoura de soja colhida, com a terra exposta e seca.</li>
+            <li>Mata fechada na beira do córrego.</li>
+            <li>Pasto com gado e cupinzeiros.</li>
+            <li>Represa de água barrenta depois da chuva forte.</li>
+            <li>Bairro novo com casas iguais e ruas sem árvores.</li>
+            <li>Cerrado com árvores baixas de galhos tortos.</li>
+            <li>Área queimada, com cinzas e troncos pretos.</li>
+            <li>Pivô de irrigação com milho verde no meio da seca.</li>
+          </ol>
+        </div>
+        <div>
+          <div class="fr-busca">
+            <label for="frBusca" id="frLabelBusca"><span class="etapa">2</span>Escreva a busca com outras palavras</label>
+            <div><input type="text" id="frBusca" disabled autocomplete="off"><button class="botao" type="button" id="frBuscar" disabled>Buscar</button></div>
+            <p class="fr-dica">A busca não pode repetir palavras da descrição escolhida. Artigos, preposições, “sem”, “não” e “nunca” podem.</p>
+            <p id="frRepetidas" role="status"></p>
+          </div>
+          <div id="frResultado" hidden>
+            <p class="fr-titulo">As descrições em ordem para <span id="frBuscaFeita"></span></p>
+            <p id="frVeredito"></p>
+            <ol id="frRanking"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="roteiro" aria-label="Roteiro da Questão 2">
+      <div class="q" data-q="2a" data-res="1" data-sub="Encontre pelo sentido"><p class="faca" data-texto="2a-faca">Carregue o modelo, escolha uma descrição e escreva uma busca com outras palavras para encontrá-la. Quando ela ficar entre as 3 primeiras, registre aqui.</p><p class="pergunta" data-texto="2a-pergunta">O que aproximou a sua busca da descrição escolhida, mesmo sem repetir palavras dela? <span class="dica-pergunta">Pense em sinônimos, no mesmo tema ou em parte/todo.</span></p></div>
+      <div class="q" data-q="2b" data-res="1" data-sub="Armadilha do contrário"><p class="faca" data-texto="2b-faca">Escolha uma descrição e escreva uma busca que diga o <b>contrário</b> dela — negando algo com “sem”, “não” ou “nunca”, ou usando um oposto do mesmo tema. O objetivo é enganar o modelo: se ele ainda assim colocar a descrição escolhida entre as 3 primeiras, registre aqui.</p><p class="pergunta" data-texto="2b-pergunta">Sua busca dizia o contrário da descrição escolhida, mas o modelo mesmo assim colocou ela no topo. O que atraiu o modelo e que parte do sentido ele ignorou?</p></div>
+      <div class="q" data-q="2c" data-ver="2a,2b" data-sub="O que o modelo capta e o que deixa escapar"><p class="pergunta" data-texto="2c-pergunta">Juntando os seus dois testes (item a pelo sentido e item b pela armadilha do contrário): o que este modelo realmente mede quando diz que duas frases são “parecidas”, e que tipo de erro isso pode causar na prática?</p></div>
+    </aside>
+  </div>
+
+  <dialog id="exemploQ2" class="exemplo-dialog" aria-labelledby="exemploQ2Titulo">
+    <div class="ex-topo">
+      <h2 id="exemploQ2Titulo">Veja um exemplo</h2>
+      <button class="botao sec bt-fechar" type="button" data-fechar>Fechar</button>
+    </div>
+    <p class="ex-intro">Exemplo ilustrativo, com <b>frases fictícias que não fazem parte da prova</b>. A lógica é a mesma. Cada frase vira 384 números; a similaridade (de 0 a 1) mede o quão próximos esses números ficam.</p>
+    <p class="ex-lista-tit">Imagine que a ferramenta tivesse só estas cinco descrições:</p>
+    <ol class="ex-lista">
+      <li>Praia de areia branca com coqueiros.</li>
+      <li>Rodovia movimentada com caminhões.</li>
+      <li>Pomar de laranjeiras em flor.</li>
+      <li>Galpão industrial de tijolos.</li>
+      <li>Cachoeira em vale de pedras.</li>
+    </ol>
+    <div class="ex-casos">
+      <section class="ex-caso">
+        <h3>Item a: encontre pelo sentido</h3>
+        <p><b>Descrição escolhida:</b> 1. Praia de areia branca com coqueiros.</p>
+        <p><b>Busca:</b> “litoral para banho de mar”.</p>
+        <ol class="ex-rank">
+          <li class="alvo"><b>1º</b> 0,61 · 1. Praia de areia branca com coqueiros <em>(a sua)</em></li>
+          <li><b>2º</b> 0,34 · 5. Cachoeira em vale de pedras</li>
+          <li><b>3º</b> 0,18 · 3. Pomar de laranjeiras em flor</li>
+          <li class="corte">acima: entre as 3 primeiras</li>
+          <li><b>4º</b> 0,11 · 2. Rodovia movimentada com caminhões</li>
+          <li><b>5º</b> 0,06 · 4. Galpão industrial de tijolos</li>
+        </ol>
+        <p><b>Resultado:</b> ficou em 1º (entre as 3 primeiras) → <b>registre no item a</b>.</p>
+        <p class="ex-resposta"><b>Uma resposta possível:</b> “Mesmo sem repetir palavras, ‘litoral’ e ‘mar’ pertencem ao mesmo campo de sentido de ‘praia’; por isso os números ficaram próximos.”</p>
+      </section>
+      <section class="ex-caso">
+        <h3>Item b: armadilha do contrário</h3>
+        <p><b>Descrição escolhida:</b> 3. Pomar de laranjeiras em flor.</p>
+        <p><b>Busca (dizendo o contrário):</b> “terreno seco sem nenhuma árvore frutífera”.</p>
+        <ol class="ex-rank">
+          <li class="alvo"><b>1º</b> 0,58 · 3. Pomar de laranjeiras em flor <em>(a sua)</em></li>
+          <li><b>2º</b> 0,24 · 1. Praia de areia branca com coqueiros</li>
+          <li><b>3º</b> 0,19 · 5. Cachoeira em vale de pedras</li>
+          <li class="corte">acima: entre as 3 primeiras</li>
+          <li><b>4º</b> 0,10 · 4. Galpão industrial de tijolos</li>
+          <li><b>5º</b> 0,07 · 2. Rodovia movimentada com caminhões</li>
+        </ol>
+        <p><b>Resultado:</b> caiu na armadilha e ficou em 1º mesmo dizendo o contrário → <b>registre no item b</b>.</p>
+        <p class="ex-resposta"><b>Uma resposta possível:</b> “O modelo foi atraído por ‘árvore frutífera’, que está no mesmo tema de ‘pomar de laranjeiras’, e ignorou o ‘sem nenhuma’ e o ‘seco’.”</p>
+      </section>
+    </div>
+  </dialog>
+</section>
+
+<!-- ============ QUESTÃO 3 ============ -->
+<section class="tela" id="q3">
+  <header class="tela-cab"><span class="q-num"><small>Questão</small>3</span><div><h2 data-texto="q3-titulo">O AlphaEarth acha pixels parecidos</h2><p class="explica" data-texto="q3-explica">No mesmo recorte da Questão 1, você clica num pixel de referência, e a página compara os 64 números dele com os de todos os outros, sem treino nenhum. Os pixels com similaridade acima do limiar acendem em amarelo: limiar alto acende poucos, limiar baixo acende muitos.</p></div><span class="pts">5,0 pontos</span></header>
+  <div class="tela-corpo">
+    <div id="lab3" class="ferramenta lab3">
+      <div class="l3-mapas">
+        <figure><figcaption>Imagem do satélite e pixels que acenderam</figcaption><canvas id="l3Mapa" width="640" height="640" aria-label="Imagem do recorte; clique num pixel"></canvas></figure>
+        <figure><figcaption>Gabarito (MapBiomas)</figcaption><canvas id="l3Ref" width="640" height="640" aria-label="Mapa do MapBiomas; clique num pixel"></canvas><p class="leg"><i class="ch" style="--c:#e0a526"></i>pasto <i class="ch" style="--c:#2e6b3c"></i>nativa <i class="ch" style="--c:#b5679b"></i>lavoura <i class="ch" style="--c:#2b6ca3"></i>água <i class="ch" style="--c:#8a8f87"></i>outros</p></figure>
+      </div>
+      <div class="l3-lado">
+        <p class="l1-passo"><span class="etapa">1</span>Escolha no mapa</p>
+        <div class="l3-modos" role="group" aria-label="O que o clique no mapa faz">
+          <button type="button" id="l3ModoRef" class="ativo"><span class="l3-r" aria-hidden="true"></span> Referência</button>
+          <button type="button" id="l3ModoInsp"><span class="l3-q" aria-hidden="true"></span> Inspecionar</button>
+        </div>
+        <p id="l3Clique" class="l3-clique"></p>
+        <label class="limiar"><span><span class="etapa">2</span>Ajuste o limiar</span> <output id="l3LimiarTxt">0,94</output><input type="range" id="l3Limiar" min="0.85" max="0.99" step="0.01" value="0.94"><span class="l3-ext"><span>acende mais</span><span>acende menos</span></span></label>
+        <div id="l3Resumo" class="resumo3" aria-live="polite"></div>
+        <div id="l3Barra" class="barra"></div>
+        <ul id="l3Legenda" class="legenda"></ul>
+        <p id="l3Insp" class="l3-insp"></p>
+        <p id="l3Mouse" class="l3-mouse" aria-live="off"></p>
+      </div>
+    </div>
+    <aside class="roteiro" aria-label="Roteiro da Questão 3">
+      <div class="q" data-q="3a" data-res="1"><p class="faca" data-texto="3a-faca">Clique num pixel de pasto no meio de uma mancha (o gabarito ajuda), ajuste o limiar e registre.</p><p class="pergunta" data-texto="3a-pergunta">Que limiar você escolheu, e por quê? Quanto do que acendeu é pasto, e quanto do pasto acendeu?</p><details class="exemplo"><summary>Ver um exemplo de resposta</summary><p data-texto="q3-exemplo">Em outro recorte, a partir de um pixel de pasto com limiar 0,92, acendeu 30% do recorte: 70% do que acendeu era pasto, e 60% do pasto acendeu.</p></details></div>
+      <div class="q" data-q="3b" data-res="1" data-ver="3a"><p class="faca" data-texto="3b-faca">Clique num pixel de outro tipo que exista no seu recorte: vegetação nativa, lavoura ou água. Depois registre.</p><p class="pergunta" data-texto="3b-pergunta">Que tipo você escolheu? Olhando a imagem, por que ele acertou mais, ou menos, do que o pasto?</p></div>
+      <div class="q" data-q="3c" data-res="1"><p class="faca" data-texto="3c-faca">No modo Inspecionar, o clique marca um ponto sem trocar a referência (se quiser trocar a referência, use o botão acima do mapa). Clique num lugar em que o amarelo e o gabarito discordam e registre.</p><p class="pergunta" data-texto="3c-pergunta">Olhando a imagem, o que há nesse ponto? Quem errou ali, o AlphaEarth ou o MapBiomas, e por quê?</p></div>
+      <div class="q" data-q="3d" data-ver="1c,3a"><p class="pergunta" data-texto="3d-pergunta">Nos itens 1c e 3a, os mesmos 64 números foram usados de dois jeitos: na Questão 1, uma rede aprendeu com milhares de pixels já classificados; aqui, um único pixel serviu de referência. Pelos seus mapas, qual marcou melhor o pasto, e por quê?</p></div>
+      <div class="q" data-q="3e" data-ver="3a,3c"><p class="pergunta" data-texto="3e-pergunta">Você usaria o mapa do item a para medir a área de pasto do recorte? Que lugar do mapa você conferiria primeiro, e o que procuraria ali?</p></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ EXTRA ============ -->
+<section class="tela" id="extra">
+  <header class="tela-cab"><span class="q-num"><small>Extra</small>+</span><div><h2 data-texto="x-titulo">Extra: lugares parecidos em Goiânia</h2><p class="explica" data-texto="x-explica">Opcional, vale +1,0 ponto. Você escolhe um lugar de Goiânia (por exemplo, o Parque Flamboyant), e um script no Google Earth Engine procura, dentro do município, os pixels cujos 64 números do AlphaEarth são mais parecidos com os do seu ponto. Depois você repete a busca com um segundo ponto do mesmo lugar, mas de outra superfície: o telhado do shopping, o estacionamento, a água do lago. Precisa de uma conta Google com acesso ao Earth Engine, gratuito para uso acadêmico, com cadastro de projeto no Google Cloud.</p></div><span class="pts">+1,0 ponto</span></header>
+  <div class="tela-corpo">
+    <div class="ferramenta">
+      <ol class="passos" data-texto="x-passos">
+        <li>No Google Maps, clique com o botão direito no lugar escolhido, clique nos números para copiá-los e cole abaixo, junto com um nome.</li>
+        <li>Clique em <b>Copiar o script</b>: ele já vem preenchido com o seu lugar.</li>
+        <li>No Earth Engine, crie um arquivo em <code>NEW</code> &gt; <code>File</code>, cole o script e clique em <code>Run</code>.</li>
+        <li>No painel, use “Ir até um ponto…” para conferir os pontos sorteados. Para ver a imagem por baixo, desligue a camada amarela <code>Parecidos</code> em <code>Layers</code>. Responda o item a.</li>
+        <li>Para a segunda rodada, escolha um segundo ponto no mesmo lugar, mas de outra superfície: o telhado do shopping, o estacionamento, a água do lago. Troque o nome e as coordenadas nos campos <b>Nome do lugar</b> e <b>Coordenadas</b>, clique em <b>Copiar o script</b> de novo, cole num arquivo novo do Earth Engine e clique em <code>Run</code>. Responda o item b.</li>
+      </ol>
+      <div class="gee">
+        <label>Nome do lugar<input type="text" id="gNome" data-campo="gNome" placeholder="Ex.: Parque Vaca Brava"></label>
+        <label>Coordenadas copiadas do Google Maps<input type="text" id="gCoord" data-campo="gCoord" placeholder="Ex.: -16.70812, -49.26900"></label>
+      </div>
+      <p class="acao"><button class="botao" id="copiar" type="button">Copiar o script</button> <a href="https://code.earthengine.google.com/" target="_blank" rel="noopener">Abrir o Earth Engine</a> <a href="gee.js" target="_blank">Ver o script</a></p>
+      <p id="avisoCopia" role="status"></p>
+    </div>
+    <aside class="roteiro" aria-label="Roteiro do Extra">
+      <div class="q" data-q="xa" data-img="1" data-opcional="1"><p class="pergunta" data-texto="xa-pergunta">Rodada com o primeiro ponto: inclua a captura do mapa com o painel. Que tipo de lugar acendeu como parecido com o seu? O que você viu em dois pontos sorteados, um marcado como parecido e um como diferente?</p></div>
+      <div class="q" data-q="xb" data-img="1" data-opcional="1"><p class="pergunta" data-texto="xb-pergunta">Rodada com o segundo ponto: inclua a captura do mapa com o painel. Compare com a captura do item a: os dois pontos estão no mesmo lugar, mas o mapa mudou bastante. O que acendeu em cada rodada, por que mudou tanto e o que isso mostra sobre o que o AlphaEarth realmente compara?</p></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ ENTREGA ============ -->
+<section class="tela" id="entrega">
+  <div class="folha">
+    <h2>Entrega</h2>
+    <ol class="instrucoes" data-texto="entrega-passos">
+        <li>Confira a lista abaixo: cada link leva ao que falta.</li>
+        <li>Clique em <b>Salvar a prova em PDF</b> e, na janela que abrir, escolha “Salvar como PDF”. Se quiser o PDF sem data, endereço e número de página, desmarque “Cabeçalhos e rodapés”.</li>
+        <li>Abra o arquivo e confira se os mapas, os números registrados e as suas respostas aparecem completos.</li>
+        <li>Envie o PDF no SIGAA, dentro do prazo.</li>
+      </ol>
+    <div id="falta" class="falta" aria-live="polite"></div>
+    <p class="acao"><button class="botao" id="pdf" type="button">Salvar a prova em PDF</button></p>
+    <p class="nota">As respostas ficam só neste navegador. Para continuar em outro computador: <button class="link" id="baixar" type="button">baixar cópia das respostas</button> e, no outro computador, <label class="link">abrir a cópia<input type="file" id="abrir" accept=".json" hidden></label>.</p>
+    <p id="avisoEntrega" role="status"></p>
+  </div>
+</section>
+</main>
+<script src="prova.js?v=30"></script>
+<script src="recorte.js?v=30"></script>
+<script src="lab1.js?v=30"></script>
+<script src="frases.js?v=30"></script>
+<script src="lab3.js?v=30"></script>
+</body>
+</html>

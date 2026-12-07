@@ -231,7 +231,7 @@
 
 .classes-cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 2vw, 24px);
   align-items: stretch;
 }
@@ -261,6 +261,10 @@
 
 .class-card.is-transformer::before {
   background: #b94f3d;
+}
+
+.class-card.is-earth::before {
+  background: #b67d14;
 }
 
 .class-card:hover {
@@ -297,6 +301,11 @@
   color: #943c2e;
 }
 
+.class-badge.is-earth {
+  background: #f8ebc6;
+  color: #7d5307;
+}
+
 .class-card h3 {
   margin: 20px 0 0;
   font-size: clamp(1.7rem, 2.6vw, 2.35rem);
@@ -314,6 +323,10 @@
 
 .class-card.is-transformer .class-subtitle {
   color: #b94f3d;
+}
+
+.class-card.is-earth .class-subtitle {
+  color: #9a670a;
 }
 
 .class-description {
@@ -370,6 +383,10 @@
   background: #b94f3d;
 }
 
+.class-card.is-earth .class-meta span::before {
+  background: #b67d14;
+}
+
 .class-cta {
   display: inline-flex;
   align-items: center;
@@ -390,6 +407,10 @@
 
 .class-card.is-transformer .class-cta i {
   color: #b94f3d;
+}
+
+.class-card.is-earth .class-cta i {
+  color: #9a670a;
 }
 
 .class-card:hover .class-cta i {

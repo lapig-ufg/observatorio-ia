@@ -16,4 +16,7 @@ for (const page of pages) {
     await access(new URL(match[1].split("?")[0].slice("/observatorio-ia/por-dentro-da-ia/".length), destination));
   }
 }
-console.log("Aulas integradas: cabeçalho, recursos e logo do Observatório verificados.");
+const provaHtml = await readFile(new URL("prova-observacao-da-terra/index.html", destination), "utf8");
+assert.ok(provaHtml.includes('href="../"'), "prova-observacao-da-terra/index.html");
+await access(new URL("prova-observacao-da-terra/recortes/recortes.json", destination));
+console.log("Aulas e prova prática integradas: cabeçalho, recursos e logo do Observatório verificados.");

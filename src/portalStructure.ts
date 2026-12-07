@@ -18,12 +18,17 @@ export const portalNavigation = [
   { english: { label: "Collection", featured: { title: "Collection", description: "Readings, documents, videos, audio and presentations.", href: "#catalog" }, links: [
     { label: "Full collection", href: "#catalog", description: "Search and filter the selected materials." },
     { label: "AI Readings", href: "#ai-readings", description: "Read essays and articles organized by topic." },
-    { label: "Inside AI (interactive classes, in Portuguese)", href: "por-dentro-da-ia/", description: "Explore the interactive classes on neural networks and language models (in Portuguese)." },
-    { label: "From chat to agent (hands-on course, in Portuguese)", href: "do-chat-ao-agente/", description: "Learn to let AI work on your own files, safely and checking the result (in Portuguese)." },
   ] }, id: "acervo", label: "Acervo", featured: { title: "Acervo", description: "Leituras, documentos, vídeos, áudios e apresentações.", icon: "acervo", href: "#acervo", event: "nav_catalog", metric: "materials" }, links: [
     { label: "Todo o acervo", href: "#acervo", description: "Busque e filtre os materiais selecionados.", event: "nav_catalog" },
     { label: "Leituras em IA", href: "#leituras-em-ia", description: "Leia ensaios e artigos organizados por tema.", event: "nav_ai_readings" },
-    { label: "Por dentro da IA", href: "por-dentro-da-ia/", description: "Experimente as aulas interativas sobre redes neurais e modelos de linguagem.", event: "open_interactive_inference" },
+  ] },
+  { english: { label: "Teaching", links: [
+    { label: "Inside AI (interactive classes, in Portuguese)", href: "por-dentro-da-ia/", description: "Interactive classes on neural networks, Transformers and Earth observation labs (in Portuguese)." },
+    { label: "Hands-on exam · AI in Earth Observation (PT)", href: "por-dentro-da-ia/prova-observacao-da-terra/", description: "Browser labs with a neural network, sentence embeddings and AlphaEarth in the Cerrado (in Portuguese)." },
+    { label: "From chat to agent (hands-on course, in Portuguese)", href: "do-chat-ao-agente/", description: "Learn to let AI work on your own files, safely and checking the result (in Portuguese)." },
+  ] }, id: "ensino", label: "Ensino", links: [
+    { label: "Por dentro da IA", href: "por-dentro-da-ia/", description: "Aulas interativas de redes neurais, Transformers e laboratórios no navegador.", event: "open_interactive_inference" },
+    { label: "Prova prática · IA na Observação da Terra", href: "por-dentro-da-ia/prova-observacao-da-terra/", description: "Laboratórios com rede neural, embeddings de frases e AlphaEarth em recortes do Cerrado.", event: "open_earth_observation_exam" },
     { label: "Do chat ao agente", href: "do-chat-ao-agente/", description: "Curso prático: a IA trabalhando nos seus arquivos, com segurança e conferindo o resultado.", event: "open_course_agent" },
   ] },
   { english: { label: "News", featured: { title: "AI in the press", description: "Daily coverage of AI by Folha de S.Paulo (in Portuguese).", href: "#daily-news" }, links: [
