@@ -598,7 +598,7 @@ const ROTEIROS_TOUR = {
     { sel: '#q3 .roteiro', titulo: 'Siga os três itens', texto: 'Faça os itens a, b e c na ordem e clique no botão amarelo para registrar antes de responder.' }
   ],
   q4: [
-    { sel: '#q4 .roteiro', titulo: 'Questão aberta de fechamento', texto: 'Esta questão não usa ferramenta: basta escrever um parágrafo direto (de 4 a 6 linhas) com o conselho que você daria a um colega.' }
+    { sel: '#q4 .roteiro', titulo: 'Questão aberta de fechamento', texto: 'Esta questão não usa ferramenta: escreva com suas palavras o conselho que você daria a um colega.' }
   ],
   extra: [
     { sel: '#extra .gee', titulo: 'Nome e coordenadas', texto: 'Copie as coordenadas de um ponto em Goiânia no Google Maps e cole aqui junto com o nome do lugar.' },
