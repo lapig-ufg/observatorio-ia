@@ -45,11 +45,11 @@ window.recorte.then(rc => {
     $('#l3LimiarTxt').textContent = num(limiar);
     resumo();
   }
-  function contar() {
+  function contar(t = limiar) {
     const cont = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }; let n = 0, daClasse = 0, acesaDaClasse = 0;
     for (let k = 0; k < P; k++) {
       if (C[k] === C[ref]) daClasse++;
-      if (sim[k] >= limiar) { n++; cont[C[k]]++; if (C[k] === C[ref]) acesaDaClasse++; }
+      if (sim[k] >= t) { n++; cont[C[k]]++; if (C[k] === C[ref]) acesaDaClasse++; }
     }
     return { cont, n, cobertura: daClasse ? acesaDaClasse / daClasse : 0, pureza: n ? cont[C[ref]] / n : 0 };
   }
@@ -62,8 +62,8 @@ window.recorte.then(rc => {
       `<p>Referência <span class="l3-r" aria-hidden="true"></span>: col. ${col(ref)}, lin. ${lin(ref)}, <b>${cl}</b> no MapBiomas.</p>` +
       `<p>Acenderam <b>${pct(n / P)}</b> do recorte (${Math.round(n * HA).toLocaleString('pt-BR')} ha).</p>` +
       `<div class="l3-metricas">` +
-        `<div><span>Acerto no que acendeu</span><b>${pct(pureza)}</b><small>são ${cl}</small></div>` +
-        `<div><span>Quanto de ${cl} acendeu</span><b>${pct(cobertura)}</b><small>do total no recorte</small></div>` +
+        `<div><span>Pureza: do que acendeu, é ${cl}</span><b>${pct(pureza)}</b></div>` +
+        `<div><span>Cobertura: quanto de ${cl} do recorte acendeu</span><b>${pct(cobertura)}</b></div>` +
       `</div>`;
     for (const c of [2, 1, 3, 4, 5]) {
       const f = n ? cont[c] / n : 0;
@@ -109,20 +109,19 @@ window.recorte.then(rc => {
     const letra = q.slice(1);
     if (!sim) return 'Clique num pixel para escolher a referência antes de registrar.';
     if (q === '3a' && C[ref] !== 2) return `O item a pede uma referência de pasto. A sua é ${nomeClasse(ref)} no gabarito.`;
-    if (q === '3b' && C[ref] === 2) return 'O item b pede uma referência de outro tipo, que não seja pasto.';
     const { cont, n, cobertura, pureza } = contar(), cl = nomeClasse(ref);
-    if (q === '3c') {
-      if (insp < 0) return 'Clique num ponto em que o amarelo e o gabarito discordem antes de registrar.';
+    if (q === '3b') {
+      if (insp < 0) return 'No modo Inspecionar, clique num ponto em que o amarelo e o gabarito discordem antes de registrar.';
       const aceso = sim[insp] >= limiar, daClasse = C[insp] === C[ref];
       if (aceso === daClasse) {
         const motivo = aceso
           ? `o pixel acendeu e o MapBiomas diz que ele é ${cl}, a mesma classe da referência.`
           : `o pixel não acendeu e o MapBiomas diz que ele é ${nomeClasse(insp)}, outra classe.`;
-        return `O item c pede um ponto em que o amarelo e o gabarito discordem. Neste ponto, ${motivo} Escolha outro ponto.`;
+        return `O item b pede um ponto em que o amarelo e o gabarito discordem. Neste ponto, ${motivo} Escolha outro ponto.`;
       }
     }
     const linhas = [];
-    if (q === '3c') {
+    if (q === '3b') {
       linhas.push(`Ponto inspecionado: similaridade ${num(sim[insp])}, ${sim[insp] >= limiar ? 'acendeu' : 'não acendeu'}.`);
       linhas.push(`Referência (círculo): coluna ${col(ref)}, linha ${lin(ref)}, ${cl} no MapBiomas.`);
     }
@@ -132,10 +131,21 @@ window.recorte.then(rc => {
       'Pelo MapBiomas, os que acenderam são: ' + [2, 1, 3, 4, 5].map(k => `${CLASSES[k].nome} ${pct(n ? cont[k] / n : 0)}`).join(', ') + '.',
       `Recorte ${rc.info.id}, ${rc.info.municipio}; sorteio ${rc.semente}`
     );
-    const titulo = q === '3c'
+    const titulo = q === '3b'
       ? `Ponto inspecionado (quadrado): coluna ${col(insp)}, linha ${lin(insp)}, ${nomeClasse(insp)} no MapBiomas`
       : `Referência (círculo): coluna ${col(ref)}, linha ${lin(ref)}, ${cl} no MapBiomas`;
-    await window.registrar(q, { titulo, linhas, img: retrato(q === '3c') });
+    const r = { titulo, linhas, ref, limiar, img: retrato() };
+    if (q === '3b') r.insp = insp;
+    if (q === '3a') {
+      // a mesma referência em vários limiares: mostra a troca entre pureza e cobertura
+      const ts = [0.88, 0.90, 0.92, 0.94, 0.96];
+      if (!ts.some(t => Math.abs(t - limiar) < 1e-6)) ts.push(limiar);
+      ts.sort((a, b) => a - b);
+      r.tabela = [['Limiar', 'Acendeu (do recorte)', `Pureza (do que acendeu, é ${cl})`, `Cobertura (quanto de ${cl} acendeu)`]];
+      ts.forEach(t => { const c = contar(t); r.tabela.push([num(t), pct(c.n / P), pct(c.pureza), pct(c.cobertura)]); });
+      r.destaque = [1 + ts.findIndex(t => Math.abs(t - limiar) < 1e-6)];
+    }
+    await window.registrar(q, r);
     return `Registrado no item ${letra}.`;
   };
   // o item ativo do roteiro sugere o modo do clique, mas o aluno pode alternar nos botões
@@ -157,16 +167,21 @@ window.recorte.then(rc => {
     const mudou = !!itemAtual && q !== itemAtual;
     const anterior = itemAtual;
     itemAtual = q;
-    if (mudou && (q === '3a' || q === '3b')) {
+    if (mudou && q === '3a') {
       ref = -1; insp = -1; sim = null; limiar = 0.94;
-    } else if (mudou && q === '3c' && /^3[ab]$/.test(anterior)) {
-      insp = -1; // só limpa o ponto ao vir de a ou b; voltando de d ou e ele fica
+    } else if (q === '3b' && anterior !== '3c') {
+      // o item b parte da referência e do limiar registrados no item a; o ponto do b é mantido ao voltar do c
+      const ra = (typeof dados === 'object' && dados.resultados) ? dados.resultados['3a'] : null;
+      if (ra && ra.ref >= 0 && ra.ref < P) { ref = ra.ref; limiar = ra.limiar || 0.94; sim = rc.similaridade(ref); }
+      if (mudou) insp = -1;
+      const rb = (typeof dados === 'object' && dados.resultados) ? dados.resultados['3b'] : null;
+      if (rb && rb.ref === ref && rb.insp >= 0) insp = rb.insp;
     }
-    const modos = $('.l3-modos'); if (modos) modos.hidden = q !== '3c'; // Inspecionar só serve no item c
-    definirModo(q === '3c' ? 'insp' : 'ref');
+    const modos = $('.l3-modos'); if (modos) modos.hidden = q !== '3b'; // Inspecionar só serve no item b
+    definirModo(q === '3b' ? 'insp' : 'ref');
   });
 
-  { const atual = document.querySelector('#q3 .q.ativo'); const modos = $('.l3-modos'); if (modos) modos.hidden = !atual || atual.dataset.q !== '3c'; }
+  { const atual = document.querySelector('#q3 .q.ativo'); const modos = $('.l3-modos'); if (modos) modos.hidden = !atual || atual.dataset.q !== '3b'; }
   window.l3Escolher = k => { ref = k; insp = -1; sim = rc.similaridade(k); desenhar(); };
   window.l3Inspecionar = k => { definirModo('insp'); insp = k; desenhar(); };
   definirModo('ref');

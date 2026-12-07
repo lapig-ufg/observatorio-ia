@@ -10,6 +10,16 @@ dados.textos = dados.textos || {};
 dados.resultados = dados.resultados || {};
 // respostas da antiga Questão 4, que virou os itens 3d, 2c e 3e
 [['4a', '3d'], ['4b', '2c'], ['4c', '3e']].forEach(([v, n]) => { if (dados.textos[v] && !dados.textos[n]) dados.textos[n] = dados.textos[v]; delete dados.textos[v]; });
+// Questão 3 antiga, com 5 itens (07/12/2026): o ponto inspecionado (3c) vira o item b, as respostas
+// de 3d e 3e juntam no item c e o antigo 3b (outra classe) sai. A imagem do 3c é movida mais abaixo.
+const q3Antiga = '3d' in dados.textos || '3e' in dados.textos || !!dados.resultados['3c'];
+if (q3Antiga) {
+  dados.textos['3b'] = dados.textos['3c'] || '';
+  if (dados.resultados['3c']) dados.resultados['3b'] = dados.resultados['3c']; else delete dados.resultados['3b'];
+  delete dados.resultados['3c'];
+  dados.textos['3c'] = [dados.textos['3d'], dados.textos['3e']].filter(t => (t || '').trim()).join('\n\n');
+  delete dados.textos['3d']; delete dados.textos['3e'];
+}
 // O recorte sai da matrícula por uma conta fixa: a mesma matrícula abre sempre o mesmo recorte,
 // em qualquer computador, e a página não guarda lista nenhuma de alunos.
 const SAL = 'obs4128';
@@ -575,10 +585,10 @@ const ROTEIROS_TOUR = {
     { sel: '#q2 .roteiro', titulo: 'Registre e responda', texto: 'Quando a busca cumprir o objetivo do item, clique no botão amarelo Registrar resultado e escreva sua resposta para liberar o próximo item.' }
   ],
   q3: [
-    { sel: '#lab3 .l3-mapas', titulo: 'Clique no mapa', texto: 'Clique em qualquer pixel na imagem do satélite ou no gabarito do MapBiomas. Os pixels parecidos acendem em amarelo.' },
-    { sel: '#lab3 .l3-modos', titulo: 'Modo do clique', texto: 'Use “Referência” para escolher o pixel base (itens a e b) e “Inspecionar” para marcar um ponto de erro sem trocar a referência (item c).' },
-    { sel: '#lab3 .limiar', titulo: 'Ajuste o limiar', texto: 'Arraste a barra para acender mais ou menos pixels e observe os dois cartões abaixo mudando ao vivo.' },
-    { sel: '#q3 .roteiro', titulo: 'Siga a ordem dos itens', texto: 'Registre o resultado no botão amarelo e escreva sua resposta em cada aba para desbloquear a próxima.' }
+    { sel: '#lab3 .l3-mapas', titulo: 'Clique no mapa', texto: 'Escolha um ponto do recorte para usar os 64 números do AlphaEarth desse pixel como base da comparação.' },
+    { sel: '#lab3 .l3-modos', titulo: 'Referência e Inspecionar', texto: 'Use Referência para trocar o pixel base e Inspecionar (só disponível no item b) para checar um ponto sem mudar a referência.' },
+    { sel: '#lab3 .limiar', titulo: 'Ajuste o limiar', texto: 'Mova o controle para definir a similaridade mínima: limiar alto acende poucos pixels e limiar baixo acende muitos.' },
+    { sel: '#q3 .roteiro', titulo: 'Siga os três itens', texto: 'Faça os itens a, b e c na ordem e clique no botão amarelo para registrar antes de responder.' }
   ],
   q4: [
     { sel: '#q4 .roteiro', titulo: 'Questão aberta de fechamento', texto: 'Esta questão não usa ferramenta: basta escrever um parágrafo direto (de 4 a 6 linhas) com o conselho que você daria a um colega.' }
@@ -682,9 +692,12 @@ window.addEventListener('hashchange', fecharTour);
 carregarTextos(); salvar();
 $$('.q[data-res]').forEach(d => mostrarResultado(d.dataset.q));
 mostrarTela(); marcarTelas();
-Promise.all($$('.q[data-res], .q[data-img]').map(d => imgLer(d.dataset.q).then(u => {
+const moverImg3 = q3Antiga
+  ? imgLer('3c').then(u => (u ? imgGravar('3b', u) : imgGravar('3b', null)).then(() => imgGravar('3c', null))).catch(() => {})
+  : Promise.resolve();
+moverImg3.then(() => Promise.all($$('.q[data-res], .q[data-img]').map(d => imgLer(d.dataset.q).then(u => {
   if (!u) return;
   imagens[d.dataset.q] = u;
   if (d.dataset.img) mostrarCaptura(d.dataset.q, u); else mostrarResultado(d.dataset.q);
-}).catch(() => {}))).then(depoisDeMudar);
+}).catch(() => {})))).then(depoisDeMudar);
 pendencias();
