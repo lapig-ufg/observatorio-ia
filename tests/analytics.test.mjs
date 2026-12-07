@@ -64,3 +64,9 @@ test('every public course page loads the shared GA bootstrap and sends its own p
     assert.match(html, /window\.gtag\('event', 'page_view'/, page);
   }
 });
+
+test('the Earth observation exam loads the shared GA bootstrap and sends its own page view', () => {
+  const html = readFileSync('experiencias/por-dentro-da-ia/public/prova-observacao-da-terra/index.html', 'utf8');
+  assert.match(html, /<script src="\.\.\/\.\.\/analytics-bootstrap\.js"><\/script>/);
+  assert.match(html, /window\.gtag\('event', 'page_view'/);
+});
