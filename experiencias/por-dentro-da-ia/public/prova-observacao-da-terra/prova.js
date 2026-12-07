@@ -300,7 +300,7 @@ if (exemploQ2) {
 // um aviso antigo não pode continuar na tela depois que a ferramenta mudou
 $$('.ferramenta').forEach(f => {
   const tela = f.closest('.tela');
-  const limpar = () => $$('.r-aviso', tela).forEach(a => { if (!a.classList.contains('ok')) a.textContent = ''; });
+  const limpar = () => $$('.roteiro .r-aviso', tela).forEach(a => { if (!a.classList.contains('ok')) a.textContent = ''; });
   f.addEventListener('click', limpar);
   f.addEventListener('input', limpar);
   f.addEventListener('change', limpar);
@@ -436,7 +436,9 @@ const montarScript = async () => {
   }
   return s.replace(/var SORTEIO = \d+;/, `var SORTEIO = ${dados.semente.slice(2)};`);
 };
-if ($('#copiar')) $('#copiar').onclick = async () => {
+if ($('#copiar')) {
+  ['#gNome', '#gCoord'].forEach(s => $(s)?.addEventListener('input', () => { const av = $('#avisoCopia'); if (av) av.textContent = ''; }));
+  $('#copiar').onclick = async () => {
   const aviso = $('#avisoCopia');
   const nome = ($('#gNome')?.value || '').trim();
   const nums = ($('#gCoord')?.value || '').match(/-?\d+(?:[.,]\d+)?/g);
@@ -453,7 +455,8 @@ if ($('#copiar')) $('#copiar').onclick = async () => {
     aviso.className = 'r-aviso';
     aviso.textContent = 'Não consegui copiar daqui. Clique em “Ver o script”, selecione tudo, copie e preencha as três linhas do topo.';
   }
-};
+  };
+}
 
 // ---------- entrega ----------
 $('#pdf').onclick = () => {
@@ -615,7 +618,7 @@ function irPassoTour(i) {
   if (i < 0 || i >= tourPassos.length) { fecharTour(); return; }
   tourIdx = i;
   const passo = tourPassos[tourIdx], alvo = $(passo.sel);
-  if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+  if (alvo) alvo.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'nearest' });
   tourEl.caixa.innerHTML =
     `<div class="tour-topo"><span>Passo ${tourIdx + 1} de ${tourPassos.length}</span><button type="button" class="link tour-x" aria-label="Fechar tutorial">Fechar</button></div>` +
     `<h3>${passo.titulo}</h3><p>${passo.texto}</p>` +
@@ -626,24 +629,27 @@ function irPassoTour(i) {
   $('.tour-x', tourEl.caixa).onclick = fecharTour;
   $('.tour-ant', tourEl.caixa).onclick = () => irPassoTour(tourIdx - 1);
   $('.tour-prox', tourEl.caixa).onclick = () => irPassoTour(tourIdx + 1);
-  posicionarTour();
-  setTimeout(posicionarTour, 260);
+  requestAnimationFrame(posicionarTour);
 }
 function iniciarTutorial() {
   fecharTour();
   const tela = $('.tela.ativa');
   const id = tela ? tela.id : 'inicio';
-  const base = ROTEIROS_TOUR[id] || [];
-  const visiveis = base.filter(p => {
-    const el = $(p.sel);
-    if (!el) return false;
-    const r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
-  });
-  if (tela && tela.classList.contains('sem-ferramenta')) {
-    visiveis.unshift({ sel: `#${id} .q.ativo .lembrete`, titulo: 'Seus resultados anteriores', texto: 'Neste item não há ferramenta: compare aqui os resultados que você já registrou antes de responder.' });
+  if (document.documentElement.classList.contains('sem-matricula') && id !== 'inicio' && id !== 'entrega') {
+    tourPassos = [{ sel: `#${id} .pede-matricula`, titulo: 'Preencha sua matrícula primeiro', texto: 'Volte à tela Início, digite sua matrícula do SIGAA e clique em “Abrir meu recorte” para liberar esta questão.' }];
+  } else {
+    const base = ROTEIROS_TOUR[id] || [];
+    const visiveis = base.filter(p => {
+      const el = $(p.sel);
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+    });
+    if (tela && tela.classList.contains('sem-ferramenta')) {
+      visiveis.unshift({ sel: `#${id} .q.ativo .lembrete`, titulo: 'Seus resultados anteriores', texto: 'Neste item não há ferramenta: compare aqui os resultados que você já registrou antes de responder.' });
+    }
+    tourPassos = visiveis.filter(p => { const el = $(p.sel); return el && el.getBoundingClientRect().width > 0; });
   }
-  tourPassos = visiveis.filter(p => { const el = $(p.sel); return el && el.getBoundingClientRect().width > 0; });
   if (!tourPassos.length) return;
   const backdrop = document.createElement('div'); backdrop.className = 'tour-backdrop'; backdrop.onclick = fecharTour;
   const foco = document.createElement('div'); foco.className = 'tour-foco';

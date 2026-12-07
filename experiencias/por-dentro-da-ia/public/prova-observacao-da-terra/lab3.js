@@ -68,7 +68,7 @@ window.recorte.then(rc => {
     for (const c of [2, 1, 3, 4, 5]) {
       const f = n ? cont[c] / n : 0;
       const s = document.createElement('span'); s.style.width = f * 100 + '%'; s.style.background = CLASSES[c].cor; barra.append(s);
-      const li = document.createElement('li'); li.innerHTML = `<i style="background:${CLASSES[c].cor}"></i>${CLASSES[c].nome}: <b>${pct(f)}</b>`; leg.append(li);
+      const li = document.createElement('li'); li.innerHTML = `<i style="background:${CLASSES[c].cor}"></i>${c === 1 ? 'nativa' : CLASSES[c].nome}: <b>${pct(f)}</b>`; leg.append(li);
     }
     $('#l3Insp').innerHTML = insp >= 0 && modo === 'insp' ? `Ponto inspecionado <span class="l3-q" aria-hidden="true"></span>: coluna ${col(insp)}, linha ${lin(insp)}, <b>${nomeClasse(insp)}</b> no MapBiomas, similaridade ${num(sim[insp])} (${sim[insp] >= limiar ? 'acendeu' : 'não acendeu'}).` : '';
   }

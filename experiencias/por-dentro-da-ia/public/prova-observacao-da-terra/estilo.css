@@ -348,7 +348,7 @@ dialog.exemplo-dialog::backdrop{background:rgba(23,37,30,.5)}
 .img{margin:.3rem 0 .6rem;border:1px dashed #84948a;border-radius:4px;padding:.6rem;background:var(--folha)}
 .img img{display:block;max-width:100%;margin-bottom:.5rem}
 .img p{margin:0 0 .4rem;font-size:.88rem;color:var(--suave)}
-@media screen{#extra .img img{max-height:15rem;width:auto}}
+@media screen{#extra .img img{max-height:15rem;width:auto}#extra textarea{min-height:5.5rem}}
 
 /* telas estreitas: some o nome comprido da disciplina para a barra de telas caber */
 @media screen and (max-width:1100px){
@@ -381,7 +381,7 @@ dialog.exemplo-dialog::backdrop{background:rgba(23,37,30,.5)}
   .roteiro .q{display:flex!important;flex-direction:column;margin:.6rem 0 .9rem;padding-left:2rem;position:relative;break-inside:avoid}
   .roteiro .q .pergunta{order:-1;margin-bottom:.4rem}
   .q-letra{display:block;position:absolute;left:0;top:0;font:800 1.15rem/1.2 Archivo,sans-serif}
-  .tela-cab{margin:.8rem 0 .3rem;border-top:1.5px solid #000;border-bottom:0;padding-top:.5rem;break-after:avoid}.q-num{font-size:20pt;border:0;padding:0;min-width:0}.tela-cab h2{font-size:14pt}
+  .tela-cab{margin:.8rem 0 .3rem;border-top:1.5px solid #000;border-bottom:0;padding-top:.5rem;break-inside:avoid;break-after:avoid}.q-num{font-size:20pt;border:0;padding:0;min-width:0;break-inside:avoid}.tela-cab h2{font-size:14pt}
   .pergunta{margin-top:0;break-after:avoid;break-inside:avoid}
   .resultado{border:1px solid #999;break-inside:avoid}.resultado img{max-height:7.5cm;width:auto}
   .lembrete{break-inside:avoid}.lembrete img{display:none!important}.lembrete figure.vazio{display:none!important}

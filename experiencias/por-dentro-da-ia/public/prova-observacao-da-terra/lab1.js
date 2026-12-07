@@ -248,7 +248,7 @@ window.recorte.then(rc => {
       if (tipo === 'aef') { x.fillStyle = '#fff'; x.fillRect(xe - 7, yv(1, 0) - 30, 14, 60); x.strokeStyle = '#17251e'; x.lineWidth = 1.5; x.strokeRect(xe - 7, yv(1, 0) - 30, 14, 60); }
       else no(xe, yv(ne, i), raio);
       x.fillStyle = '#17251e'; x.textAlign = 'right'; x.fillText(n, xe - 14, yv(ne, i) + 4);
-      if (tipo === 'aef') { x.fillStyle = '#55635a'; x.font = '12px "Atkinson Hyperlegible", sans-serif'; x.fillText('(linha cinza: resume', xe - 14, yv(ne, i) + 22); x.fillText('64 ligações)', xe - 14, yv(ne, i) + 37); x.font = '13px "Atkinson Hyperlegible", sans-serif'; }
+      if (tipo === 'aef') { x.fillStyle = '#55635a'; x.font = '12px "Atkinson Hyperlegible", sans-serif'; x.fillText('(resume 64', xe - 14, yv(ne, i) + 22); x.fillText('ligações)', xe - 14, yv(ne, i) + 37); x.font = '13px "Atkinson Hyperlegible", sans-serif'; }
     });
     if (neu) for (let j = 0; j < neu; j++) no(xo, yv(neu, j), raio - 1);
     no(xs, H / 2, raio + 3, '#e0a526');
