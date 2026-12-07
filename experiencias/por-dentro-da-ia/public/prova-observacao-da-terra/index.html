@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=42">
+<link rel="stylesheet" href="estilo.css?v=43">
 </head>
 <body>
 <p class="aviso-celular" role="note">Esta prova foi feita para tela de computador. No celular as ferramentas não cabem: abra no computador para fazer.</p>
@@ -121,8 +121,8 @@
       </div>
     </div>
     <aside class="roteiro" aria-label="Roteiro da Questão 1">
-      <div class="q" data-q="1a" data-res="1"><p class="faca" data-texto="1a-faca">Escolha as 2 bandas do Sentinel-2, deixe a camada oculta com 0 neurônios, clique em Treinar e registre.</p><p class="pergunta" data-texto="1a-pergunta">Compare o acerto da rede com o chute fixo (a barra cinza, de quem responde sempre a mesma coisa). Depois escolha um lugar do mapa em que a rede errou e diga o que o gabarito mostra ali.</p><details class="exemplo"><summary>Ver um exemplo de resposta</summary><p data-texto="q1-exemplo">Em outro recorte, com 2 bandas e 0 neurônios, a rede acertou 62%, contra 58% de quem responde sempre “não é pasto”. Ela marcou como pasto boa parte da lavoura colhida.</p></details></div>
-      <div class="q" data-q="1b" data-res="1" data-ver="1a"><p class="faca" data-texto="1b-faca">Mantendo as 2 bandas, teste pelo menos 3 quantidades diferentes de neurônios até 6 (por exemplo: 1, 2, 4 e 6), clicando em Treinar a cada passo. As tentativas ficam anotadas. No fim, registre.</p><p class="pergunta" data-texto="1b-pergunta">Quanto a camada oculta melhorou o acerto em relação ao item a? O que aconteceu ao pôr mais neurônios?</p></div>
+      <div class="q" data-q="1a" data-res="1"><p class="faca" data-texto="1a-faca">Escolha as 2 bandas do Sentinel-2, deixe a camada oculta com 0 neurônios, clique em Treinar (leva alguns segundos) e registre.</p><p class="pergunta" data-texto="1a-pergunta">Compare o acerto da rede com o chute fixo (a barra cinza, de quem responde sempre a mesma coisa). Depois escolha um lugar do mapa em que a rede errou e diga o que o gabarito mostra ali.</p><details class="exemplo"><summary>Ver um exemplo de resposta</summary><p data-texto="q1-exemplo">Em outro recorte, com 2 bandas e 0 neurônios, a rede acertou 62%, contra 58% de quem responde sempre “não é pasto”. Ela marcou como pasto boa parte da lavoura colhida.</p></details></div>
+      <div class="q" data-q="1b" data-res="1" data-ver="1a"><p class="faca" data-texto="1b-faca">Mantendo as 2 bandas, teste pelo menos 3 quantidades diferentes de neurônios até 6 (por exemplo: 1, 2, 4 e 6), clicando em Treinar a cada passo (cada treino leva alguns segundos). As tentativas ficam anotadas. No fim, registre.</p><p class="pergunta" data-texto="1b-pergunta">Quanto a camada oculta melhorou o acerto em relação ao item a? O que aconteceu ao pôr mais neurônios?</p></div>
       <div class="q" data-q="1c" data-res="1"><p class="faca" data-texto="1c-faca">Troque a entrada para os 64 números do AlphaEarth, volte para 0 neurônios, clique em Treinar e registre.</p><p class="pergunta" data-texto="1c-pergunta">Qual foi o acerto da rede, e em que lugares do mapa ela ainda erra?</p></div>
       <div class="q" data-q="1d" data-ver="1b,1c"><p class="pergunta" data-texto="1d-pergunta">Comparando os itens b e c: o que a rede teve de aprender sozinha com as 2 bandas, e o que ela já recebeu pronto nos 64 números do AlphaEarth?</p></div>
     </aside>
@@ -237,7 +237,7 @@
         </div>
         <p id="l3Clique" class="l3-clique"></p>
         <p id="l3Insp" class="l3-insp" aria-live="polite"></p>
-        <label class="limiar"><span>Ajuste o limiar</span> <output id="l3LimiarTxt">0,94</output><input type="range" id="l3Limiar" min="0.85" max="0.99" step="0.01" value="0.94"><span class="l3-ext"><span>acende mais</span><span>acende menos</span></span></label>
+        <label class="limiar"><span>Ajuste o limiar</span> <output id="l3LimiarTxt">0,90</output><input type="range" id="l3Limiar" min="0.85" max="0.99" step="0.01" value="0.90"><span class="l3-ext"><span>acende mais</span><span>acende menos</span></span></label>
         <p id="l3Mouse" class="l3-mouse" aria-live="off"></p>
       </div>
       <div class="l3-res">
@@ -306,10 +306,10 @@
   </div>
 </section>
 </main>
-<script src="prova.js?v=42"></script>
-<script src="recorte.js?v=42"></script>
-<script src="lab1.js?v=42"></script>
-<script src="frases.js?v=42"></script>
-<script src="lab3.js?v=42"></script>
+<script src="prova.js?v=43"></script>
+<script src="recorte.js?v=43"></script>
+<script src="lab1.js?v=43"></script>
+<script src="frases.js?v=43"></script>
+<script src="lab3.js?v=43"></script>
 </body>
 </html>

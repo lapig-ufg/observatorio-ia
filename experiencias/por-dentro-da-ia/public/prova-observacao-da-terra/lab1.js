@@ -302,15 +302,33 @@ window.recorte.then(rc => {
     $('#l1SemTentativa').hidden = tentativas.length > 0;
   }
   function retrato() {
-    const cor = tipo === 'cor', s = 300, g = 14, W = cor ? 4 * s + 5 * g : 3 * s + 4 * g, H = s + 2 * g + 22;
-    const c = document.createElement('canvas'); c.width = W; c.height = H;
-    const x = c.getContext('2d');
-    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
-    x.fillStyle = '#17251e'; x.font = '15px "Atkinson Hyperlegible", sans-serif';
-    [[cImg, 'Imagem'], [cRef, 'Gabarito (MapBiomas)'], [cRede, 'Resposta da rede']].forEach(([cv, t], i) => {
-      x.drawImage(cv, g + i * (s + g), g, s, s); x.fillText(t, g + i * (s + g), s + g + 18);
-    });
-    if (cor) { x.drawImage(cGraf, g + 3 * (s + g), g, s, s * cGraf.height / cGraf.width); x.fillText('Bandas e fronteira', g + 3 * (s + g), s + g + 18); }
+    const cor = tipo === 'cor', g = 14, leg = 22;
+    const c = document.createElement('canvas');
+    if (cor) {
+      const s = 360, W = 2 * s + 3 * g, H = 2 * (s + leg) + 3 * g;
+      c.width = W; c.height = H;
+      const x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+      x.fillStyle = '#17251e'; x.font = '15px "Atkinson Hyperlegible", sans-serif';
+      const itens = [[cImg, 'Imagem'], [cRef, 'Gabarito (MapBiomas)'], [cRede, 'Resposta da rede']];
+      itens.forEach(([cv, t], i) => {
+        const col = i % 2, lin = Math.floor(i / 2);
+        const px = g + col * (s + g), py = g + lin * (s + leg + g);
+        x.drawImage(cv, px, py, s, s); x.fillText(t, px, py + s + 17);
+      });
+      const gx = g + (s + g), gy = g + (s + leg + g), gh = s * cGraf.height / cGraf.width;
+      x.drawImage(cGraf, gx, gy + (s - gh) / 2, s, gh);
+      x.fillText('Bandas e fronteira', gx, gy + s + 17);
+    } else {
+      const s = 340, W = 3 * s + 4 * g, H = s + 2 * g + leg;
+      c.width = W; c.height = H;
+      const x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+      x.fillStyle = '#17251e'; x.font = '15px "Atkinson Hyperlegible", sans-serif';
+      [[cImg, 'Imagem'], [cRef, 'Gabarito (MapBiomas)'], [cRede, 'Resposta da rede']].forEach(([cv, t], i) => {
+        x.drawImage(cv, g + i * (s + g), g, s, s); x.fillText(t, g + i * (s + g), s + g + 17);
+      });
+    }
     return c.toDataURL('image/jpeg', 0.88);
   }
   const PEDE = {

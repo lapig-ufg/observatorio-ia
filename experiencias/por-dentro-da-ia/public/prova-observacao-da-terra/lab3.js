@@ -6,7 +6,7 @@ window.recorte.then(rc => {
   const $ = s => raiz.querySelector(s);
   const { N, C } = rc, P = N * N, HA = (rc.info.passo ** 2) / 1e4;
   const cMapa = $('#l3Mapa'), cRef = $('#l3Ref');
-  let ref = -1, insp = -1, sim = null, limiar = 0.94, modo = 'ref';
+  let ref = -1, insp = -1, sim = null, limiar = 0.90, modo = 'ref';
   const camada = document.createElement('canvas'); camada.width = camada.height = N;
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const num = (v, c = 2) => v.toFixed(c).replace('.', ',');
@@ -174,11 +174,11 @@ window.recorte.then(rc => {
     const anterior = itemAtual;
     itemAtual = q;
     if (mudou && q === '3a') {
-      ref = -1; insp = -1; sim = null; limiar = 0.94;
+      ref = -1; insp = -1; sim = null; limiar = 0.90;
     } else if (q === '3b' && anterior !== '3c') {
       // o item b parte da referência e do limiar registrados no item a; o ponto do b é mantido ao voltar do c
       const ra = (typeof dados === 'object' && dados.resultados) ? dados.resultados['3a'] : null;
-      if (ra && ra.ref >= 0 && ra.ref < P) { ref = ra.ref; limiar = ra.limiar || 0.94; sim = rc.similaridade(ref); }
+      if (ra && ra.ref >= 0 && ra.ref < P) { ref = ra.ref; limiar = ra.limiar || 0.90; sim = rc.similaridade(ref); }
       if (mudou) insp = -1;
       const rb = (typeof dados === 'object' && dados.resultados) ? dados.resultados['3b'] : null;
       if (rb && rb.ref === ref && rb.insp >= 0) insp = rb.insp;
