@@ -318,7 +318,7 @@ function ativarItem(q) {
   const d = $(`.q[data-q="${q}"]`); if (!d) return;
   const rot = d.closest('.roteiro');
   const tela = d.closest('.tela');
-  if (tela) tela.classList.toggle('sem-ferramenta', d.hasAttribute('data-ver') && !d.querySelector('.faca'));
+  if (tela) tela.classList.toggle('sem-ferramenta', !$('.ferramenta', tela) || (d.hasAttribute('data-ver') && !d.querySelector('.faca')));
   $$('.q', rot).forEach(x => x.classList.toggle('ativo', x === d));
   $$('.r-abas button', rot).forEach(b => { b.classList.toggle('ativa', b.dataset.alvo === q); b.setAttribute('aria-selected', b.dataset.alvo === q); });
   rot.atualizarNav && rot.atualizarNav();
@@ -421,7 +421,7 @@ function pendencias() {
   if (!(dados.textos.nome || '').trim()) f.push(['Nome', '#inicio']);
   if (!(dados.textos.matricula || '').trim()) f.push(['Matrícula', '#inicio']);
   $$('.q:not([data-opcional])').forEach(d => {
-    const q = d.dataset.q, n = q[0] + q.slice(1);
+    const q = d.dataset.q, n = d.closest('.tela-unica') ? `Questão ${q[0]}` : q[0] + q.slice(1);
     if (d.dataset.res && !dados.resultados[q]) f.push([`${n}: registrar o resultado`, '#item-' + q]);
     if (!(dados.textos[q] || '').trim()) f.push([`${n}: escrever a resposta`, '#item-' + q]);
   });
@@ -579,6 +579,9 @@ const ROTEIROS_TOUR = {
     { sel: '#lab3 .l3-modos', titulo: 'Modo do clique', texto: 'Use “Referência” para escolher o pixel base (itens a e b) e “Inspecionar” para marcar um ponto de erro sem trocar a referência (item c).' },
     { sel: '#lab3 .limiar', titulo: 'Ajuste o limiar', texto: 'Arraste a barra para acender mais ou menos pixels e observe os dois cartões abaixo mudando ao vivo.' },
     { sel: '#q3 .roteiro', titulo: 'Siga a ordem dos itens', texto: 'Registre o resultado no botão amarelo e escreva sua resposta em cada aba para desbloquear a próxima.' }
+  ],
+  q4: [
+    { sel: '#q4 .roteiro', titulo: 'Questão aberta de fechamento', texto: 'Esta questão não usa ferramenta: basta escrever um parágrafo direto (de 4 a 6 linhas) com o conselho que você daria a um colega.' }
   ],
   extra: [
     { sel: '#extra .gee', titulo: 'Nome e coordenadas', texto: 'Copie as coordenadas de um ponto em Goiânia no Google Maps e cole aqui junto com o nome do lugar.' },

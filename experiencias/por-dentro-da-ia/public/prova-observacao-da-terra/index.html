@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=35">
+<link rel="stylesheet" href="estilo.css?v=36">
 </head>
 <body>
 <p class="aviso-celular" role="note">Esta prova foi feita para tela de computador. No celular as ferramentas não cabem: abra no computador para fazer.</p>
@@ -18,10 +18,11 @@
   <p class="topo-id"><a class="topo-voltar" href="../">← Ensino · Observatório UFG-IA</a><b>Prova final</b> <span>Entendendo e Usando IA para o Processo e Análise de Dados de Observação da Terra · UFG</span></p>
   <nav class="telas" aria-label="Telas da prova">
     <a href="#inicio" data-tela="inicio"><b>Início</b><small>instruções</small></a>
-    <a href="#q1" data-tela="q1"><b>Questão 1</b><small>Rede neural · 2,0</small></a>
-    <a href="#q2" data-tela="q2"><b>Questão 2</b><small>Frases · 3,0</small></a>
-    <a href="#q3" data-tela="q3"><b>Questão 3</b><small>Pixels parecidos · 5,0</small></a>
-    <a href="#extra" data-tela="extra"><b>Extra</b><small>opcional · +1,0</small></a>
+    <a href="#q1" data-tela="q1"><b>Questão 1</b><small>Rede neural · 2,5</small></a>
+    <a href="#q2" data-tela="q2"><b>Questão 2</b><small>Frases · 2,5</small></a>
+    <a href="#q3" data-tela="q3"><b>Questão 3</b><small>Pixels · 2,5</small></a>
+    <a href="#q4" data-tela="q4"><b>Questão 4</b><small>Fechamento · 2,5</small></a>
+    <a href="#extra" data-tela="extra"><b>Extra</b><small>opcional · +2,0</small></a>
     <a href="#entrega" data-tela="entrega"><b>Entrega</b><small>PDF</small></a>
   </nav>
   <button type="button" class="bt-duvida" id="btDuvida" aria-label="Abrir tutorial desta tela">? Dúvida</button>
@@ -42,7 +43,7 @@
         Mestrando Victor Alves Rodrigues Amaral</p>
       <dl class="c-dados">
         <div><dt>Modalidade</dt><dd>Para fazer em casa</dd></div>
-        <div><dt>Valor</dt><dd>10,0 pontos (+1,0 extra)</dd></div>
+        <div><dt>Valor</dt><dd>10,0 pontos (+2,0 extra)</dd></div>
         <div><dt>Entrega</dt><dd>PDF no SIGAA até 23h59 de 07/12/2026</dd></div>
       </dl>
       <div class="c-aluno">
@@ -73,10 +74,11 @@
 
     <table class="sumario">
       <tbody>
-        <tr><td>1</td><td><a href="#q1" data-ttl="q1">Uma rede neural aprende a achar pasto</a></td><td>2,0</td></tr>
-        <tr><td>2</td><td><a href="#q2" data-ttl="q2">Um modelo compara frases pelo sentido</a></td><td>3,0</td></tr>
-        <tr><td>3</td><td><a href="#q3" data-ttl="q3">O AlphaEarth acha pixels parecidos</a></td><td>5,0</td></tr>
-        <tr><td>+</td><td><a href="#extra">Extra: lugares parecidos em Goiânia (opcional)</a></td><td>+1,0</td></tr>
+        <tr><td>1</td><td><a href="#q1" data-ttl="q1">Uma rede neural aprende a achar pasto</a></td><td>2,5</td></tr>
+        <tr><td>2</td><td><a href="#q2" data-ttl="q2">Um modelo compara frases pelo sentido</a></td><td>2,5</td></tr>
+        <tr><td>3</td><td><a href="#q3" data-ttl="q3">O AlphaEarth acha pixels parecidos</a></td><td>2,5</td></tr>
+        <tr><td>4</td><td><a href="#q4" data-ttl="q4">O que você diria a um colega</a></td><td>2,5</td></tr>
+        <tr><td>+</td><td><a href="#extra">Extra: lugares parecidos em Goiânia (opcional)</a></td><td>+2,0</td></tr>
       </tbody>
     </table>
     <p><a class="botao" href="#q1">Começar pela Questão 1</a></p>
@@ -85,7 +87,7 @@
 
 <!-- ============ QUESTÃO 1 ============ -->
 <section class="tela" id="q1">
-  <header class="tela-cab"><span class="q-num"><small>Questão</small>1</span><div><h2 data-texto="q1-titulo">Uma rede neural aprende a achar pasto</h2><p class="explica" data-texto="q1-explica">Você vai treinar uma rede neural para separar o pasto do resto do seu recorte. Ela aprende com metade dos pixels e é testada na outra metade, comparando a resposta com o gabarito do MapBiomas. A entrada pode ser 2 das 13 bandas do Sentinel-2 ou os 64 números do AlphaEarth, um <i>embedding</i>: uma lista de números que resume um ano de imagens de vários satélites.</p></div><span class="pts">2,0 pontos</span></header>
+  <header class="tela-cab"><span class="q-num"><small>Questão</small>1</span><div><h2 data-texto="q1-titulo">Uma rede neural aprende a achar pasto</h2><p class="explica" data-texto="q1-explica">Você vai treinar uma rede neural para separar o pasto do resto do seu recorte. Ela aprende com metade dos pixels e é testada na outra metade, comparando a resposta com o gabarito do MapBiomas. A entrada pode ser 2 das 13 bandas do Sentinel-2 ou os 64 números do AlphaEarth, um <i>embedding</i>: uma lista de números que resume um ano de imagens de vários satélites.</p></div><span class="pts">2,5 pontos</span></header>
   <div class="tela-corpo">
     <div id="lab1" class="ferramenta lab1">
       <div class="l1-barra">
@@ -129,7 +131,7 @@
 
 <!-- ============ QUESTÃO 2 ============ -->
 <section class="tela" id="q2">
-  <header class="tela-cab"><span class="q-num"><small>Questão</small>2</span><div><h2 data-texto="q2-titulo">Um modelo compara frases pelo sentido</h2><p class="explica" data-texto="q2-explica">Este modelo transforma cada frase em 384 números (um <i>embedding</i>, como o AlphaEarth faz com os pixels) e ordena as oito descrições da mais parecida para a menos parecida com a sua busca. Você vai fazer <b>duas missões</b> sem repetir palavras da descrição escolhida: no <b>item a</b>, encontrar uma paisagem usando outras palavras; no <b>item b</b>, montar uma <b>armadilha do contrário</b> para ver o modelo se enganar. No <b>item c</b>, você compara os dois resultados.</p></div><span class="pts">3,0 pontos</span></header>
+  <header class="tela-cab"><span class="q-num"><small>Questão</small>2</span><div><h2 data-texto="q2-titulo">Um modelo compara frases pelo sentido</h2><p class="explica" data-texto="q2-explica">Este modelo transforma cada frase em 384 números (um <i>embedding</i>, como o AlphaEarth faz com os pixels) e ordena as oito descrições da mais parecida para a menos parecida com a sua busca. Você vai fazer <b>duas missões</b> sem repetir palavras da descrição escolhida: no <b>item a</b>, encontrar uma paisagem usando outras palavras; no <b>item b</b>, montar uma <b>armadilha do contrário</b> para ver o modelo se enganar. No <b>item c</b>, você compara os dois resultados.</p></div><span class="pts">2,5 pontos</span></header>
   <div class="tela-corpo">
     <div id="frases" class="ferramenta fr">
       <p class="fr-carga"><button class="botao" type="button" id="frCarregar">Carregar o modelo</button> <span id="frEstado" role="status">Cerca de 120 MB, só na primeira vez.</span></p>
@@ -220,7 +222,7 @@
 
 <!-- ============ QUESTÃO 3 ============ -->
 <section class="tela" id="q3">
-  <header class="tela-cab"><span class="q-num"><small>Questão</small>3</span><div><h2 data-texto="q3-titulo">O AlphaEarth acha pixels parecidos</h2><p class="explica" data-texto="q3-explica">No mesmo recorte da Questão 1, você clica num pixel de referência, e a página compara os 64 números dele com os de todos os outros, sem treino nenhum. Os pixels com similaridade acima do limiar acendem em amarelo: limiar alto acende poucos, limiar baixo acende muitos.</p></div><span class="pts">5,0 pontos</span></header>
+  <header class="tela-cab"><span class="q-num"><small>Questão</small>3</span><div><h2 data-texto="q3-titulo">O AlphaEarth acha pixels parecidos</h2><p class="explica" data-texto="q3-explica">No mesmo recorte da Questão 1, você clica num pixel de referência, e a página compara os 64 números dele com os de todos os outros, sem treino nenhum. Os pixels com similaridade acima do limiar acendem em amarelo: limiar alto acende poucos, limiar baixo acende muitos.</p></div><span class="pts">2,5 pontos</span></header>
   <div class="tela-corpo">
     <div id="lab3" class="ferramenta lab3">
       <div class="l3-mapas">
@@ -253,9 +255,19 @@
   </div>
 </section>
 
+<!-- ============ QUESTÃO 4 ============ -->
+<section class="tela sem-ferramenta tela-unica" id="q4">
+  <header class="tela-cab"><span class="q-num"><small>Questão</small>4</span><div><h2 data-texto="q4-titulo">O que você diria a um colega</h2><p class="explica" data-texto="q4-explica">Esta questão é aberta e pede a sua visão pessoal sobre o uso responsável da IA, depois da prova e das aulas. Não existe resposta certa: escreva como se estivesse conversando com alguém da turma.</p></div><span class="pts">2,5 pontos</span></header>
+  <div class="tela-corpo">
+    <aside class="roteiro" aria-label="Questão 4">
+      <div class="q" data-q="4a"><p class="pergunta" data-texto="4a-pergunta">Imagine que um colega vai usar IA pela primeira vez para trabalhar com imagens de satélite ou textos da sua área. O que você diria a ele sobre quando dá para confiar no resultado, quando é melhor desconfiar e que cuidado ter antes de usar isso na prática? <span class="dica-pergunta">Um parágrafo direto, de 4 a 6 linhas, já basta.</span></p></div>
+    </aside>
+  </div>
+</section>
+
 <!-- ============ EXTRA ============ -->
 <section class="tela" id="extra">
-  <header class="tela-cab"><span class="q-num"><small>Extra</small>+</span><div><h2 data-texto="x-titulo">Extra: lugares parecidos em Goiânia</h2><p class="explica" data-texto="x-explica">Opcional, vale +1,0 ponto. Você escolhe um lugar de Goiânia (por exemplo, o Parque Flamboyant), e um script no Google Earth Engine procura, dentro do município, os pixels cujos 64 números do AlphaEarth são mais parecidos com os do seu ponto. Depois você repete a busca com um segundo ponto do mesmo lugar, mas de outra superfície: o telhado do shopping, o estacionamento, a água do lago. Precisa de uma conta Google com acesso ao Earth Engine, gratuito para uso acadêmico, com cadastro de projeto no Google Cloud.</p></div><span class="pts">+1,0 ponto</span></header>
+  <header class="tela-cab"><span class="q-num"><small>Extra</small>+</span><div><h2 data-texto="x-titulo">Extra: lugares parecidos em Goiânia</h2><p class="explica" data-texto="x-explica">Opcional, vale +2,0 pontos. Você escolhe um lugar de Goiânia (por exemplo, o Parque Flamboyant), e um script no Google Earth Engine procura, dentro do município, os pixels cujos 64 números do AlphaEarth são mais parecidos com os do seu ponto. Depois você repete a busca com um segundo ponto do mesmo lugar, mas de outra superfície: o telhado do shopping, o estacionamento, a água do lago. Precisa de uma conta Google com acesso ao Earth Engine, gratuito para uso acadêmico, com cadastro de projeto no Google Cloud.</p></div><span class="pts">+2,0 pontos</span></header>
   <div class="tela-corpo">
     <div class="ferramenta">
       <ol class="passos" data-texto="x-passos">
@@ -296,10 +308,10 @@
   </div>
 </section>
 </main>
-<script src="prova.js?v=35"></script>
-<script src="recorte.js?v=35"></script>
-<script src="lab1.js?v=35"></script>
-<script src="frases.js?v=35"></script>
-<script src="lab3.js?v=35"></script>
+<script src="prova.js?v=36"></script>
+<script src="recorte.js?v=36"></script>
+<script src="lab1.js?v=36"></script>
+<script src="frases.js?v=36"></script>
+<script src="lab3.js?v=36"></script>
 </body>
 </html>
