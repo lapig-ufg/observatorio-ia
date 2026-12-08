@@ -50,11 +50,14 @@ export function carregar({ modelos, fontes = null, planos = null, perfis = null 
     if (!id || !nome) continue;
     const variantes = arr(f.variants).map((v) => {
       const notas = obj(v.scores);
+      const primeira = num(v.first_answer_s);
+      const total = num(v.e2e_s);
       return {
         esforco: str(v.effort) || "single",
         notas: Object.fromEntries(AREA_KEYS.map((k) => [k, num(notas[k])])),
         custo: num(v.cost_per_task),
-        tempo: num(v.e2e_s),
+        tempo: primeira ?? total,
+        tempoFonte: primeira != null ? "first_answer" : (total != null ? "e2e" : null),
         tps: num(v.tps),
         preco: num(obj(v.price).blended_3_1),
       };
@@ -65,6 +68,7 @@ export function carregar({ modelos, fontes = null, planos = null, perfis = null 
   const base = {
     coletadoEm: str(raiz.fetched_at),
     versaoIndice: num(raiz.intelligence_index_version),
+    tempoMetrica: str(raiz.time_metric) || null,
     familias,
     porId: new Map(familias.map((f) => [f.id, f])),
     fontes: lerFontes(fontes),
@@ -97,7 +101,7 @@ function montarFontesInfo(base, raiz) {
       medidas: {
         nota: (area = "intelligence") => `${INDICES_AA[area] ?? area}${area === "intelligence" ? v : ""} da Artificial Analysis (0 a 100)`,
         custo: "custo médio por tarefa que a Artificial Analysis pagou pela API ao rodar o índice",
-        tempo: "tempo típico de resposta medido pela Artificial Analysis, do envio ao fim da resposta",
+        tempo: "tempo médio até a primeira resposta, medido pela Artificial Analysis",
       },
     },
   };
@@ -500,9 +504,10 @@ export function selo(baixo, alto, k = "intelligence") {
   const faltam = [];
   if (ganho < EMPATE) return { selo: "nao-muda", texto: SELOS["nao-muda"], faltam };
   let custoOk = true, tempoOk = true;
-  const rc = razao(baixo.custo, alto.custo), rt = razao(baixo.tempo, alto.tempo);
+  const mesmoTempo = !baixo.tempoFonte || !alto.tempoFonte || baixo.tempoFonte === alto.tempoFonte;
+  const rc = razao(baixo.custo, alto.custo), rt = mesmoTempo ? razao(baixo.tempo, alto.tempo) : null;
   if (rc !== null) { const dobras = Math.log2(rc); custoOk = dobras <= 0 || ganho / dobras >= PONTOS_POR_DOBRA; } else faltam.push("custo");
-  if (rt !== null) tempoOk = rt <= TEMPO_MAX_DEGRAU; else faltam.push("tempo");
+  if (rt !== null) tempoOk = rt <= TEMPO_MAX_DEGRAU; else faltam.push(mesmoTempo ? "tempo" : "tempo comparável");
   const s = custoOk ? (tempoOk ? "compensa" : "compensa-mas-demora") : "teto";
   return { selo: s, texto: SELOS[s], faltam };
 }
@@ -512,12 +517,15 @@ function medirDegrau(f, de, para, k) {
   const [baixo, alto] = subindo ? [de, para] : [para, de];
   const s = selo(baixo, alto, k);
   const ganho = para.notas[k] - de.notas[k];
-  const rc = razao(baixo.custo, alto.custo), rt = razao(baixo.tempo, alto.tempo);
+  const mesmoTempo = !de.tempoFonte || !para.tempoFonte || de.tempoFonte === para.tempoFonte;
+  const rc = razao(baixo.custo, alto.custo);
   const dobras = rc ? Math.log2(rc) : null;
-  const mudancas = [fmt.pontos(ganho), relacao("custo", de.custo, para.custo), relacao("tempo", de.tempo, para.tempo)].join(" · ");
+  const mudancas = [fmt.pontos(ganho), relacao("custo", de.custo, para.custo), mesmoTempo ? relacao("tempo", de.tempo, para.tempo) : "tempo não comparável"].join(" · ");
   const porque = {
     "nao-muda": "a diferença fica abaixo de 1 ponto, que é empate",
-    "compensa": "o ganho acompanha o custo e a espera no máximo dobra",
+    "compensa": (s.faltam.includes("tempo") || s.faltam.includes("tempo comparável"))
+      ? "o ganho acompanha o custo; o tempo não entrou na conta"
+      : "o ganho acompanha o custo e a espera no máximo dobra",
     "compensa-mas-demora": `o ganho acompanha o custo, mas a espera passa de ${fmt.tempo(baixo.tempo)} para ${fmt.tempo(alto.tempo)}`,
     "teto": dobras > 0 ? `cada dobra de custo rende ${virgula(Math.abs(ganho) / dobras)} pontos, abaixo da referência de 6` : "o ganho é pequeno para o que muda",
   }[s.selo];
@@ -525,7 +533,14 @@ function medirDegrau(f, de, para, k) {
     de: de.esforco, para: para.esforco, sentido: subindo ? "subir" : "descer",
     nota_de: arred(de.notas[k], 1), nota_para: arred(para.notas[k], 1), ganho: arred(ganho, 1),
     custo_de: arred(de.custo, 4), custo_para: arred(para.custo, 4), custo_vezes: arred(razao(de.custo, para.custo), 2),
-    tempo_de: arred(de.tempo, 1), tempo_para: arred(para.tempo, 1), tempo_vezes: arred(razao(de.tempo, para.tempo), 2),
+    tempo_de: arred(de.tempo, 1), tempo_para: arred(para.tempo, 1),
+    tempo_vezes: mesmoTempo ? arred(razao(de.tempo, para.tempo), 2) : null,
+    tempo_de_fonte: de.tempoFonte ?? null, tempo_para_fonte: para.tempoFonte ?? null,
+    tempo_rotulo: de.tempoFonte && para.tempoFonte
+      ? (de.tempoFonte === para.tempoFonte
+          ? (de.tempoFonte === "first_answer" ? "1ª resposta" : "tempo total")
+          : "tempo")
+      : null,
     custo_de_txt: fmt.custo(de.custo), custo_para_txt: fmt.custo(para.custo), tempo_de_txt: fmt.tempo(de.tempo), tempo_para_txt: fmt.tempo(para.tempo),
     pontos_por_dobra: dobras && dobras > 0 ? arred(Math.abs(ganho) / dobras, 1) : null,
     selo: s.selo, selo_texto: s.texto, degrau: `${fmt.esforco(baixo.esforco)} → ${fmt.esforco(alto.esforco)}`, faltam: s.faltam,
@@ -1233,7 +1248,7 @@ export function montar_time(base, { planos = [], extras = [], escolhidos = {} } 
 export const METODO = {
   aa: "A nota principal vem do Intelligence Index v5 da Artificial Analysis (AA): de 0 a 100, média de quatro blocos de 25% (trabalho de conhecimento, código, ciência e geral). Ela mede acerto em tarefas difíceis; não mede conversa nem estilo de escrita. As 7 áreas (finanças, direito, saúde etc.) são índices próprios da AA.",
   custo: "Custo por tarefa é a média, em dólares, que a AA gastou pela API em cada tarefa do índice. Serve para comparar modelos entre si, não para prever a sua conta: a sua tarefa pode ser maior ou menor, e quem usa assinatura gasta cota, não dinheiro.",
-  tempo: "Tempo é o tempo típico de resposta medido pela AA numa consulta, do envio ao fim da resposta. Níveis de esforço altos pensam mais antes de responder, por isso demoram mais.",
+  tempo: "Tempo é a média, medida pela AA, até o primeiro token de resposta. Níveis de esforço altos pensam mais antes de responder, por isso demoram mais.",
   empate: "Diferença menor que 1 ponto na AA é empate técnico: fica dentro da variação normal das medidas e não diz quem é melhor.",
   esforco: "Esforço (low, medium, high, xhigh, max) é quanto o modelo pensa antes de responder. Mais esforço costuma dar mais nota, mas custa mais e demora mais; o ganho quase sempre se concentra nos primeiros degraus.",
   selo: "O selo de um degrau compara o que se ganha com o que se paga. Menos de 1 ponto: Não muda. Se cada dobra de custo rende pelo menos 6 pontos (a média da escada dos modelos) e a espera no máximo dobra: Compensa. Se o custo rende, mas a espera mais que dobra: Compensa, mas demora. Senão: Só se precisar do teto.",

@@ -358,7 +358,7 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
   const rankingMetrics = {
     nota: { label: "Inteligência", rule: "Maior nota de cada modelo na área selecionada." },
     custo: { label: "Preço", rule: "Menor custo por tarefa via API, entre os níveis avaliados." },
-    tempo: { label: "Velocidade", rule: "Menor tempo de resposta entre os níveis avaliados." }
+    tempo: { label: "Velocidade", rule: "Menor tempo até a 1ª resposta entre os níveis avaliados." }
   };
   let rankingRows = [];
   let rankingSearchMatches = [];
@@ -394,7 +394,7 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
             : `<span class="missing-val">sem dado</span>`}
         </span>
         <span class="rank-num-cell cost-cell num"><span class="sr-only">Custo por tarefa </span>${r.custo != null ? motor.fmt.custo(r.custo) : '<span class="missing-val">sem dado</span>'}</span>
-        <span class="rank-num-cell time-cell num"><span class="sr-only">Tempo de resposta </span>${r.tempo != null ? motor.fmt.tempo(r.tempo) : '<span class="missing-val">sem dado</span>'}</span>
+        <span class="rank-num-cell time-cell num"><span class="sr-only">Tempo até a 1ª resposta</span> ${r.tempo != null ? motor.fmt.tempo(r.tempo) : '<span class="missing-val">sem dado</span>'}</span>
         <span class="rank-arrow" aria-hidden="true">›</span>
       </button>
     `;
@@ -452,7 +452,7 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
     syncTabButtons($("ranking-tabs"), field);
     $("ranking-results").setAttribute("aria-labelledby", "ranking-tab-" + field);
     $("ranking-rule").textContent = floor === null ? rankingMetrics[field].rule
-      : (field === "custo" ? "Menor custo por tarefa via API dentro da margem de nota." : "Menor tempo de resposta dentro da margem de nota.");
+      : (field === "custo" ? "Menor custo por tarefa via API dentro da margem de nota." : "Menor tempo até a 1ª resposta dentro da margem de nota.");
     $("ranking-tie-note").hidden = field !== "nota";
     $("ranking-filter").hidden = field === "nota";
     $("ranking-margin").hidden = !state.limitarNota;
@@ -679,7 +679,7 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
         <tbody>
           ${areaRows}
           <tr class="compare-row-sep"><td>${metricTip("custo", "Custo por tarefa")}</td>${costCells}</tr>
-          <tr><td>${metricTip("tempo", "Tempo de resposta")}</td>${timeCells}</tr>
+          <tr><td>${metricTip("tempo", "Tempo até a 1ª resposta")}</td>${timeCells}</tr>
         </tbody>
       </table>
     `;
@@ -748,7 +748,7 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
       <div class="compare-area-list">
         ${areaBlocks}
         ${renderMetricBlock(metricTip("custo", "Custo por tarefa"), cols.map((c) => c.custo), motor.fmt.custo)}
-        ${renderMetricBlock(metricTip("tempo", "Tempo de resposta"), cols.map((c) => c.tempo), motor.fmt.tempo)}
+        ${renderMetricBlock(metricTip("tempo", "Tempo até a 1ª resposta"), cols.map((c) => c.tempo), motor.fmt.tempo)}
       </div>
     `;
   }
@@ -1154,7 +1154,7 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
         <div class="panel-kpis">
           <div class="kpi-box"><div class="kpi-label">${metricTip("nota", "Nota (0 a 100)")}</div><div class="kpi-val num">${motor.fmt.nota(currentVar.notas[state.area])}</div><div class="kpi-rank">${posNota != null ? `${posNota}º entre os modelos` : "—"}</div></div>
           <div class="kpi-box"><div class="kpi-label">${metricTip("custo", "Custo por tarefa")}</div><div class="kpi-val num">${motor.fmt.custo(currentVar.custo)}</div><div class="kpi-rank">${pos.posCost != null ? `${pos.posCost}º mais barato` : "—"}</div></div>
-          <div class="kpi-box"><div class="kpi-label">${metricTip("tempo", "Tempo de resposta")}</div><div class="kpi-val num">${motor.fmt.tempo(currentVar.tempo)}</div><div class="kpi-rank">${pos.posTime != null ? `${pos.posTime}º mais rápido` : "—"}</div></div>
+          <div class="kpi-box"><div class="kpi-label">${metricTip("tempo", "Tempo até a 1ª resposta")}</div><div class="kpi-val num">${motor.fmt.tempo(currentVar.tempo)}</div><div class="kpi-rank">${pos.posTime != null ? `${pos.posTime}º mais rápido` : "—"}</div></div>
         </div>
       </div>
     `;
@@ -1635,7 +1635,7 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
           <div class="obs-mini-panel-kpis">
             <div class="obs-mini-kpi"><span class="obs-mini-kpi-lbl">${metricTip("nota", "Nota")}</span><span class="obs-mini-kpi-val num">${v.notas[area] != null ? motor.fmt.nota(v.notas[area]) : "sem dado"}</span></div>
             <div class="obs-mini-kpi"><span class="obs-mini-kpi-lbl">${metricTip("custo", "Custo por tarefa")}</span><span class="obs-mini-kpi-val num">${v.custo != null ? motor.fmt.custo(v.custo) : "sem dado"}</span></div>
-            <div class="obs-mini-kpi"><span class="obs-mini-kpi-lbl">${metricTip("tempo", "Tempo de resposta")}</span><span class="obs-mini-kpi-val num">${v.tempo != null ? motor.fmt.tempo(v.tempo) : "sem dado"}</span></div>
+            <div class="obs-mini-kpi"><span class="obs-mini-kpi-lbl">${metricTip("tempo", "Tempo até a 1ª resposta")}</span><span class="obs-mini-kpi-val num">${v.tempo != null ? motor.fmt.tempo(v.tempo) : "sem dado"}</span></div>
           </div>
           <button type="button" class="btn-pill" style="align-self:flex-start" data-obs-action="${escHtml(JSON.stringify({ estado: JSON.parse(payload) }))}">Ver o modelo inteiro</button>
         </div>
@@ -2699,7 +2699,7 @@ export function montar(raiz, { endereco = "", carregarDados, aoEvento, corujaUrl
 
       <footer class="site-footer">
         <div class="site-footer-top">
-          <p>Fonte: Artificial Analysis, Intelligence Index v5. O custo é a média da AA por tarefa do índice, não o custo da sua tarefa; o tempo é a resposta típica medida pela AA.</p>
+          <p>Fonte: Artificial Analysis, Intelligence Index v5. O custo é a média da AA por tarefa do índice, não o custo da sua tarefa; o tempo é a média da AA até a primeira resposta.</p>
           <span class="footer-curadoria">curadoria LAPIG/UFG</span>
         </div>
         <details class="about-data">

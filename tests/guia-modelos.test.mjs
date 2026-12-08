@@ -29,6 +29,16 @@ test("lê o guia-modelos.json, ordena os esforços e não transforma ausência e
   assert.equal(models.indexVersion, 5);
 });
 
+test("prefere first_answer_s ao e2e_s antigo", () => {
+  const j = { families: [{ id: "x", name: "X", creator: "A", variants: [
+    { ...variant("high", 50, 1, 99), first_answer_s: 10 },
+    variant("low", 40, 1, 42),
+  ]}]};
+  const f = g.modelsFromJson(j).families[0];
+  assert.equal(f.variants.find((v) => v.effort === "high").e2e, 10);
+  assert.equal(f.variants.find((v) => v.effort === "low").e2e, 42);
+});
+
 test("o ranking usa o melhor resultado e marca empate abaixo de 1 ponto", () => {
   const rows = g.rankFamilies(g.modelsFromJson(json), "intelligence");
   assert.deepEqual(rows.map((r) => [r.family.id, r.score, r.top.effort, r.floor]), [["opus", 59.1, "max", 34.8], ["sol", 58.5, "max", 46.3]]);

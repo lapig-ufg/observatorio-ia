@@ -95,7 +95,7 @@ export function modelsFromJson(json: unknown): GuideModels {
         priceBlended: num(price.blended_3_1),
         tps: num(v.tps),
         ttft: num(v.ttft_s),
-        e2e: num(v.e2e_s),
+        e2e: num(v.first_answer_s) ?? num(v.e2e_s),
       };
     }).sort((a, b) => effortRank(a.effort) - effortRank(b.effort));
     if (!variants.length) continue;
