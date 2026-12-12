@@ -320,7 +320,7 @@ function Authors({ data }: { data: SurveyData }) {
       <h2 id="sv-decision-title">{t("Antes de submeter: um roteiro de decisão")}</h2>
       <ol className="sv-decision">
         <li><h3>{t("Usei IA só para correção gramatical ou ortográfica?")}</h3><p>{t("Confira a política do destino: Elsevier e Sage têm dispensas para apoio básico; LMS e Thieme exigem declaração inclusive de não uso. Não extrapole uma dispensa ou obrigação para outro título.")}</p></li>
-        <li><h3>{t("O destino veda gerar texto ou limita a IA à linguagem?")}</h3><p>{t("Exemplos reconfirmados: ASME, Optica, RAE e Educação & Sociedade vedam gerar o texto; ADSA limita a escrita à linguagem. Se seu uso contrariar a política, não o oculte: consulte a editoria sobre a admissibilidade e as medidas necessárias.")}</p></li>
+        <li><h3>{t("O destino veda gerar texto ou limita a IA à linguagem?")}</h3><p>{t("Entre os exemplos da base, ASME, Optica, RAE e Educação & Sociedade vedam gerar o texto. A ADSA limita a escrita à linguagem. Confira no histórico a cobertura de cada ficha e consulte a editoria sobre a admissibilidade do uso.")}</p></li>
         <li><h3>{t("A IA fez parte do método (dados, código, análise)?")}</h3><p>{t("Descreva de forma reproduzível no local exigido, com ferramenta, versão e parâmetros pertinentes. Nem toda limitação de escrita proíbe IA como método científico.")}</p></li>
         <li><h3>{t("Declare no local e no formato exigidos")}</h3><p>{t("Seção própria, Agradecimentos, nota de rodapé, carta ou sistema de submissão, conforme o periódico.")}</p></li>
         <li><h3>{t("Verifique e guarde o registro")}</h3><p>{t("Confira citações, números e resultados nas fontes originais. Guarde o registro de uso; verifique também as regras para responder aos revisores, sem presumir que sejam iguais às da preparação do manuscrito.")}</p></li>
@@ -332,7 +332,7 @@ function Authors({ data }: { data: SurveyData }) {
     </section>
     <section className="sv-block" aria-labelledby="sv-guide-title">
       <h2 id="sv-guide-title">{t("Guia rápido por periódico de destino")}</h2>
-      <p className="sv-intro">{t("Seleção de entidades com os quatro eixos reconciliados nesta revisão, com ênfase em geociências, engenharia e agrárias. As regras não são automaticamente extensíveis a todo periódico da editora ou sociedade.")}</p>
+      <p className="sv-intro">{t("Seleção da base publicada, com ênfase em geociências, engenharia e ciências agrárias. O histórico informa quais fichas foram cotejadas neste ciclo. Consulte as instruções vigentes do periódico de destino.")}</p>
       <div className="sv-table-wrap"><table className="sv-table">
         <thead><tr><th scope="col">{t("Periódicos")}</th><th scope="col">{t("Editora ou sociedade")}</th><th scope="col">{t("Gerar texto com IA")}</th><th scope="col">{t("Onde e como declarar")}</th><th scope="col">{t("Revisores")}</th><th scope="col">{t("Verificação")}</th></tr></thead>
         <tbody>{data.guide.map(row => <tr key={row[0]}><th scope="row">{row[0]}</th><td>{row[1]}</td><td><Rich text={row[2]} /></td><td>{row[3]}</td><td>{row[4]}</td><td>{VERIFICATION_LABEL[row[5]] || row[5]}</td></tr>)}</tbody>
