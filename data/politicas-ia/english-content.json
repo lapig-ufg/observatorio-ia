@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "462821bfc6e64f5f5b7c6d2b7709406fcbf6b48905b448f1511c10bbe7df294a",
+  "sourceSha256": "2d8e72ecd71d29578b73455475933e3bb7c195cf4da999a97cd92d3ae5e5ca0c",
   "messages": [
     [
       "Human responsibility, different rules",
@@ -19,25 +19,25 @@
     ],
     [
       "Brazil: dataset description, not a census",
-      "44 of 51 Brazilian journals have an AI clause (86% of this sample). Revista Contabilidade & Finanças limits AI in writing to language assistance, and Rev Rene requires disclosure in Methods and the cover letter. These figures describe the published dataset."
+      "52 of 59 Brazilian journals have an AI clause (88% of this sample). GEOUSP and Revista de Geografia (UFJF) have distinct disclosure rules. These figures describe the published dataset."
     ],
     [
       "Coverage and limits",
-      "The partial review for the 5 December 2026 cycle reconciled 92 of 194 records across all four policy fields. It adds 8 policies and updates 0 existing policies. 102 records are pending. The latest full review covers the 28 November 2026 cycle."
+      "The partial review for 12 December 2026 reconciled 41 of 207 records across all four policy fields. It adds 13 policies. 166 records are pending in this cycle. The latest full review covers the 28 November 2026 cycle."
     ]
   ],
   "cross": [
     [
       "Scope of comparison",
-      "Purposive sample of 194 entities. The partial review for the 5 December 2026 cycle reconciled 92 of 194 records across all four policy fields. It adds 8 policies and updates 0 existing policies. 102 records are pending. The latest full review covers the 28 November 2026 cycle."
+      "Purposive sample of 207 entities. The partial review for 12 December 2026 reconciled 41 of 207 records across all four policy fields. It adds 13 policies. 166 records are pending in this cycle. The latest full review covers the 28 November 2026 cycle."
     ],
     [
       "Text generation",
-      "121 Allowed, 37 Restricted, 16 Prohibited, 17 No rule located and 3 Not applicable. See notes for exceptions and AI as a research method."
+      "125 Allowed, 45 Restricted, 17 Prohibited, 17 No rule located and 3 Not applicable. See notes for exceptions and AI as a research method."
     ],
     [
       "Peer review",
-      "108 records allow conditional use, 25 prohibit use and 61 have no coded provision. See individual notes for conditions."
+      "116 records allow conditional use, 26 prohibit use and 65 have no coded provision. See individual notes for conditions."
     ],
     [
       "Images",
@@ -49,7 +49,7 @@
     ],
     [
       "Brazil",
-      "44/51 journals have a coded clause (86% of the sample). 22/51 have a coded provision for reviewers."
+      "52/59 journals have a coded clause (88% of the sample). 26/59 have a coded provision for reviewers."
     ]
   ],
   "trendText": {
@@ -91,13 +91,13 @@
     }
   },
   "brasil": [
-    "**Brazilian sample.** 44 of 51 Brazilian journals have a coded AI clause (86% of the sample). Of those with a clause, 23 allow, 16 restrict and 5 prohibit generating text.",
-    "**Additions on 5 December.** Revista Contabilidade & Finanças (FEA/USP) requires a statement before References and limits AI-assisted writing to language support. Rev Rene (UFC) requires disclosure in the cover letter and Methods, sets conditions for images and prohibits the creation of primary research data with AI.",
+    "**Brazilian sample.** 52 of 59 Brazilian journals have a coded AI clause (88% of the sample). Of those with a clause, 25 allow, 21 restrict and 6 prohibit generating text.",
+    "**Additions on 12 December.** Revista Iniciativa Econômica (UNESP) distinguishes writing disclosure from Methods. Vivência (UFRN) requires a form with purpose and prompt and protects manuscripts under review.",
     "**Reviewers.** RBG, Gestão & Produção and RBLA allow some language support for a reviewer’s own report. RAE’s instructions prohibit AI assistance in assessment and uploading the review report for editing. Check the rules of each journal.",
     "**Disclosure:** Scientia Agricola requires Methods for AI use plus a statement before References; the manuscript-format section requires that statement even when AI was not used. The previous description was corrected. In Educação & Sociedade, auxiliary use is mentioned at the end without a mandatory section heading.",
     "**SciELO:** the preliminary guide of 14 September 2023 advises transparency in the Abstract and Methods or equivalent. Adoption and exceptions must be confirmed in journal instructions; the guide does not establish an identical rule throughout the network.",
     "**CNPq and other agencies.** Ordinance No. 3,004/2026, effective November 18, 2026, details generative AI disclosure in CNPq-supported research and requires predictive AI disclosure in projects that train models. Reviewers must retain human judgment and must not enter third-party documents into generative AI tools. The CNPq record links to Brazil’s Official Gazette. FAPESP, CAPES and FAPEG have their own scopes.",
-    "**Coverage.** The partial review for 5 December reconciled 10 of 51 Brazilian journals. The audit history records the outcome for each entity."
+    "**Coverage.** The partial review for 12 December reconciled 12 of 59 Brazilian journals across all four policy fields. The audit history records the outcome for each journal."
   ],
   "checks": [
     "**Target and role:** read the journal/event rules for the article type and your role. The publisher's general policy alone does not establish every title's operational rule.",
@@ -128,12 +128,12 @@
       "Purposive survey compiled on 14–16 October 2026, with an initial reference date of 16 October. The latest full review covers the 28 November 2026 cycle. The history records when each source was consulted."
     ],
     [
-      "Partial review of 5 December 2026",
-      "The partial review for the 5 December 2026 cycle reconciled 92 of 194 records across all four policy fields. It adds 8 policies and updates 0 existing policies. 102 records are pending. The latest full review covers the 28 November 2026 cycle."
+      "Partial review of 12 December 2026",
+      "The partial review for 12 December 2026 reconciled 41 of 207 records across all four policy fields. It adds 13 policies. 166 records are pending in this cycle. The latest full review covers the 28 November 2026 cycle."
     ],
     [
       "Sample",
-      "The dataset retains 186 existing entities and adds 8. It covers 194 entities and includes 51 Brazilian journals. Searches in Portuguese and English covered societies, publishers and journals."
+      "The dataset retains 194 existing entities and adds 13. It covers 207 entities and includes 59 Brazilian journals. Searches in Portuguese and English covered societies, publishers and journals."
     ],
     [
       "Coding",
