@@ -1,19 +1,19 @@
 {
-  "start": "2026-12-05",
-  "end": "2026-12-05",
-  "reviewedAt": "2026-12-05",
+  "start": "2026-12-12",
+  "end": "2026-12-12",
+  "reviewedAt": "2026-12-12",
   "dateBasis": "included",
   "title": {
-    "pt": "Agentes sob verificação, custos dos modelos e evidência em pesquisa",
-    "en": "Verifying agents, model costs and research evidence"
+    "pt": "Agentes em teste, provas sob revisão e IA local",
+    "en": "Testing agents, checking proofs and running AI locally"
   },
   "method": {
-    "pt": "A fila observada em 05/12/2026 às 19h34min23s de Brasília tinha 70 candidatos capturados de 28/11 a 05/12. A coleta tem precisão de dia. Todos os originais foram lidos em sessão autenticada. Foram 68 inclusões e duas exclusões por duplicação editorial comprovada. O recorte é a data de incorporação ao Observatório. As publicações originais vão de 20/08 a 04/12/2026 e mantêm suas datas. As contagens descrevem a fila observada, e a observação não mede a distribuição de temas em todo o Medium.",
-    "en": "The queue observed on 5 December 2026 at 19:34:23 Brasília time contained 70 candidates collected from 28 November to 5 December. Collection dates have day-level precision. All originals were read in the authenticated session. The review added 68 articles and excluded two verified editorial duplicates. The edition is dated by inclusion in the Observatory. The original articles date from 20 August to 4 December 2026 and retain their publication dates. Counts describe the observed queue. They do not estimate the distribution of topics across Medium."
+    "pt": "A fila observada em 12/12/2026 às 13h58min50s de Brasília tinha 44 candidatos capturados de 6 a 12 de dezembro, com precisão de dia e sem saldo anterior. A equipe editorial leu integralmente os 44 originais na sessão autenticada. Foram 42 inclusões, uma duplicata editorial e um descarte por falta de análise substantiva. A edição usa a data de inclusão no Observatório. As datas originais vão de 5 de novembro a 11 de dezembro de 2026. O corpus descreve a seleção observada, com alcance insuficiente para representar todo o Medium ou para validar de forma independente os trabalhos citados.",
+    "en": "The queue observed on 12 December 2026 at 13:58:50 Brasília time contained 44 candidates captured from 6 to 12 December, with day-level precision and no outstanding items from the prior cycle. All 44 originals were read in the authenticated session. The review added 42 articles, removed one editorial duplicate and excluded one article with little substantive analysis. The edition uses the date of inclusion in the Observatory. Original publication dates range from 5 November to 11 December 2026. The corpus covers the selection observed and cannot represent all of Medium or independently validate the cited work."
   },
   "summary": {
-    "pt": "Agentes, RAG e aplicações (26) e estratégia, mercado e impactos (18) concentram 44 dos 68 textos. Nas aplicações, os casos mais informativos mostram diferenças entre declarar sucesso e confirmar resultado, entre acrescentar contexto e recuperar contexto útil e entre delegar etapas e comprovar o resultado. Os comparativos de modelos põem desempenho, custos e licenciamento no mesmo quadro. Em matemática e criptografia, ensaios e explicações retomam alegações de avanço e examinam o que foi mostrado nas condições de cada teste. Artigos de opinião e previsões foram atribuídos aos autores. Notícias de fornecedores, demonstrações e experimentos de escopo restrito oferecem evidências diferentes sobre adoção e desempenho.",
-    "en": "Agents, RAG and applications (26) and strategy, market and impacts (18) account for 44 of 68 articles. Applications illustrate the differences between reporting and confirming success, adding context and retrieving useful context, and delegating steps and verifying results. Model comparisons consider performance, costs and licensing together. In mathematics and cryptography, essays and explainers revisit claims of advances and examine what was demonstrated under each set of conditions. Opinions and forecasts are attributed to their authors. Vendor announcements, demonstrations and small-scale experiments offer different kinds of evidence about adoption and performance."
+    "pt": "Estratégia, mercado e impactos reúne 13 dos 42 textos. Aprendizado, pesquisa e produtividade soma 11, e agentes, RAG e aplicações, nove. Uma questão atravessa os três temas: que evidência sustenta uma alegação de sucesso? Em agentes, os guias separam a resposta do estado final da tarefa. Em matemática, ensaios pedem checagem externa e correspondência entre a prova formal e a afirmação anunciada. Em infraestrutura, uma simulação descreve respostas fluentes após queda de precisão e estima custos sob hipóteses explícitas. Lançamentos, cenários econômicos e experiências pessoais completam o corpus. Cada tipo de fonte permite inferências de alcance diferente.",
+    "en": "Strategy, market and impacts accounts for 13 of the 42 articles. Learning, research and productivity adds 11, and agents, RAG and applications adds nine. A question connects them: what evidence supports a claim of success? Agent guides separate a response from the final state of the task. Mathematics essays call for external checks and a match between the formal proof and the advertised claim. In infrastructure, a simulation reports fluent answers after an accuracy collapse and estimates costs under explicit assumptions. Launches, economic scenarios and personal accounts round out the corpus. Each type of source supports conclusions of a different scope."
   },
   "topics": [
     {
@@ -22,25 +22,12 @@
         "en": "Technical foundations of AI"
       },
       "summary": {
-        "pt": "Um protótipo de teclado combina previsão de caracteres com decisões sobre latência, calibração e ergonomia. Outro texto propõe uma representação por transporte geométrico e invariância. O primeiro oferece um caso de implementação com alcance restrito. O segundo formula uma hipótese que ainda exige comparação empírica.",
-        "en": "One keyboard prototype combines character prediction with decisions about latency, calibration and ergonomics. Another article proposes a representation based on geometric transport and invariance. The prototype offers a narrow implementation case. The second text presents a hypothesis that needs comparative evidence."
+        "pt": "Os dois textos recorrem ao xadrez para discutir limites de uma técnica. Um ensaio explica por que a busca continua útil em sistemas que aprenderam a avaliar posições. O outro usa jogos, pixels e pintura para introduzir representações e generalização. Os exemplos ajudam a entender escolhas de modelagem e têm alcance restrito para comparar sistemas de IA generativa.",
+        "en": "Two articles use chess to discuss the limits of a technique. One explains why search remains useful in systems that learned to evaluate positions. The other draws on games, pixels and painting to introduce representation and generalization. The examples explain modeling choices and give limited grounds for comparing generative AI systems."
       },
       "sourceIds": [
-        "medium-b85ad0074618",
-        "medium-bdb367e8caf8"
-      ]
-    },
-    {
-      "title": {
-        "pt": "Transformers e mecanismos de atenção",
-        "en": "Transformers and attention mechanisms"
-      },
-      "summary": {
-        "pt": "A análise de modelos com camadas reutilizadas separa economia de armazenamento de pesos de computação em inferência, memória e tempo por resposta. As contas dependem do hardware, da repetição das camadas e do volume de uso. Uma rede menor em parâmetros não implica, por si só, menor demanda do centro de dados.",
-        "en": "The analysis of models that reuse layers separates weight-storage savings from inference computation, memory and response time. Its estimates depend on hardware, repeated computation and usage volume. A lower parameter count alone does not establish lower data-center demand."
-      },
-      "sourceIds": [
-        "medium-f1282675e612"
+        "medium-a4042e68935f",
+        "medium-f72727229453"
       ]
     },
     {
@@ -49,17 +36,15 @@
         "en": "Language models and generative AI"
       },
       "summary": {
-        "pt": "Os glossários ligam conceitos como inferência, quantização e cache a escolhas práticas. As análises sobre raciocínio e marcas em texto mostram por que uma explicação plausível ou um sinal estatístico exige evidência independente. Em IA clínica, a coluna diferencia propostas regulatórias, anúncios e avaliações. Benchmarks e relatos de fornecedores não medem efetividade no cuidado real.",
-        "en": "Glossaries connect inference, quantization and caching to practical choices. Discussions of reasoning and text watermarking show why plausible explanations and statistical signals need independent evidence. In clinical AI, a column distinguishes regulatory proposals, announcements and evaluations. Benchmarks and vendor reports do not measure effectiveness in real care."
+        "pt": "Cinco textos discutem limites de modelos. A simulação da inferência em chips analógicos descreve perda de precisão com respostas ainda fluentes. Os ganhos de energia são estimativas para componentes, sem medição de um sistema físico. Os ensaios sobre detectores de escrita e categorias de capacidade mostram como impressões e sinais isolados podem levar a inferências frágeis. O guia sobre IA local organiza escolhas de memória, custo e privacidade sem medir a adoção de cada opção.",
+        "en": "Five articles discuss model limitations. A simulation of inference on analog chips reports that accuracy can collapse while answers stay fluent. Its energy gains are estimates for components, with no measurement of a physical system. Essays about writing detectors and capability classes show how impressions and single signals can lead to weak inferences. The guide to local AI organizes memory, cost and privacy trade-offs without measuring adoption."
       },
       "sourceIds": [
-        "medium-7600bb2667de",
-        "medium-7607d4b1f9e1",
-        "medium-fd6062aeac14",
-        "medium-36688d993a48",
-        "medium-9bc31ca15bed",
-        "medium-a618b2033021",
-        "medium-12746a2a1d9c"
+        "medium-f8d275dad366",
+        "medium-25d9d1f5b152",
+        "medium-a7843fa7897c",
+        "medium-e14feaf68f18",
+        "medium-3d0252726204"
       ]
     },
     {
@@ -68,36 +53,19 @@
         "en": "Agents, RAG and applications"
       },
       "summary": {
-        "pt": "Nas 26 publicações, a questão recorrente é quando adicionar um agente, uma ferramenta ou uma etapa de verificação. Testes relatados com contexto de repositório, extração de recibos, reservas simuladas e coordenação multiagente usam métricas distintas. O resultado declarado deve ser conferido no código, nos dados ou no estado externo. Os artigos sobre MCP e habilidades reutilizáveis discutem integração, acionamento e permissões, com benefícios dependentes da tarefa.",
-        "en": "Across 26 articles, a recurring question is when to add an agent, a tool or a verification stage. Reported tests on repository context, receipt extraction, simulated bookings and multi-agent coordination use different metrics. Claims of task completion should be checked against code, data or external state. Articles on MCP and reusable skills discuss integration, activation and permissions, with benefits that depend on the task."
+        "pt": "Nove leituras examinam arquitetura, ferramentas e avaliação. Os casos de planejamento e depuração mostram por que registrar a execução ajuda a localizar erros. O curso de Marina Wyss distingue resultado, fidelidade às fontes e regras de operação. Os textos sobre autorização e supervisão descrevem propostas ou experimentos de escopo definido. Os guias de Claude e MCP ajudam a formular critérios de aceite e a interpretar custos, com resultados de fornecedores circunscritos às condições divulgadas.",
+        "en": "Nine articles examine architecture, tools and evaluation. Planning and debugging examples show how recording execution can help locate errors. Marina Wyss's course distinguishes outcomes, grounding and operational requirements. Articles on authorization and oversight discuss proposals or experiments with defined scope. Claude and MCP guides help frame acceptance criteria and interpret costs, with vendor results bounded by the reported conditions."
       },
       "sourceIds": [
-        "medium-1994a6680f97",
-        "medium-54aa96e074e9",
-        "medium-dcdcde6a02e1",
-        "medium-710374adc34b",
-        "medium-76456ae77f62",
-        "medium-023679b74a77",
-        "medium-810b4ed82d50",
-        "medium-d0243ac4ef40",
-        "medium-1d08ab58fcca",
-        "medium-e6d5953d1c83",
-        "medium-b0d4c419277d",
-        "medium-847169dcb113",
-        "medium-df8867a47f8e",
-        "medium-becf2631dce8",
-        "medium-c25b7ce34bcb",
-        "medium-3ee9740ffe23",
-        "medium-9df0fce7301f",
-        "medium-70eebe4a9c76",
-        "medium-30bedd34fa5e",
-        "medium-b88bf0886836",
-        "medium-d79d711a5bc3",
-        "medium-dd65caaa0903",
-        "medium-dfb19f987831",
-        "medium-deb1e2449043",
-        "medium-b847542156c4",
-        "medium-1fa6d16e83ce"
+        "medium-585e12dac2c9",
+        "medium-71ce5858659f",
+        "medium-ad3c4eff6407",
+        "medium-965369b63215",
+        "medium-fa2031a951bd",
+        "medium-cb647811370d",
+        "medium-e52d5ca6351f",
+        "medium-31e9974ed20c",
+        "medium-b74ca67e8170"
       ]
     },
     {
@@ -106,12 +74,12 @@
         "en": "Data, vectors and knowledge management"
       },
       "summary": {
-        "pt": "Os dois casos partem de problemas diferentes. Um examina como registrar proveniência, versão e validade quando pacotes de conhecimento circulam entre ferramentas. O outro usa um modelo para propor mapeamentos de esquemas, sujeitos a validação antes da importação determinística. As escolhas favorecem auditoria. Os testes descritos cobrem poucos pacotes ou esquemas selecionados.",
-        "en": "The two cases start with different problems. One examines provenance, versioning and validity when knowledge bundles move across tools. The other uses a model to propose schema mappings that are checked before deterministic import. Both choices support auditing. The reported tests cover a small number of bundles or selected schemas."
+        "pt": "Dois textos examinam como representar e recuperar informação. Um retoma álgebra linear e as hipóteses de uma representação vetorial. O outro explora um desenho de RAG que muda a forma de selecionar contexto. Os exemplos dão material para comparar a qualidade do contexto e o custo de obtê-lo. As conclusões dependem da representação, do corpus, das perguntas de teste e da arquitetura de referência.",
+        "en": "Two articles examine how information is represented and retrieved. One revisits linear algebra and the assumptions behind a vector representation. The other explores a RAG design that changes how context is selected. The examples give readers ways to compare context quality and the cost of obtaining it. Conclusions depend on the representation, corpus, test questions and comparison architecture."
       },
       "sourceIds": [
-        "medium-abf53b11d8d3",
-        "medium-e0583969697d"
+        "medium-2bac807227a7",
+        "medium-44c98908a609"
       ]
     },
     {
@@ -120,28 +88,23 @@
         "en": "Strategy, market and impacts"
       },
       "summary": {
-        "pt": "Ensaios sobre investimento, trabalho e previsões para 2027 discutem retorno sobre capital, requalificação e limites para a autonomia. As análises de lançamentos mostram que acesso aos pesos, licença e custo de operação são questões distintas. Textos sobre criptografia separam descobertas matemáticas, complexidade em teoria e ameaça prática a sistemas em uso. A edição reúne argumentos e avaliações publicadas por terceiros, com graus de evidência distintos.",
-        "en": "Essays on investment, work and 2027 forecasts discuss returns on capital, reskilling and limits on autonomy. Release analyses show that access to weights, licensing and operating cost are separate questions. Cryptography articles distinguish mathematical discoveries, theoretical complexity and practical threats to deployed systems. The edition brings together arguments and third-party evaluations with different levels of evidence."
+        "pt": "Treze textos tratam de lançamentos, comparativos e mudanças econômicas. Relatos sobre Qwen4 e execução local descrevem testes em máquinas e cargas específicas. Lançamentos de modelos de texto e vídeo apresentam capacidades alegadas e condições de acesso. Ensaios sobre trabalho, rentabilidade e infraestrutura propõem cenários, com evidência desigual sobre adoção e produtividade. Um relato publicado em novembro preserva a data original ao entrar nesta edição pela data de inclusão.",
+        "en": "Thirteen articles cover launches, comparisons and economic change. Reports on Qwen4 and local deployment describe tests on specific machines and workloads. Text and video model releases report claimed capabilities and access conditions. Essays about work, returns and infrastructure propose scenarios with varying evidence on adoption and productivity. A November account retains its original publication date and enters the edition by inclusion date."
       },
       "sourceIds": [
-        "medium-09724a47ef0c",
-        "medium-41b281938797",
-        "medium-f0a4a68e6c04",
-        "medium-6df07d44ad76",
-        "medium-cfb089204a68",
-        "medium-1de22e218df3",
-        "medium-3575a4a0eac4",
-        "medium-b60eac583d06",
-        "medium-9938a2edebe0",
-        "medium-8eef8666e98d",
-        "medium-86238f181fd7",
-        "medium-bdd60f94b295",
-        "medium-b0beefc378db",
-        "medium-4a5a3bb45bed",
-        "medium-050d94e45faa",
-        "medium-05831d9786f4",
-        "medium-cf1c79c48f37",
-        "medium-489df336b1c8"
+        "medium-df1cd83f65d7",
+        "medium-f2bbcf0fd7a7",
+        "medium-0603642915e3",
+        "medium-aae070be9f4c",
+        "medium-bb786251a13a",
+        "medium-01d864ef572e",
+        "medium-1dd0c4a2eb73",
+        "medium-735e0bf361d9",
+        "medium-8aca93537b28",
+        "medium-df5783471210",
+        "medium-0ffc19e40bfa",
+        "medium-4db2ee7054b5",
+        "medium-71114f1fb2e0"
       ]
     },
     {
@@ -150,433 +113,276 @@
         "en": "Learning, research and productivity"
       },
       "summary": {
-        "pt": "Os textos de produtividade trazem fluxos com notebooks, visualizações e artefatos. Entrevistas e ensaios de formação discutem portfólio, pensamento próprio e verificação de respostas. Nos casos de matemática, os autores relatam ou examinam alegações de provas assistidas por IA. A discussão distingue conferir passos em um verificador formal, confirmar que o enunciado corresponde ao problema e avaliar a prova com especialistas.",
-        "en": "Productivity articles cover notebooks, visualizations and artifacts. Interviews and training essays discuss portfolios, independent thought and response checking. In the mathematics cases, authors report or examine claims of AI-assisted proofs. The discussion distinguishes checking steps in a formal verifier, confirming that the statement matches the problem and obtaining expert assessment."
+        "pt": "Onze leituras discutem verificação científica, formação e fluxos de trabalho. Em matemática, Carmine De Stefano distingue enunciados anunciados, formalizações e resultados com checagem externa. Nos textos sobre agentes em experimentos de ML, os resultados dependem do benchmark e do desenho de avaliação. Protótipos para ensino, entrevistas e planos de estudo mostram escolhas práticas e registram limites, como a ausência de observação em uso real. As demonstrações de ferramentas e os relatos pessoais ajudam a formular hipóteses para testar.",
+        "en": "Eleven articles discuss scientific verification, learning and workflows. In mathematics, Carmine De Stefano distinguishes announced statements, formalizations and independently checked results. In reports of agents running ML experiments, results depend on the benchmark and evaluation design. Teaching prototypes, interviews and study plans describe practical choices and report limits such as a lack of observation in real use. Tool demonstrations and personal accounts help identify hypotheses to test."
       },
       "sourceIds": [
-        "medium-128ccb92fa1c",
-        "medium-c78d983782b8",
-        "medium-b96b946b5928",
-        "medium-36342208374b",
-        "medium-c1de47f0243e",
-        "medium-633091d91e51",
-        "medium-ec952989cfab",
-        "medium-ba858fde5c3d",
-        "medium-37199f53997e",
-        "medium-22dd0dfc6be0",
-        "medium-b18c7a7cfbed",
-        "medium-5756adf2654b"
+        "medium-27818adddbb4",
+        "medium-5ff5f1bf011b",
+        "medium-210f7cbf23c9",
+        "medium-506c99d1a344",
+        "medium-2896acfc0404",
+        "medium-a492fe84c15e",
+        "medium-a4765c76f8d0",
+        "medium-ce8091f0f708",
+        "medium-c5848dbb6f76",
+        "medium-fad5b2be1341",
+        "medium-4266997980ca"
       ]
     }
   ],
   "corpus": [
     {
-      "id": "medium-7600bb2667de",
-      "date": "2026-08-20",
-      "title": "Claude Just Started Watermarking Its Writing. Here’s What Every AI Writer Needs to Know",
-      "url": "https://medium.com/@mubashirburfat4/claude-just-started-watermarking-its-writing-heres-what-every-ai-writer-needs-to-know-7600bb2667de"
-    },
-    {
-      "id": "medium-128ccb92fa1c",
-      "date": "2026-11-23",
-      "title": "AI Just Cracked the Hardest Problem in Mathematics. It Will Change Everything",
-      "url": "https://albertoromgar.medium.com/ai-just-cracked-the-hardest-problem-in-mathematics-it-will-change-everything-128ccb92fa1c"
-    },
-    {
-      "id": "medium-1994a6680f97",
-      "date": "2026-11-08",
-      "title": "Here is the AI engineer stack for 2027, Save your jobs during AI lay offs",
-      "url": "https://medium.com/data-science-collective/here-is-the-ai-engineer-stack-for-2027-save-your-jobs-during-ai-lay-offs-1994a6680f97"
-    },
-    {
-      "id": "medium-09724a47ef0c",
-      "date": "2026-11-24",
-      "title": "The (mis)Anthropic IPO, the Most Ominous in the History of Disruptive Technology",
-      "url": "https://medium.com/predict/the-mis-anthropic-ipo-the-most-ominous-in-the-history-of-disruptive-technology-09724a47ef0c"
-    },
-    {
-      "id": "medium-c78d983782b8",
-      "date": "2026-11-21",
-      "title": "One Notebook, One Prompt, One Interactive Website. Here’s the New Gemini Notebook Workflow.",
-      "url": "https://medium.com/@mubashirburfat4/one-notebook-one-prompt-one-interactive-website-heres-the-new-gemini-notebook-workflow-c78d983782b8"
-    },
-    {
-      "id": "medium-7607d4b1f9e1",
-      "date": "2026-11-08",
-      "title": "If You Can’t Answer These 10 Questions, You’re Not Ready for Your AI Interview",
-      "url": "https://medium.com/ai-engineering-simplified/if-you-cant-answer-these-10-questions-you-re-not-ready-for-your-ai-interview-7607d4b1f9e1"
-    },
-    {
-      "id": "medium-54aa96e074e9",
-      "date": "2026-11-25",
-      "title": "Anthropic Says Stop Building AI Agents. Here’s What That Actually Means",
-      "url": "https://medium.com/data-science-collective/anthropic-says-stop-building-ai-agents-heres-what-that-actually-means-54aa96e074e9"
-    },
-    {
-      "id": "medium-41b281938797",
-      "date": "2026-11-20",
-      "title": "Thoughts on AI ̶2̶0̶2̶7̶ ̶2̶0̶3̶0̶ 2027",
-      "url": "https://medium.com/@tgof137/thoughts-on-ai-%CC%B62%CC%B60%CC%B62%CC%B67%CC%B6-%CC%B62%CC%B60%CC%B63%CC%B60%CC%B6-2027-41b281938797"
-    },
-    {
-      "id": "medium-dcdcde6a02e1",
-      "date": "2026-10-10",
-      "title": "Stop Using Claude Code Without Ponytail (It Beats Karpathy’s Famous 4 Line CLAUDE.md)",
-      "url": "https://medium.com/@itaispector1/stop-using-claude-code-without-ponytail-it-beats-karpathys-famous-4-line-claude-md-dcdcde6a02e1"
-    },
-    {
-      "id": "medium-710374adc34b",
-      "date": "2026-11-25",
-      "title": "5 Huge Updates to Claude You Might Have Missed",
-      "url": "https://generativeai.pub/5-huge-updates-to-claude-you-might-have-missed-710374adc34b"
-    },
-    {
-      "id": "medium-b96b946b5928",
-      "date": "2026-11-27",
-      "title": "Two AI Models Claim to Have Solved a 47-Year-Old Mathematical Problem",
-      "url": "https://vplevris.medium.com/two-ai-models-claim-to-have-solved-a-47-year-old-mathematical-problem-b96b946b5928"
-    },
-    {
-      "id": "medium-f0a4a68e6c04",
-      "date": "2026-11-27",
-      "title": "The Next 6 Months Could Be Brutal for Chinese AI Models",
-      "url": "https://medium.com/the-ai-studio/the-next-6-months-could-be-brutal-for-chinese-ai-models-f0a4a68e6c04"
-    },
-    {
-      "id": "medium-36342208374b",
-      "date": "2026-11-20",
-      "title": "10 Unusual Data Visualizations You Can Build With AI",
-      "url": "https://medium.com/data-science-collective/10-unusual-data-visualizations-you-can-build-with-ai-36342208374b"
-    },
-    {
-      "id": "medium-c1de47f0243e",
-      "date": "2026-11-27",
-      "title": "17 Million Lines of AI Code Just Cracked a 167-year-old problem",
-      "url": "https://ai.plainenglish.io/17-million-lines-of-ai-code-just-cracked-a-167-year-old-problem-c1de47f0243e"
-    },
-    {
-      "id": "medium-76456ae77f62",
-      "date": "2026-11-28",
-      "title": "The Biggest Problem in Brownfield AI Isn’t the Harness or the Model. It’s Context.",
-      "url": "https://aiadvances.org/the-biggest-problem-in-brownfield-ai-isnt-the-harness-or-the-model-it-s-context-76456ae77f62"
-    },
-    {
-      "id": "medium-fd6062aeac14",
-      "date": "2026-11-28",
-      "title": "Your AI’s Reasoning Isn’t a Receipt",
-      "url": "https://aiadvances.org/your-ais-reasoning-isn-t-a-receipt-fd6062aeac14"
-    },
-    {
-      "id": "medium-36688d993a48",
-      "date": "2026-11-28",
-      "title": "Does Claude Deliberately Sabotage Your AI/ML Work? I Learned What Really Happened",
-      "url": "https://xhinker.medium.com/does-claude-deliberately-sabotage-your-ai-ml-work-i-learned-what-really-happened-36688d993a48"
-    },
-    {
-      "id": "medium-023679b74a77",
-      "date": "2026-11-28",
-      "title": "7 Claude Prompting Habits You Need to Unlearn (Even Anthropic Says So)",
-      "url": "https://medium.com/ai-engineering-simplified/7-claude-prompting-habits-you-need-to-unlearn-even-anthropic-says-so-023679b74a77"
-    },
-    {
-      "id": "medium-6df07d44ad76",
-      "date": "2026-11-25",
-      "title": "Qwen3.8 27B Shrinks From 53.8GB to 5.9GB! Bonsai 2.5 Scores 75.6% on SWE-bench Any Catch?",
-      "url": "https://medium.com/@mikesulka/qwen3-8-27b-shrinks-from-53-8gb-to-5-9gb-bonsai-2-5-scores-75-6-on-swe-bench-any-catch-6df07d44ad76"
-    },
-    {
-      "id": "medium-633091d91e51",
-      "date": "2026-11-26",
-      "title": "Anthropic Is Giving Away the Training for a $550K Job. For Free.",
-      "url": "https://medium.com/coinmonks/anthropic-is-giving-away-the-training-for-a-550k-job-for-free-633091d91e51"
-    },
-    {
-      "id": "medium-ec952989cfab",
-      "date": "2026-11-27",
-      "title": "7 AI Workflows That Give You an Unfair Advantage at Work (Most People Still Start From a Blank Prompt)",
-      "url": "https://medium.com/ai-engineering-simplified/7-ai-workflows-that-give-you-an-unfair-advantage-at-work-most-people-still-start-from-a-blank-ec952989cfab"
-    },
-    {
-      "id": "medium-ba858fde5c3d",
-      "date": "2026-11-29",
-      "title": "Is It Your Thinking or Your AI’s?",
-      "url": "https://medium.com/change-your-mind/is-it-your-thinking-or-your-ais-ba858fde5c3d"
-    },
-    {
-      "id": "medium-810b4ed82d50",
-      "date": "2026-11-24",
-      "title": "Top AI Coders Barely Prompt. They Write Specs Instead.",
-      "url": "https://aiadvances.org/top-ai-coders-barely-prompt-they-write-specs-instead-810b4ed82d50"
-    },
-    {
-      "id": "medium-d0243ac4ef40",
-      "date": "2026-11-30",
-      "title": "Claude Just Changed How MCP Works (Most Developers Haven’t Noticed)",
-      "url": "https://medium.com/ai-engineering-simplified/claude-just-changed-how-mcp-works-most-developers-havent-noticed-d0243ac4ef40"
-    },
-    {
-      "id": "medium-1d08ab58fcca",
-      "date": "2026-11-28",
-      "title": "You Can Now Reverse Engineer Anything With AI",
-      "url": "https://medium.com/the-ai-brief/you-can-now-reverse-engineer-anything-with-ai-1d08ab58fcca"
-    },
-    {
-      "id": "medium-f1282675e612",
-      "date": "2026-11-30",
-      "title": "Do Looped LLMs Shrink the Data Center? I Counted the Real Costs",
-      "url": "https://aiadvances.org/do-looped-llms-shrink-the-data-center-i-counted-the-real-costs-f1282675e612"
-    },
-    {
-      "id": "medium-cfb089204a68",
-      "date": "2026-11-23",
-      "title": "ChatGPT 6.2 Astra vs. Fable 5.2: Complete Breakdown (It’s Not Even Close)",
-      "url": "https://medium.com/the-ai-studio/chatgpt-6-2-astra-vs-fable-5-2-complete-breakdown-its-not-even-close-cfb089204a68"
-    },
-    {
-      "id": "medium-e6d5953d1c83",
-      "date": "2026-11-29",
-      "title": "Claude Fable 5.2 Built an Operating System With 1,000 AI Agents. Here’s How",
-      "url": "https://ai.plainenglish.io/claude-fable-5-2-built-an-operating-system-with-1-000-ai-agents-heres-how-e6d5953d1c83"
-    },
-    {
-      "id": "medium-b0d4c419277d",
-      "date": "2026-11-25",
-      "title": "Forget Agent Harness: Recursive Harness Memory 10x Better",
-      "url": "https://medium.com/data-science-collective/forget-agent-harness-recursive-harness-memory-10x-better-b0d4c419277d"
-    },
-    {
-      "id": "medium-1de22e218df3",
-      "date": "2026-11-30",
-      "title": "Is it time for AI Winter III?",
-      "url": "https://aiadvances.org/is-it-time-for-ai-winter-iii-1de22e218df3"
-    },
-    {
-      "id": "medium-847169dcb113",
-      "date": "2026-11-30",
-      "title": "How to Build an AI Trading Agent With OpenClaw + Telegram + Python — Part 2",
-      "url": "https://aiadvances.org/how-to-build-an-ai-trading-agent-with-openclaw-telegram-python-part-2-847169dcb113"
-    },
-    {
-      "id": "medium-df8867a47f8e",
-      "date": "2026-11-11",
-      "title": "Who Owns an Agent’s Memory? The Platform Remembered. The Agent Still Restarted the Gateway.",
-      "url": "https://aiadvances.org/who-owns-an-agents-memory-the-platform-remembered-the-agent-still-restarted-the-gateway-df8867a47f8e"
-    },
-    {
-      "id": "medium-3575a4a0eac4",
-      "date": "2026-11-30",
-      "title": "What AI Insiders Expect In 2027",
-      "url": "https://ai.plainenglish.io/i-mapped-every-major-2027-ai-insider-prediction-here-is-what-actually-matters-3575a4a0eac4"
-    },
-    {
-      "id": "medium-b60eac583d06",
-      "date": "2026-11-30",
-      "title": "Today’s AI Is a Jurassic Park Where Sam Altman and Dario Amodei Hold the Keys but Control Nothing",
-      "url": "https://medium.com/predict/todays-ai-is-a-jurassic-park-where-sam-altman-and-dario-amodei-hold-the-keys-but-control-nothing-b60eac583d06"
-    },
-    {
-      "id": "medium-9938a2edebe0",
-      "date": "2026-11-29",
-      "title": "You Cannot Prepare for AI Job Loss",
-      "url": "https://pub.towardsai.net/you-cannot-prepare-for-ai-job-loss-9938a2edebe0"
-    },
-    {
-      "id": "medium-8eef8666e98d",
-      "date": "2026-12-01",
-      "title": "Did Anthropic’s AI Really Break the Internet?",
-      "url": "https://medium.com/the-ai-brief/did-anthropics-ai-really-break-the-internet-8eef8666e98d"
-    },
-    {
-      "id": "medium-37199f53997e",
-      "date": "2026-11-29",
-      "title": "Claude Artifacts Can Now Become Desktop Apps: A New Productivity Opportunity",
-      "url": "https://medium.com/@mubashirburfat4/claude-artifacts-can-now-become-desktop-apps-a-new-productivity-opportunity-37199f53997e"
-    },
-    {
-      "id": "medium-becf2631dce8",
-      "date": "2026-11-30",
-      "title": "Anthropic Just Killed AI Agents",
-      "url": "https://uxplanet.org/anthropic-just-killed-ai-agents-becf2631dce8"
-    },
-    {
-      "id": "medium-86238f181fd7",
-      "date": "2026-11-30",
-      "title": "Did AI Just Break the Internet’s Encryption? I Looked. Here’s the Truth.",
-      "url": "https://medium.com/data-science-collective/did-ai-just-break-the-internets-encryption-i-looked-here-s-the-truth-86238f181fd7"
-    },
-    {
-      "id": "medium-bdd60f94b295",
-      "date": "2026-11-29",
-      "title": "7 Key Numbers From Anthropic’s First Week as a Public Company",
-      "url": "https://medium.com/the-ai-studio/7-key-numbers-from-anthropics-first-week-as-a-public-company-bdd60f94b295"
-    },
-    {
-      "id": "medium-b85ad0074618",
-      "date": "2026-12-01",
-      "title": "Anthropic’s Biggest Mistake: Even Its Best AI Is Built on the Wrong Math",
-      "url": "https://aiadvances.org/dont-fall-into-the-anthropic-trap-they-re-building-the-wrong-ai-with-the-wrong-math-b85ad0074618"
-    },
-    {
-      "id": "medium-22dd0dfc6be0",
-      "date": "2026-12-01",
-      "title": "The Weird Way AI Came To Be",
-      "url": "https://aiadvances.org/the-weird-way-ai-came-to-be-22dd0dfc6be0"
-    },
-    {
-      "id": "medium-c25b7ce34bcb",
-      "date": "2026-12-01",
-      "title": "Why Traditional APIs Fall Short for AI Agent — And How Model Context Protocol (MCP) Solves It",
-      "url": "https://kuriko-iwai.medium.com/why-traditional-apis-fall-short-for-ai-agent-and-how-model-context-protocol-mcp-solves-it-c25b7ce34bcb"
-    },
-    {
-      "id": "medium-3ee9740ffe23",
-      "date": "2026-12-01",
-      "title": "Stop Buying AI Agents. Start Building Harnesses.",
-      "url": "https://medium.com/data-science-collective/stop-buying-ai-agents-start-building-harnesses-3ee9740ffe23"
-    },
-    {
-      "id": "medium-bdb367e8caf8",
-      "date": "2026-12-01",
-      "title": "I Made an AI Keyboard",
-      "url": "https://medium.com/@phamryan1510/i-made-an-ai-keyboard-bdb367e8caf8"
-    },
-    {
-      "id": "medium-b0beefc378db",
-      "date": "2026-11-26",
-      "title": "AI Didn’t Devalue Coding. We Did.",
-      "url": "https://medium.com/@alexander.katrompas/ai-didnt-devalue-coding-we-did-b0beefc378db"
-    },
-    {
-      "id": "medium-9df0fce7301f",
-      "date": "2026-12-02",
-      "title": "Did Anthropic Just Kill AI Agents? (Most People Missed the Real Point)",
-      "url": "https://medium.com/ai-engineering-simplified/did-anthropic-just-kill-ai-agents-most-people-missed-the-real-point-9df0fce7301f"
-    },
-    {
-      "id": "medium-9bc31ca15bed",
-      "date": "2026-11-27",
-      "title": "Before You Build Your First AI: The 10 Concepts Nobody Told You About.",
-      "url": "https://pub.towardsai.net/before-you-build-your-first-ai-the-10-concepts-nobody-told-you-about-9bc31ca15bed"
-    },
-    {
-      "id": "medium-70eebe4a9c76",
-      "date": "2026-12-01",
-      "title": "Reflection Agents: Teaching AI to Critique and Improve Its Own Work With Python & LangGraph",
-      "url": "https://aiadvances.org/reflection-agents-teaching-ai-to-critique-and-improve-its-own-work-with-python-langgraph-70eebe4a9c76"
-    },
-    {
-      "id": "medium-4a5a3bb45bed",
-      "date": "2026-12-02",
-      "title": "You Only Have to Crack One Safe: How AI’s Math Discoveries Can Change Security Forever",
-      "url": "https://medium.com/@cdcore/you-only-have-to-crack-one-safe-how-ais-math-discoveries-can-change-security-forever-4a5a3bb45bed"
-    },
-    {
-      "id": "medium-050d94e45faa",
-      "date": "2026-12-01",
-      "title": "Why Is Chinese AI Free? I Followed the Money, and “Free” Turned Out to Be Three Different Things",
-      "url": "https://medium.com/loengnavy/why-is-chinese-ai-free-i-followed-the-money-and-free-turned-out-to-be-three-different-things-050d94e45faa"
-    },
-    {
-      "id": "medium-30bedd34fa5e",
-      "date": "2026-11-30",
-      "title": "What You See Is What You Get: 2,122 Benchmark Runs on AI Coding Agents",
-      "url": "https://generativeai.pub/what-you-see-is-what-you-get-2-122-benchmark-runs-on-ai-coding-agents-30bedd34fa5e"
-    },
-    {
-      "id": "medium-b88bf0886836",
+      "id": "medium-df1cd83f65d7",
       "date": "2026-12-03",
-      "title": "I Hired a Team of AI Agents. I Became Their Worst Manager.",
-      "url": "https://medium.com/@ferretmartin91/i-hired-a-team-of-ai-agents-i-became-their-worst-manager-b88bf0886836"
+      "title": "The Story of ChatGPT — What Happened Before The Tweet",
+      "url": "https://medium.com/activated-thinker/the-story-of-chatgpt-what-happened-before-the-tweet-df1cd83f65d7"
     },
     {
-      "id": "medium-d79d711a5bc3",
-      "date": "2026-11-24",
-      "title": "I Let AI Write 100% of My Code for 30 Days. Here Are the 7 Architectural Traps That Emerged.",
-      "url": "https://medium.com/@JustSnehal/i-let-ai-write-100-of-my-code-for-30-days-here-are-the-7-architectural-traps-that-emerged-d79d711a5bc3"
-    },
-    {
-      "id": "medium-b18c7a7cfbed",
-      "date": "2026-11-30",
-      "title": "The AI Revolution Is Moving Fast. Here Are 7 Things You Should Learn",
-      "url": "https://pub.towardsai.net/the-ai-revolution-is-moving-fast-here-are-7-things-you-should-learn-b18c7a7cfbed"
-    },
-    {
-      "id": "medium-abf53b11d8d3",
-      "date": "2026-11-28",
-      "title": "OKF v0.3 and AI-XF v0.6: A Knowledge Standard Learns That Trust Expires",
-      "url": "https://medium.com/@davidroliver/okf-v0-3-and-ai-xf-v0-6-a-knowledge-standard-learns-that-trust-expires-abf53b11d8d3"
-    },
-    {
-      "id": "medium-dd65caaa0903",
+      "id": "medium-27818adddbb4",
       "date": "2026-12-03",
-      "title": "You probably don’t need an agent to read receipts with Qwen3.8-27B",
-      "url": "https://aiadvances.org/you-probably-dont-need-an-agent-to-read-receipts-with-qwen3-8-27b-dd65caaa0903"
+      "title": "The Race to Build the World’s Best AI Mathematician",
+      "url": "https://vplevris.medium.com/the-race-to-build-the-worlds-best-ai-mathematician-27818adddbb4"
     },
     {
-      "id": "medium-e0583969697d",
-      "date": "2026-12-03",
-      "title": "I Stopped Asking AI to Convert Our Data. I Taught a Tiny Model to Write the Converter Instead.",
-      "url": "https://aiadvances.org/i-stopped-asking-ai-to-convert-our-data-i-taught-a-tiny-model-to-write-the-converter-instead-e0583969697d"
-    },
-    {
-      "id": "medium-dfb19f987831",
+      "id": "medium-2bac807227a7",
       "date": "2026-12-04",
-      "title": "Does it need to be AI or can it be a button?",
-      "url": "https://yimregister.medium.com/does-it-need-to-be-ai-or-can-it-be-a-button-dfb19f987831"
+      "title": "Two Lines of Linear Algebra Just Broke the Biggest Assumption About AI",
+      "url": "https://ai.plainenglish.io/two-lines-of-linear-algebra-just-broke-the-biggest-assumption-about-ai-2bac807227a7"
     },
     {
-      "id": "medium-05831d9786f4",
+      "id": "medium-5ff5f1bf011b",
       "date": "2026-12-03",
-      "title": "What If AI Breaks the Mathematics That Protects the Internet?",
-      "url": "https://vplevris.medium.com/what-if-ai-breaks-the-mathematics-that-protects-the-internet-05831d9786f4"
+      "title": "Gemini Notebook vs ChatGPT Projects: Which One Should You Actually Use in 2026?",
+      "url": "https://medium.com/@mubashirburfat4/gemini-notebook-vs-chatgpt-projects-which-one-should-you-actually-use-in-2026-5ff5f1bf011b"
     },
     {
-      "id": "medium-cf1c79c48f37",
-      "date": "2026-12-01",
-      "title": "Amazon Just Dropped an Open LLM Nobody Saw Coming",
-      "url": "https://medium.com/the-ai-brief/amazon-just-dropped-an-open-llm-nobody-saw-coming-cf1c79c48f37"
+      "id": "medium-f2bbcf0fd7a7",
+      "date": "2026-12-02",
+      "title": "Russia’s Biggest Bank Just Dropped a 708B Open AI Model",
+      "url": "https://medium.com/the-ai-studio/russias-biggest-bank-just-dropped-a-708b-open-ai-model-f2bbcf0fd7a7"
     },
     {
-      "id": "medium-a618b2033021",
+      "id": "medium-585e12dac2c9",
       "date": "2026-12-04",
-      "title": "8 New Advanced AI Terms You Should Know About",
-      "url": "https://generativeai.pub/8-new-advanced-ai-terms-you-should-know-about-a618b2033021"
+      "title": "The AI Watchdog Got Worse When It Could Read the Other AI’s Mind",
+      "url": "https://pub.towardsai.net/the-ai-watchdog-got-worse-when-it-could-read-the-other-ais-mind-585e12dac2c9"
     },
     {
-      "id": "medium-deb1e2449043",
+      "id": "medium-0603642915e3",
+      "date": "2026-12-03",
+      "title": "The AI Encryption Scare: What You Actually Need to Know (Facts and Advice Only)",
+      "url": "https://albertoromgar.medium.com/the-ai-encryption-scare-what-you-actually-need-to-know-facts-and-advice-only-0603642915e3"
+    },
+    {
+      "id": "medium-aae070be9f4c",
+      "date": "2026-12-05",
+      "title": "You Think AI Is Overhyped? You’re Not Ready for What’s Coming Next.",
+      "url": "https://aiadvances.org/you-think-ai-is-overhyped-youre-not-ready-for-what-s-coming-next-aae070be9f4c"
+    },
+    {
+      "id": "medium-bb786251a13a",
+      "date": "2026-12-06",
+      "title": "Alibaba’s New Qwen4 Ran Claude Code, Codex and GitHub Copilot on my 16 GB Mac mini. It Passed 24 of 24 Hard Runs.",
+      "url": "https://aiadvances.org/alibabas-new-qwen4-ran-claude-code-codex-and-github-copilot-on-my-16-gb-mac-mini-bb786251a13a"
+    },
+    {
+      "id": "medium-71ce5858659f",
       "date": "2026-12-04",
-      "title": "How to Use the ADHD Skill in Claude Code for More Creative Ideas",
-      "url": "https://ai.plainenglish.io/how-to-use-the-adhd-skill-in-claude-code-for-more-creative-ideas-deb1e2449043"
+      "title": "Plan-and-Execute Agents: Separating Planning from Doing in AI With Python & LangGraph",
+      "url": "https://aiadvances.org/plan-and-execute-agents-separating-planning-from-doing-in-ai-with-python-langgraph-71ce5858659f"
     },
     {
-      "id": "medium-b847542156c4",
+      "id": "medium-ad3c4eff6407",
+      "date": "2026-12-04",
+      "title": "30 AI Agents Every AI Engineer Must Build",
+      "url": "https://levelup.gitconnected.com/30-ai-agents-every-ai-engineer-must-build-ad3c4eff6407"
+    },
+    {
+      "id": "medium-01d864ef572e",
+      "date": "2026-12-04",
+      "title": "What is Qwen4–35B-A3B? Alibaba’s New Open AI, and the Mac It Really Needs",
+      "url": "https://medium.com/@lvntblsn/what-is-qwen4-35b-a3b-alibabas-new-open-ai-and-the-mac-it-really-needs-01d864ef572e"
+    },
+    {
+      "id": "medium-965369b63215",
+      "date": "2026-12-06",
+      "title": "Plenipo: an open source protocol to authorise AI agents with the EUDI Wallet",
+      "url": "https://aiadvances.org/plenipo-an-open-source-protocol-to-authorise-ai-agents-with-the-eudi-wallet-965369b63215"
+    },
+    {
+      "id": "medium-1dd0c4a2eb73",
+      "date": "2026-12-04",
+      "title": "AI Saved Your Team Hours. So Why Is Everyone Cooked?",
+      "url": "https://aiadvances.org/ai-saved-your-team-hours-so-why-is-everyone-cooked-1dd0c4a2eb73"
+    },
+    {
+      "id": "medium-a4042e68935f",
+      "date": "2026-12-07",
+      "title": "Pawns, Pixels and Pastels: The Hidden Link to Gen AI",
+      "url": "https://medium.com/@allohvk/pawns-pixels-and-pastels-the-hidden-link-to-gen-ai-a4042e68935f"
+    },
+    {
+      "id": "medium-f72727229453",
+      "date": "2026-12-06",
+      "title": "Chess Search Survived Deep Learning",
+      "url": "https://levelup.gitconnected.com/chess-search-survived-deep-learning-f72727229453"
+    },
+    {
+      "id": "medium-735e0bf361d9",
       "date": "2026-12-02",
-      "title": "Anthropic, OpenAI, Google and Microsoft All Ship Skills Now: What Their Skills Share",
-      "url": "https://medium.com/ai-all-in/anthropic-openai-google-and-microsoft-all-ship-skills-now-what-their-skills-share-b847542156c4"
+      "title": "The AI Bubble Is Cracking. And Millions of Tech Jobs Could Be Next.",
+      "url": "https://medium.com/@gaddamnaveen192/the-ai-bubble-is-cracking-and-millions-of-tech-jobs-could-be-next-735e0bf361d9"
     },
     {
-      "id": "medium-489df336b1c8",
-      "date": "2026-12-02",
-      "title": "Autonomy Has to Be Earned: 10 Agentic AI Trends I’m Watching for 2027",
-      "url": "https://arunapattam.medium.com/autonomy-has-to-be-earned-10-agentic-ai-trends-im-watching-for-2027-489df336b1c8"
+      "id": "medium-8aca93537b28",
+      "date": "2026-12-08",
+      "title": "What is HappyWan? The “Black Falcon” Video AI That Makes 45-Second Clips",
+      "url": "https://medium.com/@lvntblsn/what-is-happywan-the-black-falcon-video-ai-that-makes-45-second-clips-8aca93537b28"
     },
     {
-      "id": "medium-1fa6d16e83ce",
-      "date": "2026-12-02",
-      "title": "What If Adding More AI Agents Makes Your AI Less Intelligent?",
-      "url": "https://inamdaraditya.medium.com/what-if-adding-more-ai-agents-makes-your-ai-less-intelligent-1fa6d16e83ce"
+      "id": "medium-df5783471210",
+      "date": "2026-11-05",
+      "title": "The people who built Claude Code are leaving Anthropic.",
+      "url": "https://medium.com/ai-tools-digest/the-people-who-built-claude-code-are-leaving-anthropic-df5783471210"
     },
     {
-      "id": "medium-5756adf2654b",
-      "date": "2026-12-01",
-      "title": "OpenAI Engineer Reveals the Fastest Way to Become an AI Engineer in 2027",
-      "url": "https://medium.com/@gaddamnaveen192/openai-engineer-reveals-the-fastest-way-to-become-an-ai-engineer-in-2027-5756adf2654b"
+      "id": "medium-210f7cbf23c9",
+      "date": "2026-12-07",
+      "title": "How the Top 1% Use Claude",
+      "url": "https://uxplanet.org/how-the-top-1-use-claude-210f7cbf23c9"
     },
     {
-      "id": "medium-12746a2a1d9c",
-      "date": "2026-12-01",
-      "title": "Bleeding-Edge Clinical AI",
-      "url": "https://aiadvances.org/bleeding-edge-clinical-ai-12746a2a1d9c"
+      "id": "medium-506c99d1a344",
+      "date": "2026-12-07",
+      "title": "Claude Can Now Build the Apps You Pay For (Here Are 5 Worth Building)",
+      "url": "https://medium.com/ai-engineering-simplified/claude-can-now-build-the-apps-you-pay-for-here-are-5-worth-building-506c99d1a344"
+    },
+    {
+      "id": "medium-0ffc19e40bfa",
+      "date": "2026-12-05",
+      "title": "Forget DeepSeek: Amazon Just Broke Local AI",
+      "url": "https://pub.towardsai.net/forget-deepseek-amazon-just-broke-local-ai-0ffc19e40bfa"
+    },
+    {
+      "id": "medium-4db2ee7054b5",
+      "date": "2026-12-07",
+      "title": "explain who’d win the AI assistant war in 4 mins",
+      "url": "https://jinghuu.medium.com/explain-whod-win-the-ai-assistant-war-in-4-mins-4db2ee7054b5"
+    },
+    {
+      "id": "medium-44c98908a609",
+      "date": "2026-12-07",
+      "title": "Building a New Kind of RAG System With No Search Step",
+      "url": "https://levelup.gitconnected.com/building-a-new-kind-of-rag-system-with-no-search-step-44c98908a609"
+    },
+    {
+      "id": "medium-2896acfc0404",
+      "date": "2026-12-07",
+      "title": "AI Agents Just Beat Published ML Research on 45 of 48 Problems. They Won the Same Way Most of Us Did.",
+      "url": "https://ai.plainenglish.io/ai-agents-just-beat-published-ml-research-on-45-of-48-problems-2896acfc0404"
+    },
+    {
+      "id": "medium-fa2031a951bd",
+      "date": "2026-12-09",
+      "title": "Debugging the AI Agent, Not the AI",
+      "url": "https://aiadvances.org/debugging-the-ai-agent-not-the-ai-fa2031a951bd"
+    },
+    {
+      "id": "medium-cb647811370d",
+      "date": "2026-12-09",
+      "title": "MCP 2.0: A New Architecture for the Model Context Protocol",
+      "url": "https://pub.towardsai.net/mcp-2-0-stateless-architecture-python-cb647811370d"
+    },
+    {
+      "id": "medium-e52d5ca6351f",
+      "date": "2026-12-08",
+      "title": "Inside Production AI Agents — Why Tool Calling Alone Isn’t Enough",
+      "url": "https://kuriko-iwai.medium.com/inside-production-ai-agents-why-tool-calling-alone-isnt-enough-e52d5ca6351f"
+    },
+    {
+      "id": "medium-a492fe84c15e",
+      "date": "2026-12-08",
+      "title": "What Happens When AI Agents Are Handed Real Model-Training Jobs",
+      "url": "https://medium.com/data-science-collective/what-happens-when-ai-agents-are-handed-real-model-training-jobs-a492fe84c15e"
+    },
+    {
+      "id": "medium-a4765c76f8d0",
+      "date": "2026-12-08",
+      "title": "The Three Choices Hiding Inside Every AI Benchmark Score",
+      "url": "https://medium.com/@cdcore/the-three-choices-hiding-inside-every-ai-benchmark-score-a4765c76f8d0"
+    },
+    {
+      "id": "medium-ce8091f0f708",
+      "date": "2026-12-06",
+      "title": "How to Become an AI Engineer in 2027",
+      "url": "https://python.plainenglish.io/how-to-become-an-ai-engineer-in-2027-ce8091f0f708"
+    },
+    {
+      "id": "medium-f8d275dad366",
+      "date": "2026-12-08",
+      "title": "Why Everyone Is Moving From Cloud AI to Local AI",
+      "url": "https://pub.towardsai.net/why-everyone-is-moving-from-cloud-ai-to-local-ai-f8d275dad366"
+    },
+    {
+      "id": "medium-c5848dbb6f76",
+      "date": "2026-12-10",
+      "title": "I Tried Delusional Prompting. Maybe I Was the Delusional One.",
+      "url": "https://aiadvances.org/i-tried-delusional-prompting-maybe-i-was-the-delusional-one-c5848dbb6f76"
+    },
+    {
+      "id": "medium-25d9d1f5b152",
+      "date": "2026-12-10",
+      "title": "I Ranked AI on a Ten-Step Ladder. November Moved Three Rungs.",
+      "url": "https://aiadvances.org/i-ranked-ai-on-a-ten-step-ladder-november-moved-three-rungs-25d9d1f5b152"
+    },
+    {
+      "id": "medium-fad5b2be1341",
+      "date": "2026-12-10",
+      "title": "The AI Army Marches on Middle Math",
+      "url": "https://medium.com/the-quantastic-journal/the-ai-army-marches-on-middle-math-fad5b2be1341"
+    },
+    {
+      "id": "medium-31e9974ed20c",
+      "date": "2026-12-07",
+      "title": "AI Evals: Full Course",
+      "url": "https://medium.com/data-science-collective/ai-evals-full-course-31e9974ed20c"
+    },
+    {
+      "id": "medium-4266997980ca",
+      "date": "2026-12-10",
+      "title": "AI won’t tell you what you need to hear. Your idea sucks.",
+      "url": "https://medium.com/@danmaccarone/ai-wont-tell-you-what-you-need-to-hear-your-idea-sucks-4266997980ca"
+    },
+    {
+      "id": "medium-71114f1fb2e0",
+      "date": "2026-12-05",
+      "title": "The Next Five Years of AI: How the World Could Change by 2031",
+      "url": "https://medium.com/@alamdev/the-next-five-years-of-ai-how-the-world-could-change-by-2031-71114f1fb2e0"
+    },
+    {
+      "id": "medium-a7843fa7897c",
+      "date": "2026-12-06",
+      "title": "I’m an Editor, and This Is How I Know You Used AI",
+      "url": "https://thechandrayangupta.medium.com/im-an-editor-and-this-is-how-i-know-you-used-ai-a7843fa7897c"
+    },
+    {
+      "id": "medium-e14feaf68f18",
+      "date": "2026-12-08",
+      "title": "It’s Not AI, I Swear",
+      "url": "https://medium.com/ai-ai-oh/its-not-ai-i-swear-e14feaf68f18"
+    },
+    {
+      "id": "medium-b74ca67e8170",
+      "date": "2026-12-10",
+      "title": "Claude Prompting 2.0: 8 New Rules for Better Results",
+      "url": "https://uxplanet.org/claude-prompting-2-0-8-new-rules-for-better-results-b74ca67e8170"
+    },
+    {
+      "id": "medium-3d0252726204",
+      "date": "2026-12-11",
+      "title": "Can LLMs Survive Analog In-Memory Computing Without Retraining?",
+      "url": "https://aiadvances.org/analog-digital-analog-again-what-happened-when-we-put-unmodified-llms-on-1-509-noisy-chips-3d0252726204"
     }
   ]
 }

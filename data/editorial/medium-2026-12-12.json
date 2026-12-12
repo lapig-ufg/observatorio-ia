@@ -1,0 +1,136 @@
+{
+  "collection": "medium",
+  "start": "2026-12-12",
+  "end": "2026-12-12",
+  "reviewedAt": "2026-12-12",
+  "dateBasis": "included",
+  "expectedCount": 42,
+  "title": {
+    "pt": "Agentes em teste, provas sob revisão e IA local",
+    "en": "Testing agents, checking proofs and running AI locally"
+  },
+  "method": {
+    "pt": "A fila observada em 12/12/2026 às 13h58min50s de Brasília tinha 44 candidatos capturados de 6 a 12 de dezembro, com precisão de dia e sem saldo anterior. A equipe editorial leu integralmente os 44 originais na sessão autenticada. Foram 42 inclusões, uma duplicata editorial e um descarte por falta de análise substantiva. A edição usa a data de inclusão no Observatório. As datas originais vão de 5 de novembro a 11 de dezembro de 2026. O corpus descreve a seleção observada, com alcance insuficiente para representar todo o Medium ou para validar de forma independente os trabalhos citados.",
+    "en": "The queue observed on 12 December 2026 at 13:58:50 Brasília time contained 44 candidates captured from 6 to 12 December, with day-level precision and no outstanding items from the prior cycle. All 44 originals were read in the authenticated session. The review added 42 articles, removed one editorial duplicate and excluded one article with little substantive analysis. The edition uses the date of inclusion in the Observatory. Original publication dates range from 5 November to 11 December 2026. The corpus covers the selection observed and cannot represent all of Medium or independently validate the cited work."
+  },
+  "summary": {
+    "pt": "Estratégia, mercado e impactos reúne 13 dos 42 textos. Aprendizado, pesquisa e produtividade soma 11, e agentes, RAG e aplicações, nove. Uma questão atravessa os três temas: que evidência sustenta uma alegação de sucesso? Em agentes, os guias separam a resposta do estado final da tarefa. Em matemática, ensaios pedem checagem externa e correspondência entre a prova formal e a afirmação anunciada. Em infraestrutura, uma simulação descreve respostas fluentes após queda de precisão e estima custos sob hipóteses explícitas. Lançamentos, cenários econômicos e experiências pessoais completam o corpus. Cada tipo de fonte permite inferências de alcance diferente.",
+    "en": "Strategy, market and impacts accounts for 13 of the 42 articles. Learning, research and productivity adds 11, and agents, RAG and applications adds nine. A question connects them: what evidence supports a claim of success? Agent guides separate a response from the final state of the task. Mathematics essays call for external checks and a match between the formal proof and the advertised claim. In infrastructure, a simulation reports fluent answers after an accuracy collapse and estimates costs under explicit assumptions. Launches, economic scenarios and personal accounts round out the corpus. Each type of source supports conclusions of a different scope."
+  },
+  "topics": [
+    {
+      "title": {
+        "pt": "Fundamentos técnicos de IA",
+        "en": "Technical foundations of AI"
+      },
+      "summary": {
+        "pt": "Os dois textos recorrem ao xadrez para discutir limites de uma técnica. Um ensaio explica por que a busca continua útil em sistemas que aprenderam a avaliar posições. O outro usa jogos, pixels e pintura para introduzir representações e generalização. Os exemplos ajudam a entender escolhas de modelagem e têm alcance restrito para comparar sistemas de IA generativa.",
+        "en": "Two articles use chess to discuss the limits of a technique. One explains why search remains useful in systems that learned to evaluate positions. The other draws on games, pixels and painting to introduce representation and generalization. The examples explain modeling choices and give limited grounds for comparing generative AI systems."
+      },
+      "sourceIds": [
+        "medium-a4042e68935f",
+        "medium-f72727229453"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Modelos de linguagem e IA generativa",
+        "en": "Language models and generative AI"
+      },
+      "summary": {
+        "pt": "Cinco textos discutem limites de modelos. A simulação da inferência em chips analógicos descreve perda de precisão com respostas ainda fluentes. Os ganhos de energia são estimativas para componentes, sem medição de um sistema físico. Os ensaios sobre detectores de escrita e categorias de capacidade mostram como impressões e sinais isolados podem levar a inferências frágeis. O guia sobre IA local organiza escolhas de memória, custo e privacidade sem medir a adoção de cada opção.",
+        "en": "Five articles discuss model limitations. A simulation of inference on analog chips reports that accuracy can collapse while answers stay fluent. Its energy gains are estimates for components, with no measurement of a physical system. Essays about writing detectors and capability classes show how impressions and single signals can lead to weak inferences. The guide to local AI organizes memory, cost and privacy trade-offs without measuring adoption."
+      },
+      "sourceIds": [
+        "medium-f8d275dad366",
+        "medium-25d9d1f5b152",
+        "medium-a7843fa7897c",
+        "medium-e14feaf68f18",
+        "medium-3d0252726204"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Agentes, RAG e aplicações",
+        "en": "Agents, RAG and applications"
+      },
+      "summary": {
+        "pt": "Nove leituras examinam arquitetura, ferramentas e avaliação. Os casos de planejamento e depuração mostram por que registrar a execução ajuda a localizar erros. O curso de Marina Wyss distingue resultado, fidelidade às fontes e regras de operação. Os textos sobre autorização e supervisão descrevem propostas ou experimentos de escopo definido. Os guias de Claude e MCP ajudam a formular critérios de aceite e a interpretar custos, com resultados de fornecedores circunscritos às condições divulgadas.",
+        "en": "Nine articles examine architecture, tools and evaluation. Planning and debugging examples show how recording execution can help locate errors. Marina Wyss's course distinguishes outcomes, grounding and operational requirements. Articles on authorization and oversight discuss proposals or experiments with defined scope. Claude and MCP guides help frame acceptance criteria and interpret costs, with vendor results bounded by the reported conditions."
+      },
+      "sourceIds": [
+        "medium-585e12dac2c9",
+        "medium-71ce5858659f",
+        "medium-ad3c4eff6407",
+        "medium-965369b63215",
+        "medium-fa2031a951bd",
+        "medium-cb647811370d",
+        "medium-e52d5ca6351f",
+        "medium-31e9974ed20c",
+        "medium-b74ca67e8170"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Dados, vetores e gestão do conhecimento",
+        "en": "Data, vectors and knowledge management"
+      },
+      "summary": {
+        "pt": "Dois textos examinam como representar e recuperar informação. Um retoma álgebra linear e as hipóteses de uma representação vetorial. O outro explora um desenho de RAG que muda a forma de selecionar contexto. Os exemplos dão material para comparar a qualidade do contexto e o custo de obtê-lo. As conclusões dependem da representação, do corpus, das perguntas de teste e da arquitetura de referência.",
+        "en": "Two articles examine how information is represented and retrieved. One revisits linear algebra and the assumptions behind a vector representation. The other explores a RAG design that changes how context is selected. The examples give readers ways to compare context quality and the cost of obtaining it. Conclusions depend on the representation, corpus, test questions and comparison architecture."
+      },
+      "sourceIds": [
+        "medium-2bac807227a7",
+        "medium-44c98908a609"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Estratégia, mercado e impactos",
+        "en": "Strategy, market and impacts"
+      },
+      "summary": {
+        "pt": "Treze textos tratam de lançamentos, comparativos e mudanças econômicas. Relatos sobre Qwen4 e execução local descrevem testes em máquinas e cargas específicas. Lançamentos de modelos de texto e vídeo apresentam capacidades alegadas e condições de acesso. Ensaios sobre trabalho, rentabilidade e infraestrutura propõem cenários, com evidência desigual sobre adoção e produtividade. Um relato publicado em novembro preserva a data original ao entrar nesta edição pela data de inclusão.",
+        "en": "Thirteen articles cover launches, comparisons and economic change. Reports on Qwen4 and local deployment describe tests on specific machines and workloads. Text and video model releases report claimed capabilities and access conditions. Essays about work, returns and infrastructure propose scenarios with varying evidence on adoption and productivity. A November account retains its original publication date and enters the edition by inclusion date."
+      },
+      "sourceIds": [
+        "medium-df1cd83f65d7",
+        "medium-f2bbcf0fd7a7",
+        "medium-0603642915e3",
+        "medium-aae070be9f4c",
+        "medium-bb786251a13a",
+        "medium-01d864ef572e",
+        "medium-1dd0c4a2eb73",
+        "medium-735e0bf361d9",
+        "medium-8aca93537b28",
+        "medium-df5783471210",
+        "medium-0ffc19e40bfa",
+        "medium-4db2ee7054b5",
+        "medium-71114f1fb2e0"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Aprendizado, pesquisa e produtividade",
+        "en": "Learning, research and productivity"
+      },
+      "summary": {
+        "pt": "Onze leituras discutem verificação científica, formação e fluxos de trabalho. Em matemática, Carmine De Stefano distingue enunciados anunciados, formalizações e resultados com checagem externa. Nos textos sobre agentes em experimentos de ML, os resultados dependem do benchmark e do desenho de avaliação. Protótipos para ensino, entrevistas e planos de estudo mostram escolhas práticas e registram limites, como a ausência de observação em uso real. As demonstrações de ferramentas e os relatos pessoais ajudam a formular hipóteses para testar.",
+        "en": "Eleven articles discuss scientific verification, learning and workflows. In mathematics, Carmine De Stefano distinguishes announced statements, formalizations and independently checked results. In reports of agents running ML experiments, results depend on the benchmark and evaluation design. Teaching prototypes, interviews and study plans describe practical choices and report limits such as a lack of observation in real use. Tool demonstrations and personal accounts help identify hypotheses to test."
+      },
+      "sourceIds": [
+        "medium-27818adddbb4",
+        "medium-5ff5f1bf011b",
+        "medium-210f7cbf23c9",
+        "medium-506c99d1a344",
+        "medium-2896acfc0404",
+        "medium-a492fe84c15e",
+        "medium-a4765c76f8d0",
+        "medium-ce8091f0f708",
+        "medium-c5848dbb6f76",
+        "medium-fad5b2be1341",
+        "medium-4266997980ca"
+      ]
+    }
+  ]
+}
