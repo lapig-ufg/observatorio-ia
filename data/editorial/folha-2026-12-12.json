@@ -1,0 +1,189 @@
+{
+  "collection": "folha",
+  "start": "2026-12-06",
+  "end": "2026-12-12",
+  "reviewedAt": "2026-12-12",
+  "expectedCount": 72,
+  "title": {
+    "pt": "Em dezembro, a IA põe à prova regras eleitorais, segurança digital e práticas científicas",
+    "en": "In December, AI tests election rules, digital security and scientific practice"
+  },
+  "summary": {
+    "pt": "A Folha noticiou que um estudo da campanha eleitoral encontrou 132 casos sem sinalização entre 233 registros de uso de IA. Em São Paulo, um memorando da Prodam com a OpenAI prevê a possibilidade de compartilhar dados confidenciais. Segundo a empresa municipal, o escopo ainda não foi definido e a transferência não começou. Os relatos sobre criptografia distinguiram descobertas em testes de ataques em curso. Na ciência, a discussão sobre demonstrações matemáticas assistidas por IA colocou a verificação, a compreensão e o crédito em primeiro plano.",
+    "en": "Folha reported that a study of the election campaign found 132 undisclosed uses of AI among 233 documented cases. In São Paulo, a memorandum between municipal IT company Prodam and OpenAI envisages sharing confidential data. Prodam said the scope had yet to be defined and no transfer had begun. Coverage of cryptography distinguished findings from tests from active attacks. In science, debate about AI-assisted mathematical proofs brought verification, understanding and credit to the foreground."
+  },
+  "method": {
+    "pt": "Foram sintetizadas 72 matérias de 06 a 12/12/2026, com corte às 12:05:26 de 12/12, horário de Brasília. A busca autenticada por “inteligência artificial” mostrou 180 resultados em oito páginas. Foram feitas 96 exclusões e 6 deduplicações. O cumulativo também incorpora 6 matérias de 05/12 publicadas depois do corte anterior. A análise usa títulos, editorias e trechos da busca e passagens pertinentes de 30 originais no intervalo com sobreposição. Um termo limita a cobertura. A síntese distingue estudos, opiniões, acusações e projeções. A tradução é editorial.",
+    "en": "The briefing covers 72 articles from 6 to 12 December 2026, with a cutoff of 12:05:26 Brasília time on 12 December. The authenticated search for “inteligência artificial” returned 180 results across eight pages. The review excluded 96 results and deduplicated 6. The cumulative archive also gained 6 articles published on 5 December after the previous cutoff. The review used headlines, sections and search excerpts, with relevant passages checked in 30 original articles across the search window. One search term limits coverage. The briefing distinguishes studies, opinions, allegations and projections. The translation is editorial."
+  },
+  "topics": [
+    {
+      "title": {
+        "pt": "Eleições, privacidade e direitos",
+        "en": "Elections, privacy and rights"
+      },
+      "summary": {
+        "pt": "O levantamento eleitoral divulgado pela Folha mede sinalização voluntária ou obrigatória no material identificado. O memorando da Prodam expõe a necessidade de delimitar finalidade e acesso antes de qualquer transferência. A ANPD apresentou prioridades para a futura regulamentação de chatbots para menores. Nos EUA, a ação do New York Times contra a SpaceX levou a disputa sobre uso de notícias para treinar o Grok ao Judiciário.",
+        "en": "The election study reported by Folha measured disclosure in the material it identified. The Prodam memorandum raises questions about specifying purpose and access before any transfer. Brazil’s data protection agency outlined priorities for regulating children’s access to chatbots. In the U.S., the New York Times lawsuit against SpaceX brought the dispute over training Grok on news articles to court."
+      },
+      "sourceIds": [
+        "11eebbac78de66",
+        "8b746a7538ca55",
+        "ce8b95d4fc9833",
+        "c1473c58d9fe72",
+        "885c6a77c60994",
+        "53e8f40d2f7077",
+        "b02d7608f5fb0e",
+        "7dcdd157405d96",
+        "0425bb82f31612",
+        "3c2e8ac62d1d5d"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Segurança digital e criptografia",
+        "en": "Digital security and cryptography"
+      },
+      "summary": {
+        "pt": "As reportagens acompanharam medidas de precaução depois de testes com modelos de acesso restrito. Google e Mozilla anunciaram uma transição de padrão, e a MiniMax limitou funções do M4. Os resultados de laboratório e os alertas de empresas e órgãos públicos têm evidências diferentes das interrupções e invasões reportadas.",
+        "en": "Reports followed precautionary measures after tests using restricted-access models. Google and Mozilla announced a transition to a different standard, and MiniMax restricted certain M4 capabilities. The laboratory results and warnings from companies and public agencies carry different evidence from reports of disruptions and intrusions."
+      },
+      "sourceIds": [
+        "c0b0cfb19d3282",
+        "3916b110a6e638",
+        "fae64841fe7224",
+        "3698fc56b882ed",
+        "b49aa8f9871b9d",
+        "b32e1337317cd2",
+        "e59b1e907e5382",
+        "327989a8623d8c",
+        "a90a700e9681bf",
+        "d98054214810de",
+        "80d4a97f983e25"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Ciência, verificação e ambiente",
+        "en": "Science, verification and the environment"
+      },
+      "summary": {
+        "pt": "A discussão sobre matemática tratou de crédito por soluções assistidas e do esforço humano para conferir e interpretar demonstrações longas. Peter Scholze explicou sua decisão de evitar IA. A Anthropic relatou a identificação de um possível planeta-anão em dados públicos. No Pará, entrevista com o Ibama registrou a aplicação de câmeras com IA no monitoramento de incêndios.",
+        "en": "Mathematics coverage examined credit for assisted solutions and the human effort needed to check and interpret long proofs. Peter Scholze explained his decision to avoid AI. Anthropic reported the identification of a possible dwarf planet in public data. In Pará, an interview with Brazil’s environmental agency reported the use of AI-equipped cameras to monitor fires."
+      },
+      "sourceIds": [
+        "e6209488ff4e89",
+        "c7dd1f2c535f7a",
+        "b8f7ae6988acbb",
+        "bbd3f21a7cedcf",
+        "b929f37f52104f",
+        "561c28cedad3ec",
+        "9126aa21143199",
+        "1939636bfa2f11"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Trabalho, produtividade e educação",
+        "en": "Work, productivity and education"
+      },
+      "summary": {
+        "pt": "A OCDE relatou ganhos de produtividade e adoção desigual entre países. No Brasil, uma comissão do Senado aprovou uma proposta de letramento em IA integrada ao currículo de forma gradual. O projeto ainda tramita. A cobertura também registrou fornecedores de software revendo ofertas diante da possibilidade de clientes passarem a desenvolver programas internamente.",
+        "en": "The OECD reported productivity gains and uneven adoption across countries. In Brazil, a Senate committee approved a proposal to integrate AI literacy progressively into the school curriculum. The bill is still under consideration. Software suppliers were reported to be adjusting their offerings as customers consider developing software in-house."
+      },
+      "sourceIds": [
+        "63727aca4eff8b",
+        "0214fee7c8b19b",
+        "e02dca8f963f60",
+        "6272ecf6321246",
+        "3e1a1708e3aab2"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Chips, soberania e cooperação",
+        "en": "Chips, sovereignty and cooperation"
+      },
+      "summary": {
+        "pt": "As cadeias globais de eletrônicos aproximaram a OpenAI de fornecedores chineses ao mesmo tempo que controles de exportação mantiveram a Nvidia sob escrutínio nos EUA. A proposta de Dario Amodei de desacelerar o desenvolvimento e a resposta diplomática chinesa mostraram posições distintas. No G20, a concentração tecnológica foi um dos pontos de preocupação atribuídos à delegação brasileira.",
+        "en": "Global electronics supply chains drew OpenAI closer to Chinese suppliers as U.S. export controls kept Nvidia under scrutiny. Dario Amodei’s proposal to slow development and China’s diplomatic response showed different positions. At the G20, technology concentration was among the concerns attributed to Brazil’s delegation."
+      },
+      "sourceIds": [
+        "d625a745045991",
+        "4900b918d2d568",
+        "ea33c0b6c2e465",
+        "3000e63351770a",
+        "392ecb2e86a14f",
+        "48051979c3d8d7",
+        "debffe0364dc91",
+        "92ab712207e0eb",
+        "7efd0113d3550a",
+        "dd7f19b68dd5ec",
+        "caa2a21263c3df"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Infraestrutura, energia e água",
+        "en": "Infrastructure, energy and water"
+      },
+      "summary": {
+        "pt": "O Cetic.br identificou 535 centros de dados ativos no Brasil, dos quais 291 não constavam nos mapeamentos usados como referência. O levantamento é de infraestrutura digital em geral. A OpenAI divulgou uma estimativa própria de consumo por consulta, cuja média depende das tarefas e instalações cobertas. Obras suspensas, negócios de refrigeração e projetos em órbita ilustraram diferentes estágios de investimento e incerteza.",
+        "en": "Cetic.br identified 535 active data centres in Brazil, 291 of them absent from the reference maps. Its study covers digital infrastructure as a whole. OpenAI published its own per-query resource estimates, with averages that depend on the tasks and facilities covered. Suspended construction, cooling acquisitions and orbital proposals illustrated different stages of investment and uncertainty."
+      },
+      "sourceIds": [
+        "5ca39916afa908",
+        "2afc5250a82f4b",
+        "d5e0588fa1894b",
+        "ed1e8c92d0dd45",
+        "ee38c4d0cca276",
+        "5281f3185af3c3",
+        "8cb3d53b0e3ec1",
+        "8c546c373c7b36"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Mercados e financiamento",
+        "en": "Markets and financing"
+      },
+      "summary": {
+        "pt": "A cobertura mostrou reações diferentes de ações de cibersegurança e da Nvidia, além de estimativas sobre uma possível oferta de ações da DeepSeek. Na infraestrutura financeira do Brasil, a captação da QI Tech liga apoio do BNDES à adoção de IA. Projeções de avaliação não equivalem a operações concluídas.",
+        "en": "Coverage showed different market reactions for cybersecurity stocks and Nvidia, as well as estimates for a possible DeepSeek public offering. In Brazil’s financial infrastructure, QI Tech’s funding ties BNDES support to AI adoption. Valuation projections do not establish that a transaction has taken place."
+      },
+      "sourceIds": [
+        "5baf3380c58372",
+        "f8ba7511334714",
+        "67da0433665683",
+        "493c66602ceaae",
+        "94b7b22f9c33fc",
+        "f52426f2021c0a",
+        "98da25f6e7c308",
+        "992d1bc8ee2ca6"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Agentes, serviços públicos e cultura",
+        "en": "Agents, public services and culture"
+      },
+      "summary": {
+        "pt": "Nvidia, OpenAI e Microsoft anunciaram uma proposta de interoperabilidade entre agentes. O INSS começou a testar IA no atendimento. No setor cultural, o YouTube iniciou a liberação de um detector de imitação de voz, e uma montagem teatral integrou transcrição em tempo real à acessibilidade. Experimentos individuais e colunas exemplificam respostas sociais à tecnologia.",
+        "en": "Nvidia, OpenAI and Microsoft announced a proposal for interoperability among agents. Brazil’s social security agency began testing AI in customer service. In culture, YouTube started rolling out a detector for voice imitation, and a theatre production incorporated real-time transcription for accessibility. Individual experiments and columns illustrate social responses to the technology."
+      },
+      "sourceIds": [
+        "f97da14e6a07fa",
+        "cf49eec88f30bc",
+        "b90eef17b8c00e",
+        "93d251c63994eb",
+        "8646c6c9ad97ce",
+        "1ac11858bde7d9",
+        "f7674d8e7d98e0",
+        "c0dd5a761ab2f4",
+        "792d2ac46fc51d",
+        "6b8bdcff3a97d3",
+        "95cf8989c71c24"
+      ]
+    }
+  ]
+}
