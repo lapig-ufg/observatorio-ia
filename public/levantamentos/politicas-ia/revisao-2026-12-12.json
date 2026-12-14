@@ -3,8 +3,8 @@
   "cycle": "2026-12-12",
   "baseCommit": "896d15884eac9989e955e97046e23851162c2d19",
   "startedAt": "2026-12-12T18:05:17.337Z",
-  "finishedAt": "2026-12-14T00:35:54.334Z",
-  "scope": "Cotejo parcial nos quatro eixos e confidencialidade, com recuperação em 13/12/2026 no horário de Brasília. A prospecção e as identidades do ciclo permanecem fixas. As fichas pendentes preservam os dados anteriores.",
+  "finishedAt": "2026-12-14T19:20:41.546Z",
+  "scope": "Cotejo parcial do ciclo de 12/12/2026 retomado em 13 e 14/12 no horário de Brasília. O universo e a prospecção permanecem fixos. As fichas pendentes conservam os dados anteriores.",
   "discovery": {
     "version": 1,
     "cycle": "2026-12-12",
@@ -942,22 +942,35 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"American Chemical Society (ACS)\",\"EXA\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:07:53.894Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "Texto normativo oficial idêntico à última revisão integral nos quatro eixos e no sigilo, segundo comparação dos recortes completos.",
+      "checkedAt": "2026-12-14T19:16:30.961Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://researcher-resources.acs.org/publish/aipolicy",
           "owner": "ACS Publications",
           "section": "Política para autores, editores e revisores, atualização de 6/11/2026",
+          "sha256": "1f82033b70155cdacb6db842387accd5cd3b4c5d06b7006a6fdfb7ea6cb84d40",
+          "previousSha256": "1f82033b70155cdacb6db842387accd5cd3b4c5d06b7006a6fdfb7ea6cb84d40",
+          "lineRanges": [
+            [
+              179,
+              213
+            ]
+          ],
+          "queriedAt": "2026-12-14T19:16:30.961Z",
+          "sourceTool": "web oficial, comparação de hash",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:07:53.894Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "crawl": "today"
         }
       ]
     },
@@ -1058,8 +1071,8 @@
     {
       "key": "[\"Sociedade/associação\",\"London Mathematical Society\",\"EXA\",\"Reino Unido\"]",
       "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:07:53.894Z",
+      "reason": "A política de IA de dezembro admite carregar conteúdo em ferramentas condicionadas e define declaração metodológica, enquanto o código de ética oficial vinculado continua datado de outubro e restringe o uso. Divergência em acompanhamento. O comunicado confirma a transição sem retroatividade, mas o código oficial vinculado veda o envio e não indica a quais submissões a sua cláusula de outubro se restringe. A ficha segue pendente até reconciliar a aplicação dos textos.",
+      "checkedAt": "2026-12-14T19:20:41.546Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
       "changedFields": [],
@@ -1069,31 +1082,133 @@
           "owner": "London Mathematical Society",
           "section": "Código de ética, §§2.1.5, 2.5, 3.5 e 4.6",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:07:53.894Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "86d32d27a84dcffdb9e5fc9d0ebd96b726cb059ce472a6800156a5039b5868e2",
+          "queriedAt": "2026-12-14T19:16:30.961Z",
+          "lineRanges": [
+            [
+              4,
+              125
+            ]
+          ],
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados, linhas não vazias"
+        },
+        {
+          "url": "https://www.lms.ac.uk/publications/policies/ethicalpolicy",
+          "owner": "London Mathematical Society",
+          "section": "Código ético vinculado, outubro de 2026, revisão e confidencialidade",
+          "official": true,
+          "access": "read",
+          "sha256": "33987595cb9d087cec6da096b27e71cdb2b1746f26bc3fdafec0191bd1c8508e",
+          "queriedAt": "2026-12-14T19:20:41.546Z",
+          "lineRanges": [
+            [
+              221,
+              237
+            ]
+          ],
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados, linhas não vazias"
+        },
+        {
+          "url": "https://www.lms.ac.uk/publications/news/Dec26AIpolicy",
+          "owner": "London Mathematical Society",
+          "section": "Comunicado de dezembro, critérios de transição e não retroatividade",
+          "official": true,
+          "access": "read",
+          "sha256": "351e3249154550fe40cbcc19510b0f13d9b6b7fb5f71f183d4172ee16b3af164",
+          "queriedAt": "2026-12-14T19:20:41.546Z",
+          "lineRanges": [
+            [
+              12,
+              20
+            ]
+          ],
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados, linhas não vazias"
         }
       ]
     },
     {
       "key": "[\"Sociedade/associação\",\"SIAM\",\"EXA\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:07:54.831Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
-      "changedFields": [],
+      "outcome": "changed",
+      "reason": "A versão 2.1, vigente em dezembro de 2026, passa a exigir uma declaração específica de uso ou não uso com confirmação de responsabilidade. Mantém os deveres de pareceristas e as condições de edição e reprodução.",
+      "checkedAt": "2026-12-14T19:16:30.813Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "changedFields": [
+        "loc",
+        "nota"
+      ],
       "sources": [
         {
           "url": "https://epubs.siam.org/artificial-intelligence",
           "owner": "SIAM",
           "section": "Versão 2.0, regras para autores, pareceristas e editores",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:07:54.831Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "1dbd0e61171ed08f9229522f5ce449a399dfe32740f7d6c1fb2bf622110169e2",
+          "queriedAt": "2026-12-14T19:16:30.813Z",
+          "lineRanges": [
+            [
+              34,
+              61
+            ]
+          ],
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados, linhas não vazias"
+        }
+      ],
+      "before": {
+        "nome": "SIAM",
+        "tipo": "Sociedade/associação",
+        "area": "EXA",
+        "sub": "Matemática aplicada",
+        "geo": "EUA",
+        "ano": 2026,
+        "gen": "Permitida",
+        "loc": "Múltiplos",
+        "rev": "Vedado",
+        "img": "Restritas",
+        "verif": "P",
+        "url": "https://epubs.siam.org/artificial-intelligence",
+        "nota": "Versão 2.0, vigente em maio/2026. Declarar uso em Acknowledgements ou Declarations (alternativas), assumindo responsabilidade por todo conteúdo; revisão gramatical geralmente isenta. Métodos/dados e código devem permitir verificação e reprodução. Pareceristas não podem compartilhar manuscritos nem delegar tarefas centrais; exceção editorial exige autorização do VP de Publicações e do autor. Figuras técnicas precisam de processos verificáveis e reprodutíveis."
+      },
+      "after": {
+        "nome": "SIAM",
+        "tipo": "Sociedade/associação",
+        "area": "EXA",
+        "sub": "Matemática aplicada",
+        "geo": "EUA",
+        "ano": 2026,
+        "gen": "Permitida",
+        "loc": "Seção própria",
+        "rev": "Vedado",
+        "img": "Restritas",
+        "verif": "P",
+        "url": "https://epubs.siam.org/artificial-intelligence",
+        "nota": "Versão 2.1, vigente desde dezembro de 2026. Todos os autores devem incluir uma declaração específica de uso de IA, inclusive para declarar ausência de uso, e confirmar responsabilidade por todo o conteúdo. O documento não indica a posição da declaração no manuscrito. A checagem gramatical em geral dispensa menção. Código, dados e figuras técnicas devem ser verificáveis, com método reproduzível para dados gerados ou processados por IA. Pareceristas não inserem partes do manuscrito em ferramentas generativas nem delegam tarefas centrais. A exceção ao sigilo para editores exige autorização do vice-presidente de Publicações e do autor correspondente."
+      },
+      "decisions": [
+        {
+          "field": "loc",
+          "reason": "Versão 2.1 exige declaração específica, inclusive se não houve uso. A alternativa anterior entre Agradecimentos e Declarações não consta da versão vigente.",
+          "sourceUrls": [
+            "https://epubs.siam.org/artificial-intelligence"
+          ]
+        },
+        {
+          "field": "nota",
+          "reason": "Atualiza versão, mês de vigência e exigências de declaração. Preserva restrições de confidencialidade, responsabilidade e integridade de dados e figuras.",
+          "sourceUrls": [
+            "https://epubs.siam.org/artificial-intelligence"
+          ]
         }
       ]
     },
@@ -1159,11 +1274,16 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"Optica (ex-OSA)\",\"EXA\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:07:55.709Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "Geração de texto e conteúdo científico, documentação de figuras e código, dispensa linguística, integridade de dados e proteção de manuscritos, pareceres e decisões.",
+      "checkedAt": "2026-12-14T19:16:30.813Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -1171,10 +1291,17 @@
           "owner": "Optica (ex-OSA)",
           "section": "General Policies, declarações sobre IA para autores e revisores",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:07:55.709Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "81be3b593472a8d5ff080d4a96a252242314a3af7b877dbf24ca7610e4271909",
+          "queriedAt": "2026-12-14T19:16:30.813Z",
+          "lineRanges": [
+            [
+              323,
+              337
+            ]
+          ],
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados, linhas não vazias"
         }
       ]
     },
@@ -1384,11 +1511,16 @@
     },
     {
       "key": "[\"Evento/conferência\",\"ICML 2026\",\"EXA\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:07:55.709Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A chamada de 2026 mantém autoria e responsabilidade humanas, divulgação metodológica recomendada e dois regimes de revisão, com salvaguardas de privacidade e julgamento.",
+      "checkedAt": "2026-12-14T19:16:32.758Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -1396,46 +1528,34 @@
           "owner": "ICML",
           "section": "Chamada da edição de 2026, considerações de IA de autores",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:07:55.709Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "b7a0a83d83776fcbbec1509d4661d2ee71e7f55a4818a2e9729d439085478ddd",
+          "queriedAt": "2026-12-14T19:16:32.758Z",
+          "lineRanges": [
+            [
+              253,
+              270
+            ]
+          ],
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados, linhas não vazias"
         },
         {
           "url": "https://icml.cc/Conferences/2026/LLM-Policy",
           "owner": "ICML",
           "section": "Política do ICML 2026, regimes, privacidade e alocação",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:07:55.709Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
-        },
-        {
-          "status": "match",
-          "url": "https://icml.cc/Conferences/2026/LLM-Policy",
-          "finalUrl": "https://icml.cc/Conferences/2026/LLM-Policy",
-          "owner": "ICML",
-          "section": "Política do ICML 2026, exemplos de usos",
-          "queriedAt": "2026-12-12T18:07:55.709Z",
-          "crawl": "today",
+          "access": "read",
+          "sha256": "f5c4749012c6c75ba1c89172aa7c6e9a5649804b31f651ffae13a8940004aa05",
+          "queriedAt": "2026-12-14T19:16:32.758Z",
           "lineRanges": [
             [
-              223,
-              245
+              181,
+              250
             ]
           ],
-          "captureLines": 23,
-          "previousSha256": "f8038c24e0a18ef9110fa233588efd1cfcb30558a99b1cda6ccb062e8100f619",
-          "sha256": "f8038c24e0a18ef9110fa233588efd1cfcb30558a99b1cda6ccb062e8100f619",
-          "lineOffset": 0,
-          "normalization": {
-            "sep": " ",
-            "includeBlank": false
-          },
-          "official": true,
-          "access": "read",
-          "sourceTool": "web oficial"
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados, linhas não vazias"
         }
       ]
     },
@@ -4595,11 +4715,16 @@
     },
     {
       "key": "[\"Editora\",\"University of Texas Press\",\"HUM\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "Limite de 5% de texto gerado, comunicação ao editor, declaração no início da obra, citação e autorização de imagens. O texto é direcionado a autores e não contém regra própria de uso por pareceristas.",
+      "checkedAt": "2026-12-14T19:16:39.590Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -4607,9 +4732,17 @@
           "owner": "University of Texas Press",
           "section": "Política de IA para autores e ética de publicação, maio de 2025",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "9efd9e11d7d20a4b37fb9727375d73200fc51c475ef8172c4b2b19c93f7f5f74",
+          "queriedAt": "2026-12-14T19:16:39.590Z",
+          "lineRanges": [
+            [
+              20,
+              30
+            ]
+          ],
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados, linhas não vazias"
         }
       ]
     },
@@ -5302,11 +5435,16 @@
     },
     {
       "key": "[\"Editora\",\"De Gruyter Brill\",\"MUL\",\"Alemanha\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:23.383Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "Mantida a versão de setembro de 2026 sobre autoria e declaração, imagens ilustrativas sob condições, integridade de dados, revisão humana e proibição de introduzir manuscritos em IA.",
+      "checkedAt": "2026-12-14T19:16:39.666Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -5314,10 +5452,17 @@
           "owner": "De Gruyter Brill",
           "section": "Política de setembro de 2026, autoria, declaração, imagens, sigilo e revisão",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:23.383Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "659ab2df84f4440dbc9b357762c31a69b4121348644aa5e0692f7dce944195eb",
+          "queriedAt": "2026-12-14T19:16:39.666Z",
+          "lineRanges": [
+            [
+              137,
+              181
+            ]
+          ],
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados, linhas não vazias"
         }
       ]
     },
@@ -5726,11 +5871,16 @@
     },
     {
       "key": "[\"Agência de fomento\",\"NSF\",\"MUL\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:25.426Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "Memorando de dezembro de 2023. Confirma declaração recomendada, responsabilidade do proponente, sigilo de propostas e registros e vedação de uso em ferramentas não aprovadas. Sem regra específica para imagens.",
+      "checkedAt": "2026-12-14T19:16:41.196Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -5738,20 +5888,32 @@
           "owner": "National Science Foundation",
           "section": "Memorando de IA generativa em avaliação de mérito, regras de propostas, avaliadores e sigilo",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:25.426Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "ed08228b1f7ce9ee18ae05acd6dfde04251beca8d5bef0bde5264a2e20a34a81",
+          "queriedAt": "2026-12-14T19:16:41.196Z",
+          "lineRanges": [
+            [
+              100,
+              124
+            ]
+          ],
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados, linhas não vazias"
         }
       ]
     },
     {
       "key": "[\"Agência de fomento\",\"UKRI\",\"MUL\",\"Reino Unido\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:25.426Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "Responsabilidade, integridade, distinção entre uso substantivo e mínimo, limites de redação e avaliação, permissão de revisão linguística do próprio parecer com sigilo e proteção de dados.",
+      "checkedAt": "2026-12-14T19:16:41.196Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -5759,20 +5921,17 @@
           "owner": "UK Research and Innovation",
           "section": "Escopo, transparência dos proponentes, usos não mínimos e entrevistas",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:25.426Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
-        },
-        {
-          "url": "https://www.ukri.org/publications/generative-artificial-intelligence-in-application-and-assessment-policy/use-of-generative-artificial-intelligence-in-application-preparation-and-assessment/",
-          "owner": "UK Research and Innovation",
-          "section": "Limites dos avaliadores, refinamento linguístico e confidencialidade",
-          "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:25.426Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "f80328a71ce6e047878898f0564769ea0a89060db1c750c9510cdfa7f3ed4e45",
+          "queriedAt": "2026-12-14T19:16:41.196Z",
+          "lineRanges": [
+            [
+              54,
+              110
+            ]
+          ],
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados, linhas não vazias"
         }
       ]
     },
@@ -5861,22 +6020,35 @@
     },
     {
       "key": "[\"Agência de fomento\",\"Wenner-Gren Foundation\",\"HUM\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:28.618Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "Texto normativo oficial idêntico à última revisão integral nos quatro eixos e no sigilo, segundo comparação dos recortes completos.",
+      "checkedAt": "2026-12-14T19:16:39.310Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://wennergren.org/ai-policy/",
           "owner": "Wenner-Gren Foundation",
           "section": "Princípios e condições para equipe, proponentes, avaliadores e outros parceiros",
+          "sha256": "87e1d84f3bc8daa300664fec29824c9829cbe2417c5a898aeefcd3659eb1db13",
+          "previousSha256": "87e1d84f3bc8daa300664fec29824c9829cbe2417c5a898aeefcd3659eb1db13",
+          "lineRanges": [
+            [
+              48,
+              94
+            ]
+          ],
+          "queriedAt": "2026-12-14T19:16:39.310Z",
+          "sourceTool": "web oficial, comparação de hash",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:28.618Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "crawl": "today"
         }
       ]
     },
@@ -5959,11 +6131,16 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"Seismological Society of America (SSA)\",\"EXA\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:29.642Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "Os periódicos da sociedade mantêm responsabilidade humana, declaração em Data and Resources, condição especial na carta, integridade de imagens e dados e confidencialidade dos pareceristas.",
+      "checkedAt": "2026-12-14T19:16:40.890Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -5971,10 +6148,17 @@
           "owner": "Seismological Society of America (SSA)",
           "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:29.642Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "c54dd6f92d03554bb95c24ad93e0aa1b91a5cd4dc0e04ac23be6b78fbd88d2eb",
+          "queriedAt": "2026-12-14T19:16:40.890Z",
+          "lineRanges": [
+            [
+              7,
+              27
+            ]
+          ],
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados, linhas não vazias"
         }
       ]
     },
@@ -6009,11 +6193,16 @@
     },
     {
       "key": "[\"Editora\",\"Duke University Press (periódicos)\",\"HUM\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:29.642Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "Diretriz geral confirma autoria, restrição à geração substancial, declaração inicial, visualização declarada, independência editorial e assistência declarada ao parecer sem carregar o manuscrito.",
+      "checkedAt": "2026-12-14T19:16:39.401Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -6021,10 +6210,21 @@
           "owner": "Duke University Press (periódicos)",
           "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:29.642Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "b4c2ff218c21e6373d2026bf29dee69bd9d4d782de7145777cc8a25f4da82b5b",
+          "queriedAt": "2026-12-14T19:16:39.401Z",
+          "lineRanges": [
+            [
+              236,
+              248
+            ],
+            [
+              283,
+              307
+            ]
+          ],
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados, linhas não vazias"
         }
       ]
     },
@@ -6072,21 +6272,35 @@
     },
     {
       "key": "[\"Editora\",\"University of California Press\",\"MUL\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "Texto normativo oficial idêntico à última revisão integral nos quatro eixos e no sigilo, segundo comparação dos recortes completos.",
+      "checkedAt": "2026-12-14T19:16:39.401Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://www.ucpress.edu/about/ai-policies",
           "owner": "University of California Press",
           "section": "Política geral atualizada em 16/11/2026, autores, revisores e produção",
+          "sha256": "4f2308633a1399aaff3387e25dd9c20d279fbc0fd1c28de34eef5940cddab557",
+          "previousSha256": "4f2308633a1399aaff3387e25dd9c20d279fbc0fd1c28de34eef5940cddab557",
+          "lineRanges": [
+            [
+              47,
+              64
+            ]
+          ],
+          "queriedAt": "2026-12-14T19:16:39.401Z",
+          "sourceTool": "web oficial, comparação de hash",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "crawl": "today"
         }
       ]
     },
@@ -6654,11 +6868,16 @@
     },
     {
       "key": "[\"Periódico\",\"Revista de Segurança, Desenvolvimento e Defesa\",\"HUM\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A política local confirma usos auxiliares com declaração, imagens e dados, proibição de uso por pareceristas na revisão e condições de sigilo e responsabilidade editorial.",
+      "checkedAt": "2026-12-14T19:16:46.408Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -6666,9 +6885,21 @@
           "owner": "Revista de Segurança, Desenvolvimento e Defesa",
           "section": "Política de uso de IA, escopo, declaração, dados, parecer e editoria",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "a23e7a3d7d0357821ef0ebba51ba99a8bad73deda88afe6a1f3413353624b0b6",
+          "queriedAt": "2026-12-14T19:16:46.408Z",
+          "lineRanges": [
+            [
+              40,
+              103
+            ],
+            [
+              115,
+              145
+            ]
+          ],
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados, linhas não vazias"
         }
       ]
     },
@@ -7286,11 +7517,16 @@
     },
     {
       "key": "[\"Periódico\",\"Nature Computational Science\",\"EXA\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:14:22.378Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A leitura do editorial oficial em HTML, da política vigente do título e do guia de produção reconfirma os códigos, incluindo a exceção para estudos sobre IA, a vedação de IA generativa na capa e o sigilo editorial.",
+      "checkedAt": "2026-12-14T00:43:50.414Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -7312,16 +7548,6 @@
           "normalization": "Unicode NFC, espaços e linhas visíveis não vazias"
         },
         {
-          "url": "https://www.nature.com/articles/s43588-026-01043-4.pdf",
-          "owner": "Nature Computational Science",
-          "section": "Editorial de 20/08/2026, declaração, imagens, dados, revisão e sigilo",
-          "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:37.317Z",
-          "reason": "Fonte sem acesso suficiente na consulta registrada.",
-          "status": "unavailable"
-        },
-        {
           "url": "https://www.nature.com/natcomputsci/natcomputsci/submission-guidelines/aip-and-formatting",
           "owner": "Nature Computational Science",
           "section": "Seção 16, regra de arte de capa",
@@ -7338,16 +7564,38 @@
           "sourceTool": "Chrome oficial, texto visível comparado com a leitura da base de comparação",
           "previousSha256": "718a2152ac62a5e48035bfc856ffa44e6018b0f8a6f6cbd14d2ff6553fa3345b",
           "normalization": "Unicode NFC, espaços e linhas visíveis não vazias"
+        },
+        {
+          "url": "https://www.nature.com/articles/s43588-026-01043-4",
+          "queriedAt": "2026-12-14T00:43:50.414Z",
+          "owner": "Nature Computational Science",
+          "section": "Editorial de 20/08/2026, texto integral. Abrange autoria, apoio à redação, declaração em Métodos, condições para imagens, dados e apoio ao parecer com sigilo.",
+          "sha256": "18b2cbef7d081a81d354034a2b8cf6df7ef263a8a84bf5e2af338963e81baf60",
+          "lineRanges": [
+            [
+              15,
+              20
+            ]
+          ],
+          "official": true,
+          "access": "read",
+          "sourceTool": "Chrome, texto visível da fonte primária",
+          "normalization": "Unicode NFC, linhas não vazias com espaços externos removidos"
         }
       ]
     },
     {
       "key": "[\"Periódico\",\"Nature Geoscience\",\"EXA\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:14:23.842Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "O editorial oficial em HTML confirma a adoção da matriz de risco e as exigências de supervisão, declaração e sigilo. A política do título e a orientação de produção preservam a codificação das imagens e a vedação de IA generativa na capa.",
+      "checkedAt": "2026-12-14T00:43:51.080Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -7369,16 +7617,6 @@
           "normalization": "Unicode NFC, espaços e linhas visíveis não vazias"
         },
         {
-          "url": "https://www.nature.com/articles/s41561-026-02149-0.pdf",
-          "owner": "Nature Geoscience",
-          "section": "Editorial de 05/11/2026, adoção da matriz de risco, dados, revisão e sigilo",
-          "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:37.317Z",
-          "reason": "Fonte sem acesso suficiente na consulta registrada.",
-          "status": "unavailable"
-        },
-        {
           "url": "https://www.nature.com/ngeo/submission-guidelines/aip-and-formatting",
           "owner": "Nature Geoscience",
           "section": "Seção 16, regra de arte de capa",
@@ -7395,6 +7633,23 @@
           "sourceTool": "Chrome oficial, texto visível comparado com a leitura da base de comparação",
           "previousSha256": "4c19e9442eb60ce1c36a702c79c64217b3deafbcad8eae36ddb8380b2f6cfd75",
           "normalization": "Unicode NFC, espaços e linhas visíveis não vazias"
+        },
+        {
+          "url": "https://www.nature.com/articles/s41561-026-02149-0",
+          "queriedAt": "2026-12-14T00:43:51.080Z",
+          "owner": "Nature Geoscience",
+          "section": "Editorial de 05/11/2026, texto integral. Vincula a matriz de risco à política do título e trata de redação, análise de dados, revisão e sigilo.",
+          "sha256": "a53936e751f919014165151b082bf37a9f3659396b379de7bc1329f616cf547a",
+          "lineRanges": [
+            [
+              14,
+              20
+            ]
+          ],
+          "official": true,
+          "access": "read",
+          "sourceTool": "Chrome, texto visível da fonte primária",
+          "normalization": "Unicode NFC, linhas não vazias com espaços externos removidos"
         }
       ]
     },
@@ -7438,11 +7693,16 @@
     },
     {
       "key": "[\"Periódico\",\"Rev Rene\",\"SAU\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:14:30.451Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A política local de IA, o fluxo de revisão duplo-cega e as obrigações éticas de confidencialidade confirmam a ficha. A cláusula de IA trata dos autores e as regras éticas preservam o sigilo dos manuscritos sem estabelecer um regime específico de IA para o parecer.",
+      "checkedAt": "2026-12-14T00:44:04.953Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -7483,13 +7743,28 @@
         },
         {
           "url": "https://periodicos.ufc.br/rene/polediconetic",
+          "queriedAt": "2026-12-14T00:44:04.953Z",
           "owner": "Rev Rene, Universidade Federal do Ceará",
-          "section": "Considerações éticas, sigilo de manuscritos e atribuições de editores e avaliadores",
+          "section": "Política editorial e Considerações éticas, obrigações de confidencialidade da equipe editorial e dos avaliadores.",
+          "sha256": "101050a2d0793319feef6a6c5757e515aba19d91e10bc1eb8697936c69f106ca",
+          "lineRanges": [
+            [
+              38,
+              38
+            ],
+            [
+              44,
+              44
+            ],
+            [
+              47,
+              47
+            ]
+          ],
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:37.317Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "match-without-current-version"
+          "access": "read",
+          "sourceTool": "Chrome, texto visível da fonte primária",
+          "normalization": "Unicode NFC, linhas não vazias com espaços externos removidos"
         }
       ]
     },
@@ -9690,10 +9965,10 @@
   ],
   "summary": {
     "total": 207,
-    "unchanged": 49,
-    "changed": 1,
+    "unchanged": 64,
+    "changed": 2,
     "added": 13,
-    "unresolved": 144,
+    "unresolved": 128,
     "canClose": false
   }
 }
