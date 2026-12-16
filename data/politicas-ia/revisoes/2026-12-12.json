@@ -3,8 +3,8 @@
   "cycle": "2026-12-12",
   "baseCommit": "896d15884eac9989e955e97046e23851162c2d19",
   "startedAt": "2026-12-12T18:05:17.337Z",
-  "finishedAt": "2026-12-15T18:06:37.229Z",
-  "scope": "Cotejo parcial do ciclo de 12/12/2026 retomado entre 13 e 15/12 no horário de Brasília. O universo e a prospecção permanecem fixos. As fichas pendentes conservam os dados anteriores.",
+  "finishedAt": "2026-12-16T18:09:35.506Z",
+  "scope": "Cotejo parcial do ciclo de 12/12/2026 retomado entre 13 e 16/12 no horário de Brasília. A prospecção e o universo foram fixados no início do ciclo. As fichas pendentes preservam os dados anteriores.",
   "discovery": {
     "version": 1,
     "cycle": "2026-12-12",
@@ -856,11 +856,16 @@
     },
     {
       "key": "[\"Organismo transversal\",\"Comissão Europeia — ERA Living Guidelines\",\"MUL\",\"Europa\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:07:49.296Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "As seções da quarta edição, de outubro de 2026, confirmam transparência, exceções menores, supervisão e apoio limitado e autorizado à avaliação sem delegação do julgamento. A proteção de material inédito se aplica antes de qualquer uso de ferramenta. Não fixa seção única ou código específico para imagens.",
+      "checkedAt": "2026-12-15T18:10:06.033Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -868,10 +873,34 @@
           "owner": "Comissão Europeia",
           "section": "Quarta edição, outubro de 2026. Usos em pesquisa, divulgação, revisão e sigilo",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:07:49.296Z",
-          "reason": "Fonte sem acesso suficiente na consulta registrada.",
-          "status": "unavailable"
+          "access": "read",
+          "sha256": "00d2e33a52f616de627c6b377e4caad50f6f5cc3817d4a47def04f9b26326e53",
+          "lineRanges": [
+            [
+              0,
+              27
+            ],
+            [
+              140,
+              177
+            ],
+            [
+              223,
+              245
+            ],
+            [
+              265,
+              280
+            ],
+            [
+              472,
+              493
+            ]
+          ],
+          "queriedAt": "2026-12-15T18:10:06.033Z",
+          "firstOpenedAt": "2026-12-15T18:00:17.907Z",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC e espaços condensados, sem linhas vazias"
         }
       ]
     },
@@ -2675,11 +2704,16 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"American Society for Microbiology (ASM)\",\"BIO\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:02.590Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A página geral dos periódicos confirma a assistência linguística, a declaração na carta e a restrição visual com exceções avaliadas. As diretrizes para pareceristas limitam IA à linguagem do próprio parecer, com declaração e sigilo do manuscrito.",
+      "checkedAt": "2026-12-16T18:04:06.027Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -2687,19 +2721,38 @@
           "owner": "American Society for Microbiology",
           "section": "Generative AI guidelines for authors",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:02.590Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "27a493d710da72f27aa9f5e40402a850c2d0410dd7534efe7481336603efb130",
+          "queriedAt": "2026-12-16T18:04:06.027Z",
+          "lineRanges": [
+            [
+              72,
+              87
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         },
         {
           "url": "https://journals.asm.org/reviewer-guidelines",
           "owner": "American Society for Microbiology",
           "section": "Dever de sigilo e declaração do uso de IA no próprio parecer",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "ea097cc681131fc547195a6135f6a1ced87f202f495bd5bfe96c90d081803192",
+          "queriedAt": "2026-12-16T18:04:06.027Z",
+          "lineRanges": [
+            [
+              70,
+              106
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         }
       ]
     },
@@ -3629,11 +3682,16 @@
     },
     {
       "key": "[\"Editora\",\"Thieme\",\"SAU\",\"Alemanha\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "As normas da editora mantêm verificação humana, sigilo, declaração própria obrigatória inclusive de não uso e protocolo de exceções visuais. O guia de revisão permite somente auxílio linguístico declarado e com confidencialidade.",
+      "checkedAt": "2026-12-16T18:04:06.027Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -3641,27 +3699,42 @@
           "owner": "Thieme",
           "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
-        },
-        {
-          "url": "https://www.thieme.com/en-us/journal-policies",
-          "owner": "Thieme",
-          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
-          "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "3a5d6543e8c8a673c4cd1090238f47231188e1ed91873f2768b3f6ddbcaa897d",
+          "queriedAt": "2026-12-16T18:04:06.027Z",
+          "lineRanges": [
+            [
+              147,
+              155
+            ],
+            [
+              280,
+              305
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         },
         {
           "url": "https://www.thieme.com/en-br/guidelines-peer-review",
           "owner": "Thieme",
           "section": "Regra oficial do titular ou aplicação pelo periódico",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "330e2b45d86ecdf7ab923cf38f99634bc200dfa588921b860482ad692838c1e1",
+          "queriedAt": "2026-12-16T18:04:06.027Z",
+          "lineRanges": [
+            [
+              61,
+              74
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "2 days ago",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         }
       ]
     },
@@ -3903,11 +3976,16 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"ASA–CSSA–SSSA\",\"AGR\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:11.211Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A política conjunta de 30/06/2026 confirma o apoio linguístico, a declaração na submissão e antes das referências, a vedação de alteração de dados originais e a proibição em avaliação por pareceristas e editores, com preservação do sigilo.",
+      "checkedAt": "2026-12-16T18:04:06.027Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -3915,10 +3993,19 @@
           "owner": "ASA–CSSA–SSSA",
           "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:11.211Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "eae30c8d3f911e0fc43aa33dee59e7cd7e64bd21d7d6d6f2b9b6e6b04aff56dd",
+          "queriedAt": "2026-12-16T18:04:06.027Z",
+          "lineRanges": [
+            [
+              23,
+              49
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         }
       ]
     },
@@ -4339,11 +4426,16 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"National Communication Association\",\"SOC\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:11.211Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "O edital vincula a orientação oficial para a convenção de 2026. O documento confirma declaração recomendada para usos substanciais, exigências por unidade, validação humana, restrição de dados sigilosos e ausência de seção única ou regime visual e de avaliação específico.",
+      "checkedAt": "2026-12-16T18:04:06.027Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -4351,20 +4443,40 @@
           "owner": "National Communication Association",
           "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:11.211Z",
-          "reason": "Fonte sem acesso suficiente na consulta registrada.",
-          "status": "unavailable"
+          "access": "read",
+          "sha256": "1946eebe1bdf18dfc04dbb1b43dd5c28fb72f9e9a882212b9b925d42ca40a95f",
+          "queriedAt": "2026-12-16T18:04:06.027Z",
+          "lineRanges": [
+            [
+              0,
+              58
+            ]
+          ],
+          "webExtractionOmittedLines": [
+            28
+          ],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         },
         {
           "url": "https://www.natcom.org/call-for-submissions/",
           "owner": "National Communication Association",
           "section": "Vinculação atual das diretrizes de IA à convenção",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:11.211Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "1859419efac83b7e3d8b3ec7eb33b74da10d837df9e673745eb9918245f9de56",
+          "queriedAt": "2026-12-16T18:04:06.027Z",
+          "lineRanges": [
+            [
+              181,
+              201
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         }
       ]
     },
@@ -4390,32 +4502,59 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"CSWE (Serviço Social)\",\"SOC\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:12.272Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "O portal da CSWE vincula a política da Taylor & Francis nas instruções do Journal of Social Work Education. Cotejo restrito a esse título, com declaração no trabalho, limites de dados e imagens e preservação da análise humana e do sigilo na revisão.",
+      "checkedAt": "2026-12-16T18:04:06.027Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
-        {
-          "url": "https://taylorandfrancis.com/our-policies/ai-policy/",
-          "owner": "CSWE (Serviço Social)",
-          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
-          "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:01.416Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
-        },
         {
           "url": "https://www.cswe.org/journal-social-work-education",
           "owner": "CSWE (Serviço Social)",
           "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:12.272Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "193a75a45ae477bdbbda0edb8ea595a8cb1ea816d32d787ff795df355ed55eb2",
+          "queriedAt": "2026-12-16T18:04:06.027Z",
+          "lineRanges": [
+            [
+              0,
+              10
+            ],
+            [
+              139,
+              170
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
+        },
+        {
+          "url": "https://taylorandfrancis.com/our-policies/ai-policy/",
+          "owner": "CSWE (Serviço Social)",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "official": true,
+          "access": "read",
+          "sha256": "482462992d2f3fc4a81c01853bc370ce829e9e3deef9d68eb69f7d443bfb8c93",
+          "queriedAt": "2026-12-16T18:02:57.733Z",
+          "lineRanges": [
+            [
+              175,
+              236
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         }
       ]
     },
@@ -5557,11 +5696,16 @@
     },
     {
       "key": "[\"Editora\",\"Taylor & Francis\",\"MUL\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:01.416Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A política geral confirma a responsabilidade do autor e declaração de ferramenta, versão, motivo e uso no trabalho. Admite visualizações verificáveis, limita manipulações e separa apoio ao texto do parecer de avaliação, geração do parecer e transferência de conteúdo inédito.",
+      "checkedAt": "2026-12-16T18:02:57.733Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -5569,10 +5713,19 @@
           "owner": "Taylor & Francis",
           "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:01.416Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "482462992d2f3fc4a81c01853bc370ce829e9e3deef9d68eb69f7d443bfb8c93",
+          "queriedAt": "2026-12-16T18:02:57.733Z",
+          "lineRanges": [
+            [
+              175,
+              236
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         }
       ]
     },
@@ -5670,11 +5823,16 @@
     },
     {
       "key": "[\"Editora\",\"Cambridge University Press\",\"MUL\",\"Reino Unido\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:23.383Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "As páginas oficiais de autoria e de confidencialidade da revisão confirmam autoria humana, declaração contextual, responsabilidade e vedação de compartilhar manuscritos ou propostas com ferramentas de terceiros. A regra geral não fixa uma seção ou política específica de imagens e preserva regras dos títulos.",
+      "checkedAt": "2026-12-15T18:10:06.033Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -5682,20 +5840,36 @@
           "owner": "Cambridge University Press",
           "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:22.254Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "7fd15f68354c75c2c2ec0bc57521f4041a65d3e39a4742609c4f873b09295fdb",
+          "lineRanges": [
+            [
+              475,
+              480
+            ]
+          ],
+          "queriedAt": "2026-12-15T18:10:06.033Z",
+          "firstOpenedAt": "2026-12-15T18:00:21.798Z",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC e espaços condensados, sem linhas vazias"
         },
         {
           "url": "https://www.cambridge.org/core/services/peer-review/ethics-in-peer-review",
           "owner": "Cambridge University Press",
           "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:23.383Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "2386b0a7041700ee03fc8e1ae3ddc3521d8389d81909a2d1bff0e12fbf7eaa65",
+          "lineRanges": [
+            [
+              457,
+              463
+            ]
+          ],
+          "queriedAt": "2026-12-15T18:10:06.033Z",
+          "firstOpenedAt": "2026-12-15T18:00:21.798Z",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC e espaços condensados, sem linhas vazias"
         }
       ]
     },
@@ -5929,11 +6103,16 @@
     },
     {
       "key": "[\"Periódico\",\"PNAS\",\"MUL\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:24.400Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "As instruções da PNAS confirmam declaração em Métodos ou Agradecimentos, responsabilidade autoral, ilustrações condicionadas, vedação a imagens probatórias geradas ou alteradas substancialmente e limites próprios para a capa. A triagem automatizada da revista não constitui autorização específica de IA para pareceristas.",
+      "checkedAt": "2026-12-15T18:10:06.033Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -5941,44 +6120,40 @@
           "owner": "PNAS",
           "section": "Peer Review Process e Artificial intelligence, declaração e conteúdo visual",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "f924bc4e2ece2215a513dc44f4d38bc6025c3a4d78764287383db3805c81e2a8",
+          "lineRanges": [
+            [
+              144,
+              154
+            ],
+            [
+              177,
+              182
+            ]
+          ],
+          "queriedAt": "2026-12-15T18:10:06.033Z",
+          "firstOpenedAt": "2026-12-15T18:00:25.920Z",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC e espaços condensados, sem linhas vazias"
         },
         {
-          "url": "https://www.pnas.org/author-center/editorial-and-journal-policies",
-          "owner": "PNAS",
-          "section": "Peer Review Process e Artificial intelligence, declaração e conteúdo visual",
-          "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
-        },
-        {
-          "status": "match",
           "url": "https://www.pnas.org/author-center/submitting-your-manuscript",
-          "finalUrl": "https://www.pnas.org/author-center/submitting-your-manuscript",
           "owner": "PNAS",
           "section": "Journal Cover Images, limites para elementos acessórios, evidência e direitos",
-          "queriedAt": "2026-12-12T18:08:24.400Z",
-          "crawl": "today",
+          "official": true,
+          "access": "read",
+          "sha256": "535c4254cfe8efb39d7fec79cfe79f96adfbe448b0ad5bffa8cf902fc90db8ad",
           "lineRanges": [
             [
               420,
               425
             ]
           ],
-          "captureLines": 6,
-          "previousSha256": "025861b1c9c70a7be546c48e3b5326dca471b23f97a2c173472b04183be7c84f",
-          "sha256": "025861b1c9c70a7be546c48e3b5326dca471b23f97a2c173472b04183be7c84f",
-          "lineOffset": 0,
-          "normalization": {
-            "sep": " ",
-            "includeBlank": false
-          },
-          "official": true,
-          "access": "read",
-          "sourceTool": "web oficial"
+          "queriedAt": "2026-12-15T18:10:06.033Z",
+          "firstOpenedAt": "2026-12-15T18:00:25.920Z",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC e espaços condensados, sem linhas vazias"
         }
       ]
     },
@@ -6678,11 +6853,16 @@
     },
     {
       "key": "[\"Editora\",\"Edusp (livros)\",\"MUL\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:30.650Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "As diretrizes de livros confirmam a recusa de redação assistida por IA com declaração negativa na proposta. A avaliação e a entrega de arquivos visuais nas instruções consultadas não trazem regra específica de IA.",
+      "checkedAt": "2026-12-16T18:04:06.027Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -6690,10 +6870,19 @@
           "owner": "Edusp (livros)",
           "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:30.650Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "d6bd4988763906fd49425c90b53076ac1216b02f1b61238abff26d5a41ffad6d",
+          "queriedAt": "2026-12-16T18:04:06.027Z",
+          "lineRanges": [
+            [
+              43,
+              85
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         }
       ]
     },
@@ -6741,11 +6930,16 @@
     },
     {
       "key": "[\"Periódico\",\"Revista da Abralin\",\"LLA\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A seção oficial do periódico confirma declaração em dois locais, restrições a imagens e dados e separação entre apoio técnico editorial e julgamento humano. O sigilo veta enviar conteúdo de terceiros a ferramentas abertas.",
+      "checkedAt": "2026-12-16T18:02:57.733Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -6753,9 +6947,19 @@
           "owner": "Revista da Abralin",
           "section": "Recorte normativo do portal oficial da entidade",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "99d8d97469b8768debbe274be8b35a8c254afa4e8786346c21a471e3deecfbc9",
+          "queriedAt": "2026-12-16T18:02:57.733Z",
+          "lineRanges": [
+            [
+              232,
+              270
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         }
       ]
     },
@@ -6799,11 +7003,16 @@
     },
     {
       "key": "[\"Periódico\",\"Trabalhos em Linguística Aplicada\",\"LLA\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A norma da revista da Unicamp mantém a elaboração por pessoas e limita IA a apoio básico. As regras oficiais de avaliação, ética e privacidade não trazem cláusulas específicas de IA sobre declaração, avaliação, imagens ou dados.",
+      "checkedAt": "2026-12-16T18:02:57.733Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -6811,36 +7020,76 @@
           "owner": "Trabalhos em Linguística Aplicada",
           "section": "Política e diretrizes aplicáveis à publicação",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "9c059428d6d60288ebb0aee8cf00ec0eef3136347eed4bf97a5f7f664716a3cf",
+          "queriedAt": "2026-12-16T18:02:57.733Z",
+          "lineRanges": [
+            [
+              11,
+              17
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         },
         {
           "url": "https://periodicos.sbu.unicamp.br/ojs/index.php/tla/aval",
           "owner": "Trabalhos em Linguística Aplicada",
           "section": "Política e diretrizes aplicáveis à publicação",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "6fc6635b914f3f2b468c4680c0533d82a1c9c0dfa3041c07d9b7cb8133cad17d",
+          "queriedAt": "2026-12-16T18:02:57.733Z",
+          "lineRanges": [
+            [
+              12,
+              26
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "2 days ago",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         },
         {
           "url": "https://periodicos.sbu.unicamp.br/ojs/index.php/tla/etica",
           "owner": "Trabalhos em Linguística Aplicada",
           "section": "Política e diretrizes aplicáveis à publicação",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "4880d9d30530ce3343cbd8597eca5d1ec54e94a79fd55e38c6afd2505cf13091",
+          "queriedAt": "2026-12-16T18:02:57.733Z",
+          "lineRanges": [
+            [
+              11,
+              21
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         },
         {
           "url": "https://periodicos.sbu.unicamp.br/ojs/index.php/tla/about/privacy",
           "owner": "Trabalhos em Linguística Aplicada",
           "section": "Política e diretrizes aplicáveis à publicação",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "29cb3b6863ad6a98e9d1d19ad7f224332e931c78494a4e84c2fdbbf9781ca299",
+          "queriedAt": "2026-12-16T18:02:57.733Z",
+          "lineRanges": [
+            [
+              11,
+              16
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         }
       ]
     },
@@ -6888,11 +7137,16 @@
     },
     {
       "key": "[\"Periódico\",\"Transactions on Machine Learning Research (TMLR)\",\"EXA\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:31.641Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A política do periódico e os guias confirmam apoio geral e responsabilidade humana, revisão aberta duplo-cega e assistência limitada sem delegar o julgamento. Os trechos não estabelecem local para declaração ou norma específica de imagens ou envio de material a IA.",
+      "checkedAt": "2026-12-16T18:02:57.733Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -6900,46 +7154,61 @@
           "owner": "Transactions on Machine Learning Research (TMLR)",
           "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:30.650Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
-        },
-        {
-          "status": "match",
-          "url": "https://www.jmlr.org/tmlr/reviewer-guide.html",
-          "finalUrl": "https://www.jmlr.org/tmlr/reviewer-guide.html",
-          "owner": "Transactions on Machine Learning Research (TMLR)",
-          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
-          "queriedAt": "2026-12-12T18:08:31.641Z",
-          "crawl": "today",
+          "access": "read",
+          "sha256": "f9d4301a4bdfb5bf7224192defc679090b4b1bc16153516fda542f94c7759fc5",
+          "queriedAt": "2026-12-16T18:02:57.733Z",
           "lineRanges": [
             [
-              17,
-              35
+              34,
+              49
+            ],
+            [
+              81,
+              83
             ]
           ],
-          "captureLines": 19,
-          "previousSha256": "7a01b4bb9b40ba5b2c7c392d3a483740ff4e4e302a61ea293eb58b745c024ef9",
-          "sha256": "7a01b4bb9b40ba5b2c7c392d3a483740ff4e4e302a61ea293eb58b745c024ef9",
-          "lineOffset": 0,
-          "normalization": {
-            "sep": "\n",
-            "includeBlank": true
-          },
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
+        },
+        {
+          "url": "https://www.jmlr.org/tmlr/reviewer-guide.html",
+          "owner": "Transactions on Machine Learning Research (TMLR)",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
           "official": true,
           "access": "read",
-          "sourceTool": "web oficial"
+          "sha256": "8716a603d593a2cc7c06d114926c81941af37734645c3608b75e3ae8c204a48b",
+          "queriedAt": "2026-12-16T18:02:57.733Z",
+          "lineRanges": [
+            [
+              19,
+              31
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         },
         {
           "url": "https://jmlr.org/tmlr/ae-guide.html",
           "owner": "Transactions on Machine Learning Research (TMLR)",
           "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:31.641Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "71b26e759757e3859d32596abb363e8063cdcd2b9ce6b304e468c036d9b3aa0c",
+          "queriedAt": "2026-12-16T18:02:57.733Z",
+          "lineRanges": [
+            [
+              20,
+              42
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         }
       ]
     },
@@ -7048,11 +7317,16 @@
     },
     {
       "key": "[\"Periódico\",\"Current History\",\"HUM\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:31.641Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A revista exige declaração de todo uso na submissão, admite edição de texto humano e veda gerar texto, dados e figuras. A política incorporada da editora veda carregar manuscritos ou compor o parecer com IA e exige declarar apoio na avaliação de alegações.",
+      "checkedAt": "2026-12-16T18:04:06.027Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -7060,48 +7334,96 @@
           "owner": "Current History",
           "section": "Política própria, declaração, vedações e instrução de seguir UC Press",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "c83bd68ad0565eaf8aead535a58aaa9653d373c63058814be0e674473f6519e1",
+          "queriedAt": "2026-12-16T18:04:06.027Z",
+          "lineRanges": [
+            [
+              74,
+              94
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         },
         {
           "url": "https://www.ucpress.edu/about/ai-policies",
           "owner": "University of California Press",
           "section": "Política geral atualizada em 16/11/2026, autores, revisores e produção",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:31.641Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "f462ec7d8624d36156596c970be19b232560e1c37b12b5f63f9ed455521044c1",
+          "queriedAt": "2026-12-16T18:04:06.027Z",
+          "lineRanges": [
+            [
+              49,
+              67
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         }
       ]
     },
     {
       "key": "[\"Periódico\",\"Critical AI\",\"HUM\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "Os requisitos da revista da Duke mantêm a vedação de texto substancialmente produzido por IA e a declaração inicial mais citações específicas. A política editorial associada exige confidencialidade e comunicação ao editor de qualquer auxílio ao redigir o próprio parecer.",
+      "checkedAt": "2026-12-16T18:04:06.027Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
-        {
-          "url": "https://www.dukeupress.edu/journals/journal-authors-editors/ethics-statement-for-journals",
-          "owner": "Critical AI",
-          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
-          "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
-        },
         {
           "url": "https://dukeupress.edu/critical-ai",
           "owner": "Critical AI",
           "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "40d277c34b8f3ad111e7b5a8416ef8720165d0c8fc3d58ba4c7c9850be7d1dfc",
+          "queriedAt": "2026-12-16T18:04:06.027Z",
+          "lineRanges": [
+            [
+              316,
+              324
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "yesterday",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
+        },
+        {
+          "url": "https://www.dukeupress.edu/journals/journal-authors-editors/ethics-statement-for-journals",
+          "owner": "Critical AI",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "official": true,
+          "access": "read",
+          "sha256": "40ab7ded4cfdef830bf69d9a66d7049f493c0ecf6fc4be3d90e5546872fc4af2",
+          "queriedAt": "2026-12-16T18:04:06.027Z",
+          "lineRanges": [
+            [
+              232,
+              263
+            ],
+            [
+              283,
+              307
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         }
       ]
     },
@@ -7267,11 +7589,16 @@
     },
     {
       "key": "[\"Editora\",\"Bloomsbury Publishing\",\"MUL\",\"Reino Unido\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:33.827Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A versão oficial de dezembro de 2025 e seu índice confirmam o escopo de autores e ilustradores, os limites de texto, tradução e imagens, a declaração ao contato editorial, o uso de ferramentas privadas e a proteção de originais. A política de autoria não estabelece orientação explícita de parecer externo.",
+      "checkedAt": "2026-12-15T18:10:06.033Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -7279,20 +7606,40 @@
           "owner": "Bloomsbury Publishing",
           "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:33.827Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "6665007323937c42a586e21c1e91d782f3fd63935d93347e99b81e62340fd915",
+          "lineRanges": [
+            [
+              0,
+              32
+            ],
+            [
+              34,
+              88
+            ]
+          ],
+          "queriedAt": "2026-12-15T18:10:06.033Z",
+          "firstOpenedAt": "2026-12-15T18:00:29.668Z",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC e espaços condensados, sem linhas vazias"
         },
         {
           "url": "https://www.bloomsbury.com/uk/connect/contact-us/ai-policy-for-authors-and-illustrators/",
           "owner": "Bloomsbury Publishing",
           "section": "Regra oficial do titular ou aplicação pelo periódico",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:33.827Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "46632b1db5ee6721e7546c59124e1c04c3596f1a861e990119a668fdbfefd948",
+          "lineRanges": [
+            [
+              33,
+              52
+            ]
+          ],
+          "queriedAt": "2026-12-15T18:10:06.033Z",
+          "firstOpenedAt": "2026-12-15T18:00:29.668Z",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC e espaços condensados, sem linhas vazias"
         }
       ]
     },
@@ -7499,48 +7846,66 @@
     },
     {
       "key": "[\"Editora\",\"Editora UFPR\",\"MUL\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:35.271Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "O edital de 2026 distingue produção integral vedada de uso pontual de apoio, que exige indicar a etapa no formulário para original ou tradução. As etapas de avaliação lidas não trazem regra específica de IA para pareceristas ou autorização geral de geração visual.",
+      "checkedAt": "2026-12-16T18:04:06.027Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
-          "status": "match",
           "url": "https://editora.ufpr.br/publique-conosco/",
-          "finalUrl": "https://editora.ufpr.br/publique-conosco/",
           "owner": "Editora UFPR",
           "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
-          "queriedAt": "2026-12-12T18:08:35.271Z",
-          "crawl": "today",
-          "lineRanges": [
-            [
-              76,
-              84
-            ]
-          ],
-          "captureLines": 9,
-          "previousSha256": "d778b435da81613a0c1de1f320663c07c2241475e8fc86cacf48952f87c3474b",
-          "sha256": "d778b435da81613a0c1de1f320663c07c2241475e8fc86cacf48952f87c3474b",
-          "lineOffset": 0,
-          "normalization": {
-            "sep": "\n",
-            "includeBlank": true
-          },
           "official": true,
           "access": "read",
-          "sourceTool": "web oficial"
+          "sha256": "5ce3313b3d0a586bb7669bbe99649b9e5d85285c7a9ad4d464f7d01dcedad424",
+          "queriedAt": "2026-12-16T18:04:06.027Z",
+          "lineRanges": [
+            [
+              15,
+              55
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         },
         {
           "url": "https://editora.ufpr.br/wp-content/uploads/2026/02/SEI_8508074_Edital_01.pdf",
           "owner": "Editora UFPR",
           "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:35.271Z",
-          "reason": "Fonte sem acesso suficiente na consulta registrada.",
-          "status": "unavailable"
+          "access": "read",
+          "sha256": "2b46a5797c480f2a78c1dec48cdda7560b3565ef143b84273e4f24524a55286b",
+          "queriedAt": "2026-12-16T18:04:06.027Z",
+          "lineRanges": [
+            [
+              77,
+              97
+            ],
+            [
+              99,
+              128
+            ],
+            [
+              155,
+              185
+            ]
+          ],
+          "webExtractionOmittedLines": [
+            115,
+            158
+          ],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         }
       ]
     },
@@ -7839,21 +8204,85 @@
     },
     {
       "key": "[\"Periódico\",\"Engineering Perspective\",\"ENG\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
-      "changedFields": [],
+      "outcome": "changed",
+      "reason": "A página oficial confirma os códigos e informa atualização em 29/11/2026. Especifica que a vedação para pareceristas inclui tradução, correção e polimento do próprio relatório e exige confirmação ao enviá-lo.",
+      "checkedAt": "2026-12-16T18:02:57.733Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "changedFields": [
+        "ano",
+        "nota"
+      ],
       "sources": [
         {
           "url": "https://dergipark.org.tr/en/pub/engineeringperspective/page/20603",
           "owner": "Engineering Perspective",
           "section": "Norma integral, tabela e declarações, autores, revisores, editores e prestadores",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "8c34ad5c03ffcd09b3f2aa68ad5825626db221c47d4236725934d1e6d741cc13",
+          "queriedAt": "2026-12-16T18:02:57.733Z",
+          "lineRanges": [
+            [
+              39,
+              114
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
+        }
+      ],
+      "before": {
+        "nome": "Engineering Perspective",
+        "tipo": "Periódico",
+        "area": "ENG",
+        "sub": "Engenharia",
+        "geo": "Internacional",
+        "ano": null,
+        "gen": "Vedada",
+        "loc": "Múltiplos",
+        "rev": "Vedado",
+        "img": "Restritas",
+        "verif": "P",
+        "url": "https://dergipark.org.tr/en/pub/engineeringperspective/page/20603",
+        "nota": "A revista veda redigir conteúdo ou gerar e alterar ilustrações com IA. Permite polimento linguístico rotineiro, tradução e apoios delimitados a dados, código e referências, sem fabricar ou apresentar síntese como evidência empírica. Todo manuscrito inclui declaração própria, inclusive negativa, e usos de pesquisa também são descritos em Métodos. Processamento visual só pode ser considerado quando for método justificado, divulgado e reprodutível. Revisores devem preservar o sigilo e produzir sua própria avaliação, sem enviar material a ferramentas públicas ou externas. Editores mantêm o mérito e a decisão sob julgamento humano e só empregam ferramentas aprovadas em tarefas técnicas limitadas."
+      },
+      "after": {
+        "nome": "Engineering Perspective",
+        "tipo": "Periódico",
+        "area": "ENG",
+        "sub": "Engenharia",
+        "geo": "Internacional",
+        "ano": 2026,
+        "gen": "Vedada",
+        "loc": "Múltiplos",
+        "rev": "Vedado",
+        "img": "Restritas",
+        "verif": "P",
+        "url": "https://dergipark.org.tr/en/pub/engineeringperspective/page/20603",
+        "nota": "Política atualizada em 29 de novembro de 2026. A revista veda redigir conteúdo ou gerar e alterar ilustrações com IA. Permite polimento linguístico rotineiro, tradução e apoios delimitados a dados, código e referências, sem fabricar ou apresentar síntese como evidência empírica. Todo manuscrito inclui declaração própria, inclusive negativa, e usos de pesquisa também são descritos em Métodos. Processamento visual só pode ser considerado quando for método justificado, divulgado e reprodutível. Pareceristas devem confirmar que prepararam o relatório sem IA, inclusive sem tradução, revisão ou polimento por essas ferramentas, e que não enviaram material sigiloso. Os editores mantêm o mérito e a decisão sob julgamento humano e só empregam ferramentas aprovadas em tarefas técnicas limitadas."
+      },
+      "decisions": [
+        {
+          "field": "ano",
+          "reason": "A página oficial informa atualização em 29/11/2026.",
+          "sourceUrls": [
+            "https://dergipark.org.tr/en/pub/engineeringperspective/page/20603"
+          ]
+        },
+        {
+          "field": "nota",
+          "reason": "Registra a versão e a confirmação exigida do parecerista. Explicita o alcance da vedação que já constava do código.",
+          "sourceUrls": [
+            "https://dergipark.org.tr/en/pub/engineeringperspective/page/20603"
+          ]
         }
       ]
     },
@@ -7914,11 +8343,16 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"American Institute of Aeronautics and Astronautics (AIAA)\",\"ENG\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:36.384Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "As obrigações para autores, editores e pareceristas confirmam tratamento de ilustrações e fotografias, registro em dois locais e preservação do sigilo. O rodapé data o código ético geral, sem data própria para a seção de IA.",
+      "checkedAt": "2026-12-16T18:02:57.733Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -7926,10 +8360,27 @@
           "owner": "American Institute of Aeronautics and Astronautics",
           "section": "Escopo dos periódicos e livros, seções 3.1–3.4, quatro eixos, dados e sigilo",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:36.384Z",
-          "reason": "Fonte sem acesso suficiente na consulta registrada.",
-          "status": "unavailable"
+          "access": "read",
+          "sha256": "943eca2e366097d858f58b6b6a5fe99cf564ffed5216e654f1a4130402f62621",
+          "queriedAt": "2026-12-16T18:02:57.733Z",
+          "lineRanges": [
+            [
+              55,
+              64
+            ],
+            [
+              81,
+              113
+            ],
+            [
+              157,
+              163
+            ]
+          ],
+          "webExtractionOmittedLines": [],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         }
       ]
     },
@@ -7956,11 +8407,16 @@
     },
     {
       "key": "[\"Periódico\",\"Reviews in Agricultural Science\",\"AGR\",\"Japão\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:37.317Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "O guia editorial de 2026 confirma a seção específica e a declaração negativa, a supervisão humana, os dados e as figuras assistidas e o uso auxiliar institucional de detecção. O código de ética impõe sigilo a revisores e a editores sem cláusula de IA para o parecerista.",
+      "checkedAt": "2026-12-16T18:02:57.733Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
@@ -7968,20 +8424,27 @@
           "owner": "Reviews in Agricultural Science, United Graduate Schools of Agricultural Sciences, Japão",
           "section": "Instruções 5-12, 8-1 e 8-2, edição de 2026 vinculada pelo índice do periódico",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:36.384Z",
-          "reason": "Fonte sem acesso suficiente na consulta registrada.",
-          "status": "unavailable"
-        },
-        {
-          "url": "https://www.jstage.jst.go.jp/browse/ras/_pubinfo/",
-          "owner": "Reviews in Agricultural Science",
-          "section": "Programa editorial e vínculo do guia aos autores",
-          "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:37.317Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "match-without-current-version"
+          "access": "read",
+          "sha256": "46f6877115ab2d20b3aa0ad647bb7f90487d5967ee25f4ae04b57f1121ed21c4",
+          "queriedAt": "2026-12-16T18:02:57.733Z",
+          "lineRanges": [
+            [
+              208,
+              265
+            ],
+            [
+              285,
+              319
+            ]
+          ],
+          "webExtractionOmittedLines": [
+            230,
+            259,
+            291
+          ],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "normalization": "Unicode NFC, espaços condensados e linhas não vazias"
         }
       ]
     },
@@ -10485,10 +10948,10 @@
   ],
   "summary": {
     "total": 207,
-    "unchanged": 88,
-    "changed": 3,
+    "unchanged": 107,
+    "changed": 4,
     "added": 13,
-    "unresolved": 103,
+    "unresolved": 83,
     "canClose": false
   }
 }
