@@ -142,7 +142,12 @@ test("a retomada das fontes alternativas preserva as exceções normativas e os 
   assert.equal(row("ACP (Annals of Internal Medicine)").verif, "P");
   assert.equal(row("Society for Neuroscience (J. Neurosci.)").rev, "Condicionado");
   assert.match(row("AAR / SBL").nota, /não há política conjunta/i);
-  assert.equal(row("FAPESP / CAPES / FAPEG").verif, "NL");
-  assert.match(row("FAPESP / CAPES / FAPEG").nota, /NL não prova inexistência/);
+  const fundingGroup = row("FAPESP / CAPES / FAPEG");
+  assert.equal(fundingGroup.verif, "P");
+  assert.equal(fundingGroup.loc, "Múltiplos");
+  assert.equal(fundingGroup.rev, "Condicionado");
+  assert.match(fundingGroup.url, /gov\.br\/capes\/.*\/portaria-ia-capes\.pdf\//);
+  assert.match(fundingGroup.nota, /correspondem à CAPES.*não foi localizada regra específica comparável/);
+  assert.match(fundingGroup.nota, /nem usar IA para redigir o parecer ou fundamentar decisões/);
   assert.ok(data.rows.every(row => row.loc !== "Múltiplos locais"));
 });

@@ -3,7 +3,7 @@
   "cycle": "2026-12-12",
   "baseCommit": "896d15884eac9989e955e97046e23851162c2d19",
   "startedAt": "2026-12-12T18:05:17.337Z",
-  "finishedAt": "2026-12-18T13:08:27.027Z",
+  "finishedAt": "2026-12-18T13:14:42.536Z",
   "scope": "Cotejo parcial do ciclo de 12/12/2026 retomado entre 13 e 18/12 no horário de Brasília. A prospecção e o universo foram fixados no início do ciclo. As fichas pendentes preservam os dados anteriores.",
   "discovery": {
     "version": 1,
@@ -7747,78 +7747,192 @@
     },
     {
       "key": "[\"Agência de fomento\",\"FAPESP / CAPES / FAPEG\",\"MUL\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:29.642Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
-      "changedFields": [],
+      "outcome": "changed",
+      "reason": "Delimita a nova norma da CAPES e as duas outras agências no grupo, com transparência, supervisão, avaliação, sigilo e dados. O ato de 14/12 foi observado na retomada de 18/12, posterior ao sábado de referência.",
+      "checkedAt": "2026-12-18T13:13:11.177Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "changedFields": [
+        "ano",
+        "gen",
+        "loc",
+        "rev",
+        "img",
+        "verif",
+        "url",
+        "nota"
+      ],
       "sources": [
         {
-          "url": "https://fapesp.br/boaspraticas/2014/FAPESP-Code_of_Good_Scientific_Practice.pdf",
-          "owner": "FAPESP / CAPES / FAPEG",
-          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
-          "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:28.618Z",
-          "reason": "Fonte sem acesso suficiente na consulta registrada.",
-          "status": "unavailable"
-        },
-        {
-          "url": "https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/sobre-a-avaliacao/avaliacao-o-que-e/sobre-a-avaliacao-conceitos-processos-e-normas/legislacao-especifica/legislacao-atual",
+          "url": "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file",
           "owner": "CAPES",
-          "section": "Índice de legislação vigente e aplicabilidade dos atos.",
+          "section": "DOU de 14/12/2026, Portaria 494, arts. 1–43. Leitura integral.",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "12df3e3911498cad72da0e27897a1302a8fae8ab1034a184b848aabc645eb61e",
+          "queriedAt": "2026-12-18T13:12:05.804Z",
+          "lineRange": [
+            153,
+            499
+          ],
+          "sourceTool": "web oficial"
         },
         {
-          "url": "https://goias.gov.br/fapeg/wp-content/uploads/sites/5/2025/03/Resolucao-Normativa-1-2024.pdf",
-          "owner": "FAPEG",
-          "section": "Resolução Normativa 1/2024, deveres, relatórios, publicações e orientação.",
+          "url": "https://fapesp.br/boaspraticas/2014/FAPESP-Codigo_de_Boas_Praticas_Cientificas.pdf",
+          "owner": "FAPESP",
+          "section": "Código de Boas Práticas Científicas, §§ 3.1 a 3.5.",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:29.642Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
-        },
-        {
-          "url": "https://goias.gov.br/fapeg/wp-content/uploads/sites/5/2026/08/Resolucao-03-2026.pdf",
-          "owner": "FAPEG",
-          "section": "Alteração 3/2026 das regras de bolsas.",
-          "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:29.642Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
-        },
-        {
-          "url": "https://cad.capes.gov.br/ato-administrativo-detalhar?idAtoAdmElastic=17363",
-          "owner": "CAPES",
-          "section": "Ato vigente e deveres de avaliação e confidencialidade",
-          "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
-        },
-        {
-          "url": "https://cad.capes.gov.br/ato-administrativo-detalhar?idAtoAdmElastic=19527",
-          "owner": "CAPES",
-          "section": "Ato vigente e deveres de avaliação e confidencialidade",
-          "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "9d5002684caa765dcb903116ce4288870c1fc92ad8b1cd676d3016855ce81e4a",
+          "queriedAt": "2026-12-18T13:13:11.177Z",
+          "lineRange": [
+            165,
+            342
+          ],
+          "sourceTool": "web oficial"
         },
         {
           "url": "https://goias.gov.br/fapeg/fapeg/legislacao/resolucoes/rn0108-normatiza-as-operacoes-das-comissoes-cientificas-julgadoras/",
           "owner": "FAPEG",
-          "section": "Ato vigente e deveres de avaliação e confidencialidade",
+          "section": "Resolução Normativa 1/2008 consolidada, escopo e arts. 1–13.",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "c8621552b821d2ffd89f652ff1c162772573bbb7cf079bdb5e901c3f4bf81ee5",
+          "queriedAt": "2026-12-18T13:13:11.177Z",
+          "lineRange": [
+            185,
+            226
+          ],
+          "sourceTool": "web oficial"
+        },
+        {
+          "url": "https://goias.gov.br/fapeg/wp-content/uploads/sites/5/2025/03/Resolucao-Normativa-1-2024.pdf",
+          "owner": "FAPEG",
+          "section": "Resolução Normativa 1/2024, regras gerais e finalidades das bolsas, publicação de resultados.",
+          "official": true,
+          "access": "read",
+          "sha256": "e86f308235617bbeb1b51f610d6ccf8796d154b88c9ed785bffe8865f985ac61",
+          "queriedAt": "2026-12-18T13:13:11.177Z",
+          "lineRange": [
+            15,
+            100
+          ],
+          "sourceTool": "web oficial"
+        },
+        {
+          "url": "https://goias.gov.br/fapeg/wp-content/uploads/sites/5/2026/08/Resolucao-03-2026.pdf",
+          "owner": "FAPEG",
+          "section": "Resolução Normativa 3/2026, alterações à RN 1/2024 sobre bolsas, planos e atribuições.",
+          "official": true,
+          "access": "read",
+          "sha256": "e952b49b3909bfd055b3a6404a0fdec17ed78897e49bb751d1830d2316f21edc",
+          "queriedAt": "2026-12-18T13:12:46.841Z",
+          "lineRange": [
+            25,
+            66
+          ],
+          "sourceTool": "web oficial"
+        }
+      ],
+      "before": {
+        "nome": "FAPESP / CAPES / FAPEG",
+        "tipo": "Agência de fomento",
+        "area": "MUL",
+        "sub": "Fomento",
+        "geo": "Brasil",
+        "ano": null,
+        "gen": "Sem regra",
+        "loc": "—",
+        "rev": "Não trata",
+        "img": "Não trata",
+        "verif": "NL",
+        "url": "https://fapesp.br/boaspraticas/2014/FAPESP-Code_of_Good_Scientific_Practice.pdf",
+        "nota": "Agregado preservado, sem política conjunta demonstrada. FAPESP: código de boas práticas de 2014, seções 3.1–3.5 sobre pesquisa, autoria, dados e pareceres. CAPES: Portaria 24/2025 consolidada (alterada pela 354/2025), especialmente art.8, exige qualidade e sigilo; o texto para discussão sobre IA de 2025 declara não representar necessariamente a CAPES e não é norma. FAPEG: RN1/2008 consolidada sobre comissões (arts.4–10), deveres de publicação na RN1/2024 e alteração 3/2026, com índice atualizado em setembro/2026. Não localizadas cláusulas específicas dos quatro eixos de IA nesses corpora e nas buscas oficiais direcionadas. NL não prova inexistência em editais, orientações internas ou normas posteriores; não significa uso autorizado. Conferir cada agência e edital, sem importar automaticamente a regra do CNPq."
+      },
+      "after": {
+        "nome": "FAPESP / CAPES / FAPEG",
+        "tipo": "Agência de fomento",
+        "area": "MUL",
+        "sub": "Fomento",
+        "geo": "Brasil",
+        "ano": 2026,
+        "gen": "Restrita",
+        "loc": "Múltiplos",
+        "rev": "Condicionado",
+        "img": "Restritas",
+        "verif": "P",
+        "url": "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file",
+        "nota": "As regras codificadas nesta ficha agrupada correspondem à CAPES. A Portaria nº 494/2026 vigora desde 14/12 e abrange pós-graduação stricto sensu, avaliação e fomento da agência. Ela admite IA auxiliar sob supervisão e veda delegar o núcleo intelectual do trabalho. Teses e dissertações declaram sistemas e finalidade no próprio texto. Propostas e relatórios têm campo de declaração e atestam revisão humana. Dados sintéticos exigem declaração e fundamento metodológico. Imagens produzidas com IA exigem verificação e validação. Avaliadores não podem enviar documentos sob avaliação a sistemas externos à infraestrutura da CAPES, nem usar IA para redigir o parecer ou fundamentar decisões. A agência pode disponibilizar apoio em ambiente controlado. A norma prevê transições para defesas e editais em curso. No código da FAPESP e nas resoluções da FAPEG examinadas, não foi localizada regra específica comparável. Consulte o edital de cada agência."
+      },
+      "decisions": [
+        {
+          "field": "ano",
+          "reason": "Portaria de 10/12/2026 publicada no DOU em 14/12/2026, com vigência nessa data no art. 43.",
+          "sourceUrls": [
+            "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file"
+          ]
+        },
+        {
+          "field": "gen",
+          "reason": "Arts. 29, 30 e 33 permitem apoio supervisionado e vedam substituir a participação intelectual substancial. Nos relatórios, o uso se limita a organização, formatação, revisão linguística e tradução de material próprio.",
+          "sourceUrls": [
+            "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file"
+          ]
+        },
+        {
+          "field": "loc",
+          "reason": "Art. 14 exige declarar no próprio texto acadêmico. Art. 32 define campo para propostas e relatórios e exige informar plataformas, finalidades e revisão humana.",
+          "sourceUrls": [
+            "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file"
+          ]
+        },
+        {
+          "field": "rev",
+          "reason": "Arts. 18–19 vedam enviar materiais a infraestrutura externa, redigir parecer ou fundamentar decisão com IA. Arts. 24–28 limitam o apoio institucional a tarefas auxiliares submetidas a juízo humano.",
+          "sourceUrls": [
+            "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file"
+          ]
+        },
+        {
+          "field": "img",
+          "reason": "Arts. 30–31 exigem declarar e fundamentar dados sintéticos e verificar e validar imagens produzidas com auxílio de IA. Não há regra própria para cada modalidade gráfica.",
+          "sourceUrls": [
+            "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file"
+          ]
+        },
+        {
+          "field": "verif",
+          "reason": "A Portaria CAPES foi lida integralmente na publicação oficial que o órgão disponibiliza. A verificação primária e os códigos positivos referem-se à CAPES. FAPESP e FAPEG seguem com seus escopos distintos no registro.",
+          "sourceUrls": [
+            "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file",
+            "https://fapesp.br/boaspraticas/2014/FAPESP-Codigo_de_Boas_Praticas_Cientificas.pdf",
+            "https://goias.gov.br/fapeg/fapeg/legislacao/resolucoes/rn0108-normatiza-as-operacoes-das-comissoes-cientificas-julgadoras/",
+            "https://goias.gov.br/fapeg/wp-content/uploads/sites/5/2025/03/Resolucao-Normativa-1-2024.pdf",
+            "https://goias.gov.br/fapeg/wp-content/uploads/sites/5/2026/08/Resolucao-03-2026.pdf"
+          ]
+        },
+        {
+          "field": "url",
+          "reason": "A URL aponta à edição integral do DOU publicada pela CAPES. As fontes independentes da FAPESP e da FAPEG permanecem no histórico.",
+          "sourceUrls": [
+            "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file"
+          ]
+        },
+        {
+          "field": "nota",
+          "reason": "Delimita a nova norma da CAPES e as duas outras agências no grupo, com transparência, supervisão, avaliação, sigilo e dados. O ato de 14/12 foi observado na retomada de 18/12, posterior ao sábado de referência.",
+          "sourceUrls": [
+            "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file",
+            "https://fapesp.br/boaspraticas/2014/FAPESP-Codigo_de_Boas_Praticas_Cientificas.pdf",
+            "https://goias.gov.br/fapeg/fapeg/legislacao/resolucoes/rn0108-normatiza-as-operacoes-das-comissoes-cientificas-julgadoras/",
+            "https://goias.gov.br/fapeg/wp-content/uploads/sites/5/2025/03/Resolucao-Normativa-1-2024.pdf",
+            "https://goias.gov.br/fapeg/wp-content/uploads/sites/5/2026/08/Resolucao-03-2026.pdf"
+          ]
         }
       ]
     },
@@ -12150,9 +12264,9 @@
   "summary": {
     "total": 207,
     "unchanged": 156,
-    "changed": 11,
+    "changed": 12,
     "added": 13,
-    "unresolved": 27,
+    "unresolved": 26,
     "canClose": false
   }
 }

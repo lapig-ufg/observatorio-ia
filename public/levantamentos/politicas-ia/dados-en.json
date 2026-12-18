@@ -2227,14 +2227,14 @@
       "area": "MUL",
       "sub": "Research funding",
       "geo": "Brasil",
-      "ano": null,
-      "gen": "Sem regra",
-      "loc": "—",
-      "rev": "Não trata",
-      "img": "Não trata",
-      "verif": "NL",
-      "url": "https://fapesp.br/boaspraticas/2014/FAPESP-Code_of_Good_Scientific_Practice.pdf",
-      "nota": "Aggregate preserved, without a demonstrated joint policy. FAPESP: 2014 good-practice code, sections 3.1–3.5 on research, authorship, data and reviews. CAPES: consolidated Ordinance 24/2025 (amended by 354/2025), especially article 8, requires quality and confidentiality; the 2025 AI discussion paper states it does not necessarily represent CAPES and is not a rule. FAPEG: consolidated RN1/2008 on committees (articles 4–10), publication duties in RN1/2024 and amendment 3/2026, with an index updated September 2026. No specific clauses across the four AI fields were located in these corpora or targeted official searches. NL proves neither absence in calls, internal guidance or later rules nor authorised use. Check each agency and call without automatically importing CNPq's rule."
+      "ano": 2026,
+      "gen": "Restrita",
+      "loc": "Múltiplos",
+      "rev": "Condicionado",
+      "img": "Restritas",
+      "verif": "P",
+      "url": "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file",
+      "nota": "The codes in this grouped record refer to CAPES. Ordinance 494/2026 has been in effect since 14 December and covers graduate programmes, assessment and funding within the agency’s remit. It allows AI assistance under human supervision and prohibits delegating the core intellectual work. Theses and dissertations identify systems and purposes in the work itself. Proposals and reports use a disclosure field and attest to human review. Synthetic data require disclosure and a methodological rationale. AI-assisted images must be verified and validated. Reviewers may not send documents under review to systems outside the CAPES infrastructure or use AI to draft the report or support a decision. CAPES can make controlled tools available for supporting tasks. Transitional provisions apply to defences and calls already underway. No comparable provision was found in the FAPESP code or the FAPEG resolutions examined. Check the relevant agency’s call."
     },
     {
       "nome": "Seismological Society of America (SSA)",
@@ -3143,21 +3143,21 @@
     ],
     [
       "Coverage and limits",
-      "The partial audit for 12 December 2026 resumed from 13 to 18 December (São Paulo time) and reconciled 180 of 207 records across all four policy fields. It includes 13 new policies and 11 updates. 27 records are pending. The latest full audit covers the 28 November 2026 cycle."
+      "The partial audit for 12 December 2026 resumed from 13 to 18 December (São Paulo time) and reconciled 181 of 207 records across all four policy fields. It includes 13 new policies and 12 updates. 26 records are pending. The latest full audit covers the 28 November 2026 cycle."
     ]
   ],
   "cross": [
     [
       "Scope of comparison",
-      "Purposive sample of 207 entities. The partial audit for 12 December 2026 resumed from 13 to 18 December (São Paulo time) and reconciled 180 of 207 records across all four policy fields. It includes 13 new policies and 11 updates. 27 records are pending. The latest full audit covers the 28 November 2026 cycle."
+      "Purposive sample of 207 entities. The partial audit for 12 December 2026 resumed from 13 to 18 December (São Paulo time) and reconciled 181 of 207 records across all four policy fields. It includes 13 new policies and 12 updates. 26 records are pending. The latest full audit covers the 28 November 2026 cycle."
     ],
     [
       "Text generation",
-      "125 Allowed, 45 Restricted, 17 Prohibited, 17 No rule located and 3 Not applicable. See notes for exceptions and AI as a research method."
+      "125 Allowed, 46 Restricted, 17 Prohibited, 16 No rule located and 3 Not applicable. See notes for exceptions and AI as a research method."
     ],
     [
       "Peer review",
-      "117 records allow conditional use, 26 prohibit use and 64 have no coded provision. See individual notes for conditions."
+      "118 records allow conditional use, 26 prohibit use and 63 have no coded provision. See individual notes for conditions."
     ],
     [
       "Images",
@@ -3284,11 +3284,11 @@
         "**Coded dataset in this area:** 19 Allowed; 7 Restricted; 2 Prohibited; 2 No rule located; 0 Not applicable. Cross-disciplinary bodies and funding agencies are excluded from these comparisons.",
         "**Reviewing:** 19 records with conditional use, 4 with prohibition and 7 with no coded provision. Read the conditions in each note and source.",
         "**Images:** 24 of 30 comparable records have a coded rule; conceptual illustrations are not experimental data.",
-        "**Review cycle of 12 December 2026:** 39 of 44 area records. Reconciled sources include COPE, CSE, EASE."
+        "**Review cycle of 12 December 2026:** 40 of 44 area records. Reconciled sources include COPE, CSE, EASE."
       ],
       "brasil": "0 of 1 Brazilian journals in this area have a rule in the reviewed dataset. The history records each record's status and corpus limits; do not extrapolate absence to the entire institution.",
       "pratica": "Check the title's current instructions, contribution type and your role (author, reviewer or editor). Separate assisted writing from scientific methods and record tool, version, purpose and human verification.",
-      "confianca": "Coverage: 39/44 records reconciled across all four fields for the 12 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
+      "confianca": "Coverage: 40/44 records reconciled across all four fields for the 12 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
     }
   },
   "brasil": [
@@ -3297,7 +3297,7 @@
     "**Reviewers.** RBG, Gestão & Produção and RBLA allow some language support for a reviewer’s own report. RAE’s instructions prohibit AI assistance in assessment and uploading the review report for editing. Check the rules of each journal.",
     "**Disclosure:** Scientia Agricola requires Methods for AI use plus a statement before References; the manuscript-format section requires that statement even when AI was not used. The previous description was corrected. In Educação & Sociedade, auxiliary use is mentioned at the end without a mandatory section heading.",
     "**SciELO:** the preliminary guide of 14 September 2023 advises transparency in the Abstract and Methods or equivalent. Adoption and exceptions must be confirmed in journal instructions; the guide does not establish an identical rule throughout the network.",
-    "**CNPq and other agencies.** Ordinance No. 3,004/2026, effective November 18, 2026, details generative AI disclosure in CNPq-supported research and requires predictive AI disclosure in projects that train models. Reviewers must retain human judgment and must not enter third-party documents into generative AI tools. The CNPq record links to Brazil’s Official Gazette. FAPESP, CAPES and FAPEG have their own scopes.",
+    "**CNPq and CAPES.** For CNPq-supported research, Ordinance 3,004/2026 details disclosure and bars reviewers from submitting third-party documents to generative AI. CAPES Ordinance 494/2026, effective 14 December, requires AI disclosure in covered academic work, proposals and reports. It prohibits reviewers from sending documents to systems outside the agency’s infrastructure or using AI to draft a report or support a decision. Consult both instruments and the relevant call. FAPESP and FAPEG have separate rules.",
     "**Coverage.** The partial review for 12 December reconciled 57 of 59 Brazilian journals across all four policy fields. The audit history records the outcome for each journal and the actual consultation dates."
   ],
   "checks": [
@@ -3483,7 +3483,7 @@
     ],
     [
       "Partial review of 12 December 2026",
-      "The partial audit for 12 December 2026 resumed from 13 to 18 December (São Paulo time) and reconciled 180 of 207 records across all four policy fields. It includes 13 new policies and 11 updates. 27 records are pending. The latest full audit covers the 28 November 2026 cycle. On 18 December, the review confirmed that F1000Research prohibits using generative AI to create or alter images, figures and original data. The notes for Pesquisa Veterinária Brasileira, Revista Brasileira de História and Alfa were clarified. London Mathematical Society’s December policy and the ethics code it links to continue to give conflicting instructions."
+      "The partial audit for 12 December 2026 resumed from 13 to 18 December (São Paulo time) and reconciled 181 of 207 records across all four policy fields. It includes 13 new policies and 12 updates. 26 records are pending. The latest full audit covers the 28 November 2026 cycle. On 18 December, the review confirmed that F1000Research prohibits using generative AI to create or alter images, figures and original data. The notes for Pesquisa Veterinária Brasileira, Revista Brasileira de História and Alfa were clarified. London Mathematical Society’s December policy and the ethics code it links to continue to give conflicting instructions. CAPES Ordinance 494/2026, published on 14 December, was verified on 18 December. The codes in the grouped record refer exclusively to CAPES."
     ],
     [
       "Sample",
@@ -3528,18 +3528,18 @@
       "data": "2026-12-12",
       "status": "parcial",
       "inventory": 207,
-      "verified": 180,
-      "changed": 11,
+      "verified": 181,
+      "changed": 12,
       "added": 13,
-      "unresolved": 27,
-      "finishedAt": "2026-12-18T13:08:27.027Z",
+      "unresolved": 26,
+      "finishedAt": "2026-12-18T13:14:42.536Z",
       "history": "levantamentos/politicas-ia/revisao-2026-12-12.json"
     }
   },
   "translation": {
     "language": "en",
     "sourceLanguage": "pt-BR",
-    "sourceSha256": "93a801630221e18b2933e6171e69163a932f75cd7e2b5495e42d0389cb6ae329",
+    "sourceSha256": "3369fee6668c8595334825e1dfa08cdd5a1a9b664b95cddd992699180452afd9",
     "sourceReference": "2026-11-28",
     "kind": "editorial-not-official",
     "preserved": [

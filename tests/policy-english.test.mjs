@@ -59,8 +59,11 @@ test('mudança da fonte bloqueia tradução obsoleta; ausência e excesso de ide
 test('a tradução preserva ressalvas críticas e não transforma ausência ou upload proibido em regra universal',()=>{
   const note=name=>en.rows.find(r=>r.nome===name).nota;
   assert.match(note('Society for Neuroscience (J. Neurosci.)'),/neither expressly authorises.*nor literally prohibits all auxiliary uses/);
-  assert.match(note('FAPESP / CAPES / FAPEG'),/without a demonstrated joint policy/);
-  assert.match(note('FAPESP / CAPES / FAPEG'),/NL proves neither absence/);
+  const fundingGroup = en.rows.find(row => row.nome === 'FAPESP / CAPES / FAPEG');
+  assert.match(fundingGroup.nota,/codes in this grouped record refer to CAPES/);
+  assert.match(fundingGroup.nota,/No comparable provision was found in the FAPESP code or the FAPEG resolutions examined/);
+  assert.match(fundingGroup.nota,/may not send documents under review.*or use AI to draft the report or support a decision/);
+  assert.equal(fundingGroup.rev, 'Condicionado');
   assert.match(note('AAR / SBL'),/No joint policy is demonstrated/);
   assert.match(note('The Lancet'),/Comments and Correspondence allow only grammar\/spelling/);
   const cnpq = en.rows.find(row => row.nome === 'CNPq (Portaria 2.664/2026)');
