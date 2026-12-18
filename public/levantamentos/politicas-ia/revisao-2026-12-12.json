@@ -3,8 +3,8 @@
   "cycle": "2026-12-12",
   "baseCommit": "896d15884eac9989e955e97046e23851162c2d19",
   "startedAt": "2026-12-12T18:05:17.337Z",
-  "finishedAt": "2026-12-17T18:12:37.062Z",
-  "scope": "Cotejo parcial do ciclo de 12/12/2026 retomado entre 13 e 17/12 no horário de Brasília. A prospecção e o universo foram fixados no início do ciclo. As fichas pendentes preservam os dados anteriores.",
+  "finishedAt": "2026-12-18T13:08:27.027Z",
+  "scope": "Cotejo parcial do ciclo de 12/12/2026 retomado entre 13 e 18/12 no horário de Brasília. A prospecção e o universo foram fixados no início do ciclo. As fichas pendentes preservam os dados anteriores.",
   "discovery": {
     "version": 1,
     "cycle": "2026-12-12",
@@ -1611,21 +1611,28 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"SBC — Sociedade Brasileira de Computação\",\"EXA\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "O inciso III exige declaração por tipo de uso, sob autoria e responsabilidade humanas. O código é dirigido a autores de publicações e eventos da SBC. Não especifica norma própria para pareceristas ou produção de imagens.",
+      "checkedAt": "2026-12-18T13:00:26.675Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://sol.sbc.org.br/index.php/indice/conduta",
           "owner": "SBC",
-          "section": "Código de conduta para autores, arts. 2–5",
+          "section": "Código de Conduta, escopo e inciso III",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "9f233164dcf51e25a8d8dea62e5dd5e7cef4d6fc4ffd9f057af32e905def60fc",
+          "queriedAt": "2026-12-18T13:00:26.675Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
@@ -2512,30 +2519,44 @@
     },
     {
       "key": "[\"Periódico\",\"Rev. Brasileira de Cartografia (SBC-Cartografia)\",\"EXA\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A RBC cita expressamente a Elsevier e a lista de envio exige a declaração. A política adotada distingue redação, método, visualizações, imagens primárias e assistência privada limitada na revisão. A regra de sigilo permanece.",
+      "checkedAt": "2026-12-18T13:05:33.917Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://seer.ufu.br/index.php/revistabrasileiracartografia/about/submissions",
           "owner": "Rev. Brasileira de Cartografia (SBC-Cartografia)",
-          "section": "Checklist do título e referência à política Elsevier",
+          "section": "Diretrizes para Autores e condições da submissão",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "6463b043b8922b6fc3f6cd8bfc8ac13f3d82406f6c130483827ec936e268ce05",
+          "queriedAt": "2026-12-18T13:00:51.388Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         },
         {
           "url": "https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals",
           "owner": "Elsevier",
-          "section": "Política geral vinculada. Autoria, declaração, uso por editores e revisores, sigilo, dados e figuras.",
+          "section": "Preparing manuscripts, images and peer review",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "d4737a70d7e4033548b2191e55857f7e6c3b53e778230ee56cc21fa646c95f1e",
+          "queriedAt": "2026-12-18T13:05:33.917Z",
+          "lineRanges": [
+            [
+              425,
+              715
+            ]
+          ],
+          "sourceTool": "web oficial, recaptura do dia"
         }
       ]
     },
@@ -2573,30 +2594,39 @@
     },
     {
       "key": "[\"Periódico\",\"Boletim de Ciências Geodésicas\",\"EXA\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "As páginas SciELO/UFPR mantêm o fluxo de avaliação, integridade e autoria e a remissão ao código FAPESP de 2014. Sem cláusula específica de IA nesse corpus. A ausência não foi estendida a outras políticas da agência.",
+      "checkedAt": "2026-12-18T13:01:28.396Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://www.scielo.br/journal/bcg/about/?ilang=en",
           "owner": "Boletim de Ciências Geodésicas",
-          "section": "SciELO. Requisitos de autoria, figuras, dados, integridade e revisão",
+          "section": "Instructions to authors, originalidade, dados e revisão",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "79f884e03e926a8e73db2968d39f4d2f2b7eee5d850f205f8345ccd676856521",
+          "queriedAt": "2026-12-18T13:01:28.396Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         },
         {
           "url": "https://revistas.ufpr.br/bcg/about/submissions",
           "owner": "Boletim de Ciências Geodésicas",
-          "section": "UFPR. Portal oficial e acesso ao fluxo de submissão",
+          "section": "Diretrizes para autores e boas práticas FAPESP",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "fecb57db583e1d05c46ea917b44a7fb79b08f1da83b96971850e85fca6ff52bb",
+          "queriedAt": "2026-12-18T13:00:52.368Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
@@ -2645,32 +2675,39 @@
     },
     {
       "key": "[\"Evento/conferência\",\"SBSR / INPE\",\"EXA\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:02.590Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "As normas PT/EN do XXII SBSR de abril de 2027 exigem originalidade, rigor dos dados, autoria registrada e avaliação por comitê. Não incluem instrução específica de IA para autoria, declaração, revisão ou imagens. As duas indicam 06/11/2026 como prazo encerrado.",
+      "checkedAt": "2026-12-18T13:00:52.368Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://proceedings.science/cfp/sbsr-2027?lang=pt-br",
           "owner": "SBSR / INPE",
-          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "section": "Normas de Submissão da 22ª edição",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:02.590Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "1a4fc4a9e29b6982a62ef796ae35e2c8d39838e15dfc31aa6057f44a4410b3fa",
+          "queriedAt": "2026-12-18T13:00:52.368Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         },
         {
           "url": "https://proceedings.science/cfp/sbsr-2027?lang=en",
           "owner": "SBSR / INPE",
-          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "section": "Submission Guidelines",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:02.590Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "47e273fc104b61acf3800461dfd5feb914e142d2ca71dbf25ae2af3ea9147248",
+          "queriedAt": "2026-12-18T13:00:27.248Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
@@ -3076,31 +3113,44 @@
     },
     {
       "key": "[\"Editora\",\"PeerJ\",\"BIO\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:01.416Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A página PeerJ mantém declaração em Métodos ou Agradecimentos, documentação de tradução/edição e vedação de imagens experimentais sintéticas. A fonte vinculada limita IA de pareceristas à linguagem do texto próprio e veda processar material em avaliação.",
+      "checkedAt": "2026-12-18T13:05:33.917Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://peerj.com/journals/peerj/policies/#generative-ai",
           "owner": "PeerJ",
-          "section": "Recorte normativo do portal oficial da entidade",
+          "section": "Generative AI, uso do autor, apresentação de dados e confidencialidade",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "178940fb9944d458b879a79f69b636533faab64e2ed236d4f2672bf5ed2ab40d",
+          "queriedAt": "2026-12-18T13:00:51.488Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         },
         {
           "url": "https://taylorandfrancis.com/our-policies/ai-policy/",
           "owner": "PeerJ",
-          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "section": "Política T&F indicada pelo periódico, imagens e revisores",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:01.416Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "664bd11223192302aa63b2f89503c98e106647d8794d0c6e472c93b5fce3060a",
+          "queriedAt": "2026-12-18T13:05:33.917Z",
+          "lineRanges": [
+            [
+              100,
+              272
+            ]
+          ],
+          "sourceTool": "web oficial, recaptura do dia"
         }
       ]
     },
@@ -3955,30 +4005,33 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"ASCO (JCO)\",\"SAU\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A regra em vigor mantém a declaração em Métodos, as restrições por gênero, a vedação aos revisores e a confidencialidade dos instrumentos editoriais. Nas disposições examinadas, consentimento e integridade de imagens não formam um regime específico de imagens por IA.",
+      "checkedAt": "2026-12-18T12:59:07.862Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://ascopubs.org/authors/journal-policies",
           "owner": "ASCO (JCO)",
-          "section": "Instruções ASCO para autores, declaração, figuras e avaliação",
+          "section": "Large Language Models and Artificial Intelligence Tools; consent and photographs",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
-        },
-        {
-          "url": "https://ascopubs.org/authors/journal-policies",
-          "owner": "ASCO (JCO)",
-          "section": "Instruções ASCO para autores, declaração, figuras e avaliação",
-          "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "4e11b6575825af278ef93783133ff2f8337f3038bc2da30a391e5e094d4524fd",
+          "queriedAt": "2026-12-18T12:59:07.862Z",
+          "lineRanges": [
+            [
+              145,
+              187
+            ]
+          ],
+          "sourceTool": "web oficial, recaptura do dia"
         }
       ]
     },
@@ -4390,68 +4443,77 @@
     },
     {
       "key": "[\"Periódico\",\"Arq. Brasileiros de Cardiologia (SBC-Cardiologia)\",\"SAU\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "Os textos PT/EN coincidem nos requisitos de transparência, separação entre assistência e pesquisa, sigilo de pareceristas, proibição de alterar evidência e admissão condicionada de imagens ilustrativas. As referências de contexto não foram tratadas como regras de outros titulares.",
+      "checkedAt": "2026-12-18T13:03:40.257Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://abccardiol.org/politica-sobre-o-uso-de-inteligencia-artificial/",
           "owner": "Arq. Brasileiros de Cardiologia (SBC-Cardiologia)",
-          "section": "Instruções do periódico brasileiro, autoria, declaração, revisão e figuras",
+          "section": "Política ABC Cardiol, seções 1–14",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "179b68d218b515aeca2a15c9451c633e564a27ec05b39403d8185c3ac7a26cb2",
+          "queriedAt": "2026-12-18T13:03:40.255Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         },
         {
           "url": "https://abccardiol.org/en/policy-on-the-use-of-artificial-intelligence/",
           "owner": "Arq. Brasileiros de Cardiologia (SBC-Cardiologia)",
-          "section": "Instruções do periódico brasileiro, autoria, declaração, revisão e figuras",
+          "section": "AI policy, sections 1–14",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "9e5bb9491117cb292aaa80ee88fb4ae6543a310eab8ea95a12e52f369b6811d4",
+          "queriedAt": "2026-12-18T13:03:40.257Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
     {
       "key": "[\"Periódico\",\"Rev. Soc. Bras. Medicina Tropical\",\"SAU\",\"Brasil\"]",
       "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "reason": "As duas versões oficiais exigem declarar a assistência na escrita, avaliação e edição. No mesmo trecho, sob autoria, o texto também afirma que os manuscritos mencionados não serão publicados. As versões não distinguem de modo inequívoco a redação assistida declarada da atribuição indevida de autoria nessa frase. Os campos anteriores foram preservados enquanto o escopo não é esclarecido.",
+      "checkedAt": "2026-12-18T13:04:39.095Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://www.scielo.br/journal/rsbmt/about/",
           "owner": "Rev. Soc. Bras. Medicina Tropical",
-          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "section": "Cláusulas de transparência e autoria, instruções para ilustrações",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "7e668048e109eb374341da3d6627cbf2fabebfb51a8153a2e6ce28c8a0e01a55",
+          "queriedAt": "2026-12-18T13:01:28.385Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         },
         {
-          "url": "https://www.scielo.br/journal/rsbmt/about/",
+          "url": "https://www.scielo.br/journal/rsbmt/about/?ilang=en",
           "owner": "Rev. Soc. Bras. Medicina Tropical",
-          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "section": "Transparency, authorship and illustration instructions",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
-        },
-        {
-          "url": "https://www.scielo.br/journal/rsbmt/about/",
-          "owner": "Rev. Soc. Bras. Medicina Tropical",
-          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
-          "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "66d446d51e225b0ab04d41edad25824f927894329545e3cadd204c5ddebb37a8",
+          "queriedAt": "2026-12-18T13:04:39.095Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
@@ -4627,21 +4689,41 @@
     },
     {
       "key": "[\"Periódico\",\"Rev. Brasileira de Zootecnia (SBZ)\",\"AGR\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A instrução de escrita mantém a assistência supervisionada e a declaração na carta e após Apoio financeiro. As instruções de imagens e a descrição de publicação e avaliação não enunciam ali autorização ou vedação própria de IA para figuras e pareceristas.",
+      "checkedAt": "2026-12-18T13:03:00.726Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://rbz.org.br/instructions-authors/",
           "owner": "Rev. Brasileira de Zootecnia (SBZ)",
-          "section": "Política própria de IA na escrita, responsabilidade humana e declaração na carta e no artigo",
+          "section": "Declaration of generative AI, instruções para dados, figuras e avaliação",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "d3ac9be7fdc5f1c91a4421d6420415d8fe56bc463433b649435de1ceafb4c1f4",
+          "queriedAt": "2026-12-18T13:03:00.726Z",
+          "lineRanges": [
+            [
+              116,
+              123
+            ],
+            [
+              238,
+              247
+            ],
+            [
+              387,
+              486
+            ]
+          ],
+          "sourceTool": "web oficial, recaptura do dia"
         }
       ]
     },
@@ -4876,41 +4958,96 @@
     },
     {
       "key": "[\"Periódico\",\"Rev. Bras. Eng. Agrícola e Ambiental\",\"AGR\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "Mantida a ausência delimitada à política e às instruções disponíveis em SciELO. Continuam as exigências de rigor, revisão humana, referências e apresentação de dados. O portal externo da revista não serviu como prova.",
+      "checkedAt": "2026-12-18T13:01:28.396Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://www.scielo.br/journal/rbeaa/about/",
           "owner": "Rev. Bras. Eng. Agrícola e Ambiental",
-          "section": "Instruções do periódico, revisão, dados, autoria e figuras",
+          "section": "SciELO, código de ética, autoria, avaliação e normas para artigos e figuras",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "50d977ba863b4e2de6777b22ddc423abf5cc86cf5d0a76a7dcdb842104fcf440",
+          "queriedAt": "2026-12-18T13:01:28.396Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
     {
       "key": "[\"Periódico\",\"Pesquisa Veterinária Brasileira\",\"AGR\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
-      "changedFields": [],
+      "outcome": "changed",
+      "reason": "A redação normativa separa paráfrase e aprimoramento de texto original de tradução e criação de conteúdo. O uso em edição gráfica, compilação e análise precisa de método e ferramenta em Materiais e Métodos.",
+      "checkedAt": "2026-12-18T13:01:28.389Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "changedFields": [
+        "nota"
+      ],
       "sources": [
         {
           "url": "https://www.scielo.br/journal/pvb/about/",
           "owner": "Colégio Brasileiro de Patologia Animal / PVB",
-          "section": "Current official page",
+          "section": "Utilização de inteligência artificial, originalidade, avaliação e material visual",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "3af48bc4eb0e5b0f691e4b8f5d34fb7ba4f91485e49b67baa1816107a5522a3a",
+          "queriedAt": "2026-12-18T13:01:28.389Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
+        }
+      ],
+      "before": {
+        "nome": "Pesquisa Veterinária Brasileira",
+        "tipo": "Periódico",
+        "area": "AGR",
+        "sub": "Medicina veterinária",
+        "geo": "Brasil",
+        "ano": null,
+        "gen": "Restrita",
+        "loc": "Métodos",
+        "rev": "Não trata",
+        "img": "Permitidas c/ declaração",
+        "verif": "P",
+        "url": "https://www.scielo.br/journal/pvb/about/",
+        "nota": "IA só para parafrasear ou aperfeiçoar texto do autor; não aceita tradução por IA; uso em imagens e dados declarado em M&M."
+      },
+      "after": {
+        "nome": "Pesquisa Veterinária Brasileira",
+        "tipo": "Periódico",
+        "area": "AGR",
+        "sub": "Medicina veterinária",
+        "geo": "Brasil",
+        "ano": null,
+        "gen": "Restrita",
+        "loc": "Métodos",
+        "rev": "Não trata",
+        "img": "Permitidas c/ declaração",
+        "verif": "P",
+        "url": "https://www.scielo.br/journal/pvb/about/",
+        "nota": "A revista admite IA para parafrasear ou aperfeiçoar o texto original do autor. Veda acrescentar conteúdo novo à redação ou submeter textos traduzidos por IA. Ao usar IA para editar imagens ou elementos gráficos, compilar dados ou analisá-los, os autores devem informar a ferramenta e explicar como foi usada em Materiais e Métodos. Autoria e responsabilidade são humanas. A política examinada não traz regra específica de IA para pareceristas."
+      },
+      "decisions": [
+        {
+          "field": "nota",
+          "reason": "Distingue edição de imagens da geração irrestrita e explicita a informação exigida em Materiais e Métodos. Os códigos são preservados.",
+          "sourceUrls": [
+            "https://www.scielo.br/journal/pvb/about/"
+          ]
         }
       ]
     },
@@ -4958,30 +5095,39 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"Econometric Society\",\"SOC\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "As duas fontes oficiais mantêm julgamento humano independente, apoio à comunicação do parecer, responsabilidade autoral e privacidade. Refine está limitado à fase de aceite condicional e os manuscritos não são usados para treinamento. As disposições não fixam uma declaração autoral própria ou regime de imagens.",
+      "checkedAt": "2026-12-18T13:04:11.896Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://www.econometricsociety.org/publications/econometrica/editorial-procedures-and-policies",
           "owner": "Econometric Society",
-          "section": "Recorte normativo do portal oficial da entidade",
+          "section": "Econometrica Editorial Procedures, §§ 5–6 e confidencialidade",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "f14ae15024c08890d6d5955f435ac8a05d1ca1bde0fdb0b1be925d9dd91a00b1",
+          "queriedAt": "2026-12-18T13:04:11.895Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         },
         {
           "url": "https://www.econometricsociety.org/publications/econometrica/guidelines-referees",
           "owner": "Econometric Society",
-          "section": "Recorte normativo do portal oficial da entidade",
+          "section": "Reviewer Guidelines, AI Policy",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "f04fadb17b23af32e86e1bb29d6ce2766d1aa547d7b9469a7b4f963d7c5b845f",
+          "queriedAt": "2026-12-18T13:04:11.896Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
@@ -5077,21 +5223,28 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"AALS (Direito)\",\"SOC\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A seção de submissões e a busca dirigida no domínio oficial reafirmaram o escopo limitado da ausência localizada: o guia do JLE disciplina responsabilidade, revisão editorial e imagens sem instrução específica de IA. Política de ensino de terceiros não é norma da sociedade.",
+      "checkedAt": "2026-12-18T13:04:42.132Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://jle.aals.org/home/submissions.html",
           "owner": "AALS / Journal of Legal Education",
-          "section": "Current official page",
+          "section": "Editorial Policy e Submissions do Journal of Legal Education",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "6373984c39f012bbc0cc02b251c471d0e1cc1c234da84d5955389672b647fa2c",
+          "queriedAt": "2026-12-18T13:04:42.132Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
@@ -5568,22 +5721,28 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"American Historical Association\",\"HUM\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:15.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A norma de conduta distingue atribuição, integridade e deveres profissionais sem cláusula específica para publicação com IA. A busca dirigida identificou orientação de ensino, de escopo diferente. Mantida a limitação expressa da ficha.",
+      "checkedAt": "2026-12-18T13:04:12.306Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://www.historians.org/resource/statement-on-standards-of-professional-conduct/",
           "owner": "American Historical Association",
-          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "section": "Statement on Standards of Professional Conduct, integridade, autoria e avaliação",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:15.454Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "9b584c46e5c25ee757849c66a046880366cacb46354800c9ed73e6764c78f03b",
+          "queriedAt": "2026-12-18T13:04:12.306Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
@@ -5688,21 +5847,28 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"American Philosophical Association\",\"HUM\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A declaração de boas práticas mantém julgamento profissional e deveres de transparência e avaliação. A busca dirigida não identificou política geral adicional da APA filosófica com os quatro eixos. Não se estendeu norma de um periódico à sociedade.",
+      "checkedAt": "2026-12-18T13:04:12.546Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://www.apaonline.org/page/journalpractices",
           "owner": "American Philosophical Association",
-          "section": "Política e diretrizes aplicáveis à publicação",
+          "section": "Statement on Best Practices in Journal Publishing, autores, editores e avaliadores",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "f0ca29fee29f662c0b1ed43726de3ee37993781789b99968b108fde34beb992a",
+          "queriedAt": "2026-12-18T13:04:12.546Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
@@ -5840,59 +6006,77 @@
     },
     {
       "key": "[\"Periódico\",\"Rev. Brasileira de Ciências Sociais (ANPOCS)\",\"HUM\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "As versões oficiais concordam sobre carta e manuscrito, responsabilidade, recomendação forte de não enviar manuscritos a IA e exceção circunscrita de material visual quando o artigo trata do tema.",
+      "checkedAt": "2026-12-18T13:01:28.396Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://www.scielo.br/journal/rbcsoc/about/",
           "owner": "Rev. Brasileira de Ciências Sociais (ANPOCS)",
-          "section": "Diretrizes RBCS para uso ético de IA generativa, português",
+          "section": "Diretrizes para o uso ético de IAG",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "aa743b98be266e58f62f970579dd7a20b357247ed7fad2fd3bcbfe505e431168",
+          "queriedAt": "2026-12-18T13:01:28.386Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         },
         {
           "url": "https://www.scielo.br/journal/rbcsoc/about/?ilang=en",
           "owner": "Rev. Brasileira de Ciências Sociais (ANPOCS)",
-          "section": "Guidelines for the Ethical Use of Generative AI Models, versão inglesa",
+          "section": "Ethical Use of Generative AI Models",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "c0701455338efe8e0932eda0d47d04f009eaec9f4b0fa00c796a892e7d8662dd",
+          "queriedAt": "2026-12-18T13:01:28.396Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
     {
       "key": "[\"Periódico\",\"Rev. Brasileira de Educação (ANPEd)\",\"HUM\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "As instruções PT e EN examinadas continuam sem cláusula específica de IA. Elas regulam responsabilidade, originalidade, rigor, avaliação e atribuição de imagens. A remissão genérica ao COPE não prova adoção de norma externa específica.",
+      "checkedAt": "2026-12-18T13:01:28.396Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://www.scielo.br/journal/rbedu/about/?ilang=pt_BR",
           "owner": "Rev. Brasileira de Educação (ANPEd)",
-          "section": "Regra oficial do titular ou aplicação pelo periódico",
+          "section": "Normas para colaboração, autoria, avaliação e materiais gráficos",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "1f50e0a8baeca7133f5959482ac790833e696e9bb9242f13a216976464dbf472",
+          "queriedAt": "2026-12-18T13:01:28.387Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         },
         {
           "url": "https://www.scielo.br/journal/rbedu/about/?ilang=en",
           "owner": "Rev. Brasileira de Educação (ANPEd)",
-          "section": "Regra oficial do titular ou aplicação pelo periódico",
+          "section": "Instructions to authors, research integrity and review",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "449100a507593cc7c0d261b511f45436dafa8535cda7dda2b6c59e45bdd17cbb",
+          "queriedAt": "2026-12-18T13:01:28.396Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
@@ -5937,21 +6121,69 @@
     },
     {
       "key": "[\"Periódico\",\"Revista Brasileira de História (ANPUH)\",\"HUM\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
-      "changedFields": [],
+      "outcome": "changed",
+      "reason": "A norma própria exige declaração na submissão e identifica a localização no artigo. A orientação para pareceristas combina informação no formulário e recomendação de evitar compartilhar textos por sigilo. A nota anterior tornava essa orientação categórica.",
+      "checkedAt": "2026-12-18T13:01:28.396Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "changedFields": [
+        "nota"
+      ],
       "sources": [
         {
           "url": "https://www.scielo.br/journal/rbh/about/?ilang=en",
           "owner": "Revista Brasileira de História (ANPUH)",
-          "section": "Política e diretrizes aplicáveis à publicação",
+          "section": "Adoption of Software Using Artificial Intelligence Resources",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "0873206e9fa976f88351c5a90a2feec2ef8ed8624ea95d87436e4e297678743a",
+          "queriedAt": "2026-12-18T13:01:28.396Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
+        }
+      ],
+      "before": {
+        "nome": "Revista Brasileira de História (ANPUH)",
+        "tipo": "Periódico",
+        "area": "HUM",
+        "sub": "História",
+        "geo": "Brasil",
+        "ano": null,
+        "gen": "Permitida",
+        "loc": "Múltiplos",
+        "rev": "Condicionado",
+        "img": "Não trata",
+        "verif": "P",
+        "url": "https://www.scielo.br/journal/rbh/about/?ilang=en",
+        "nota": "Diretrizes do Fórum de Editores ANPUH: declarar na submissão e no resumo/métodos/nota; ocultar pode levar à retratação; revisores informam uso e não compartilham textos."
+      },
+      "after": {
+        "nome": "Revista Brasileira de História (ANPUH)",
+        "tipo": "Periódico",
+        "area": "HUM",
+        "sub": "História",
+        "geo": "Brasil",
+        "ano": null,
+        "gen": "Permitida",
+        "loc": "Múltiplos",
+        "rev": "Condicionado",
+        "img": "Não trata",
+        "verif": "P",
+        "url": "https://www.scielo.br/journal/rbh/about/?ilang=en",
+        "nota": "A revista incorpora as diretrizes do Fórum de Editores da ANPUH. Autores declaram o uso de IA na submissão e identificam o conteúdo gerado no resumo, nos Métodos ou seção equivalente e/ou em nota, conforme a contribuição. Resguardam a responsabilidade humana pela integridade da pesquisa. Pareceristas informam o uso no formulário de avaliação e são orientados a evitar compartilhar os textos com ferramentas de IA, por originalidade e confidencialidade. A cláusula consultada não especifica um regime próprio para imagens."
+      },
+      "decisions": [
+        {
+          "field": "nota",
+          "reason": "A norma combina declaração no formulário e orientação de evitar compartilhamento. A atualização preserva a distinção entre recomendação de confidencialidade e proibição categórica.",
+          "sourceUrls": [
+            "https://www.scielo.br/journal/rbh/about/?ilang=en"
+          ]
         }
       ]
     },
@@ -6011,52 +6243,66 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"Modern Language Association (MLA)\",\"LLA\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "Mantidas a declaração no manuscrito submetido, responsabilidade e atribuição. A página veda análise da submissão, redação do parecer por IA e uso de material identificável, admitindo revisão linguística do próprio parecer com proteção e declaração.",
+      "checkedAt": "2026-12-18T13:03:39.529Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://www.mla.org/Publications/Policy-on-Generative-AI",
           "owner": "Modern Language Association (MLA)",
-          "section": "Política e diretrizes aplicáveis à publicação",
+          "section": "Policy on Generative AI, authors, peer reviewers and committees",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "11a27a2128b4cd65a856269057bf847f895ffcac3ed75cf3c95218c70901c7ce",
+          "queriedAt": "2026-12-18T13:03:39.529Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
     {
       "key": "[\"Sociedade/associação\",\"Linguistic Society of America (PLSA)\",\"LLA\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:19.999Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A regra específica do título mantém declaração por tipo de uso, descrição da ferramenta e dispensa de usos mínimos. Os pareceres devem ser elaborados e avaliados por pessoas. Revisão ortográfica não generativa integrada não dispensa o sigilo nem autoriza enviar conteúdo.",
+      "checkedAt": "2026-12-18T13:01:05.386Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://www.cambridge.org/core/journals/proceedings-of-the-linguistic-society-of-america/information/author-instructions/preparing-your-materials",
           "owner": "Linguistic Society of America (PLSA)",
-          "section": "Regra oficial do titular ou aplicação pelo periódico",
+          "section": "Use of Artificial Intelligence Tools, authorship, disclosure and images",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:18.920Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "4cec670d46619c8926bd699c2212b30931e70d7c16747b89951e2073819e6257",
+          "queriedAt": "2026-12-18T13:00:52.407Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         },
         {
           "url": "https://www.cambridge.org/core/journals/proceedings-of-the-linguistic-society-of-america/information/peer-review-information/instructions-for-peer-reviewers",
           "owner": "Linguistic Society of America (PLSA)",
-          "section": "Regra oficial do titular ou aplicação pelo periódico",
+          "section": "Instructions for Peer Reviewers, confidentiality and AI",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:19.999Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "match-without-current-version"
+          "access": "read",
+          "sha256": "9810887a2cc0d78c504d551c8ee36eaf580d0090fd81f884dc45972f79ed62c0",
+          "queriedAt": "2026-12-18T13:01:05.386Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
@@ -6111,80 +6357,123 @@
     },
     {
       "key": "[\"Periódico\",\"DELTA (Linguística)\",\"LLA\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A seção mantém declaração em Materiais e Métodos, apoio técnico aos pareceristas, julgamento humano e anonimização. Não enuncia condição própria para imagens nem data explícita.",
+      "checkedAt": "2026-12-18T13:04:39.314Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://www.scielo.br/journal/delta/about/?ilang=pt_BR",
           "owner": "DELTA (Linguística)",
-          "section": "Diretrizes para autores, revisão e Política de Uso de IA",
+          "section": "Política de Uso de Inteligência Artificial, itens 1–6",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "0c74b442faf4e6da1adba687cd4f2cb2daa8c53c48799cb4b4eb3cefff71041a",
+          "queriedAt": "2026-12-18T13:04:39.314Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
     {
       "key": "[\"Periódico\",\"Rev. Brasileira de Linguística Aplicada\",\"LLA\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:04.750Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "As instruções próprias mantêm declaração suplementar inclusive negativa e descrição no manuscrito. Admitem apoio linguístico e ilustrações, vedam copiar trechos para IA na revisão e limitam o parecer à organização de ideias e ao texto do revisor. Adoção expressa da orientação SciELO, sem mudança de escopo.",
+      "checkedAt": "2026-12-18T13:01:28.404Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://www.scielo.br/journal/rbla/about/?ilang=en",
           "owner": "Rev. Brasileira de Linguística Aplicada",
-          "section": "Política e diretrizes aplicáveis à publicação",
+          "section": "Reviewer duties, Use of AI, instruções de submissão",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
-        },
-        {
-          "url": "https://www.scielo.br/journal/rbla/about/?ilang=en",
-          "owner": "Rev. Brasileira de Linguística Aplicada",
-          "section": "Política e diretrizes aplicáveis à publicação",
-          "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
-        },
-        {
-          "url": "https://www.scielo.org/documents/30/Guia-de-uso-de-ferramentas-e-recursos-de-IA-20230914.pdf",
-          "owner": "SciELO",
-          "section": "Guia preliminar de 14/09/2023. Autores, editores e pareceristas",
-          "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:04.750Z",
-          "reason": "Fonte sem acesso suficiente na consulta registrada.",
-          "status": "unavailable"
+          "access": "read",
+          "sha256": "183a31f057f5e44b05b5fe1002f298a70a1eb2dd27b237eccaf6770ad941b48a",
+          "queriedAt": "2026-12-18T13:01:28.404Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
     {
       "key": "[\"Periódico\",\"Alfa: Revista de Linguística (UNESP)\",\"LLA\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
-      "changedFields": [],
+      "outcome": "changed",
+      "reason": "O texto próprio explicita apoio à redação, revisão e tradução com atribuição, e pede declaração cumulativa no resumo e em Métodos ou equivalente. As instruções examinadas não individualizam IA na revisão ou em imagens.",
+      "checkedAt": "2026-12-18T13:01:28.404Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "changedFields": [
+        "nota"
+      ],
       "sources": [
         {
           "url": "https://www.scielo.br/journal/alfa/about/?ilang=en",
           "owner": "Alfa / UNESP",
-          "section": "Full AI block",
+          "section": "Adoption of Software Using Artificial Intelligence Resources",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "579a234030fcbae8baac8275eb35c5ee89f1b87f46edd1fa1f293d1d13e1c32b",
+          "queriedAt": "2026-12-18T13:01:28.404Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
+        }
+      ],
+      "before": {
+        "nome": "Alfa: Revista de Linguística (UNESP)",
+        "tipo": "Periódico",
+        "area": "LLA",
+        "sub": "Linguística",
+        "geo": "Brasil",
+        "ano": null,
+        "gen": "Permitida",
+        "loc": "Múltiplos",
+        "rev": "Não trata",
+        "img": "Não trata",
+        "verif": "P",
+        "url": "https://www.scielo.br/journal/alfa/about/?ilang=en",
+        "nota": "Direito e liberdade de usar IA com atribuição; segue o Guia SciELO (Resumo + Métodos)."
+      },
+      "after": {
+        "nome": "Alfa: Revista de Linguística (UNESP)",
+        "tipo": "Periódico",
+        "area": "LLA",
+        "sub": "Linguística",
+        "geo": "Brasil",
+        "ano": null,
+        "gen": "Permitida",
+        "loc": "Múltiplos",
+        "rev": "Não trata",
+        "img": "Não trata",
+        "verif": "P",
+        "url": "https://www.scielo.br/journal/alfa/about/?ilang=en",
+        "nota": "As instruções do periódico admitem ferramentas de apoio à preparação, escrita, revisão e tradução, com responsabilidade autoral humana, atribuição completa e verificação das referências. Qualquer uso de IA ou conteúdo gerado deve ser informado no resumo e em Métodos ou seção equivalente. A política de IA lida não especifica regras para uso de IA por pareceristas ou para geração de imagens."
+      },
+      "decisions": [
+        {
+          "field": "nota",
+          "reason": "Troca a menção genérica ao guia por requisitos expressos nas instruções oficiais do título, sem recodificar os campos.",
+          "sourceUrls": [
+            "https://www.scielo.br/journal/alfa/about/?ilang=en"
+          ]
         }
       ]
     },
@@ -6795,21 +7084,77 @@
     },
     {
       "key": "[\"Editora\",\"F1000Research\",\"MUL\",\"Reino Unido\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
-      "changedFields": [],
+      "outcome": "changed",
+      "reason": "A política própria explicita vedação de gerar ou manipular imagens, figuras e dados originais no material submetido. Os revisores só podem melhorar a linguagem de seu parecer e não inserir materiais em IA generativa.",
+      "checkedAt": "2026-12-18T13:03:39.256Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "changedFields": [
+        "img",
+        "nota"
+      ],
       "sources": [
         {
           "url": "https://f1000research.com/about/policies",
           "owner": "F1000Research",
-          "section": "Política e diretrizes aplicáveis à publicação",
+          "section": "Use of Generative AI tools, autores, imagens e pareceristas",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "eccbef47c4e6710cd857d695991255f16bb71fe9d7cafbbb6852bc87ce06c407",
+          "queriedAt": "2026-12-18T13:03:39.256Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
+        }
+      ],
+      "before": {
+        "nome": "F1000Research",
+        "tipo": "Editora",
+        "area": "MUL",
+        "sub": "Multidisciplinar",
+        "geo": "Reino Unido",
+        "ano": null,
+        "gen": "Permitida",
+        "loc": "Múltiplos",
+        "rev": "Condicionado",
+        "img": "Restritas",
+        "verif": "P",
+        "url": "https://f1000research.com/about/policies",
+        "nota": "Uso responsável de IA como apoio é admitido com verificação humana, segurança e direitos preservados; não pode substituir responsabilidades centrais do pesquisador. Declarar qualquer uso em Métodos ou Agradecimentos, com nome completo, versão, finalidade e modo de uso. Veda geração/manipulação de imagens, figuras e dados originais; a norma inclui gráficos, tabelas e outras representações. Revisores só podem melhorar a linguagem do próprio parecer e não devem enviar arquivos, imagens ou informações do manuscrito a ferramentas de IA. A avaliação e sua integridade permanecem humanas."
+      },
+      "after": {
+        "nome": "F1000Research",
+        "tipo": "Editora",
+        "area": "MUL",
+        "sub": "Multidisciplinar",
+        "geo": "Reino Unido",
+        "ano": null,
+        "gen": "Permitida",
+        "loc": "Múltiplos",
+        "rev": "Condicionado",
+        "img": "Vedadas",
+        "verif": "P",
+        "url": "https://f1000research.com/about/policies",
+        "nota": "A F1000 admite apoio de IA sob revisão humana e com salvaguardas de segurança, sigilo e direitos. Para artigos, relatar qualquer uso de IA generativa em Métodos ou Agradecimentos, com ferramenta, versão, finalidade e modo de uso. A política veda criar ou manipular imagens, figuras e dados originais para publicação, incluindo gráficos e tabelas de dados. Pareceristas só podem melhorar a linguagem de seu próprio relatório e não devem inserir arquivos, imagens ou informações da submissão em ferramentas generativas."
+      },
+      "decisions": [
+        {
+          "field": "img",
+          "reason": "A política própria enuncia vedação de gerar ou manipular imagens, figuras e dados originais no conteúdo publicado. A classificação explicita a proibição no escopo da declaração.",
+          "sourceUrls": [
+            "https://f1000research.com/about/policies"
+          ]
+        },
+        {
+          "field": "nota",
+          "reason": "A política própria enuncia vedação de gerar ou manipular imagens, figuras e dados originais no conteúdo publicado. A classificação explicita a proibição no escopo da declaração.",
+          "sourceUrls": [
+            "https://f1000research.com/about/policies"
+          ]
         }
       ]
     },
@@ -7285,42 +7630,33 @@
     },
     {
       "key": "[\"Agência de fomento\",\"DFG\",\"MUL\",\"Alemanha\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:27.579Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A diretriz de avaliação mantém autorização limitadamente auxiliar, condições de segurança inclusive retenção, transparência, garantias dos titulares, exame crítico e responsabilidade pessoal do parecerista. A redação de artigos e as imagens não são o escopo da norma.",
+      "checkedAt": "2026-12-18T12:59:54.767Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://www.dfg.de/resource/blob/387664/4-04-de.pdf",
           "owner": "DFG",
-          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "section": "DFG 4.04, edição 03/26, quatro páginas",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:26.475Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
-        },
-        {
-          "url": "https://www.dfg.de/de/grundlagen-themen/digitale-themen/ki/begutachtung",
-          "owner": "DFG",
-          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
-          "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:26.475Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
-        },
-        {
-          "url": "https://www.dfg.de/de/grundlagen-themen/digitale-themen/ki/antragstellung",
-          "owner": "DFG",
-          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
-          "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:27.579Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "different-or-not-covered"
+          "access": "read",
+          "sha256": "4e3f2ffe9bba3cbfaac30af1b28ee8a98763a67a7152e4125eea2c8b8b90bceb",
+          "queriedAt": "2026-12-18T12:59:54.767Z",
+          "lineRanges": [
+            [
+              0,
+              127
+            ]
+          ],
+          "sourceTool": "web oficial, recaptura do dia"
         }
       ]
     },
@@ -7521,30 +7857,39 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"Society of Petroleum Engineers (SPE)\",\"ENG\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A política mantém condições para propostas, manuscritos e direitos sobre publicações da SPE. Nas páginas lidas, o processo de revisão e a geração de imagens não têm cláusula própria de IA.",
+      "checkedAt": "2026-12-18T13:04:12.197Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://www.spe.org/en/authors/policies/",
           "owner": "Society of Petroleum Engineers (SPE)",
-          "section": "Política e diretrizes aplicáveis à publicação",
+          "section": "AI-generated Content in Publications e Publications Ethics Policy",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "f79fb5a394c15acd4b462a6d2ac9f986e303ae540ae760b5309bff4f7068bc6d",
+          "queriedAt": "2026-12-18T13:04:12.194Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         },
         {
           "url": "https://www.spe.org/en/authors/peer-review/",
           "owner": "Society of Petroleum Engineers (SPE)",
-          "section": "Política e diretrizes aplicáveis à publicação",
+          "section": "Peer-Reviewed Journal, instruções de avaliação",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "cc7f7d20bbf36ec657e2109e90c910bf90c32d0e9aac5af313169b68ca012795",
+          "queriedAt": "2026-12-18T13:04:12.197Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
@@ -7775,39 +8120,50 @@
     },
     {
       "key": "[\"Periódico\",\"Cadernos de Linguística\",\"LLA\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "As três normas permanecem coerentes entre si. Mantêm declaração em Métodos e ao final, prompts na declaração de dados, critérios de imagens e dados sintéticos e vedação de enviar manuscrito a IA externa. Edição linguística do parecer já redigido exige comunicação editorial.",
+      "checkedAt": "2026-12-18T13:00:27.383Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://cadernos.abralin.org/index.php/cadernos/ai",
           "owner": "Cadernos de Linguística",
-          "section": "Regra oficial do titular ou aplicação pelo periódico",
+          "section": "AI Use Policy, declaração, prompts, dados e triagem",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "f6f2a02bc0000391f5ec4f48b3e1afb5b9b6fbd912b2695100a30752ecd47d0d",
+          "queriedAt": "2026-12-18T13:00:27.383Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         },
         {
           "url": "https://cadernos.abralin.org/index.php/cadernos/reviewer",
           "owner": "Cadernos de Linguística",
-          "section": "Regra oficial do titular ou aplicação pelo periódico",
+          "section": "Use of AI in Peer Review",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "18905392d3ca5b3b192940650e2988a01156b060ef516cfda099097e7389337e",
+          "queriedAt": "2026-12-18T13:00:27.383Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         },
         {
           "url": "https://cadernos.abralin.org/index.php/cadernos/editor",
           "owner": "Cadernos de Linguística",
-          "section": "Regra oficial do titular ou aplicação pelo periódico",
+          "section": "Use of AI in Peer Review and Editorial Assessment",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "2c2a51364319eb52ba806750559c8070ec1a452d1461fdc0f6a81b50e75cc715",
+          "queriedAt": "2026-12-18T13:00:27.383Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
@@ -8785,21 +9141,28 @@
     },
     {
       "key": "[\"Periódico\",\"Revista VIS\",\"LLA\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:24:25.454Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "O texto mantém vedação de IA generativa na produção e tradução de textos e imagens, permite apoio mecânico não generativo e exige declaração inclusive negativa. A seção de pareceristas exige sigilo e não enuncia regra própria de IA.",
+      "checkedAt": "2026-12-18T13:00:26.660Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://periodicos.unb.br/index.php/revistavis/politicas",
           "owner": "Revista VIS",
-          "section": "Ética, deveres de pareceristas e política de uso de IA",
+          "section": "Políticas editoriais, política de IA e deveres dos pareceristas",
           "official": true,
-          "access": "unavailable",
-          "status": "pending-read",
-          "reason": "Fonte identificada na comparação anterior, leitura integral atual ainda pendente."
+          "access": "read",
+          "sha256": "e59fad0a006704c92dcf1a0b0f75ecb2a43dce506965d6eb2ee2af95f60b6f07",
+          "queriedAt": "2026-12-18T13:00:26.660Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
@@ -9120,22 +9483,28 @@
     },
     {
       "key": "[\"Periódico\",\"Transactions on Engineering and Computing Sciences\",\"ENG\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O cotejo atual não abrangeu todas as seções oficiais necessárias. A codificação anterior permanece e a ficha fica pendente.",
-      "checkedAt": "2026-12-12T18:08:36.384Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A política do título mantém a declaração de usos substantivos, a dispensa de correções de rotina, a vedação de fabricar ou manipular material e a proibição de enviar partes da submissão ou delegar a avaliação à IA.",
+      "checkedAt": "2026-12-18T13:00:30.461Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "changedFields": [],
       "sources": [
         {
           "url": "https://scholarpublishing.org/journals/index.php/TECS/policies/generative-ai",
           "owner": "Transactions on Engineering and Computing Sciences",
-          "section": "Política integral de IA generativa",
+          "section": "Generative AI Policy, authorship, disclosure and review",
           "official": true,
-          "access": "unavailable",
-          "queriedAt": "2026-12-12T18:08:36.384Z",
-          "reason": "O recorte obtido não confirma a versão, abrangência ou correspondência integral do trecho anterior.",
-          "status": "match-without-current-version"
+          "access": "read",
+          "sha256": "f22c47e7d308fb8a5fd7488a6921532e46490475f7e372c2c0dfe338fe2b015a",
+          "queriedAt": "2026-12-18T13:00:30.461Z",
+          "sourceTool": "navegador, documento oficial",
+          "normalization": "Trechos normativos em Unicode NFC e espaços condensados"
         }
       ]
     },
@@ -11780,10 +12149,10 @@
   ],
   "summary": {
     "total": 207,
-    "unchanged": 132,
-    "changed": 7,
+    "unchanged": 156,
+    "changed": 11,
     "added": 13,
-    "unresolved": 55,
+    "unresolved": 27,
     "canClose": false
   }
 }
