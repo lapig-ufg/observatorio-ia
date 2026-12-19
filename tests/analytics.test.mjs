@@ -9,7 +9,7 @@ const bootstrap = readFileSync('public/analytics-bootstrap.js', 'utf8');
 test('published manifest includes every material in the latest scheduled edition', () => {
   const m = featuredManifest(source);
   assert.equal(m.schemaVersion, 1);
-  assert.equal(m.startsOn, '2026-12-20');
+  assert.equal(m.startsOn, '2026-12-19');
   assert.equal(m.edition, 'Guia de campo para usar LLMs no trabalho analítico');
   assert.deepEqual(m.editionAliases, ['A field guide to using LLMs in analytical work']);
   assert.deepEqual(m.materials, [{

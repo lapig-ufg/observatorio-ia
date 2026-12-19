@@ -20,7 +20,7 @@ test("os destaques mudam à meia-noite pelo horário de Brasília", async ({ moc
   assert.equal(featuredEdition(new Date("2026-11-28T03:00:00.000Z")), "cnpq");
   assert.equal(featuredEdition(new Date("2026-12-06T02:59:59.999Z")), "cnpq");
   assert.equal(featuredEdition(new Date("2026-12-06T03:00:00.000Z")), "retrospective");
-  const launch = new Date("2026-12-20T03:00:00.000Z");
+  const launch = new Date("2026-12-19T03:00:00.000Z");
   assert.equal(featuredEdition(new Date(launch.getTime() - 1)), "retrospective");
   assert.equal(featuredEdition(launch), "fieldGuide");
 

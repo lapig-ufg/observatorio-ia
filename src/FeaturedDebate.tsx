@@ -341,7 +341,7 @@ const fieldGuideLinks = {
 
 const fieldGuideEditions = {
   pt: {
-    startsOn: "2026-12-20",
+    startsOn: "2026-12-19",
     kicker: "Em destaque...",
     period: "20 a 26 dez 2026",
     eyebrow: "IA no trabalho analítico",
