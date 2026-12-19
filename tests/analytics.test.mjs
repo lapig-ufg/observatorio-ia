@@ -6,28 +6,20 @@ import { featuredManifest } from '../scripts/analytics-manifest.mjs';
 const source = readFileSync('src/FeaturedDebate.tsx', 'utf8');
 const bootstrap = readFileSync('public/analytics-bootstrap.js', 'utf8');
 
-test('published manifest includes every current material with its actual kind and destination', () => {
+test('published manifest includes every material in the latest scheduled edition', () => {
   const m = featuredManifest(source);
   assert.equal(m.schemaVersion, 1);
-  assert.equal(m.startsOn, '2026-12-06');
-  assert.equal(m.edition, 'Retrospectiva IA 2026');
-  assert.deepEqual(m.editionAliases, ['AI in 2026: A Year in Review']);
+  assert.equal(m.startsOn, '2026-12-20');
+  assert.equal(m.edition, 'Guia de campo para usar LLMs no trabalho analítico');
+  assert.deepEqual(m.editionAliases, ['A field guide to using LLMs in analytical work']);
   assert.deepEqual(m.materials, [{
     kind: 'document',
-    title: 'Ler a retrospectiva (PDF)',
-    href: 'https://drive.google.com/file/d/1aoCpePe2_taST5z83PEbUaegnBjRTC5S/view',
+    title: 'Ler o guia de Mário Barroso',
+    href: 'https://barroso2501.github.io/guia-llm-conservacao/',
   }, {
-    kind: 'panorama',
-    title: 'Explorar os gráficos do Panorama',
-    href: 'https://lapig-ufg.github.io/observatorio-ia/#panorama?retrospectiva',
-  }, {
-    kind: 'presentation',
-    title: 'Ver a apresentação (12 slides)',
-    href: 'https://drive.google.com/file/d/1LOfr_rFcIDjp9yyQLBhRFiw5Ot1bC0FG/view',
-  }, {
-    kind: 'audio',
-    title: 'Ouvir o podcast (17 min)',
-    href: 'https://drive.google.com/file/d/1zWtY4ZLJPxaRMn3SKddFDcq47EkMIM8O/view',
+    kind: 'document',
+    title: 'Ler a Portaria CAPES nº 494 (PDF)',
+    href: 'https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file',
   }]);
   assert.throws(() => featuredManifest(source.replaceAll('kind: "document"', 'kind: "unknown"')), /Invalid featured/);
   assert.throws(() => featuredManifest(source.replaceAll('href:', 'missingHref:')), /Missing featured/);

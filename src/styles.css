@@ -1003,6 +1003,11 @@ h1 {
   line-height: 1.63;
 }
 
+.featured-debate-copy > .featured-debate-byline:not(.eyebrow) {
+  color: #195746;
+  margin: 0 0 1rem;
+}
+
 .featured-debate-copy a {
   color: var(--green-800);
   text-underline-offset: 3px;

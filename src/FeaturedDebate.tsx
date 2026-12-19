@@ -334,16 +334,75 @@ const retrospectiveEditions = {
   },
 } as const;
 
-const editions = { course: courseEditions, education: educationEditions, cnpq: cnpqEditions, retrospective: retrospectiveEditions } as const;
+const fieldGuideLinks = {
+  guide: "https://barroso2501.github.io/guia-llm-conservacao/",
+  capes: "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file",
+} as const;
+
+const fieldGuideEditions = {
+  pt: {
+    startsOn: "2026-12-20",
+    kicker: "Em destaque...",
+    period: "20 a 26 dez 2026",
+    eyebrow: "IA no trabalho analítico",
+    title: "Guia de campo para usar LLMs no trabalho analítico",
+    author: "Mário Barroso",
+    affiliation: "The Nature Conservancy (TNC Brasil)",
+    lead: "Como usar IA no trabalho analítico, da primeira pergunta à revisão do resultado? O guia nasceu da experiência de Mário Barroso em conservação e análise espacial. Dar contexto, verificar respostas, documentar o uso e proteger dados são práticas que se aplicam a qualquer área e convergem com a Portaria CAPES nº 494/2026 para a pós-graduação stricto sensu.",
+    imageAlt: "Uma pessoa confere a resposta da IA no computador com uma fonte impressa. Um mapa aparece no canto da mesa.",
+    imageCredit: "Ilustração editorial gerada com IA · Observatório UFG-IA",
+    explore: "Quatro práticas do guia",
+    first: "O guia combina exemplos da conservação, exercícios e roteiros de estudo. A mesma rotina vale ao revisar uma referência, conferir uma análise de dados ou preparar um relatório em outra área. Comece com uma tarefa delimitada e defina como você vai conferir o resultado.",
+    second: "A Portaria CAPES nº 494 é de 10 de dezembro de 2026 e saiu no Diário Oficial da União de 14 de dezembro. O art. 14 exige que o uso de IA seja declarado no próprio trabalho acadêmico, com indicação dos sistemas usados e da finalidade. No capítulo sobre propostas, projetos, bolsas e prestação de contas, os arts. 29 a 31 tratam da supervisão humana e exigem que o usuário verifique e valide o conteúdo produzido com IA.",
+    quick: [
+      { kind: "document", label: "Ler o guia de Mário Barroso", href: fieldGuideLinks.guide },
+      { kind: "document", label: "Ler a Portaria CAPES nº 494 (PDF)", href: fieldGuideLinks.capes },
+    ],
+    cards: [
+      { meta: "Contexto", title: "Delimite a tarefa", description: "Explique o objetivo, os dados disponíveis e o formato esperado. Indique o que a ferramenta deve fazer quando faltarem informações.", links: [] },
+      { meta: "Verificação", title: "Confira as respostas", description: "Volte às fontes originais, confira referências e teste cálculos ou código antes de usar a resposta no seu trabalho.", links: [] },
+      { meta: "Documentação", title: "Registre onde a IA entrou", description: "Anote a ferramenta, a finalidade, o que foi gerado e as verificações ou alterações que você fez.", links: [] },
+      { meta: "Privacidade", title: "Proteja os dados", description: "Avalie a sensibilidade dos dados antes de enviá-los a uma ferramenta e prefira exemplos sintéticos quando eles forem suficientes para a tarefa.", links: [] },
+    ],
+  },
+  en: {
+    kicker: "Featured",
+    period: "Dec 20–26, 2026",
+    eyebrow: "AI in analytical work",
+    title: "A field guide to using LLMs in analytical work",
+    author: "Mário Barroso",
+    affiliation: "The Nature Conservancy (TNC Brasil)",
+    lead: "How do you use AI in analytical work, from the first question to checking the result? The guide grew out of Mário Barroso’s experience in conservation and spatial analysis. Giving context, checking responses, documenting AI use and protecting data are practices that apply in any field and align with Brazil’s CAPES Ordinance No. 494/2026 for master’s and doctoral education.",
+    imageAlt: "A person checks an AI response on a laptop against a printed source. A map sits at the corner of the desk.",
+    imageCredit: "AI-generated editorial illustration · UFG-AI Observatory",
+    explore: "Four practices from the guide",
+    first: "The guide combines conservation examples, exercises and study plans. The same routine applies when checking a reference, reviewing a data analysis or preparing a report in another field. Start with a well-defined task and decide how you will check the result.",
+    second: "CAPES Ordinance No. 494 is dated December 10, 2026, and appeared in Brazil’s Official Gazette on December 14. Article 14 requires academics to disclose in the work itself which AI systems they used and for what purpose. In the chapter on proposals, projects, fellowships and reporting, Articles 29 to 31 address human oversight and require users to check and validate AI-assisted content.",
+    quick: [
+      { kind: "document", label: "Read Mário Barroso’s guide", href: fieldGuideLinks.guide },
+      { kind: "document", label: "Read CAPES Ordinance No. 494 (Portuguese PDF)", href: fieldGuideLinks.capes },
+    ],
+    cards: [
+      { meta: "Context", title: "Define the task", description: "Explain the goal, the data available and the expected format. Say what the tool should do if information is missing.", links: [] },
+      { meta: "Verification", title: "Check the responses", description: "Go back to the original sources, check references and test calculations or code before using a response in your work.", links: [] },
+      { meta: "Documentation", title: "Record where you used AI", description: "Record the tool, its purpose, what it generated and what you checked or changed.", links: [] },
+      { meta: "Privacy", title: "Protect the data", description: "Assess how sensitive your data are before sending them to a tool, and use synthetic examples when they suffice for the task.", links: [] },
+    ],
+  },
+} as const;
+
+const editions = { course: courseEditions, education: educationEditions, cnpq: cnpqEditions, retrospective: retrospectiveEditions, fieldGuide: fieldGuideEditions } as const;
 const coverImages = {
   course: { src: "do-chat-ao-agente/assets/img/domino.jpg", width: 1600, height: 900 },
   education: { src: "covers/ia-educacao-brasileira-2026-11-22-1280.webp", small: "covers/ia-educacao-brasileira-2026-11-22-640.webp", width: 1280, height: 720 },
   cnpq: { src: "covers/ia-pesquisa-cnpq-2026-11-29-1280.webp", small: "covers/ia-pesquisa-cnpq-2026-11-29-640.webp", width: 1280, height: 720 },
   retrospective: { src: "covers/retrospectiva-ia-2026-ilustracao-1280.webp", small: "covers/retrospectiva-ia-2026-ilustracao-640.webp", width: 1280, height: 853 },
+  fieldGuide: { src: "covers/guia-llms-trabalho-analitico-2026-12-20-1280.webp", small: "covers/guia-llms-trabalho-analitico-2026-12-20-640.webp", width: 1280, height: 853 },
 } as const;
 
 export function featuredEdition(now = new Date()) {
   const date = radarDateWindow(now).end;
+  if (date >= fieldGuideEditions.pt.startsOn) return "fieldGuide";
   if (date >= retrospectiveEditions.pt.startsOn) return "retrospective";
   if (date >= cnpqEditions.pt.startsOn) return "cnpq";
   if (date >= educationEditions.pt.startsOn) return "education";
@@ -400,6 +459,7 @@ export function FeaturedDebate({ language, weeklyBadge = false }: { language: La
       <div className="featured-debate-copy">
         {!weeklyBadge && <p className="eyebrow">{edition.eyebrow}</p>}
         <Title id="weekly-highlight-title">{edition.title}</Title>
+        {"author" in edition && <p className="featured-debate-byline"><strong>{edition.author}</strong> · {edition.affiliation}</p>}
         <p>{edition.lead}</p>
         <div className="featured-quick-links">
           {edition.quick.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noreferrer" onClick={() => trackMaterial(link.kind, link.label, link.href)}><MaterialIcon kind={link.kind} /> {link.label}</a>)}

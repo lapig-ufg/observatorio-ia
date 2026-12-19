@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 
-test("os destaques mudam à meia-noite pelo horário de Brasília", async () => {
+test("os destaques mudam à meia-noite pelo horário de Brasília", async ({ mock }) => {
   const compilerOptions = { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 };
   const compile = (name) => ts.transpileModule(fs.readFileSync(`src/${name}`, "utf8"), { compilerOptions }).outputText;
   const moduleUrl = (source) => `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`;
@@ -13,11 +15,31 @@ test("os destaques mudam à meia-noite pelo horário de Brasília", async () => 
     "./radarPeriod": moduleUrl(compile("radarPeriod.ts")),
   };
   const feature = compile("FeaturedDebate.tsx").replace(/from "([^"]+)"/g, (_, specifier) => `from "${dependencies[specifier] ?? import.meta.resolve(specifier)}"`);
-  const { featuredEdition } = await import(moduleUrl(feature));
+  const { FeaturedDebate, featuredEdition, featuredPeriod } = await import(moduleUrl(feature));
   assert.equal(featuredEdition(new Date("2026-11-28T02:59:59.999Z")), "education");
   assert.equal(featuredEdition(new Date("2026-11-28T03:00:00.000Z")), "cnpq");
   assert.equal(featuredEdition(new Date("2026-12-06T02:59:59.999Z")), "cnpq");
   assert.equal(featuredEdition(new Date("2026-12-06T03:00:00.000Z")), "retrospective");
+  const launch = new Date("2026-12-20T03:00:00.000Z");
+  assert.equal(featuredEdition(new Date(launch.getTime() - 1)), "retrospective");
+  assert.equal(featuredEdition(launch), "fieldGuide");
+
+  mock.timers.enable({ apis: ["Date"], now: launch });
+  for (const [language, title, period] of [
+    ["pt", "Guia de campo para usar LLMs no trabalho analítico", "20 a 26 dez 2026"],
+    ["en", "A field guide to using LLMs in analytical work", "Dec 20–26, 2026"],
+  ]) {
+    const markup = renderToStaticMarkup(createElement(FeaturedDebate, { language, weeklyBadge: true }));
+    assert.ok(markup.includes(`${title}</h3><p class="featured-debate-byline"><strong>Mário Barroso</strong> · The Nature Conservancy (TNC Brasil)</p>`));
+    assert.equal(featuredPeriod(language), period);
+    assert.ok(markup.includes('href="https://barroso2501.github.io/guia-llm-conservacao/"'));
+    assert.ok(markup.includes('href="https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file"'));
+    for (const width of [640, 1280]) {
+      const asset = `covers/guia-llms-trabalho-analitico-2026-12-20-${width}.webp`;
+      assert.ok(markup.includes(asset));
+      assert.ok(fs.existsSync(`public/${asset}`));
+    }
+  }
 });
 
 test("destaque bilíngue abre os gráficos no idioma da edição e preserva as edições anteriores", () => {
@@ -29,6 +51,12 @@ test("destaque bilíngue abre os gráficos no idioma da edição e preserva as e
   assert.ok(feature.includes('panoramaEn: "https://lapig-ufg.github.io/observatorio-ia/en/#panorama?retrospectiva"'));
   assert.ok(feature.includes('label: "Explorar os gráficos do Panorama", href: retrospectiveLinks.panoramaPt'));
   assert.ok(feature.includes('label: "Explore the Panorama charts", href: retrospectiveLinks.panoramaEn'));
+  assert.match(pt, /"href": "https:\/\/lapig-ufg.github.io\/observatorio-ia\/#panorama\?retrospectiva"/);
+  assert.match(en, /"href": "https:\/\/lapig-ufg.github.io\/observatorio-ia\/en\/#panorama\?retrospectiva"/);
+  for (const history of [pt, en]) {
+    assert.match(history, /"eventLabel": "retrospectiva-ia-20261206"/);
+    for (const link of ["1aoCpePe2_taST5z83PEbUaegnBjRTC5S", "1LOfr_rFcIDjp9yyQLBhRFiw5Ot1bC0FG", "1zWtY4ZLJPxaRMn3SKddFDcq47EkMIM8O"]) assert.ok(history.includes(link));
+  }
 
   assert.match(feature, /28 nov a 5 dez 2026/);
   assert.match(feature, /Nov 28–Dec 5, 2026/);

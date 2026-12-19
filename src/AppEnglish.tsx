@@ -145,6 +145,19 @@ const ecosystemInitiativeTranslationsEnglish: Record<string, Pick<Initiative, "n
 
 const featuredHistoryEnglish = [
   {
+    "date": "Dec 6–19, 2026",
+    "source": "Laerte Guimarães Ferreira · UFG-AI Observatory",
+    "title": "AI in 2026: A Year in Review",
+    "summary": "The essay follows how agents and open-weight models affected research, education, work and debates over security, sovereignty and infrastructure.",
+    "links": [
+      { "label": "Read the review (Portuguese PDF)", "href": "https://drive.google.com/file/d/1aoCpePe2_taST5z83PEbUaegnBjRTC5S/view" },
+      { "label": "Explore the Panorama charts", "href": "https://lapig-ufg.github.io/observatorio-ia/en/#panorama?retrospectiva" },
+      { "label": "View the slides (Portuguese PDF)", "href": "https://drive.google.com/file/d/1LOfr_rFcIDjp9yyQLBhRFiw5Ot1bC0FG/view" },
+      { "label": "Listen in Portuguese (17 min)", "href": "https://drive.google.com/file/d/1zWtY4ZLJPxaRMn3SKddFDcq47EkMIM8O/view" }
+    ],
+    "eventLabel": "retrospectiva-ia-20261206"
+  },
+  {
     "date": "Nov 28–Dec 5, 2026",
     "source": "Brazil’s CNPq and National Council of Education · UFG-AI Observatory curation",
     "title": "AI in research and education",

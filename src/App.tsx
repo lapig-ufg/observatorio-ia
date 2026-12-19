@@ -91,6 +91,19 @@ const ecosystemFeaturedInitiatives: Initiative[] = [
 
 const featuredHistory = [
   {
+    "date": "6 a 19 de dezembro de 2026",
+    "source": "Laerte Guimarães Ferreira · Observatório UFG-IA",
+    "title": "Retrospectiva IA 2026",
+    "summary": "O ensaio acompanha como agentes e modelos de pesos abertos repercutiram na pesquisa, na educação, no trabalho e nas disputas por segurança, soberania e infraestrutura.",
+    "links": [
+      { "label": "Ler a retrospectiva (PDF)", "href": "https://drive.google.com/file/d/1aoCpePe2_taST5z83PEbUaegnBjRTC5S/view" },
+      { "label": "Explorar os gráficos do Panorama", "href": "https://lapig-ufg.github.io/observatorio-ia/#panorama?retrospectiva" },
+      { "label": "Ver a apresentação (12 slides)", "href": "https://drive.google.com/file/d/1LOfr_rFcIDjp9yyQLBhRFiw5Ot1bC0FG/view" },
+      { "label": "Ouvir o podcast (17 min)", "href": "https://drive.google.com/file/d/1zWtY4ZLJPxaRMn3SKddFDcq47EkMIM8O/view" }
+    ],
+    "eventLabel": "retrospectiva-ia-20261206"
+  },
+  {
     "date": "28 de novembro a 5 de dezembro de 2026",
     "source": "CNPq e Conselho Nacional de Educação · curadoria do Observatório UFG-IA",
     "title": "IA na pesquisa e no ensino",
