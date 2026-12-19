@@ -267,6 +267,26 @@
   background: #b67d14;
 }
 
+.class-card.is-guide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.class-guide-access {
+  display: grid;
+  gap: 4px;
+  color: #52615b;
+  font-size: 0.82rem;
+}
+
+.class-guide-access .class-cta {
+  padding-top: 0;
+  font-size: 1rem;
+}
+
 .class-card:hover {
   transform: translateY(-4px);
   border-color: #b7c7bd;
@@ -517,6 +537,10 @@
 }
 
 @media (max-width: 760px) {
+  .class-card.is-guide {
+    grid-template-columns: 1fr;
+  }
+
   .classes-how-grid {
     grid-template-columns: 1fr;
   }

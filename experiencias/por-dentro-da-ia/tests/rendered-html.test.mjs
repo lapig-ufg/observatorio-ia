@@ -11,17 +11,21 @@ async function page(path) {
 
 const plain = (html) => html.replace(/<!--.*?-->/g, "").replace(/<[^>]+>/g, "");
 
-test("serves the hub with two independent classes and the Earth observation exam", async () => {
+test("serves the hub with two classes, the Earth observation exam, and the attributed external field guide", async () => {
   const response = await page("../dist/index.html");
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /^text\/html/);
   const html = await response.text();
   const text = plain(html);
   assert.match(html, /<html lang="pt-BR">/);
-  assert.equal((html.match(/class="class-card /g) || []).length, 3);
+  assert.equal((html.match(/class="class-card /g) || []).length, 4);
   assert.ok(html.includes('href="redes-neurais/"'));
   assert.ok(html.includes('href="transformers/"'));
   assert.ok(html.includes('href="prova-observacao-da-terra/"'));
+  const teachingSection = html.match(/<section[^>]*aria-labelledby="classes-path-title"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(teachingSection);
+  assert.match(teachingSection, /href="https:\/\/barroso2501\.github\.io\/guia-llm-conservacao\/#ap"/);
+  assert.match(plain(teachingSection), /Guia de campo para usar LLMs no trabalho analítico[\s\S]*Mário Barroso · The Nature Conservancy \(TNC Brasil\)[\s\S]*Português e inglês/);
   for (const phrase of [
     "Aulas interativas e prática guiada.",
     "ensino e prática",

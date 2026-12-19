@@ -2,6 +2,7 @@ import { HalloweenKicker } from "./halloween";
 import { LessonHeader } from "./lesson-header";
 
 const OBSERVATORY_URL = "/observatorio-ia/#experiencias-interativas";
+const CONSERVATION_GUIDE_URL = "https://barroso2501.github.io/guia-llm-conservacao/#ap";
 
 export function ClassesHome() {
   return (
@@ -18,8 +19,8 @@ export function ClassesHome() {
               <em>Aulas interativas e prática guiada.</em>
             </h1>
             <p className="lead">
-              Escolha o percurso ou laboratório que quer abrir. Cada módulo tem explicações, figuras e playgrounds que
-              rodam direto no navegador.
+              Explore duas aulas interativas, uma prática de Observação da Terra e um guia para usar modelos de
+              linguagem em conservação e análise espacial.
             </p>
           </div>
         </section>
@@ -31,8 +32,8 @@ export function ClassesHome() {
               <h2 id="classes-path-title">Escolha o assunto que quer abrir.</h2>
             </div>
             <p>
-              Os percursos são independentes: duas aulas conceituais (do nível fundamental ao avançado) e a prova prática
-              da disciplina de IA para Observação da Terra.
+              Abra qualquer percurso de forma independente. As aulas e a prova prática têm laboratórios no navegador.
+              O guia de campo traz exemplos de trabalho analítico em conservação.
             </p>
           </div>
 
@@ -117,6 +118,28 @@ export function ClassesHome() {
               </div>
               <span className="class-cta">Abrir prova prática <i>→</i></span>
             </a>
+
+            <a
+              className="class-card is-guide"
+              href={CONSERVATION_GUIDE_URL}
+              aria-labelledby="conservation-guide-action conservation-guide-title"
+            >
+              <div>
+                <span className="class-badge">Material complementar</span>
+                <h3 id="conservation-guide-title">Guia de campo para usar LLMs no trabalho analítico</h3>
+                <p className="class-subtitle">Mário Barroso · The Nature Conservancy (TNC Brasil)</p>
+                <p className="class-description">
+                  Com exemplos de conservação e análise espacial, o guia mostra como dar contexto a um modelo de
+                  linguagem, verificar respostas, documentar o uso de IA e proteger dados sensíveis.
+                </p>
+              </div>
+              <div className="class-guide-access">
+                <span className="class-cta" id="conservation-guide-action">
+                  Abrir guia <i aria-hidden="true">↗</i>
+                </span>
+                <span>Português e inglês</span>
+              </div>
+            </a>
           </div>
         </section>
 
@@ -126,8 +149,8 @@ export function ClassesHome() {
             <h2>Leia, mexa, execute.</h2>
           </div>
           <div className="classes-how-grid">
-            <div><span>1</span><b>Escolha um módulo</b><p>Os percursos são autônomos. Cada card abre a aula ou a prática completa, sem exigir a outra.</p></div>
-            <div><span>2</span><b>Execute o playground</b><p>Tudo roda direto no navegador. Você pode editar pesos, testar buscas, ajustar limiares e observar o resultado.</p></div>
+            <div><span>1</span><b>Escolha um percurso</b><p>Cada cartão abre a aula, a prática ou o guia correspondente.</p></div>
+            <div><span>2</span><b>Execute o playground</b><p>Nos laboratórios, você pode editar pesos, testar buscas, ajustar limiares e observar o resultado no navegador.</p></div>
             <div><span>3</span><b>Siga no seu ritmo</b><p>Cada laboratório guia o passo a passo e mostra imediatamente o efeito das suas escolhas.</p></div>
           </div>
         </section>
