@@ -123,11 +123,15 @@ export function ClassesHome() {
               className="class-card is-guide"
               href={CONSERVATION_GUIDE_URL}
               aria-labelledby="conservation-guide-action conservation-guide-title"
+              aria-describedby="conservation-guide-credit"
             >
               <div>
                 <span className="class-badge">Material complementar</span>
                 <h3 id="conservation-guide-title">Guia de campo para usar LLMs no trabalho analítico</h3>
-                <p className="class-subtitle">Mário Barroso · The Nature Conservancy (TNC Brasil)</p>
+                <p className="class-subtitle class-guide-credit" id="conservation-guide-credit">
+                  Por <strong>Mário Barroso</strong>
+                  <span>The Nature Conservancy (TNC Brasil)</span>
+                </p>
                 <p className="class-description">
                   Com exemplos de conservação e análise espacial, o guia mostra como dar contexto a um modelo de
                   linguagem, verificar respostas, documentar o uso de IA e proteger dados sensíveis.

@@ -25,7 +25,7 @@ test("serves the hub with two classes, the Earth observation exam, and the attri
   const teachingSection = html.match(/<section[^>]*aria-labelledby="classes-path-title"[\s\S]*?<\/section>/)?.[0];
   assert.ok(teachingSection);
   assert.match(teachingSection, /href="https:\/\/barroso2501\.github\.io\/guia-llm-conservacao\/#ap"/);
-  assert.match(plain(teachingSection), /Guia de campo para usar LLMs no trabalho analítico[\s\S]*Mário Barroso · The Nature Conservancy \(TNC Brasil\)[\s\S]*Português e inglês/);
+  assert.match(teachingSection, /Guia de campo para usar LLMs no trabalho analítico[\s\S]*Por <strong>Mário Barroso<\/strong><span>The Nature Conservancy \(TNC Brasil\)<\/span>[\s\S]*Português e inglês/);
   for (const phrase of [
     "Aulas interativas e prática guiada.",
     "ensino e prática",

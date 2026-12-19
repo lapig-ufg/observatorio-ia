@@ -275,6 +275,18 @@
   gap: 24px;
 }
 
+.class-guide-credit strong {
+  font-weight: 850;
+}
+
+.class-guide-credit span {
+  display: block;
+  margin-top: 3px;
+  color: #52615b;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
 .class-guide-access {
   display: grid;
   gap: 4px;
