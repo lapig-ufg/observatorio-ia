@@ -1062,8 +1062,8 @@
       "rev": "Condicionado",
       "img": "Permitidas c/ declaração",
       "verif": "P",
-      "url": "https://karger.com/pages/karger-ai-principles",
-      "nota": "Declarar uso de LLMs ou outras ferramentas generativas, inclusive criadores de imagens, em Methods ou Acknowledgements (alternativas); citar software nas referências e explicar como a precisão foi verificada. Prompts/saídas como suplemento são incentivados. Manuscrito e informações de revisão não podem ser enviados a LLM/algoritmo de ML. Karger usa ferramentas privadas para triagem, sob supervisão; decisões são humanas."
+      "url": "https://karger.com/pages/publication-ethics",
+      "nota": "Declare uso de IA generativa, inclusive para criar imagens, em Métodos ou, na ausência dessa seção, em Agradecimentos. Cite o software, explique como verificou a precisão e assuma a responsabilidade autoral. A editora incentiva anexar comandos e saídas. Pareceristas e editores devem preservar o sigilo e não inserir conteúdo da submissão em LLM ou algoritmo de aprendizado de máquina. Imagens experimentais representativas devem permanecer sem retoques, salvo ajustes uniformes necessários à interpretação, descritos em Métodos e acompanhados dos originais."
     },
     {
       "nome": "Wolters Kluwer / Lippincott",
@@ -3308,13 +3308,13 @@
     ],
     [
       "Cobertura e limites",
-      "A revisão parcial de 19/12/2026 cotejou 25 de 218 fichas nos quatro eixos e incorporou 11 políticas. Restam 193 fichas no ciclo. Na edição anterior, 181 de 207 fichas foram cotejadas. A referência da última revisão integral permanece em 28/11/2026."
+      "A revisão parcial de 19/12/2026 cotejou 79 de 218 fichas nos quatro eixos, incorporou 11 políticas e corrigiu a fonte da Karger. Restam 139 fichas no ciclo. Na edição anterior, 181 de 207 fichas foram cotejadas. A última revisão integral corresponde a 28/11/2026."
     ]
   ],
   "cross": [
     [
       "Escopo da comparação",
-      "Amostra intencional de 218 identidades. A revisão parcial de 19/12/2026 cotejou 25 de 218 fichas nos quatro eixos e incorporou 11 políticas. Restam 193 fichas no ciclo. Na edição anterior, 181 de 207 fichas foram cotejadas. A referência da última revisão integral permanece em 28/11/2026."
+      "Amostra intencional de 218 identidades. A revisão parcial de 19/12/2026 cotejou 79 de 218 fichas nos quatro eixos, incorporou 11 políticas e corrigiu a fonte da Karger. Restam 139 fichas no ciclo. Na edição anterior, 181 de 207 fichas foram cotejadas. A última revisão integral corresponde a 28/11/2026."
     ],
     [
       "Geração de texto",
@@ -3345,11 +3345,11 @@
         "**Base codificada na área.** 29 Permitida, 3 Restrita, 2 Vedada, 3 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
         "**Revisão.** 28 com uso condicionado, 3 com vedação e 6 sem disposição codificada. As condições constam das notas e fontes.",
         "**Imagens.** 23 de 37 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial de 19/12/2026.** 2 de 38 registros da área foram reconciliados. Fontes reconciliadas incluem SIAM, AIP Publishing."
+        "**Revisão parcial de 19/12/2026.** 13 de 38 registros da área foram reconciliados. Fontes reconciliadas incluem American Chemical Society (ACS), SIAM, American Statistical Association."
       ],
       "brasil": "4 de 5 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 2/38 registros da área no ciclo de 19/12. Consulte no histórico os instantes reais e as fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 13/38 registros da área no ciclo de 19/12. Consulte no histórico os instantes reais e as fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "BIO": {
       "sub": "Biologia geral, Genética, Botânica, Zoologia, Ecologia, Morfologia, Fisiologia, Bioquímica, Biofísica, Farmacologia, Imunologia, Microbiologia, Parasitologia",
@@ -3371,11 +3371,11 @@
         "**Base codificada na área.** 9 Permitida, 1 Restrita, 3 Vedada, 1 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
         "**Revisão.** 6 com uso condicionado, 4 com vedação e 4 sem disposição codificada. As condições constam das notas e fontes.",
         "**Imagens.** 8 de 14 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial de 19/12/2026.** 2 de 14 registros da área foram reconciliados. Fontes reconciliadas incluem ASME, Transactions on Engineering and Computing Sciences."
+        "**Revisão parcial de 19/12/2026.** 5 de 14 registros da área foram reconciliados. Fontes reconciliadas incluem IEEE, ASME, INFORMS."
       ],
       "brasil": "2 de 3 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 2/14 registros da área no ciclo de 19/12. Consulte no histórico os instantes reais e as fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 5/14 registros da área no ciclo de 19/12. Consulte no histórico os instantes reais e as fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "SAU": {
       "sub": "Medicina, Odontologia, Farmácia, Enfermagem, Nutrição, Saúde Coletiva, Fonoaudiologia, Fisioterapia e Terapia Ocupacional, Educação Física",
@@ -3384,11 +3384,11 @@
         "**Base codificada na área.** 18 Permitida, 1 Restrita, 0 Vedada, 0 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
         "**Revisão.** 11 com uso condicionado, 3 com vedação e 5 sem disposição codificada. As condições constam das notas e fontes.",
         "**Imagens.** 16 de 19 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial de 19/12/2026.** 1 de 22 registros da área foram reconciliados. Fontes reconciliadas incluem Rev Rene."
+        "**Revisão parcial de 19/12/2026.** 9 de 22 registros da área foram reconciliados. Fontes reconciliadas incluem ICMJE, JAMA Network (AMA), BMJ."
       ],
       "brasil": "6 de 6 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 1/22 registros da área no ciclo de 19/12. Consulte no histórico os instantes reais e as fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 9/22 registros da área no ciclo de 19/12. Consulte no histórico os instantes reais e as fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "AGR": {
       "sub": "Agronomia, Recursos Florestais e Engenharia Florestal, Engenharia Agrícola, Zootecnia, Medicina Veterinária, Recursos Pesqueiros, Ciência e Tecnologia de Alimentos",
@@ -3410,11 +3410,11 @@
         "**Base codificada na área.** 8 Permitida, 5 Restrita, 4 Vedada, 1 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
         "**Revisão.** 8 com uso condicionado, 5 com vedação e 5 sem disposição codificada. As condições constam das notas e fontes.",
         "**Imagens.** 11 de 18 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial de 19/12/2026.** 2 de 18 registros da área foram reconciliados. Fontes reconciliadas incluem Revista Direito GV, Revista Digital Constituição e Garantia de Direitos."
+        "**Revisão parcial de 19/12/2026.** 5 de 18 registros da área foram reconciliados. Fontes reconciliadas incluem AEA / American Economic Review, CSWE (Serviço Social), Revista de Economia Política."
       ],
       "brasil": "9 de 9 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 2/18 registros da área no ciclo de 19/12. Consulte no histórico os instantes reais e as fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 5/18 registros da área no ciclo de 19/12. Consulte no histórico os instantes reais e as fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "HUM": {
       "sub": "Filosofia, Sociologia, Antropologia, Arqueologia, História, Geografia, Psicologia, Educação, Ciência Política, Teologia",
@@ -3423,11 +3423,11 @@
         "**Base codificada na área.** 10 Permitida, 12 Restrita, 4 Vedada, 5 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
         "**Revisão.** 15 com uso condicionado, 2 com vedação e 14 sem disposição codificada. As condições constam das notas e fontes.",
         "**Imagens.** 21 de 31 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial de 19/12/2026.** 5 de 32 registros da área foram reconciliados. Fontes reconciliadas incluem APSA / AJPS, Perspectivas em Diálogo: Revista de Educação e Sociedade, Vivência: Revista de Antropologia (UFRN)."
+        "**Revisão parcial de 19/12/2026.** 12 de 32 registros da área foram reconciliados. Fontes reconciliadas incluem American Psychological Association, American Association of Geographers, Current Anthropology / AAA."
       ],
       "brasil": "15 de 16 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 5/32 registros da área no ciclo de 19/12. Consulte no histórico os instantes reais e as fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 12/32 registros da área no ciclo de 19/12. Consulte no histórico os instantes reais e as fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "LLA": {
       "sub": "Linguística, Letras, Artes",
@@ -3436,11 +3436,11 @@
         "**Base codificada na área.** 11 Permitida, 2 Restrita, 2 Vedada, 1 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
         "**Revisão.** 10 com uso condicionado, 2 com vedação e 4 sem disposição codificada. As condições constam das notas e fontes.",
         "**Imagens.** 11 de 16 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial de 19/12/2026.** 3 de 16 registros da área foram reconciliados. Fontes reconciliadas incluem Revista VIS, Revista Nava (UFJF), Caracol (USP)."
+        "**Revisão parcial de 19/12/2026.** 6 de 16 registros da área foram reconciliados. Fontes reconciliadas incluem John Benjamins Publishing Company, Revista da Abralin, International Journal of Learner Corpus Research."
       ],
       "brasil": "10 de 10 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 3/16 registros da área no ciclo de 19/12. Consulte no histórico os instantes reais e as fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 6/16 registros da área no ciclo de 19/12. Consulte no histórico os instantes reais e as fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "MUL": {
       "sub": "Editoras e periódicos multidisciplinares, academias, redes de indexação e entidades gerais",
@@ -3449,11 +3449,11 @@
         "**Base codificada na área.** 20 Permitida, 10 Restrita, 2 Vedada, 2 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
         "**Revisão.** 23 com uso condicionado, 4 com vedação e 7 sem disposição codificada. As condições constam das notas e fontes.",
         "**Imagens.** 28 de 34 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial de 19/12/2026.** 5 de 48 registros da área foram reconciliados. Fontes reconciliadas incluem University of Pennsylvania Press, Editora UFV, Tsinghua University Press."
+        "**Revisão parcial de 19/12/2026.** 24 de 48 registros da área foram reconciliados. Fontes reconciliadas incluem CSE, ALLEA — Código Europeu de Integridade, Comissão Europeia — ERA Living Guidelines."
       ],
       "brasil": "0 de 1 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 5/48 registros da área no ciclo de 19/12. Consulte no histórico os instantes reais e as fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 24/48 registros da área no ciclo de 19/12. Consulte no histórico os instantes reais e as fontes por registro. A e NL descrevem apenas o corpus consultado."
     }
   },
   "brasil": [
@@ -3463,7 +3463,7 @@
     "**Declaração:** a Scientia Agricola exige Métodos para o uso e declaração antes das referências; a seção de formato do manuscrito exige essa declaração mesmo sem uso. A descrição anterior foi corrigida. Na Educação & Sociedade, o uso auxiliar é mencionado ao final, sem título obrigatório de seção.",
     "**SciELO:** o guia preliminar de 14/09/2023 orienta transparência no Resumo e em Métodos ou equivalente. Adoção e exceções devem ser confirmadas nas instruções do periódico; o guia não prova regra idêntica em toda a rede.",
     "**CNPq e CAPES.** Na pesquisa apoiada pelo CNPq, a Portaria nº 3.004/2026 detalha a declaração e veda enviar documentos de terceiros a IA generativa na avaliação. A Portaria CAPES nº 494/2026, vigente desde 14/12, obriga declarar o uso de IA em trabalhos acadêmicos, propostas e relatórios abrangidos. Veda a avaliadores enviar documentos a sistemas fora da infraestrutura da agência ou usar IA para redigir o parecer ou fundamentar a decisão. Consulte as duas normas e o edital aplicável. FAPESP e FAPEG têm escopos próprios.",
-    "**Cobertura.** A revisão parcial de 19/12 cotejou 12 de 65 periódicos brasileiros. O histórico registra fontes e datas reais de consulta."
+    "**Cobertura.** A revisão parcial de 19/12 cotejou 18 de 65 periódicos brasileiros. O histórico registra fontes e datas reais de consulta."
   ],
   "checks": [
     "**Destino e papel:** ler as regras do periódico/evento para o tipo de artigo e para seu papel. A política geral da editora não prova, sozinha, a regra operacional de todo título.",
@@ -3647,12 +3647,12 @@
       "Levantamento intencional compilado em 14–16/10/2026, com referência inicial em 16/10. A última revisão integral corresponde ao ciclo de 28/11/2026. Cada consulta conserva seu instante real no histórico."
     ],
     [
-      "Revisão parcial de 12/12/2026",
-      "A revisão parcial de 19/12/2026 cotejou 25 de 218 fichas nos quatro eixos e incorporou 11 políticas. Restam 193 fichas no ciclo. Na edição anterior, 181 de 207 fichas foram cotejadas. A referência da última revisão integral permanece em 28/11/2026. O recorte é intencional. Os registros sem cotejo integral neste ciclo conservam a codificação anterior."
+      "Revisão parcial de 19/12/2026",
+      "A revisão parcial de 19/12/2026 cotejou 79 de 218 fichas nos quatro eixos, incorporou 11 políticas e corrigiu a fonte da Karger. Restam 139 fichas no ciclo. Na edição anterior, 181 de 207 fichas foram cotejadas. A última revisão integral corresponde a 28/11/2026. A codificação anterior é mantida para as fichas ainda pendentes."
     ],
     [
       "Amostra",
-      "O inventário preserva 194 identidades anteriores e acrescenta 13. Reúne 207 identidades e 59 periódicos brasileiros. A prospecção em português e inglês abrangeu sociedades, editoras e periódicos."
+      "O inventário preserva 207 identidades anteriores e acrescenta 11. Reúne 218 identidades e 65 periódicos brasileiros. A prospecção em português e inglês abrangeu sociedades, editoras e periódicos."
     ],
     [
       "Codificação",
@@ -3693,11 +3693,11 @@
       "data": "2026-12-19",
       "status": "parcial",
       "inventory": 218,
-      "verified": 25,
-      "changed": 0,
+      "verified": 79,
+      "changed": 1,
       "added": 11,
-      "unresolved": 193,
-      "finishedAt": "2026-12-19T13:16:04.933Z",
+      "unresolved": 139,
+      "finishedAt": "2026-12-19T13:31:50.905Z",
       "history": "levantamentos/politicas-ia/revisao-2026-12-19.json"
     }
   }
