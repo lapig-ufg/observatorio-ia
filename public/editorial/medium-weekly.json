@@ -1,388 +1,348 @@
 {
-  "start": "2026-12-12",
-  "end": "2026-12-12",
-  "reviewedAt": "2026-12-12",
+  "start": "2026-12-13",
+  "end": "2026-12-19",
+  "reviewedAt": "2026-12-19",
   "dateBasis": "included",
   "title": {
-    "pt": "Agentes em teste, provas sob revisão e IA local",
-    "en": "Testing agents, checking proofs and running AI locally"
-  },
-  "method": {
-    "pt": "A fila observada em 12/12/2026 às 13h58min50s de Brasília tinha 44 candidatos capturados de 6 a 12 de dezembro, com precisão de dia e sem saldo anterior. A equipe editorial leu integralmente os 44 originais na sessão autenticada. Foram 42 inclusões, uma duplicata editorial e um descarte por falta de análise substantiva. A edição usa a data de inclusão no Observatório. As datas originais vão de 5 de novembro a 11 de dezembro de 2026. O corpus descreve a seleção observada, com alcance insuficiente para representar todo o Medium ou para validar de forma independente os trabalhos citados.",
-    "en": "The queue observed on 12 December 2026 at 13:58:50 Brasília time contained 44 candidates captured from 6 to 12 December, with day-level precision and no outstanding items from the prior cycle. All 44 originals were read in the authenticated session. The review added 42 articles, removed one editorial duplicate and excluded one article with little substantive analysis. The edition uses the date of inclusion in the Observatory. Original publication dates range from 5 November to 11 December 2026. The corpus covers the selection observed and cannot represent all of Medium or independently validate the cited work."
+    "pt": "Agentes de IA em uso: arquitetura, verificação e trabalho",
+    "en": "AI agents in use: architecture, verification and work"
   },
   "summary": {
-    "pt": "Estratégia, mercado e impactos reúne 13 dos 42 textos. Aprendizado, pesquisa e produtividade soma 11, e agentes, RAG e aplicações, nove. Uma questão atravessa os três temas: que evidência sustenta uma alegação de sucesso? Em agentes, os guias separam a resposta do estado final da tarefa. Em matemática, ensaios pedem checagem externa e correspondência entre a prova formal e a afirmação anunciada. Em infraestrutura, uma simulação descreve respostas fluentes após queda de precisão e estima custos sob hipóteses explícitas. Lançamentos, cenários econômicos e experiências pessoais completam o corpus. Cada tipo de fonte permite inferências de alcance diferente.",
-    "en": "Strategy, market and impacts accounts for 13 of the 42 articles. Learning, research and productivity adds 11, and agents, RAG and applications adds nine. A question connects them: what evidence supports a claim of success? Agent guides separate a response from the final state of the task. Mathematics essays call for external checks and a match between the formal proof and the advertised claim. In infrastructure, a simulation reports fluent answers after an accuracy collapse and estimates costs under explicit assumptions. Launches, economic scenarios and personal accounts round out the corpus. Each type of source supports conclusions of a different scope."
+    "pt": "A curadoria desta semana reuniu relatos de engenharia, experiências pessoais, análises de mercado e divulgação de pesquisa. Uma pergunta recorrente é onde a pessoa precisa verificar resultados quando delega uma tarefa ao agente. Os textos discutem quando usar um fluxo fixo ou um agente, o que ganha com instruções reutilizáveis, como controlar dados e ferramentas e o que distinguir entre desempenho assistido e aprendizagem independente. As experiências relatadas sugerem escolhas de projeto, com alcance limitado às tarefas que examinaram.",
+    "en": "This week’s selection brings together engineering accounts, personal experiences, market analysis and research commentary. A recurring question is where people need to verify outcomes when delegating work to an agent. The articles discuss when to use a fixed workflow or an agent, the benefits of reusable instructions, controls on data and tools, and the distinction between assisted performance and independent learning. Reported experiences suggest design choices within the scope of the tasks examined."
+  },
+  "method": {
+    "pt": "O lote foi fixado em 19/12/2026 às 09h29min03s, horário de Brasília. Dos 45 candidatos observados na fila, 38 foram selecionados e sete excluídos. A edição reúne inclusões de 13 a 19/12, mantendo as datas originais dos textos. A curadoria examinou o conteúdo textual dos originais em sessão autenticada e separou opinião, divulgação de lançamentos e experiências relatadas. Relatos e benchmarks são atribuídos às suas fontes, sem auditoria independente dos códigos, mídias incorporadas ou estudos citados. A tradução é editorial.",
+    "en": "The batch was fixed at 09:29:03 Brasília time on 19 December 2026. Of 45 candidates in the queue, 38 were selected and seven excluded. The briefing covers additions from 13 to 19 December and preserves the original publication dates. Curation examined the text of the originals in an authenticated session and distinguished opinion, release coverage and reported experiments. Accounts and benchmarks are attributed to their sources. Embedded media, code and cited research were not independently audited. The translation is editorial."
   },
   "topics": [
     {
       "title": {
-        "pt": "Fundamentos técnicos de IA",
-        "en": "Technical foundations of AI"
+        "pt": "Agentes, arquitetura e controles",
+        "en": "Agents, architecture and controls"
       },
       "summary": {
-        "pt": "Os dois textos recorrem ao xadrez para discutir limites de uma técnica. Um ensaio explica por que a busca continua útil em sistemas que aprenderam a avaliar posições. O outro usa jogos, pixels e pintura para introduzir representações e generalização. Os exemplos ajudam a entender escolhas de modelagem e têm alcance restrito para comparar sistemas de IA generativa.",
-        "en": "Two articles use chess to discuss the limits of a technique. One explains why search remains useful in systems that learned to evaluate positions. The other draws on games, pixels and painting to introduce representation and generalization. The examples explain modeling choices and give limited grounds for comparing generative AI systems."
+        "pt": "Os relatos de engenharia comparam fluxos fixos, instruções reutilizáveis e delegação, que trazem diferentes custos de contexto e supervisão. Experimentos descritos pelos autores apontam ganhos possíveis de custo e tempo em configurações específicas. O acompanhamento de incidentes, de permissões e de efeitos das ferramentas aparece como complemento à leitura das explicações dos modelos. Casos de criação 3D e desenvolvimento de interfaces ilustram o trabalho de verificação que permanece.",
+        "en": "Engineering accounts compare fixed workflows, reusable instructions and delegation, each with different context and oversight costs. Author-reported experiments suggest time and cost gains in specific configurations. Incident, permission and tool-action monitoring complements inspection of model explanations. Cases in 3D production and interface development illustrate the verification work that remains."
       },
       "sourceIds": [
-        "medium-a4042e68935f",
-        "medium-f72727229453"
+        "medium-990ccefc32e6",
+        "medium-23ad587084c2",
+        "medium-50486a4d541d",
+        "medium-f0dccbd6937e",
+        "medium-2dbe4ce6248e",
+        "medium-ddb5752a5db2",
+        "medium-3be2cd2ef70e",
+        "medium-686b73d0f9ce",
+        "medium-08232f6ae213",
+        "medium-1e0baf06b929",
+        "medium-aa9b485c05d9",
+        "medium-eacf494872dc",
+        "medium-029f8f5231a2",
+        "medium-8afc6c909a29",
+        "medium-4975f9873183",
+        "medium-470c05f04509"
       ]
     },
     {
       "title": {
-        "pt": "Modelos de linguagem e IA generativa",
-        "en": "Language models and generative AI"
+        "pt": "Aprendizagem, pesquisa e produção de documentos",
+        "en": "Learning, research and document production"
       },
       "summary": {
-        "pt": "Cinco textos discutem limites de modelos. A simulação da inferência em chips analógicos descreve perda de precisão com respostas ainda fluentes. Os ganhos de energia são estimativas para componentes, sem medição de um sistema físico. Os ensaios sobre detectores de escrita e categorias de capacidade mostram como impressões e sinais isolados podem levar a inferências frágeis. O guia sobre IA local organiza escolhas de memória, custo e privacidade sem medir a adoção de cada opção.",
-        "en": "Five articles discuss model limitations. A simulation of inference on analog chips reports that accuracy can collapse while answers stay fluent. Its energy gains are estimates for components, with no measurement of a physical system. Essays about writing detectors and capability classes show how impressions and single signals can lead to weak inferences. The guide to local AI organizes memory, cost and privacy trade-offs without measuring adoption."
+        "pt": "A edição reúne propostas para manter prática independente, exigir justificativas e conferir afirmações na fonte. Guias de Claude e Gemini Notebook tratam de reaproveitar instruções e selecionar materiais de referência. Uma inspeção de usabilidade ilustra a diferença entre triagem por agentes e a observação de usuários. Na física teórica, a leitura comparativa ressalta a importância de distinguir contribuições delimitadas de afirmações de alcance mais amplo.",
+        "en": "This edition considers proposals to retain independent practice, ask for justification and verify claims against sources. Claude and Gemini Notebook guides address reusing instructions and selecting reference material. A usability walkthrough illustrates the difference between agent-assisted triage and observing users. In theoretical physics, a comparison stresses the distinction between narrowly scoped contributions and wider claims."
       },
       "sourceIds": [
-        "medium-f8d275dad366",
-        "medium-25d9d1f5b152",
-        "medium-a7843fa7897c",
-        "medium-e14feaf68f18",
-        "medium-3d0252726204"
+        "medium-90dd8e8c85a0",
+        "medium-f845c0fcb1ae",
+        "medium-81f787d5610a",
+        "medium-03d9aa3d3071",
+        "medium-4e530fe8cb54",
+        "medium-379d8854f9e3",
+        "medium-bfe4e1af2cec"
       ]
     },
     {
       "title": {
-        "pt": "Agentes, RAG e aplicações",
-        "en": "Agents, RAG and applications"
+        "pt": "Mercado, trabalho e governança",
+        "en": "Markets, work and governance"
       },
       "summary": {
-        "pt": "Nove leituras examinam arquitetura, ferramentas e avaliação. Os casos de planejamento e depuração mostram por que registrar a execução ajuda a localizar erros. O curso de Marina Wyss distingue resultado, fidelidade às fontes e regras de operação. Os textos sobre autorização e supervisão descrevem propostas ou experimentos de escopo definido. Os guias de Claude e MCP ajudam a formular critérios de aceite e a interpretar custos, com resultados de fornecedores circunscritos às condições divulgadas.",
-        "en": "Nine articles examine architecture, tools and evaluation. Planning and debugging examples show how recording execution can help locate errors. Marina Wyss's course distinguishes outcomes, grounding and operational requirements. Articles on authorization and oversight discuss proposals or experiments with defined scope. Claude and MCP guides help frame acceptance criteria and interpret costs, with vendor results bounded by the reported conditions."
+        "pt": "Os textos discutem a ampliação de acesso trazida por pesos abertos, a dependência de fornecedores e plataformas e o trabalho necessário para validar código produzido por agentes. Os relatos sobre startups e profissões se apoiam em casos e testemunhos. Propostas de governança discutem critérios de segurança, supervisão e simulações para avaliar cenários, com o cuidado de tratar previsões e posições normativas como tais.",
+        "en": "The articles discuss how open weights broaden access, dependence on vendors and platforms, and the work required to validate agent-generated code. Accounts of startups and professions draw on cases and testimony. Governance proposals consider safety criteria, oversight and simulation to explore scenarios, while forecasts and normative arguments are treated as such."
       },
       "sourceIds": [
-        "medium-585e12dac2c9",
-        "medium-71ce5858659f",
-        "medium-ad3c4eff6407",
-        "medium-965369b63215",
-        "medium-fa2031a951bd",
-        "medium-cb647811370d",
-        "medium-e52d5ca6351f",
-        "medium-31e9974ed20c",
-        "medium-b74ca67e8170"
+        "medium-0f6c4887e01a",
+        "medium-9fb42f064acc",
+        "medium-d0b0777b1cf6",
+        "medium-0fb9f3e92e41",
+        "medium-c65ac9b4301d",
+        "medium-ceece02a82fd",
+        "medium-aa34beedeb46",
+        "medium-90b7224d2f1d",
+        "medium-341b45a3dd37",
+        "medium-94b911b7d50a",
+        "medium-3db1a6b48233"
       ]
     },
     {
       "title": {
-        "pt": "Dados, vetores e gestão do conhecimento",
-        "en": "Data, vectors and knowledge management"
+        "pt": "Ontologias e significado dos dados",
+        "en": "Ontologies and data semantics"
       },
       "summary": {
-        "pt": "Dois textos examinam como representar e recuperar informação. Um retoma álgebra linear e as hipóteses de uma representação vetorial. O outro explora um desenho de RAG que muda a forma de selecionar contexto. Os exemplos dão material para comparar a qualidade do contexto e o custo de obtê-lo. As conclusões dependem da representação, do corpus, das perguntas de teste e da arquitetura de referência.",
-        "en": "Two articles examine how information is represented and retrieved. One revisits linear algebra and the assumptions behind a vector representation. The other explores a RAG design that changes how context is selected. The examples give readers ways to compare context quality and the cost of obtaining it. Conclusions depend on the representation, corpus, test questions and comparison architecture."
+        "pt": "Uma introdução propõe alinhar termos de negócio aos sistemas que os implementam e manter responsáveis pela revisão. Em um experimento relatado com PostgreSQL, a camada ontológica gerada automaticamente trouxe pouco ganho geral sobre o acesso direto, e definições humanas foram importantes em um banco com nomes pouco explicativos. Os dois textos apresentam papéis distintos para uma ontologia e deixam em aberto sua eficácia em outros conjuntos de dados.",
+        "en": "An introduction proposes aligning business terms with the systems that implement them and assigning responsibility for review. In a reported PostgreSQL experiment, an automatically generated ontology offered little overall gain over direct access, and human definitions mattered in a poorly documented database. The two articles present different roles for ontologies and leave their effectiveness on other datasets open."
       },
       "sourceIds": [
-        "medium-2bac807227a7",
-        "medium-44c98908a609"
+        "medium-d054e50705b0",
+        "medium-90d411d73253"
       ]
     },
     {
       "title": {
-        "pt": "Estratégia, mercado e impactos",
-        "en": "Strategy, market and impacts"
+        "pt": "Conceitos e arquiteturas generativas",
+        "en": "Generative AI concepts and architectures"
       },
       "summary": {
-        "pt": "Treze textos tratam de lançamentos, comparativos e mudanças econômicas. Relatos sobre Qwen4 e execução local descrevem testes em máquinas e cargas específicas. Lançamentos de modelos de texto e vídeo apresentam capacidades alegadas e condições de acesso. Ensaios sobre trabalho, rentabilidade e infraestrutura propõem cenários, com evidência desigual sobre adoção e produtividade. Um relato publicado em novembro preserva a data original ao entrar nesta edição pela data de inclusão.",
-        "en": "Thirteen articles cover launches, comparisons and economic change. Reports on Qwen4 and local deployment describe tests on specific machines and workloads. Text and video model releases report claimed capabilities and access conditions. Essays about work, returns and infrastructure propose scenarios with varying evidence on adoption and productivity. A November account retains its original publication date and enters the edition by inclusion date."
+        "pt": "Os textos de introdução organizam conceitos de inferência, agentes e avaliação e situam modelos de mundo, difusão, sistemas neurossimbólicos e modelos especializados. São leituras para acompanhar o vocabulário e o debate. As comparações e previsões sobre substituição de arquiteturas permanecem dependentes das tarefas e da evidência futura.",
+        "en": "Introductory pieces organize concepts about inference, agents and evaluation and situate world models, diffusion, neurosymbolic systems and specialized models. They serve as readings on terminology and current debates. Comparisons and predictions about architectural replacement remain dependent on the task and future evidence."
       },
       "sourceIds": [
-        "medium-df1cd83f65d7",
-        "medium-f2bbcf0fd7a7",
-        "medium-0603642915e3",
-        "medium-aae070be9f4c",
-        "medium-bb786251a13a",
-        "medium-01d864ef572e",
-        "medium-1dd0c4a2eb73",
-        "medium-735e0bf361d9",
-        "medium-8aca93537b28",
-        "medium-df5783471210",
-        "medium-0ffc19e40bfa",
-        "medium-4db2ee7054b5",
-        "medium-71114f1fb2e0"
-      ]
-    },
-    {
-      "title": {
-        "pt": "Aprendizado, pesquisa e produtividade",
-        "en": "Learning, research and productivity"
-      },
-      "summary": {
-        "pt": "Onze leituras discutem verificação científica, formação e fluxos de trabalho. Em matemática, Carmine De Stefano distingue enunciados anunciados, formalizações e resultados com checagem externa. Nos textos sobre agentes em experimentos de ML, os resultados dependem do benchmark e do desenho de avaliação. Protótipos para ensino, entrevistas e planos de estudo mostram escolhas práticas e registram limites, como a ausência de observação em uso real. As demonstrações de ferramentas e os relatos pessoais ajudam a formular hipóteses para testar.",
-        "en": "Eleven articles discuss scientific verification, learning and workflows. In mathematics, Carmine De Stefano distinguishes announced statements, formalizations and independently checked results. In reports of agents running ML experiments, results depend on the benchmark and evaluation design. Teaching prototypes, interviews and study plans describe practical choices and report limits such as a lack of observation in real use. Tool demonstrations and personal accounts help identify hypotheses to test."
-      },
-      "sourceIds": [
-        "medium-27818adddbb4",
-        "medium-5ff5f1bf011b",
-        "medium-210f7cbf23c9",
-        "medium-506c99d1a344",
-        "medium-2896acfc0404",
-        "medium-a492fe84c15e",
-        "medium-a4765c76f8d0",
-        "medium-ce8091f0f708",
-        "medium-c5848dbb6f76",
-        "medium-fad5b2be1341",
-        "medium-4266997980ca"
+        "medium-8ddc95067d32",
+        "medium-6cfc8536b7e7"
       ]
     }
   ],
   "corpus": [
     {
-      "id": "medium-df1cd83f65d7",
-      "date": "2026-12-03",
-      "title": "The Story of ChatGPT — What Happened Before The Tweet",
-      "url": "https://medium.com/activated-thinker/the-story-of-chatgpt-what-happened-before-the-tweet-df1cd83f65d7"
-    },
-    {
-      "id": "medium-27818adddbb4",
-      "date": "2026-12-03",
-      "title": "The Race to Build the World’s Best AI Mathematician",
-      "url": "https://vplevris.medium.com/the-race-to-build-the-worlds-best-ai-mathematician-27818adddbb4"
-    },
-    {
-      "id": "medium-2bac807227a7",
-      "date": "2026-12-04",
-      "title": "Two Lines of Linear Algebra Just Broke the Biggest Assumption About AI",
-      "url": "https://ai.plainenglish.io/two-lines-of-linear-algebra-just-broke-the-biggest-assumption-about-ai-2bac807227a7"
-    },
-    {
-      "id": "medium-5ff5f1bf011b",
-      "date": "2026-12-03",
-      "title": "Gemini Notebook vs ChatGPT Projects: Which One Should You Actually Use in 2026?",
-      "url": "https://medium.com/@mubashirburfat4/gemini-notebook-vs-chatgpt-projects-which-one-should-you-actually-use-in-2026-5ff5f1bf011b"
-    },
-    {
-      "id": "medium-f2bbcf0fd7a7",
-      "date": "2026-12-02",
-      "title": "Russia’s Biggest Bank Just Dropped a 708B Open AI Model",
-      "url": "https://medium.com/the-ai-studio/russias-biggest-bank-just-dropped-a-708b-open-ai-model-f2bbcf0fd7a7"
-    },
-    {
-      "id": "medium-585e12dac2c9",
-      "date": "2026-12-04",
-      "title": "The AI Watchdog Got Worse When It Could Read the Other AI’s Mind",
-      "url": "https://pub.towardsai.net/the-ai-watchdog-got-worse-when-it-could-read-the-other-ais-mind-585e12dac2c9"
-    },
-    {
-      "id": "medium-0603642915e3",
-      "date": "2026-12-03",
-      "title": "The AI Encryption Scare: What You Actually Need to Know (Facts and Advice Only)",
-      "url": "https://albertoromgar.medium.com/the-ai-encryption-scare-what-you-actually-need-to-know-facts-and-advice-only-0603642915e3"
-    },
-    {
-      "id": "medium-aae070be9f4c",
-      "date": "2026-12-05",
-      "title": "You Think AI Is Overhyped? You’re Not Ready for What’s Coming Next.",
-      "url": "https://aiadvances.org/you-think-ai-is-overhyped-youre-not-ready-for-what-s-coming-next-aae070be9f4c"
-    },
-    {
-      "id": "medium-bb786251a13a",
-      "date": "2026-12-06",
-      "title": "Alibaba’s New Qwen4 Ran Claude Code, Codex and GitHub Copilot on my 16 GB Mac mini. It Passed 24 of 24 Hard Runs.",
-      "url": "https://aiadvances.org/alibabas-new-qwen4-ran-claude-code-codex-and-github-copilot-on-my-16-gb-mac-mini-bb786251a13a"
-    },
-    {
-      "id": "medium-71ce5858659f",
-      "date": "2026-12-04",
-      "title": "Plan-and-Execute Agents: Separating Planning from Doing in AI With Python & LangGraph",
-      "url": "https://aiadvances.org/plan-and-execute-agents-separating-planning-from-doing-in-ai-with-python-langgraph-71ce5858659f"
-    },
-    {
-      "id": "medium-ad3c4eff6407",
-      "date": "2026-12-04",
-      "title": "30 AI Agents Every AI Engineer Must Build",
-      "url": "https://levelup.gitconnected.com/30-ai-agents-every-ai-engineer-must-build-ad3c4eff6407"
-    },
-    {
-      "id": "medium-01d864ef572e",
-      "date": "2026-12-04",
-      "title": "What is Qwen4–35B-A3B? Alibaba’s New Open AI, and the Mac It Really Needs",
-      "url": "https://medium.com/@lvntblsn/what-is-qwen4-35b-a3b-alibabas-new-open-ai-and-the-mac-it-really-needs-01d864ef572e"
-    },
-    {
-      "id": "medium-965369b63215",
-      "date": "2026-12-06",
-      "title": "Plenipo: an open source protocol to authorise AI agents with the EUDI Wallet",
-      "url": "https://aiadvances.org/plenipo-an-open-source-protocol-to-authorise-ai-agents-with-the-eudi-wallet-965369b63215"
-    },
-    {
-      "id": "medium-1dd0c4a2eb73",
-      "date": "2026-12-04",
-      "title": "AI Saved Your Team Hours. So Why Is Everyone Cooked?",
-      "url": "https://aiadvances.org/ai-saved-your-team-hours-so-why-is-everyone-cooked-1dd0c4a2eb73"
-    },
-    {
-      "id": "medium-a4042e68935f",
-      "date": "2026-12-07",
-      "title": "Pawns, Pixels and Pastels: The Hidden Link to Gen AI",
-      "url": "https://medium.com/@allohvk/pawns-pixels-and-pastels-the-hidden-link-to-gen-ai-a4042e68935f"
-    },
-    {
-      "id": "medium-f72727229453",
-      "date": "2026-12-06",
-      "title": "Chess Search Survived Deep Learning",
-      "url": "https://levelup.gitconnected.com/chess-search-survived-deep-learning-f72727229453"
-    },
-    {
-      "id": "medium-735e0bf361d9",
-      "date": "2026-12-02",
-      "title": "The AI Bubble Is Cracking. And Millions of Tech Jobs Could Be Next.",
-      "url": "https://medium.com/@gaddamnaveen192/the-ai-bubble-is-cracking-and-millions-of-tech-jobs-could-be-next-735e0bf361d9"
-    },
-    {
-      "id": "medium-8aca93537b28",
+      "id": "medium-990ccefc32e6",
       "date": "2026-12-08",
-      "title": "What is HappyWan? The “Black Falcon” Video AI That Makes 45-Second Clips",
-      "url": "https://medium.com/@lvntblsn/what-is-happywan-the-black-falcon-video-ai-that-makes-45-second-clips-8aca93537b28"
+      "title": "Why AI Agents Write Scripts to Cut Bills Up to 99% — and Reopen a 50-Year Trap",
+      "url": "https://medium.com/@kian-brooks/why-ai-agents-write-scripts-to-cut-bills-up-to-99-and-reopen-a-50-year-trap-990ccefc32e6"
     },
     {
-      "id": "medium-df5783471210",
-      "date": "2026-11-05",
-      "title": "The people who built Claude Code are leaving Anthropic.",
-      "url": "https://medium.com/ai-tools-digest/the-people-who-built-claude-code-are-leaving-anthropic-df5783471210"
-    },
-    {
-      "id": "medium-210f7cbf23c9",
-      "date": "2026-12-07",
-      "title": "How the Top 1% Use Claude",
-      "url": "https://uxplanet.org/how-the-top-1-use-claude-210f7cbf23c9"
-    },
-    {
-      "id": "medium-506c99d1a344",
-      "date": "2026-12-07",
-      "title": "Claude Can Now Build the Apps You Pay For (Here Are 5 Worth Building)",
-      "url": "https://medium.com/ai-engineering-simplified/claude-can-now-build-the-apps-you-pay-for-here-are-5-worth-building-506c99d1a344"
-    },
-    {
-      "id": "medium-0ffc19e40bfa",
-      "date": "2026-12-05",
-      "title": "Forget DeepSeek: Amazon Just Broke Local AI",
-      "url": "https://pub.towardsai.net/forget-deepseek-amazon-just-broke-local-ai-0ffc19e40bfa"
-    },
-    {
-      "id": "medium-4db2ee7054b5",
-      "date": "2026-12-07",
-      "title": "explain who’d win the AI assistant war in 4 mins",
-      "url": "https://jinghuu.medium.com/explain-whod-win-the-ai-assistant-war-in-4-mins-4db2ee7054b5"
-    },
-    {
-      "id": "medium-44c98908a609",
-      "date": "2026-12-07",
-      "title": "Building a New Kind of RAG System With No Search Step",
-      "url": "https://levelup.gitconnected.com/building-a-new-kind-of-rag-system-with-no-search-step-44c98908a609"
-    },
-    {
-      "id": "medium-2896acfc0404",
-      "date": "2026-12-07",
-      "title": "AI Agents Just Beat Published ML Research on 45 of 48 Problems. They Won the Same Way Most of Us Did.",
-      "url": "https://ai.plainenglish.io/ai-agents-just-beat-published-ml-research-on-45-of-48-problems-2896acfc0404"
-    },
-    {
-      "id": "medium-fa2031a951bd",
+      "id": "medium-90dd8e8c85a0",
       "date": "2026-12-09",
-      "title": "Debugging the AI Agent, Not the AI",
-      "url": "https://aiadvances.org/debugging-the-ai-agent-not-the-ai-fa2031a951bd"
+      "title": "How the Top 1% Use Claude (And Why Most People Never Get There)",
+      "url": "https://medium.com/@yadavdivy296/how-the-top-1-use-claude-and-why-most-people-never-get-there-90dd8e8c85a0"
     },
     {
-      "id": "medium-cb647811370d",
-      "date": "2026-12-09",
-      "title": "MCP 2.0: A New Architecture for the Model Context Protocol",
-      "url": "https://pub.towardsai.net/mcp-2-0-stateless-architecture-python-cb647811370d"
-    },
-    {
-      "id": "medium-e52d5ca6351f",
-      "date": "2026-12-08",
-      "title": "Inside Production AI Agents — Why Tool Calling Alone Isn’t Enough",
-      "url": "https://kuriko-iwai.medium.com/inside-production-ai-agents-why-tool-calling-alone-isnt-enough-e52d5ca6351f"
-    },
-    {
-      "id": "medium-a492fe84c15e",
-      "date": "2026-12-08",
-      "title": "What Happens When AI Agents Are Handed Real Model-Training Jobs",
-      "url": "https://medium.com/data-science-collective/what-happens-when-ai-agents-are-handed-real-model-training-jobs-a492fe84c15e"
-    },
-    {
-      "id": "medium-a4765c76f8d0",
-      "date": "2026-12-08",
-      "title": "The Three Choices Hiding Inside Every AI Benchmark Score",
-      "url": "https://medium.com/@cdcore/the-three-choices-hiding-inside-every-ai-benchmark-score-a4765c76f8d0"
-    },
-    {
-      "id": "medium-ce8091f0f708",
-      "date": "2026-12-06",
-      "title": "How to Become an AI Engineer in 2027",
-      "url": "https://python.plainenglish.io/how-to-become-an-ai-engineer-in-2027-ce8091f0f708"
-    },
-    {
-      "id": "medium-f8d275dad366",
-      "date": "2026-12-08",
-      "title": "Why Everyone Is Moving From Cloud AI to Local AI",
-      "url": "https://pub.towardsai.net/why-everyone-is-moving-from-cloud-ai-to-local-ai-f8d275dad366"
-    },
-    {
-      "id": "medium-c5848dbb6f76",
-      "date": "2026-12-10",
-      "title": "I Tried Delusional Prompting. Maybe I Was the Delusional One.",
-      "url": "https://aiadvances.org/i-tried-delusional-prompting-maybe-i-was-the-delusional-one-c5848dbb6f76"
-    },
-    {
-      "id": "medium-25d9d1f5b152",
-      "date": "2026-12-10",
-      "title": "I Ranked AI on a Ten-Step Ladder. November Moved Three Rungs.",
-      "url": "https://aiadvances.org/i-ranked-ai-on-a-ten-step-ladder-november-moved-three-rungs-25d9d1f5b152"
-    },
-    {
-      "id": "medium-fad5b2be1341",
-      "date": "2026-12-10",
-      "title": "The AI Army Marches on Middle Math",
-      "url": "https://medium.com/the-quantastic-journal/the-ai-army-marches-on-middle-math-fad5b2be1341"
-    },
-    {
-      "id": "medium-31e9974ed20c",
-      "date": "2026-12-07",
-      "title": "AI Evals: Full Course",
-      "url": "https://medium.com/data-science-collective/ai-evals-full-course-31e9974ed20c"
-    },
-    {
-      "id": "medium-4266997980ca",
-      "date": "2026-12-10",
-      "title": "AI won’t tell you what you need to hear. Your idea sucks.",
-      "url": "https://medium.com/@danmaccarone/ai-wont-tell-you-what-you-need-to-hear-your-idea-sucks-4266997980ca"
-    },
-    {
-      "id": "medium-71114f1fb2e0",
-      "date": "2026-12-05",
-      "title": "The Next Five Years of AI: How the World Could Change by 2031",
-      "url": "https://medium.com/@alamdev/the-next-five-years-of-ai-how-the-world-could-change-by-2031-71114f1fb2e0"
-    },
-    {
-      "id": "medium-a7843fa7897c",
-      "date": "2026-12-06",
-      "title": "I’m an Editor, and This Is How I Know You Used AI",
-      "url": "https://thechandrayangupta.medium.com/im-an-editor-and-this-is-how-i-know-you-used-ai-a7843fa7897c"
-    },
-    {
-      "id": "medium-e14feaf68f18",
-      "date": "2026-12-08",
-      "title": "It’s Not AI, I Swear",
-      "url": "https://medium.com/ai-ai-oh/its-not-ai-i-swear-e14feaf68f18"
-    },
-    {
-      "id": "medium-b74ca67e8170",
-      "date": "2026-12-10",
-      "title": "Claude Prompting 2.0: 8 New Rules for Better Results",
-      "url": "https://uxplanet.org/claude-prompting-2-0-8-new-rules-for-better-results-b74ca67e8170"
-    },
-    {
-      "id": "medium-3d0252726204",
+      "id": "medium-23ad587084c2",
       "date": "2026-12-11",
-      "title": "Can LLMs Survive Analog In-Memory Computing Without Retraining?",
-      "url": "https://aiadvances.org/analog-digital-analog-again-what-happened-when-we-put-unmodified-llms-on-1-509-noisy-chips-3d0252726204"
+      "title": "AI Agents: Security Without Sacrificing Productivity",
+      "url": "https://medium.com/@tinkerd/ai-agents-security-without-sacrificing-productivity-23ad587084c2"
+    },
+    {
+      "id": "medium-f845c0fcb1ae",
+      "date": "2026-12-09",
+      "title": "AI Finally Solved A Quantum-Gravity Problem?",
+      "url": "https://medium.com/@Reiki32/ai-finally-solved-a-quantum-gravity-problem-f845c0fcb1ae"
+    },
+    {
+      "id": "medium-50486a4d541d",
+      "date": "2026-12-13",
+      "title": "Blender vs Meshy vs Sculta: What It Really Costs an AI Agent to Build a Riggable 3D Character",
+      "url": "https://medium.com/@entzyeung/blender-vs-meshy-vs-sculta-what-it-really-costs-an-ai-agent-to-build-a-riggable-3d-character-50486a4d541d"
+    },
+    {
+      "id": "medium-f0dccbd6937e",
+      "date": "2026-12-09",
+      "title": "Every Prompt Is a Disclosure",
+      "url": "https://medium.com/@smuskal/every-prompt-is-a-disclosure-f0dccbd6937e"
+    },
+    {
+      "id": "medium-0f6c4887e01a",
+      "date": "2026-12-12",
+      "title": "OpenAI Releases GPT-6.3 Astra — Here’s All You Need to Know",
+      "url": "https://medium.com/@jimclydemonge/openai-releases-gpt-6-3-astra-heres-all-you-need-to-know-0f6c4887e01a"
+    },
+    {
+      "id": "medium-81f787d5610a",
+      "date": "2026-12-11",
+      "title": "AI Is Making You Better at Work. But Worse at Thinking (Here’s How to Fix It)",
+      "url": "https://medium.com/@yadavdivy296/ai-is-making-you-better-at-work-but-worse-at-thinking-heres-how-to-fix-it-81f787d5610a"
+    },
+    {
+      "id": "medium-9fb42f064acc",
+      "date": "2026-12-09",
+      "title": "Software engineers were always engineers. AI is finally making it obvious.",
+      "url": "https://medium.com/@kotrotsos/software-engineers-were-always-engineers-ai-is-finally-making-it-obvious-9fb42f064acc"
+    },
+    {
+      "id": "medium-2dbe4ce6248e",
+      "date": "2026-12-08",
+      "title": "The 60 Lines of Python Every AI Developer Should Understand (Build an Agent From Scratch)",
+      "url": "https://medium.com/@yadavdivy296/the-60-lines-of-python-every-ai-developer-should-understand-build-an-agent-from-scratch-2dbe4ce6248e"
+    },
+    {
+      "id": "medium-ddb5752a5db2",
+      "date": "2026-11-17",
+      "title": "Jev can 10x your Claude Code",
+      "url": "https://medium.com/@101/jev-can-10x-your-claude-code-ddb5752a5db2"
+    },
+    {
+      "id": "medium-3be2cd2ef70e",
+      "date": "2026-12-13",
+      "title": "The Six-Month Journey of a Human More Stupid Than an LLM",
+      "url": "https://medium.com/@h.yura.a/the-six-month-journey-of-a-human-more-stupid-than-an-llm-3be2cd2ef70e"
+    },
+    {
+      "id": "medium-686b73d0f9ce",
+      "date": "2026-12-13",
+      "title": "Before You Add Another Agent, Try Giving It a Skill",
+      "url": "https://medium.com/@gmyrianthous/before-you-add-another-agent-try-giving-it-a-skill-686b73d0f9ce"
+    },
+    {
+      "id": "medium-03d9aa3d3071",
+      "date": "2026-11-15",
+      "title": "What it took to let Claude Code run a cognitive walkthrough",
+      "url": "https://medium.com/@UserExpired/what-it-took-to-let-claude-code-run-a-cognitive-walkthrough-03d9aa3d3071"
+    },
+    {
+      "id": "medium-08232f6ae213",
+      "date": "2026-12-11",
+      "title": "The AI Started Forwarding Emails Nobody Asked For",
+      "url": "https://medium.com/@delini2018/the-ai-started-forwarding-emails-nobody-asked-for-08232f6ae213"
+    },
+    {
+      "id": "medium-1e0baf06b929",
+      "date": "2026-12-11",
+      "title": "Forget MCP. Freehand Harness Microsoft 10x Better",
+      "url": "https://medium.com/@GaoDalie_AI/forget-mcp-freehand-harness-microsoft-10x-better-1e0baf06b929"
+    },
+    {
+      "id": "medium-d0b0777b1cf6",
+      "date": "2026-12-12",
+      "title": "The AI Revolution Has a New Danger: Machines We May No Longer Understand",
+      "url": "https://medium.com/@SunilKumarYogi/the-ai-revolution-has-a-new-danger-machines-we-may-no-longer-understand-d0b0777b1cf6"
+    },
+    {
+      "id": "medium-4e530fe8cb54",
+      "date": "2026-12-14",
+      "title": "Using AI to Write Isn’t the Sin. Letting It Think for You Is",
+      "url": "https://medium.com/@elaine.medline/using-ai-to-write-isnt-the-sin-letting-it-think-for-you-is-4e530fe8cb54"
+    },
+    {
+      "id": "medium-aa9b485c05d9",
+      "date": "2026-12-06",
+      "title": "AI Agents Are Much Simpler Than You Think (Here’s How They Actually Work)",
+      "url": "https://medium.com/@yadavdivy296/ai-agents-are-much-simpler-than-you-think-heres-how-they-actually-work-aa9b485c05d9"
+    },
+    {
+      "id": "medium-d054e50705b0",
+      "date": "2026-12-08",
+      "title": "I Tested NVIDIA's Auto Ontology Against a Plain Postgres MCP. 1,570 Runs Later, the Ontology Added Almost Nothing.",
+      "url": "https://medium.com/@deshpandetanmay/i-tested-nvidias-auto-ontology-against-a-plain-postgres-mcp-d054e50705b0"
+    },
+    {
+      "id": "medium-0fb9f3e92e41",
+      "date": "2026-12-01",
+      "title": "Why Is China Giving Away Its Best AI Models to the World for Free?",
+      "url": "https://medium.com/@zahratelaml2017/why-is-china-giving-away-its-best-ai-models-to-the-world-for-free-0fb9f3e92e41"
+    },
+    {
+      "id": "medium-eacf494872dc",
+      "date": "2026-12-07",
+      "title": "You Probably Don’t Need a Multi-Agent System",
+      "url": "https://medium.com/@gmyrianthous/you-probably-dont-need-a-multi-agent-system-eacf494872dc"
+    },
+    {
+      "id": "medium-c65ac9b4301d",
+      "date": "2026-12-12",
+      "title": "Artificial Intelligence and the Loss of Human Sovereignty",
+      "url": "https://medium.com/@erli.b.kodra/artificial-intelligence-and-the-loss-of-human-sovereignty-c65ac9b4301d"
+    },
+    {
+      "id": "medium-029f8f5231a2",
+      "date": "2026-12-14",
+      "title": "The Minimum Computer Knowledge to Build a Real App with AI",
+      "url": "https://medium.com/@crackalamoo/the-minimum-computer-knowledge-to-build-a-real-app-with-ai-029f8f5231a2"
+    },
+    {
+      "id": "medium-ceece02a82fd",
+      "date": "2026-12-14",
+      "title": "The Highest Moral Purpose of AI",
+      "url": "https://medium.com/@metaversial/the-highest-moral-purpose-of-ai-ceece02a82fd"
+    },
+    {
+      "id": "medium-aa34beedeb46",
+      "date": "2026-12-14",
+      "title": "The King, the AI Giants, and the Ten Principles for Humanity’s Future",
+      "url": "https://medium.com/@vplevris/the-king-the-ai-giants-and-the-ten-principles-for-humanitys-future-aa34beedeb46"
+    },
+    {
+      "id": "medium-90b7224d2f1d",
+      "date": "2026-12-15",
+      "title": "7 Free AI Models That Are Getting Scarily Good",
+      "url": "https://medium.com/@yadavdivy296/7-free-ai-models-that-are-getting-scarily-good-90b7224d2f1d"
+    },
+    {
+      "id": "medium-341b45a3dd37",
+      "date": "2026-12-14",
+      "title": "This Is The Definitive End of AI FOMO",
+      "url": "https://medium.com/@jproco/this-is-the-definitive-end-of-ai-fomo-341b45a3dd37"
+    },
+    {
+      "id": "medium-8afc6c909a29",
+      "date": "2026-12-13",
+      "title": "HarnessMM: I Cut AI agent costs by 87% on Token Usage",
+      "url": "https://medium.com/@GaoDalie_AI/harnessmm-i-cut-ai-agent-costs-by-87-on-token-usage-8afc6c909a29"
+    },
+    {
+      "id": "medium-90d411d73253",
+      "date": "2026-12-11",
+      "title": "How to make your agents smarter— A fun introduction to Ontology",
+      "url": "https://medium.com/@mitra.abhirupa/how-to-make-your-agents-smarter-a-fun-introduction-to-ontology-90d411d73253"
+    },
+    {
+      "id": "medium-4975f9873183",
+      "date": "2026-12-14",
+      "title": "The Window Into How AI Thinks Is Starting to Close",
+      "url": "https://medium.com/@tanmay.bansal20/the-window-into-how-ai-thinks-is-starting-to-close-4975f9873183"
+    },
+    {
+      "id": "medium-379d8854f9e3",
+      "date": "2026-12-15",
+      "title": "Gemini Notebook Just Got a Major Upgrade. 7 Changes You Should Know About",
+      "url": "https://medium.com/@mubashirburfat4/gemini-notebook-just-got-a-major-upgrade-7-changes-you-should-know-about-379d8854f9e3"
+    },
+    {
+      "id": "medium-bfe4e1af2cec",
+      "date": "2026-12-14",
+      "title": "7 Claude Workflows That Will Put You Ahead of 90% AI Users",
+      "url": "https://medium.com/@yadavdivy296/7-claude-workflows-that-will-put-you-ahead-of-90-ai-users-bfe4e1af2cec"
+    },
+    {
+      "id": "medium-94b911b7d50a",
+      "date": "2026-12-07",
+      "title": "MiniMax’s 22X SSD AI Memory Breakthrough! Qwen4 35B vs. Flash-Next Gets Interesting!",
+      "url": "https://medium.com/@mikesulka/minimaxs-22x-ssd-ai-memory-breakthrough-qwen4-35b-vs-flash-next-gets-interesting-94b911b7d50a"
+    },
+    {
+      "id": "medium-3db1a6b48233",
+      "date": "2026-12-15",
+      "title": "“I’m Worth Almost Nothing on the Job Market”: Will AI Turn Software Developers into Serfs?",
+      "url": "https://medium.com/@sergeykleftzov/im-worth-almost-nothing-on-the-job-market-will-ai-turn-software-developers-into-serfs-3db1a6b48233"
+    },
+    {
+      "id": "medium-8ddc95067d32",
+      "date": "2026-12-04",
+      "title": "The Next AI Revolution Won’t Be Built on LLMs. Here’s What’s Coming",
+      "url": "https://medium.com/@azsim25/the-next-ai-revolution-wont-be-built-on-llms-here-s-what-s-coming-8ddc95067d32"
+    },
+    {
+      "id": "medium-6cfc8536b7e7",
+      "date": "2026-12-16",
+      "title": "12 AI Terms Everyone Should Know Before the End of 2026",
+      "url": "https://medium.com/@pranithnaikpranit/12-ai-terms-everyone-should-know-before-the-end-of-2026-6cfc8536b7e7"
+    },
+    {
+      "id": "medium-470c05f04509",
+      "date": "2026-12-09",
+      "title": "Get Billions of Free AI Tokens: The Setup For Developers and General Use",
+      "url": "https://medium.com/@lorenzozar/get-billions-of-free-ai-tokens-the-setup-for-developers-and-general-use-470c05f04509"
     }
   ]
 }

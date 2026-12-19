@@ -1,0 +1,120 @@
+{
+  "collection": "medium",
+  "start": "2026-12-13",
+  "end": "2026-12-19",
+  "reviewedAt": "2026-12-19",
+  "dateBasis": "included",
+  "expectedCount": 38,
+  "title": {
+    "pt": "Agentes de IA em uso: arquitetura, verificação e trabalho",
+    "en": "AI agents in use: architecture, verification and work"
+  },
+  "summary": {
+    "pt": "A curadoria desta semana reuniu relatos de engenharia, experiências pessoais, análises de mercado e divulgação de pesquisa. Uma pergunta recorrente é onde a pessoa precisa verificar resultados quando delega uma tarefa ao agente. Os textos discutem quando usar um fluxo fixo ou um agente, o que ganha com instruções reutilizáveis, como controlar dados e ferramentas e o que distinguir entre desempenho assistido e aprendizagem independente. As experiências relatadas sugerem escolhas de projeto, com alcance limitado às tarefas que examinaram.",
+    "en": "This week’s selection brings together engineering accounts, personal experiences, market analysis and research commentary. A recurring question is where people need to verify outcomes when delegating work to an agent. The articles discuss when to use a fixed workflow or an agent, the benefits of reusable instructions, controls on data and tools, and the distinction between assisted performance and independent learning. Reported experiences suggest design choices within the scope of the tasks examined."
+  },
+  "method": {
+    "pt": "O lote foi fixado em 19/12/2026 às 09h29min03s, horário de Brasília. Dos 45 candidatos observados na fila, 38 foram selecionados e sete excluídos. A edição reúne inclusões de 13 a 19/12, mantendo as datas originais dos textos. A curadoria examinou o conteúdo textual dos originais em sessão autenticada e separou opinião, divulgação de lançamentos e experiências relatadas. Relatos e benchmarks são atribuídos às suas fontes, sem auditoria independente dos códigos, mídias incorporadas ou estudos citados. A tradução é editorial.",
+    "en": "The batch was fixed at 09:29:03 Brasília time on 19 December 2026. Of 45 candidates in the queue, 38 were selected and seven excluded. The briefing covers additions from 13 to 19 December and preserves the original publication dates. Curation examined the text of the originals in an authenticated session and distinguished opinion, release coverage and reported experiments. Accounts and benchmarks are attributed to their sources. Embedded media, code and cited research were not independently audited. The translation is editorial."
+  },
+  "topics": [
+    {
+      "title": {
+        "pt": "Agentes, arquitetura e controles",
+        "en": "Agents, architecture and controls"
+      },
+      "summary": {
+        "pt": "Os relatos de engenharia comparam fluxos fixos, instruções reutilizáveis e delegação, que trazem diferentes custos de contexto e supervisão. Experimentos descritos pelos autores apontam ganhos possíveis de custo e tempo em configurações específicas. O acompanhamento de incidentes, de permissões e de efeitos das ferramentas aparece como complemento à leitura das explicações dos modelos. Casos de criação 3D e desenvolvimento de interfaces ilustram o trabalho de verificação que permanece.",
+        "en": "Engineering accounts compare fixed workflows, reusable instructions and delegation, each with different context and oversight costs. Author-reported experiments suggest time and cost gains in specific configurations. Incident, permission and tool-action monitoring complements inspection of model explanations. Cases in 3D production and interface development illustrate the verification work that remains."
+      },
+      "sourceIds": [
+        "medium-990ccefc32e6",
+        "medium-23ad587084c2",
+        "medium-50486a4d541d",
+        "medium-f0dccbd6937e",
+        "medium-2dbe4ce6248e",
+        "medium-ddb5752a5db2",
+        "medium-3be2cd2ef70e",
+        "medium-686b73d0f9ce",
+        "medium-08232f6ae213",
+        "medium-1e0baf06b929",
+        "medium-aa9b485c05d9",
+        "medium-eacf494872dc",
+        "medium-029f8f5231a2",
+        "medium-8afc6c909a29",
+        "medium-4975f9873183",
+        "medium-470c05f04509"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Aprendizagem, pesquisa e produção de documentos",
+        "en": "Learning, research and document production"
+      },
+      "summary": {
+        "pt": "A edição reúne propostas para manter prática independente, exigir justificativas e conferir afirmações na fonte. Guias de Claude e Gemini Notebook tratam de reaproveitar instruções e selecionar materiais de referência. Uma inspeção de usabilidade ilustra a diferença entre triagem por agentes e a observação de usuários. Na física teórica, a leitura comparativa ressalta a importância de distinguir contribuições delimitadas de afirmações de alcance mais amplo.",
+        "en": "This edition considers proposals to retain independent practice, ask for justification and verify claims against sources. Claude and Gemini Notebook guides address reusing instructions and selecting reference material. A usability walkthrough illustrates the difference between agent-assisted triage and observing users. In theoretical physics, a comparison stresses the distinction between narrowly scoped contributions and wider claims."
+      },
+      "sourceIds": [
+        "medium-90dd8e8c85a0",
+        "medium-f845c0fcb1ae",
+        "medium-81f787d5610a",
+        "medium-03d9aa3d3071",
+        "medium-4e530fe8cb54",
+        "medium-379d8854f9e3",
+        "medium-bfe4e1af2cec"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Mercado, trabalho e governança",
+        "en": "Markets, work and governance"
+      },
+      "summary": {
+        "pt": "Os textos discutem a ampliação de acesso trazida por pesos abertos, a dependência de fornecedores e plataformas e o trabalho necessário para validar código produzido por agentes. Os relatos sobre startups e profissões se apoiam em casos e testemunhos. Propostas de governança discutem critérios de segurança, supervisão e simulações para avaliar cenários, com o cuidado de tratar previsões e posições normativas como tais.",
+        "en": "The articles discuss how open weights broaden access, dependence on vendors and platforms, and the work required to validate agent-generated code. Accounts of startups and professions draw on cases and testimony. Governance proposals consider safety criteria, oversight and simulation to explore scenarios, while forecasts and normative arguments are treated as such."
+      },
+      "sourceIds": [
+        "medium-0f6c4887e01a",
+        "medium-9fb42f064acc",
+        "medium-d0b0777b1cf6",
+        "medium-0fb9f3e92e41",
+        "medium-c65ac9b4301d",
+        "medium-ceece02a82fd",
+        "medium-aa34beedeb46",
+        "medium-90b7224d2f1d",
+        "medium-341b45a3dd37",
+        "medium-94b911b7d50a",
+        "medium-3db1a6b48233"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Ontologias e significado dos dados",
+        "en": "Ontologies and data semantics"
+      },
+      "summary": {
+        "pt": "Uma introdução propõe alinhar termos de negócio aos sistemas que os implementam e manter responsáveis pela revisão. Em um experimento relatado com PostgreSQL, a camada ontológica gerada automaticamente trouxe pouco ganho geral sobre o acesso direto, e definições humanas foram importantes em um banco com nomes pouco explicativos. Os dois textos apresentam papéis distintos para uma ontologia e deixam em aberto sua eficácia em outros conjuntos de dados.",
+        "en": "An introduction proposes aligning business terms with the systems that implement them and assigning responsibility for review. In a reported PostgreSQL experiment, an automatically generated ontology offered little overall gain over direct access, and human definitions mattered in a poorly documented database. The two articles present different roles for ontologies and leave their effectiveness on other datasets open."
+      },
+      "sourceIds": [
+        "medium-d054e50705b0",
+        "medium-90d411d73253"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Conceitos e arquiteturas generativas",
+        "en": "Generative AI concepts and architectures"
+      },
+      "summary": {
+        "pt": "Os textos de introdução organizam conceitos de inferência, agentes e avaliação e situam modelos de mundo, difusão, sistemas neurossimbólicos e modelos especializados. São leituras para acompanhar o vocabulário e o debate. As comparações e previsões sobre substituição de arquiteturas permanecem dependentes das tarefas e da evidência futura.",
+        "en": "Introductory pieces organize concepts about inference, agents and evaluation and situate world models, diffusion, neurosymbolic systems and specialized models. They serve as readings on terminology and current debates. Comparisons and predictions about architectural replacement remain dependent on the task and future evidence."
+      },
+      "sourceIds": [
+        "medium-8ddc95067d32",
+        "medium-6cfc8536b7e7"
+      ]
+    }
+  ]
+}
