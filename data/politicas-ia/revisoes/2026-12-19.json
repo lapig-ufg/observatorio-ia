@@ -3,8 +3,8 @@
   "cycle": "2026-12-19",
   "baseCommit": "ac7b62fd8af8dfd5e1b6cfe49e76d3b0421cd203",
   "startedAt": "2026-12-19T13:00:23.012Z",
-  "finishedAt": "2026-12-19T13:31:50.905Z",
-  "scope": "Revisão parcial. Cotejos oficiais e prospecção do ciclo de 19/12/2026. O histórico de 12/12 mantém sua cobertura própria.",
+  "finishedAt": "2026-12-20T13:47:51.556Z",
+  "scope": "Revisão parcial do ciclo de 19/12/2026. A retomada de domingo, 20/12, registra datas reais de consulta. O ciclo de 12/12 mantém a própria cobertura.",
   "discovery": {
     "version": 1,
     "cycle": "2026-12-19",
@@ -957,8 +957,8 @@
     {
       "key": "[\"Sociedade/associação\",\"London Mathematical Society\",\"EXA\",\"Reino Unido\"]",
       "outcome": "unresolved",
-      "reason": "A política de dezembro admite uso condicionado em revisão e o Journal indica vigência para submissões a partir de 10/12. O código de ética oficial de outubro vinculado pela política continua vedando inserir manuscritos em IA. Não há revogação inequívoca da cláusula em todo o escopo da sociedade.",
-      "checkedAt": "2026-12-19T13:03:02.289Z",
+      "reason": "A política de dezembro e o comunicado oficial sustentam a transição não retroativa para revisão com uso condicionado de IA. O código de ética oficial vinculado segue vedando enviar manuscritos a IA, sem delimitar a incidência dessa cláusula às submissões anteriores. A divergência em avaliação e sigilo mantém a ficha em aberto.",
+      "checkedAt": "2026-12-20T13:47:51.556Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
       "sources": [
@@ -966,9 +966,52 @@
           "url": "https://www.lms.ac.uk/publications/policies/AI",
           "owner": "London Mathematical Society",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:02.289Z"
+          "access": "read",
+          "section": "Política de dezembro, metodologia e regra condicionada de avaliação",
+          "sha256": "308db1a72aa017d4ce7a11ceea7568195208232e23db13109bf5efc66dd368ab",
+          "queriedAt": "2026-12-20T13:46:40Z",
+          "lineRanges": [
+            [
+              21,
+              125
+            ]
+          ],
+          "normalization": "Unicode NFC, espaços condensados, quebras de linha preservadas",
+          "sourceTool": "web oficial"
+        },
+        {
+          "url": "https://www.lms.ac.uk/publications/policies/ethicalpolicy",
+          "owner": "London Mathematical Society",
+          "official": true,
+          "access": "read",
+          "section": "Código de ética oficial vinculado, §§3.4–3.5",
+          "sha256": "8cdabca5dcd68c68ac83d96a02f254627345177252f134facf5d050734da62cf",
+          "queriedAt": "2026-12-20T13:42:09Z",
+          "lineRanges": [
+            [
+              221,
+              237
+            ]
+          ],
+          "normalization": "Unicode NFC, espaços condensados, quebras de linha preservadas",
+          "sourceTool": "web oficial"
+        },
+        {
+          "url": "https://www.lms.ac.uk/publications/news/Dec26AIpolicy",
+          "owner": "London Mathematical Society",
+          "official": true,
+          "access": "read",
+          "section": "Adoção da política e transição não retroativa",
+          "sha256": "cb654221fbfb9e71a16fecd59da43122d9fbee887ba984d8629a9d76a25e5cee",
+          "queriedAt": "2026-12-20T13:42:09Z",
+          "lineRanges": [
+            [
+              12,
+              17
+            ]
+          ],
+          "normalization": "Unicode NFC, espaços condensados, quebras de linha preservadas",
+          "sourceTool": "web oficial"
         }
       ],
       "changedFields": []
@@ -1466,19 +1509,50 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"American Meteorological Society\",\"EXA\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:03.791Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-20T13:44:36Z",
+      "reason": "A sociedade mantém a divulgação de uso substantivo na seção apropriada, inclusive imagens e dados, com responsabilidade humana. A norma de avaliação permite revisão de linguagem do próprio parecer com declaração e proíbe avaliar com IA e carregar conteúdo sigiloso do artigo, mesmo em ferramenta apresentada como segura. Editores usam apenas software de terceiros licenciado pela sociedade.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://www.ametsoc.org/ams/publications/ethical-guidelines-and-ams-policies/author-disclosure-and-obligations/",
           "owner": "American Meteorological Society",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:03.791Z"
+          "access": "read",
+          "section": "Disposições de autoria e declaração de uso de IA",
+          "sha256": "2e93cb2d85db6edf332cc05ca7a85072eb6cf57efb2c53c979b85085b640c363",
+          "queriedAt": "2026-12-20T13:44:36Z",
+          "lineRanges": [
+            [
+              17,
+              38
+            ]
+          ],
+          "normalization": "Unicode NFC, espaços condensados, quebras de linha preservadas",
+          "sourceTool": "web oficial"
+        },
+        {
+          "url": "https://www.ametsoc.org/ams/publications/editors-and-reviewers/obligations-of-editors-and-reviewers-in-the-ams-scientific-publication-process/",
+          "owner": "American Meteorological Society",
+          "official": true,
+          "access": "read",
+          "section": "Deveres de editores e revisores, confidencialidade e assistência linguística",
+          "sha256": "9ea33fe17aa9de33734dc4f93b117c30ea4d27bcc76789dfb9eb2fc707db1a1d",
+          "queriedAt": "2026-12-20T13:43:28Z",
+          "lineRanges": [
+            [
+              20,
+              47
+            ]
+          ],
+          "normalization": "Unicode NFC, espaços condensados, quebras de linha preservadas",
+          "sourceTool": "web oficial"
         }
       ],
       "changedFields": []
@@ -2056,19 +2130,27 @@
     },
     {
       "key": "[\"Periódico\",\"Genetics and Molecular Biology (SBG)\",\"BIO\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:05.854Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-19T13:38:28.848Z",
+      "reason": "A leitura direta atual das instruções oficiais em inglês confirma a diferença entre a dispensa de declaração de copyediting e o campo específico que pede declarar até uso exclusivamente para correção linguística. Há declaração para texto ou figuras, sem regime próprio de geração visual. As regras examinadas de avaliação incluem anonimidade e conflitos, sem permissão específica de IA para revisores. Autoria e responsabilidade permanecem humanas.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://www.scielo.br/journal/gmb/about/?ilang=en",
-          "owner": "Genetics and Molecular Biology (SBG)",
+          "owner": "Genetics and Molecular Biology — Sociedade Brasileira de Genética",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:05.854Z"
+          "access": "read",
+          "section": "Instruções a autores em inglês, uso de IA, avaliação e declaração específica",
+          "sha256": "7d711d3b4368552bf3241bed7b72cc95003c342b9d665b81c72d4e96627d201a",
+          "normalization": "Parágrafos normativos da página oficial, NFC, um parágrafo por linha",
+          "queriedAt": "2026-12-19T13:38:28.848Z",
+          "method": "Leitura integral das seções na sessão do navegador"
         }
       ],
       "changedFields": []
@@ -3166,21 +3248,49 @@
     },
     {
       "key": "[\"Periódico\",\"Ciência Rural (UFSM)\",\"AGR\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:09.746Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-20T13:44:59Z",
       "sources": [
         {
           "url": "https://www.scielo.br/journal/cr/about/",
-          "owner": "Ciência Rural (UFSM)",
+          "owner": "UFSM / Ciência Rural",
+          "queriedAt": "2026-12-20T13:44:59Z",
+          "sha256": "08a22c4e9dff679acf503e53fd42015964eb33fa97c66b96f37895828dfa5a5b",
+          "section": "Current official page",
+          "lineRanges": [
+            [
+              125,
+              141
+            ],
+            [
+              174,
+              179
+            ],
+            [
+              394,
+              403
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 8684
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:09.746Z"
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas no domingo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. As instruções reconfirmam a vedação à redação automatizada, apoio linguístico e melhoria de imagens sem adulterar evidência, declaração antes das referências e descrição de pesquisa em Métodos. Não há cláusula específica de IA para pareceristas nas seções operacionais examinadas.",
       "changedFields": []
     },
     {
@@ -3410,21 +3520,41 @@
     },
     {
       "key": "[\"Editora\",\"Emerald\",\"SOC\",\"Reino Unido\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:10.622Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-20T13:45:02Z",
       "sources": [
         {
           "url": "https://www.emerald.com/publish-with-us/pages/publication-ethics",
           "owner": "Emerald",
+          "queriedAt": "2026-12-20T13:45:02Z",
+          "sha256": "0e3fa71a9e12a4997b57cc938bafea09bc6c6983b40ae26041efd930fa6027c2",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              93,
+              144
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 11113
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:10.622Z"
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas no domingo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. A política da Emerald preserva a distinção entre edição de texto próprio e geração vedada, a declaração do uso, a separação entre ilustração e evidência visual, o sigilo e a possibilidade de polir somente a linguagem do parecer.",
       "changedFields": []
     },
     {
@@ -3910,21 +4040,45 @@
     },
     {
       "key": "[\"Periódico\",\"Educação & Sociedade (CEDES)\",\"HUM\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:12.392Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-20T13:45:02Z",
       "sources": [
         {
           "url": "https://www.scielo.br/journal/es/about/",
-          "owner": "Educação & Sociedade (CEDES)",
+          "owner": "Educação & Sociedade",
+          "queriedAt": "2026-12-20T13:45:02Z",
+          "sha256": "37173c0fd0388af18d945c66b20e1020e6acce15f9425fdcce769dd998eca4b4",
+          "section": "Current official page",
+          "lineRanges": [
+            [
+              122,
+              143
+            ],
+            [
+              160,
+              165
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 5746
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:12.392Z"
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas no domingo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. A instrução oficial proíbe artigos cujo texto foi gerado por IA. Usos auxiliares, como imagens ou tradução, são informados no final do artigo com as partes afetadas. A seção de avaliação não traz cláusula específica de IA para pareceristas.",
       "changedFields": []
     },
     {
@@ -4397,21 +4551,41 @@
     },
     {
       "key": "[\"Editora\",\"MDPI\",\"MUL\",\"Suíça\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:14.013Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-20T13:44:36Z",
       "sources": [
         {
           "url": "https://www.mdpi.com/ethics",
           "owner": "MDPI",
+          "queriedAt": "2026-12-20T13:44:36Z",
+          "sha256": "87e375c52ef13a82cfd4e70331d64e66209dadd2daeea29df888e8c6e03099ea",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              166,
+              217
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 8688
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:14.013Z"
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas no domingo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. A editora mantém declaração na carta, em Métodos e em Agradecimentos quando aplicável, verificação humana, regras para figuras e dados, limites ao auxílio com o próprio parecer e proteção de material submetido.",
       "changedFields": []
     },
     {
@@ -4482,21 +4656,45 @@
     },
     {
       "key": "[\"Editora\",\"PLOS\",\"MUL\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:14.013Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-20T13:43:28Z",
       "sources": [
         {
           "url": "https://journals.plos.org/plosone/s/ethical-publishing-practice",
           "owner": "PLOS",
+          "queriedAt": "2026-12-20T13:43:28Z",
+          "sha256": "7f64b6646eda36810b0081c6e31b34b70772e3e3afe65383469fe8cda4b77a90",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              224,
+              264
+            ],
+            [
+              270,
+              300
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 9305
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:14.013Z"
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas no domingo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. A política da PLOS reconfirma responsabilidade autoral, declaração por tipo de uso, exceções linguísticas, ilustrações validadas e declaração do apoio permitido a pareceristas ou editores sem compartilhar material confidencial.",
       "changedFields": []
     },
     {
@@ -4520,59 +4718,180 @@
     },
     {
       "key": "[\"Periódico\",\"Science (AAAS)\",\"MUL\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:14.057Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-20T13:46:40Z",
+      "reason": "A política editorial e a tabela de setembro de 2026 mantêm autoria e julgamento humanos. A tabela exige declarar redação e tradução em Agradecimentos e código funcional, geração ou análise de dados em Métodos. Restringe imagens ilustrativas, proíbe enviar o manuscrito para gerar ou ampliar parecer e condiciona assistência de linguagem ao próprio parecer e a sistemas sem retenção ou treinamento indevidos. A regra editorial também exige descrição na carta e no manuscrito para usos aplicáveis.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://www.science.org/content/page/science-journals-editorial-policies",
-          "owner": "Science (AAAS)",
+          "owner": "Science Journals / AAAS",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:14.057Z"
+          "access": "read",
+          "section": "Política editorial, autoria e sigilo",
+          "sha256": "e325162ed2523e9be71808ce717d642f067098378015c833b24885f9bbe1b931",
+          "queriedAt": "2026-12-20T13:43:28Z",
+          "lineRanges": [
+            [
+              193,
+              201
+            ]
+          ],
+          "normalization": "Unicode NFC, espaços condensados, quebras de linha preservadas",
+          "sourceTool": "web oficial"
+        },
+        {
+          "url": "https://www.science.org/cms/asset/90bfdd0e-1aa3-474a-8421-041efd87cb4e/sept26_science_journals_guidelines_ai_use.pdf",
+          "owner": "Science Journals / AAAS",
+          "official": true,
+          "access": "read",
+          "section": "Tabela oficial de setembro de 2026, pp. 1–2",
+          "sha256": "5532b4aa4878a932096aed91e9abdc6c3e27d4d37ac1bcf70c8e77d0c9e3619a",
+          "queriedAt": "2026-12-20T13:46:40Z",
+          "lineRanges": [
+            [
+              0,
+              80
+            ]
+          ],
+          "normalization": "Unicode NFC, espaços condensados, quebras de linha preservadas",
+          "sourceTool": "web oficial"
         }
       ],
       "changedFields": []
     },
     {
       "key": "[\"Periódico\",\"PNAS\",\"MUL\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:14.057Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-20T13:43:30Z",
       "sources": [
         {
           "url": "https://www.pnas.org/author-center/editorial-and-journal-policies",
           "owner": "PNAS",
+          "queriedAt": "2026-12-20T13:43:30Z",
+          "sha256": "f924bc4e2ece2215a513dc44f4d38bc6025c3a4d78764287383db3805c81e2a8",
+          "section": "Peer Review Process e Artificial intelligence, declaração e conteúdo visual",
+          "lineRanges": [
+            [
+              144,
+              154
+            ],
+            [
+              177,
+              182
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 3660
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:14.057Z"
+          "access": "read",
+          "freshness": "today"
+        },
+        {
+          "url": "https://www.pnas.org/author-center/submitting-your-manuscript",
+          "owner": "PNAS",
+          "queriedAt": "2026-12-20T13:43:30Z",
+          "sha256": "535c4254cfe8efb39d7fec79cfe79f96adfbe448b0ad5bffa8cf902fc90db8ad",
+          "section": "Journal Cover Images, limites para elementos acessórios, evidência e direitos",
+          "lineRanges": [
+            [
+              420,
+              425
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 1462
+          },
+          "official": true,
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas no domingo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. As instruções da PNAS confirmam declaração em Métodos ou Agradecimentos, responsabilidade autoral, ilustrações condicionadas, vedação a imagens probatórias geradas ou alteradas substancialmente e limites próprios para a capa. A triagem automatizada da revista não constitui autorização específica de IA para pareceristas.",
       "changedFields": []
     },
     {
       "key": "[\"Sociedade/associação\",\"Royal Society (periódicos)\",\"MUL\",\"Reino Unido\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:14.057Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-20T13:44:36Z",
       "sources": [
         {
           "url": "https://royalsociety.org/journals/ethics-policies/artificial-intelligence/",
           "owner": "Royal Society (periódicos)",
+          "queriedAt": "2026-12-20T13:44:36Z",
+          "sha256": "deb83a354b1babdf7b0b4026f2190ef07f6d8736ebb382eca02d01e0d11e57f1",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              198,
+              303
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 16220
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:14.057Z"
+          "access": "read",
+          "freshness": "today"
+        },
+        {
+          "url": "https://royalsociety.org/journals/ethics-policies/editorial-standards/",
+          "owner": "Royal Society (periódicos)",
+          "queriedAt": "2026-12-20T13:43:30Z",
+          "sha256": "81aefc23adbb3b1e0cc7d41b42b8e0a3e38f009d0fd5b36af92bac379898e3bb",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              230,
+              237
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 1673
+          },
+          "official": true,
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas no domingo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. A política da Royal Society e os padrões de avaliação confirmam autoria humana, declaração substantiva, distinção de imagens conceituais e experimentais, apoio linguístico condicionado no parecer e confidencialidade. Mantida a versão de novembro de 2026.",
       "changedFields": []
     },
     {
@@ -4771,19 +5090,33 @@
     },
     {
       "key": "[\"Agência de fomento\",\"NSF\",\"MUL\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:14.387Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-20T13:46:40Z",
+      "reason": "O memorando oficial de 14/12/2023 reconfirma a declaração recomendada na descrição do projeto e a responsabilidade pela proposta. Mantém o sigilo do processo, veda enviar conteúdo a IA não aprovada e admite informações públicas. A seção se aplica a propostas e pareceres de fomento e não contém regra própria para geração de imagens.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://www.nsf.gov/policies/ai/merit-review",
-          "owner": "NSF",
+          "owner": "National Science Foundation",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:14.387Z"
+          "access": "read",
+          "section": "Memorando de 14/12/2023 sobre proponentes, revisores e confidencialidade",
+          "sha256": "aa695247af047154f544d6f0b766860b34b255c68e976e19eb6a147ae31471be",
+          "queriedAt": "2026-12-20T13:46:40Z",
+          "lineRanges": [
+            [
+              104,
+              124
+            ]
+          ],
+          "normalization": "Unicode NFC, espaços condensados, quebras de linha preservadas",
+          "sourceTool": "web oficial"
         }
       ],
       "changedFields": []
@@ -4872,22 +5205,104 @@
     },
     {
       "key": "[\"Agência de fomento\",\"DFG\",\"MUL\",\"Alemanha\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:14.885Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "changed",
+      "checkedAt": "2026-12-20T13:46:09Z",
+      "reason": "A ficha passa a citar a diretriz operativa diretamente e indica a data de entrada em vigor comprovada. A avaliação permanece condicionada nos mesmos termos.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
-          "url": "https://www.dfg.de/resource/blob/393362/forschung-2026-01.pdf",
-          "owner": "DFG",
+          "url": "https://www.dfg.de/resource/blob/387664/4-04-de.pdf",
+          "owner": "Deutsche Forschungsgemeinschaft",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:14.885Z"
+          "access": "read",
+          "section": "Formulário 4.04, versão 03/26, quatro páginas",
+          "sha256": "8260a97dc0eaa08d006fa1bb722facfbba2d47f9f7756406bd3a89af60bb722a",
+          "queriedAt": "2026-12-20T13:46:09Z",
+          "lineRanges": [
+            [
+              0,
+              126
+            ]
+          ],
+          "normalization": "Unicode NFC, espaços condensados, quebras de linha preservadas",
+          "sourceTool": "web oficial"
+        },
+        {
+          "url": "https://www.dfg.de/en/news/news-topics/announcements-proposals/2026/ifr-26-18",
+          "owner": "Deutsche Forschungsgemeinschaft",
+          "official": true,
+          "access": "read",
+          "section": "Comunicado oficial sobre adoção e vigência em 16/04/2026",
+          "sha256": "0e6aa47cfac7f1bb80b520ffa0820660ff33734ae1b7ec65fe2b17ae09912643",
+          "queriedAt": "2026-12-20T13:46:09Z",
+          "lineRanges": [
+            [
+              607,
+              622
+            ]
+          ],
+          "normalization": "Unicode NFC, espaços condensados, quebras de linha preservadas",
+          "sourceTool": "web oficial"
         }
       ],
-      "changedFields": []
+      "changedFields": [
+        "nota",
+        "url"
+      ],
+      "before": {
+        "nome": "DFG",
+        "tipo": "Agência de fomento",
+        "area": "MUL",
+        "sub": "Fomento",
+        "geo": "Alemanha",
+        "ano": 2026,
+        "gen": "N/A",
+        "loc": "—",
+        "rev": "Condicionado",
+        "img": "Não trata",
+        "verif": "P",
+        "url": "https://www.dfg.de/resource/blob/393362/forschung-2026-01.pdf",
+        "nota": "Diretriz aprovada em dezembro de 2025, publicada/liberada em 2026. Na avaliação de propostas, IA só apoia o trabalho: julgamento e recomendação permanecem humanos. Exige anuência dos envolvidos, confidencialidade e sistemas locais, institucionais ou nuvem com garantias contratuais e configurações que impeçam retenção/treinamento indevidos. Declarar finalidade e extensão do apoio à DFG; correção técnica sem efeito científico dispensa. Responsabilidade e validação do parecer são pessoais. O registro não classifica redação autoral de artigos nem política específica de imagens."
+      },
+      "after": {
+        "nome": "DFG",
+        "tipo": "Agência de fomento",
+        "area": "MUL",
+        "sub": "Fomento",
+        "geo": "Alemanha",
+        "ano": 2026,
+        "gen": "N/A",
+        "loc": "—",
+        "rev": "Condicionado",
+        "img": "Não trata",
+        "verif": "P",
+        "url": "https://www.dfg.de/resource/blob/387664/4-04-de.pdf",
+        "nota": "Diretriz DFG 4.04, versão 03/26, vigente desde 16/04/2026. Na avaliação de propostas, o apoio de IA é condicionado à anuência, ao sigilo e a garantias técnicas e contratuais contra retenção ou treinamento indevidos. Pareceristas mantêm a responsabilidade pelo julgamento e pela recomendação, verificam o conteúdo e declaram finalidade e extensão do uso. Correções técnicas sem efeito no conteúdo científico são dispensadas de declaração. A ficha trata da avaliação de propostas, sem classificar redação de artigos nem uma política específica para geração de imagens."
+      },
+      "decisions": [
+        {
+          "field": "nota",
+          "reason": "O comunicado oficial comprova a entrada em vigor em 16/04. A diretriz primária confirma sigilo, condições técnicas, responsabilidade e declaração do apoio na avaliação.",
+          "sourceUrls": [
+            "https://www.dfg.de/resource/blob/387664/4-04-de.pdf",
+            "https://www.dfg.de/en/news/news-topics/announcements-proposals/2026/ifr-26-18"
+          ]
+        },
+        {
+          "field": "url",
+          "reason": "O formulário DFG 4.04 oferece acesso direto à norma operativa em vez de remeter à revista institucional que a reproduz.",
+          "sourceUrls": [
+            "https://www.dfg.de/resource/blob/387664/4-04-de.pdf",
+            "https://www.dfg.de/en/news/news-topics/announcements-proposals/2026/ifr-26-18"
+          ]
+        }
+      ]
     },
     {
       "key": "[\"Agência de fomento\",\"MOST (China)\",\"MUL\",\"China\"]",
@@ -4948,21 +5363,41 @@
     },
     {
       "key": "[\"Agência de fomento\",\"Wenner-Gren Foundation\",\"HUM\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:14.885Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-20T13:43:32Z",
       "sources": [
         {
           "url": "https://wennergren.org/ai-policy/",
           "owner": "Wenner-Gren Foundation",
+          "queriedAt": "2026-12-20T13:43:32Z",
+          "sha256": "87e1d84f3bc8daa300664fec29824c9829cbe2417c5a898aeefcd3659eb1db13",
+          "section": "Princípios e condições para equipe, proponentes, avaliadores e outros parceiros",
+          "lineRanges": [
+            [
+              48,
+              94
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": " ",
+            "length": 6922
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:14.885Z"
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas no domingo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. Texto normativo oficial idêntico à última revisão integral nos quatro eixos e no sigilo, segundo comparação dos recortes completos.",
       "changedFields": []
     },
     {
@@ -4986,21 +5421,41 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"Seismological Society of America (SSA)\",\"EXA\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:15.679Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-20T13:43:32Z",
       "sources": [
         {
           "url": "https://www.seismosoc.org/publications/ai-guidelines/",
           "owner": "Seismological Society of America (SSA)",
+          "queriedAt": "2026-12-20T13:43:32Z",
+          "sha256": "c54dd6f92d03554bb95c24ad93e0aa1b91a5cd4dc0e04ac23be6b78fbd88d2eb",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              7,
+              27
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 3976
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:15.679Z"
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas no domingo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. Os periódicos da sociedade mantêm responsabilidade humana, declaração em Data and Resources, condição especial na carta, integridade de imagens e dados e confidencialidade dos pareceristas.",
       "changedFields": []
     },
     {
@@ -5353,21 +5808,91 @@
     },
     {
       "key": "[\"Periódico\",\"Transactions on Machine Learning Research (TMLR)\",\"EXA\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:16.360Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-20T13:45:04Z",
       "sources": [
         {
           "url": "https://www.jmlr.org/tmlr/editorial-policies.html",
           "owner": "Transactions on Machine Learning Research (TMLR)",
+          "queriedAt": "2026-12-20T13:45:02Z",
+          "sha256": "f9d4301a4bdfb5bf7224192defc679090b4b1bc16153516fda542f94c7759fc5",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              34,
+              49
+            ],
+            [
+              81,
+              83
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": true,
+            "sep": "\n",
+            "length": 4793
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:16.360Z"
+          "access": "read",
+          "freshness": "today"
+        },
+        {
+          "url": "https://www.jmlr.org/tmlr/reviewer-guide.html",
+          "owner": "Transactions on Machine Learning Research (TMLR)",
+          "queriedAt": "2026-12-20T13:45:02Z",
+          "sha256": "8716a603d593a2cc7c06d114926c81941af37734645c3608b75e3ae8c204a48b",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              19,
+              31
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 3920
+          },
+          "official": true,
+          "access": "read",
+          "freshness": "today"
+        },
+        {
+          "url": "https://jmlr.org/tmlr/ae-guide.html",
+          "owner": "Transactions on Machine Learning Research (TMLR)",
+          "queriedAt": "2026-12-20T13:45:04Z",
+          "sha256": "71b26e759757e3859d32596abb363e8063cdcd2b9ce6b304e468c036d9b3aa0c",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              20,
+              42
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 6361
+          },
+          "official": true,
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas no domingo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. A política do periódico e os guias confirmam apoio geral e responsabilidade humana, revisão aberta duplo-cega e assistência limitada sem delegar o julgamento. Os trechos não estabelecem local para declaração ou norma específica de imagens ou envio de material a IA.",
       "changedFields": []
     },
     {
@@ -5438,40 +5963,103 @@
     },
     {
       "key": "[\"Periódico\",\"Elementa: Science of the Anthropocene\",\"MUL\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:16.360Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-20T13:43:32Z",
       "sources": [
         {
           "url": "https://online.ucpress.edu/elementa/pages/journalpolicies",
           "owner": "Elementa: Science of the Anthropocene",
+          "queriedAt": "2026-12-20T13:43:32Z",
+          "sha256": "ebcdc8ae5869bfe7b492f4934b489474846cca7853bf7bdb5b6c4dcfc92097bf",
+          "section": "Política e diretrizes aplicáveis à publicação",
+          "lineRanges": [
+            [
+              172,
+              211
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 3571
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:16.360Z"
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas no domingo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. A regra do Elementa mantém declaração na submissão e no manuscrito, apoio restrito à redação, limites a imagens e dados, uso condicionado no parecer próprio e auxílio editorial em ambiente seguro sem delegar decisões.",
       "changedFields": []
     },
     {
       "key": "[\"Periódico\",\"Current History\",\"HUM\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:16.573Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-20T13:45:04Z",
       "sources": [
         {
           "url": "https://online.ucpress.edu/currenthistory/pages/submit",
           "owner": "Current History",
+          "queriedAt": "2026-12-20T13:45:04Z",
+          "sha256": "c83bd68ad0565eaf8aead535a58aaa9653d373c63058814be0e674473f6519e1",
+          "section": "Política própria, declaração, vedações e instrução de seguir UC Press",
+          "lineRanges": [
+            [
+              74,
+              94
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 1166
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:16.573Z"
+          "access": "read",
+          "freshness": "today"
+        },
+        {
+          "url": "https://www.ucpress.edu/about/ai-policies",
+          "owner": "University of California Press",
+          "queriedAt": "2026-12-20T13:45:04Z",
+          "sha256": "f462ec7d8624d36156596c970be19b232560e1c37b12b5f63f9ed455521044c1",
+          "section": "Política geral atualizada em 16/11/2026, autores, revisores e produção",
+          "lineRanges": [
+            [
+              49,
+              67
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 4480
+          },
+          "official": true,
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas no domingo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. A revista exige declaração de todo uso na submissão, admite edição de texto humano e veda gerar texto, dados e figuras. A política incorporada da editora veda carregar manuscritos ou compor o parecer com IA e exige declarar apoio na avaliação de alegações.",
       "changedFields": []
     },
     {
@@ -6106,21 +6694,49 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"American Institute of Aeronautics and Astronautics (AIAA)\",\"ENG\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:18.259Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-20T13:43:30Z",
       "sources": [
         {
           "url": "https://aiaa.org/publications/Publish-with-AIAA/Ethical-Standards-for-Publication-of-Aeronautics-and-Astronautics-Research/",
-          "owner": "American Institute of Aeronautics and Astronautics (AIAA)",
+          "owner": "American Institute of Aeronautics and Astronautics",
+          "queriedAt": "2026-12-20T13:43:30Z",
+          "sha256": "943eca2e366097d858f58b6b6a5fe99cf564ffed5216e654f1a4130402f62621",
+          "section": "Escopo dos periódicos e livros, seções 3.1–3.4, quatro eixos, dados e sigilo",
+          "lineRanges": [
+            [
+              55,
+              64
+            ],
+            [
+              81,
+              113
+            ],
+            [
+              157,
+              163
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 11390
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:18.259Z"
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas no domingo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. As obrigações para autores, editores e pareceristas confirmam tratamento de ilustrações e fotografias, registro em dois locais e preservação do sigilo. O rodapé data o código ético geral, sem data própria para a seção de IA.",
       "changedFields": []
     },
     {
@@ -6472,22 +7088,85 @@
     },
     {
       "key": "[\"Editora\",\"UCL Press (livros)\",\"MUL\",\"Reino Unido\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:19.955Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "changed",
+      "checkedAt": "2026-12-20T13:43:31Z",
+      "reason": "A edição oficial consultada no domingo permite datar a ficha e esclarece o procedimento de comunicação e declaração de IA no parecer. Os códigos vigentes são preservados.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://uclpress.co.uk/publish-with-us/ucl-press-ai-policy-for-book-authors/",
-          "owner": "UCL Press (livros)",
+          "owner": "UCL Press",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:19.955Z"
+          "access": "read",
+          "section": "Política de livros, autoria, monografias, didáticos, avaliação e sigilo; atualização em 2026",
+          "sha256": "61fe77e5579a8ff62a4ae740cfb920311de8ec8639f2fa87b8f0b1352c713e8e",
+          "queriedAt": "2026-12-20T13:43:31Z",
+          "lineRanges": [
+            [
+              24,
+              68
+            ]
+          ],
+          "normalization": "Unicode NFC, espaços condensados, quebras de linha preservadas",
+          "sourceTool": "web oficial"
         }
       ],
-      "changedFields": []
+      "changedFields": [
+        "ano",
+        "nota"
+      ],
+      "before": {
+        "nome": "UCL Press (livros)",
+        "tipo": "Editora",
+        "area": "MUL",
+        "sub": "Monografias e livros didáticos",
+        "geo": "Reino Unido",
+        "ano": null,
+        "gen": "Restrita",
+        "loc": "Múltiplos",
+        "rev": "Condicionado",
+        "img": "Vedadas",
+        "verif": "P",
+        "url": "https://uclpress.co.uk/publish-with-us/ucl-press-ai-policy-for-book-authors/",
+        "nota": "Política de livros: assistência secundária é admitida e declarada em formulário e nas seções aplicáveis. Monografias não podem usar IA para gerar ou alterar dados originais ou figuras. Livros didáticos têm condições próprias para recursos pedagógicos, informadas desde a proposta. Pareceristas não enviam propostas ou manuscritos a ferramentas de IA nem delegam o julgamento."
+      },
+      "after": {
+        "nome": "UCL Press (livros)",
+        "tipo": "Editora",
+        "area": "MUL",
+        "sub": "Monografias e livros didáticos",
+        "geo": "Reino Unido",
+        "ano": 2026,
+        "gen": "Restrita",
+        "loc": "Múltiplos",
+        "rev": "Condicionado",
+        "img": "Vedadas",
+        "verif": "P",
+        "url": "https://uclpress.co.uk/publish-with-us/ucl-press-ai-policy-for-book-authors/",
+        "nota": "Política de livros atualizada em 2026. Autores respondem pelo conteúdo e declaram IA na pesquisa em Métodos e Agradecimentos. O uso na escrita entra no formulário de submissão. Monografias vedam gerar ou alterar figuras ou dados originais. Livros didáticos admitem apoio pedagógico limitado, declarado desde a proposta. Pareceristas preservam o sigilo e elaboram a avaliação e o relatório. Devem informar à editora o uso de IA na avaliação e, se aprovado, registrá-lo no fim do parecer. Editores e pareceristas não enviam propostas ou manuscritos a IA generativa."
+      },
+      "decisions": [
+        {
+          "field": "ano",
+          "reason": "A página oficial indica atualização em 2026.",
+          "sourceUrls": [
+            "https://uclpress.co.uk/publish-with-us/ucl-press-ai-policy-for-book-authors/"
+          ]
+        },
+        {
+          "field": "nota",
+          "reason": "As seções sobre declaração e avaliação de monografias explicitam Métodos e Agradecimentos, a comunicação do uso ao editor, a aprovação e o registro no parecer. As condições para livros didáticos são distintas.",
+          "sourceUrls": [
+            "https://uclpress.co.uk/publish-with-us/ucl-press-ai-policy-for-book-authors/"
+          ]
+        }
+      ]
     },
     {
       "key": "[\"Sociedade/associação\",\"European Respiratory Society (ERS)\",\"SAU\",\"Europa\"]",
@@ -8440,10 +9119,10 @@
   ],
   "summary": {
     "total": 218,
-    "unchanged": 67,
-    "changed": 1,
+    "unchanged": 84,
+    "changed": 3,
     "added": 11,
-    "unresolved": 139,
+    "unresolved": 120,
     "canClose": false
   }
 }
