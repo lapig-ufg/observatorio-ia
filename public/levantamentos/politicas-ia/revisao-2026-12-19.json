@@ -3,8 +3,8 @@
   "cycle": "2026-12-19",
   "baseCommit": "ac7b62fd8af8dfd5e1b6cfe49e76d3b0421cd203",
   "startedAt": "2026-12-19T13:00:23.012Z",
-  "finishedAt": "2026-12-20T13:47:51.556Z",
-  "scope": "Revisão parcial do ciclo de 19/12/2026. A retomada de domingo, 20/12, registra datas reais de consulta. O ciclo de 12/12 mantém a própria cobertura.",
+  "finishedAt": "2026-12-21T13:05:35.000Z",
+  "scope": "Revisão parcial do ciclo de 19/12/2026, com os instantes reais das consultas de recuperação registradas no histórico.",
   "discovery": {
     "version": 1,
     "cycle": "2026-12-19",
@@ -528,7 +528,15 @@
           "queriedAt": "2026-12-19T13:03:02.035Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools",
+          "line": 36,
+          "checkedAt": "2026-12-21T12:57:47Z",
+          "access": "extraction-unavailable"
+        }
+      ]
     },
     {
       "key": "[\"Organismo transversal\",\"ICMJE\",\"SAU\",\"Internacional\"]",
@@ -638,7 +646,15 @@
           "queriedAt": "2026-12-19T13:03:02.035Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://wame.org/page3.php?id=106",
+          "line": 14,
+          "checkedAt": "2026-12-21T12:57:47Z",
+          "access": "extraction-unavailable"
+        }
+      ]
     },
     {
       "key": "[\"Organismo transversal\",\"CSE\",\"MUL\",\"Internacional\"]",
@@ -703,7 +719,15 @@
           "queriedAt": "2026-12-19T13:03:02.035Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://ease.org.uk/2024/09/recommendations-on-the-use-of-ai-in-scholarly-communication/",
+          "line": 30,
+          "checkedAt": "2026-12-21T12:57:47Z",
+          "access": "extraction-unavailable"
+        }
+      ]
     },
     {
       "key": "[\"Organismo transversal\",\"ALLEA — Código Europeu de Integridade\",\"MUL\",\"Europa\"]",
@@ -933,7 +957,15 @@
           "queriedAt": "2026-12-19T13:03:02.289Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://journals.aps.org/authors/appropriate-use-ai-tools",
+          "line": 88,
+          "checkedAt": "2026-12-21T12:57:45Z",
+          "access": "extraction-unavailable"
+        }
+      ]
     },
     {
       "key": "[\"Sociedade/associação\",\"American Mathematical Society\",\"EXA\",\"EUA\"]",
@@ -952,7 +984,15 @@
           "queriedAt": "2026-12-19T13:03:02.289Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.ams.org/publications/journals/policies/UseofArtificialIntelligence",
+          "line": 24,
+          "checkedAt": "2026-12-21T12:57:45Z",
+          "access": "extraction-unavailable"
+        }
+      ]
     },
     {
       "key": "[\"Sociedade/associação\",\"London Mathematical Society\",\"EXA\",\"Reino Unido\"]",
@@ -1173,7 +1213,15 @@
           "queriedAt": "2026-12-19T13:03:02.564Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.acm.org/publications/policies/new-acm-policy-on-authorship",
+          "line": 243,
+          "checkedAt": "2026-12-21T12:57:45Z",
+          "access": "extraction-unavailable"
+        }
+      ]
     },
     {
       "key": "[\"Sociedade/associação\",\"ACL (Ling. Computacional)\",\"EXA\",\"Internacional\"]",
@@ -1192,7 +1240,18 @@
           "queriedAt": "2026-12-19T13:03:02.564Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics",
+          "returnedUrl": "https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics",
+          "requestedLine": 121,
+          "checkedAt": "2026-12-21T12:57:45Z",
+          "firstLine": 29,
+          "lastLine": 180,
+          "access": "trecho-em-índice-com-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Evento/conferência\",\"NeurIPS\",\"EXA\",\"Internacional\"]",
@@ -1426,12 +1485,23 @@
           "queriedAt": "2026-12-19T13:03:03.632Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.egu.eu/news/1031/",
+          "returnedUrl": "https://www.egu.eu/news/1031/",
+          "requestedLine": 24,
+          "checkedAt": "2026-12-21T12:57:47Z",
+          "firstLine": 0,
+          "lastLine": 117,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Editora\",\"Periódicos Copernicus/EGU (HESS, ESSD, GMD, BG)\",\"EXA\",\"Europa\"]",
       "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
+      "reason": "Três políticas dos títulos agrupados foram cotejadas. O endereço de IA de Biogeosciences não foi extraído na consulta direta de 21/12. O texto encontrado em busca tinha rastreio anterior e as obrigações editoriais isoladas não cobrem a ficha.",
       "checkedAt": "2026-12-19T13:03:03.632Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
@@ -1445,7 +1515,18 @@
           "queriedAt": "2026-12-19T13:03:03.632Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.hydrology-and-earth-system-sciences.net/policies/ai_policy.html",
+          "returnedUrl": "https://www.hydrology-and-earth-system-sciences.net/policies/ai_policy.html",
+          "requestedLine": 175,
+          "checkedAt": "2026-12-21T12:57:46Z",
+          "firstLine": 0,
+          "lastLine": 180,
+          "access": "trecho-em-índice-com-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Sociedade/associação\",\"Geological Society of America (GSA)\",\"EXA\",\"EUA\"]",
@@ -1574,7 +1655,18 @@
           "queriedAt": "2026-12-19T13:03:03.791Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.usgs.gov/office-of-science-quality-and-integrity/example-ai-disclosure-statements-usgs-scientific",
+          "returnedUrl": "https://www.usgs.gov/office-of-science-quality-and-integrity/example-ai-disclosure-statements-usgs-scientific",
+          "requestedLine": 58,
+          "checkedAt": "2026-12-21T12:57:45Z",
+          "firstLine": 0,
+          "lastLine": 97,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Editora\",\"IOP Publishing\",\"EXA\",\"Reino Unido\"]",
@@ -1758,7 +1850,18 @@
           "queriedAt": "2026-12-19T13:03:05.257Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals",
+          "returnedUrl": "https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals",
+          "requestedLine": 570,
+          "checkedAt": "2026-12-21T12:57:50Z",
+          "firstLine": 279,
+          "lastLine": 329,
+          "access": "trecho-em-índice-com-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"IEEE TGRS / JSTARS / GRSL\",\"EXA\",\"Internacional\"]",
@@ -1781,21 +1884,58 @@
     },
     {
       "key": "[\"Periódico\",\"Remote Sensing (MDPI)\",\"EXA\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:05.257Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T12:57:50Z",
       "sources": [
         {
           "url": "https://www.mdpi.com/journal/remotesensing/instructions",
-          "owner": "Remote Sensing (MDPI)",
+          "owner": "Remote Sensing / MDPI",
+          "section": "Instructions for Authors: autoria, Métodos e Agradecimentos",
+          "lineRanges": [
+            [
+              291,
+              293
+            ],
+            [
+              306,
+              310
+            ],
+            [
+              327,
+              328
+            ]
+          ],
+          "queriedAt": "2026-12-21T12:57:50Z",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:05.257Z"
+          "access": "read",
+          "freshness": "today",
+          "sha256": "da29fb61dbe1978d4552b30cc21b9b9860a93e7da462b04b15f5efe95a57b9e7"
+        },
+        {
+          "url": "https://www.mdpi.com/ethics",
+          "owner": "MDPI",
+          "section": "Artificial Intelligence: declaration, accountability, unacceptable uses, reviewers and academic editors",
+          "lineRanges": [
+            [
+              168,
+              216
+            ]
+          ],
+          "queriedAt": "2026-12-21T12:57:50Z",
+          "official": true,
+          "access": "read",
+          "freshness": "today",
+          "sha256": "318e1799891370cd8e6b22035e5fae03435051f8bce40f45d5fe3c886466a113"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As instruções do periódico mantêm responsabilidade humana, declaração substantiva em Métodos e Agradecimentos e dispensa para edição superficial. A ética MDPI aplicável à revista mantém declaração na submissão, integridade de dados e imagens, apoio linguístico restrito ao próprio parecer com declaração, sigilo e vedação a editores acadêmicos na revisão e nas decisões.",
       "changedFields": []
     },
     {
@@ -1815,7 +1955,18 @@
           "queriedAt": "2026-12-19T13:03:05.257Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://taylorandfrancis.com/our-policies/ai-policy/",
+          "returnedUrl": "https://taylorandfrancis.com/our-policies/ai-policy/",
+          "requestedLine": 186,
+          "checkedAt": "2026-12-21T12:57:53Z",
+          "firstLine": 119,
+          "lastLine": 224,
+          "access": "trecho-em-índice-com-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Rev. Brasileira de Cartografia (SBC-Cartografia)\",\"EXA\",\"Brasil\"]",
@@ -1838,19 +1989,32 @@
     },
     {
       "key": "[\"Periódico\",\"Rev. Brasileira de Geomorfologia (UGB)\",\"EXA\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:06.207Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T12:57:50Z",
+      "reason": "A UGB mantém a seção própria antes das referências, declaração em todas as fases com dispensa de corretor básico e supervisão humana. Veda transferir manuscrito, figura ou dado a IA na revisão, permite aprimorar a redação do parecer já escrito e pesquisar fatos públicos. Distingue visualizações de dados reais e esquemas declarados de distorção de evidências.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://rbgeomorfologia.org.br/rbg/ai-policy",
-          "owner": "Rev. Brasileira de Geomorfologia (UGB)",
+          "owner": "Revista Brasileira de Geomorfologia / UGB",
+          "section": "Autoria, declaração, revisores, imagens e dados",
+          "lineRanges": [
+            [
+              41,
+              100
+            ]
+          ],
+          "queriedAt": "2026-12-21T12:57:50Z",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:06.207Z"
+          "access": "read",
+          "freshness": "today",
+          "sha256": "729e00b8204642a7e6392a5fbc5c9feca7ff32514d03849c8a8d6894f295468b"
         }
       ],
       "changedFields": []
@@ -1891,7 +2055,18 @@
           "queriedAt": "2026-12-19T13:03:06.207Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.scielo.br/journal/qn/about/",
+          "returnedUrl": "https://www.scielo.br/journal/qn/about/",
+          "requestedLine": 145,
+          "checkedAt": "2026-12-21T12:57:50Z",
+          "firstLine": 80,
+          "lastLine": 195,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Evento/conferência\",\"SBSR / INPE\",\"EXA\",\"Brasil\"]",
@@ -2012,7 +2187,18 @@
           "queriedAt": "2026-12-19T13:03:05.271Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://link.springer.com/partners/embo-press/editorial-policies",
+          "returnedUrl": "https://link.springer.com/partners/embo-press/editorial-policies",
+          "requestedLine": 101,
+          "checkedAt": "2026-12-21T12:57:52Z",
+          "firstLine": 87,
+          "lastLine": 123,
+          "access": "trecho-em-índice-com-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Sociedade/associação\",\"ASBMB (JBC, MCP, JLR)\",\"BIO\",\"EUA\"]",
@@ -2035,21 +2221,118 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"ASPB (The Plant Cell)\",\"BIO\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:05.271Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T12:58:06Z",
       "sources": [
         {
           "url": "https://academic.oup.com/plcell/pages/author-guidelines",
           "owner": "ASPB (The Plant Cell)",
+          "queriedAt": "2026-12-21T12:57:52Z",
+          "sha256": "ff129c2260ca740347653fa37202fa4295657b4c6db0141ed74e4cb6d407e7f3",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              419,
+              437
+            ],
+            [
+              448,
+              455
+            ],
+            [
+              485,
+              490
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 5792
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:05.271Z"
+          "access": "read",
+          "freshness": "today"
+        },
+        {
+          "url": "https://academic.oup.com/pages/for-authors/journals/preparing-and-submitting-your-manuscript/ai-principles-for-oxford-journals",
+          "owner": "ASPB (The Plant Cell)",
+          "queriedAt": "2026-12-21T12:58:06Z",
+          "sha256": "9708cb05f205bc2ec0a1ec0ebcadcec59df62063f9108ca344ea68d6b68eff70",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              2471,
+              2504
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 4458
+          },
+          "official": true,
+          "access": "read",
+          "freshness": "today"
+        },
+        {
+          "url": "https://academic.oup.com/pages/for-authors/journals/preparing-and-submitting-your-manuscript/ai-principles-for-oxford-journals/policy-on-ai-use-and-disclosure-for-oxford-journals-authors",
+          "owner": "ASPB (The Plant Cell)",
+          "queriedAt": "2026-12-21T12:57:54Z",
+          "sha256": "c55e9d64fc584a4c98f600c199f4881305a7e9f33809e4108073768743849710",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              2471,
+              2518
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 5234
+          },
+          "official": true,
+          "access": "read",
+          "freshness": "today"
+        },
+        {
+          "url": "https://academic.oup.com/pages/for-authors/journals/preparing-and-submitting-your-manuscript/ethics",
+          "owner": "ASPB (The Plant Cell)",
+          "queriedAt": "2026-12-21T12:58:06Z",
+          "sha256": "5f6b59c7c34116f622a3384bec2b1aaee994a5e4fd495f93e8b501c8ad0990e0",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              2547,
+              2556
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 1565
+          },
+          "official": true,
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas na recuperação do ciclo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. A ficha refere-se ao The Plant Cell. As instruções confirmam a carta e Métodos ou Agradecimentos, a responsabilidade humana e a integridade visual. O guia de avaliação e o capítulo de confidencialidade não expressam regra operacional específica de IA para pareceristas do título.",
       "changedFields": []
     },
     {
@@ -2092,21 +2375,54 @@
     },
     {
       "key": "[\"Periódico\",\"Global Change Biology (Wiley)\",\"BIO\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:05.854Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T13:00:37Z",
       "sources": [
         {
           "url": "https://onlinelibrary.wiley.com/page/journal/13652486/homepage/forauthors.html",
-          "owner": "Global Change Biology (Wiley)",
+          "owner": "Global Change Biology / Wiley",
+          "section": "Author Guidelines: AI-generated content e ligação com ética editorial da Wiley",
+          "lineRanges": [
+            [
+              107,
+              110
+            ],
+            [
+              234,
+              237
+            ]
+          ],
+          "queriedAt": "2026-12-21T12:57:54Z",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:05.854Z"
+          "access": "read",
+          "freshness": "today",
+          "sha256": "33aed8950e855bf604015b3a8b967d6f966abe313bb84c02df37d0a2e7d2c5ca"
+        },
+        {
+          "url": "https://authors.wiley.com/ethics-guidelines/index.html",
+          "owner": "Wiley",
+          "section": "Artificial Intelligence: specific guidance, authorship, disclosure, figures and peer review",
+          "lineRanges": [
+            [
+              107,
+              115
+            ]
+          ],
+          "queriedAt": "2026-12-21T13:00:37Z",
+          "official": true,
+          "access": "read",
+          "freshness": "today",
+          "sha256": "9776300090ed9e779d03f635014a866a507c2c6ceb79c174a2677741614b80fb"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As instruções do título mantêm responsabilidade humana, declaração detalhada em Métodos ou Agradecimentos e dispensa para correção linguística básica. Elas remetem a ética Wiley. A política da editora mantém restrições a fotografias, decisão editorial, declaração do apoio à linguagem do parecer e proibição de enviar manuscritos, figuras ou tabelas às ferramentas.",
       "changedFields": []
     },
     {
@@ -2157,21 +2473,68 @@
     },
     {
       "key": "[\"Periódico\",\"Brazilian Journal of Biology\",\"BIO\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:07.602Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T12:58:02Z",
       "sources": [
         {
           "url": "https://www.scielo.br/journal/bjb/about/#instructions",
           "owner": "Brazilian Journal of Biology",
+          "queriedAt": "2026-12-21T12:57:53Z",
+          "sha256": "477373f915de295491ea8323b833f75b78d3b4d797c9de15204518fccd537a58",
+          "section": "Política de IA do título. Autoria, métodos, dados e elementos gráficos",
+          "lineRanges": [
+            [
+              134,
+              152
+            ],
+            [
+              174,
+              180
+            ]
+          ],
+          "normalization": {
+            "diff": 1,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 5091
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:07.602Z"
+          "access": "read",
+          "freshness": "today"
+        },
+        {
+          "url": "https://www.scielo.org/documents/30/Guia-de-uso-de-ferramentas-e-recursos-de-IA-20230914.pdf",
+          "owner": "SciELO",
+          "queriedAt": "2026-12-21T12:58:02Z",
+          "sha256": "9908b00999ba6555bc4f3e9846b8c77125fd23a73a2855f3560e64485b77692f",
+          "section": "Guia preliminar de 14/09/2023. Autores, editores e pareceristas",
+          "lineRanges": [
+            [
+              13,
+              74
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": true,
+            "sep": "\n",
+            "length": 5091
+          },
+          "official": true,
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas na recuperação do ciclo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. A política própria limita escrita assistida a legibilidade e linguagem, exige supervisão e explicita Métodos também para elementos gráficos e análise de dados. O guia de rede é recomendado. O título não incorpora ali uma regra específica de IA para pareceristas.",
       "changedFields": []
     },
     {
@@ -2345,21 +2708,41 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"IET (livros)\",\"ENG\",\"Reino Unido\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:07.033Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T12:57:53Z",
       "sources": [
         {
           "url": "https://www.theiet.org/media/kvdlypc3/use-of-generative-ai-tools-policy.pdf",
-          "owner": "IET (livros)",
+          "owner": "The Institution of Engineering and Technology",
+          "queriedAt": "2026-12-21T12:57:53Z",
+          "sha256": "c14dbc9a43a0d81d630f4f3257e95483d34baedb78adcf526b8f16dd24c75d8b",
+          "section": "IET Academic Books, política integral de livros e capítulos",
+          "lineRanges": [
+            [
+              0,
+              31
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": true,
+            "sep": " ",
+            "length": 2241
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:07.033Z"
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas na recuperação do ciclo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. Versão oficial de 27/11/2025, assistência declarada na parte pertinente do capítulo; materiais sintéticos identificados e justificados; proteção do manuscrito e do parecer em ambiente privado conforme.",
       "changedFields": []
     },
     {
@@ -2515,25 +2898,68 @@
           "queriedAt": "2026-12-19T13:03:07.033Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.scielo.br/journal/rbrh/about/",
+          "returnedUrl": "https://www.scielo.br/journal/rbrh/about/",
+          "requestedLine": 164,
+          "checkedAt": "2026-12-21T12:57:53Z",
+          "firstLine": 151,
+          "lastLine": 229,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Gestão & Produção\",\"ENG\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:07.033Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T12:57:53Z",
       "sources": [
         {
-          "url": "https://www.scielo.br/journal/gp/about/",
+          "url": "https://www.scielo.br/journal/gp/about/?ilang=pt_BR",
           "owner": "Gestão & Produção",
+          "queriedAt": "2026-12-21T12:57:53Z",
+          "sha256": "17095527333484ef72b8f3c8e68421d7bd66ba34cc6e34f7b050c96b865185d0",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              67,
+              78
+            ],
+            [
+              135,
+              151
+            ],
+            [
+              176,
+              185
+            ],
+            [
+              330,
+              342
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 10112
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:07.033Z"
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas na recuperação do ciclo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. As instruções preservam declaração em Resumo e Métodos, conferência humana de tradução, apoio linguístico declarado de pareceristas e sigilo. Vedam geração de pareceres e envio do manuscrito a ferramentas externas. O corpus não define regime visual próprio de IA.",
       "changedFields": []
     },
     {
@@ -2677,21 +3103,34 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"ASCO (JCO)\",\"SAU\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:08.033Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T12:57:52Z",
       "sources": [
         {
           "url": "https://ascopubs.org/authors/journal-policies",
-          "owner": "ASCO (JCO)",
+          "owner": "American Society of Clinical Oncology",
+          "section": "Large Language Models and Artificial Intelligence Tools",
+          "lineRanges": [
+            [
+              170,
+              187
+            ]
+          ],
+          "queriedAt": "2026-12-21T12:57:52Z",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:08.033Z"
+          "access": "read",
+          "freshness": "today",
+          "sha256": "a4714efff590e564b89f62618ad9d524fc6d7f72d14dbe942a079844f6c03ad1"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "A cláusula da ASCO, aplicável aos periódicos JCO e ao Educational Book, mantém responsabilidade e autoria humanas, declaração em Métodos, vedação no preparo dos gêneros de opinião enumerados e vedação a pareceristas. A triagem do periódico exige sigilo. A seção de IA não especifica tratamento próprio para imagens.",
       "changedFields": []
     },
     {
@@ -2967,21 +3406,58 @@
     },
     {
       "key": "[\"Periódico\",\"Cadernos de Saúde Pública (Fiocruz)\",\"SAU\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:08.953Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T12:57:59Z",
       "sources": [
         {
-          "url": "https://www.scielo.br/journal/csp/about/#instructions",
-          "owner": "Cadernos de Saúde Pública (Fiocruz)",
+          "url": "https://www.scielo.br/journal/csp/about/?ilang=pt_BR",
+          "owner": "Fiocruz / Cadernos de Saúde Pública",
+          "section": "Processo de avaliação por pares e instruções de uso de IA",
+          "lineRanges": [
+            [
+              124,
+              129
+            ],
+            [
+              178,
+              187
+            ]
+          ],
+          "queriedAt": "2026-12-21T12:57:59Z",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:08.953Z"
+          "access": "read",
+          "freshness": "today",
+          "sha256": "7ccdf43b7cc64ee666db90362cc694fa21784f08b98843ded7e1bfda6f59c76a"
+        },
+        {
+          "url": "https://www.scielo.br/journal/csp/about/?ilang=en",
+          "owner": "Fiocruz / Cadernos de Saúde Pública",
+          "section": "Peer Review Process, adoption of AI and use in tables, boxes and figures",
+          "lineRanges": [
+            [
+              138,
+              142
+            ],
+            [
+              186,
+              194
+            ]
+          ],
+          "queriedAt": "2026-12-21T12:57:56Z",
+          "official": true,
+          "access": "read",
+          "freshness": "today",
+          "sha256": "42e90bc24d140026b680c37a3d1e955249214e4ddb561d7a27f9399491d87307"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As instruções da Fiocruz nas duas línguas mantêm responsabilidade humana, auxílio linguístico declarado em Métodos e a exceção metodológica reprodutível para quadros, tabelas e figuras. O processo de revisão descrito é duplo-cego. As instruções de revisão cotejadas seguem sem cláusula operacional própria sobre IA.",
       "changedFields": []
     },
     {
@@ -3039,21 +3515,68 @@
     },
     {
       "key": "[\"Periódico\",\"Revista de Saúde Pública (USP)\",\"SAU\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:08.953Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T12:58:02Z",
       "sources": [
         {
-          "url": "https://www.scielo.br/journal/rsp/about/",
+          "url": "https://www.scielo.br/journal/rsp/about/?ilang=pt_BR",
           "owner": "Revista de Saúde Pública (USP)",
+          "queriedAt": "2026-12-21T12:57:56Z",
+          "sha256": "1045d846c7b39a561a67404b81991b27858609883923a5d3231eca78acee3c1f",
+          "section": "Política da RSP: avaliação duplo-cega e declaração de IA em Resumo e Métodos",
+          "lineRanges": [
+            [
+              115,
+              129
+            ],
+            [
+              152,
+              156
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 2843
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:08.953Z"
+          "access": "read",
+          "freshness": "today"
+        },
+        {
+          "url": "https://www.scielo.org/documents/30/Guia-de-uso-de-ferramentas-e-recursos-de-IA-20230914.pdf",
+          "owner": "SciELO",
+          "queriedAt": "2026-12-21T12:58:02Z",
+          "sha256": "f3ea72af8754b49a6bfce2c2470dfbb55a8fbeb667727d2806cf606e802a14ab",
+          "section": "Guia preliminar de 14/09/2023. Autores, editores e pareceristas",
+          "lineRanges": [
+            [
+              13,
+              76
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": true,
+            "sep": "\n",
+            "length": 5118
+          },
+          "official": true,
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas na recuperação do ciclo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. A política própria exige declarar qualquer uso, inclusive imagem ou dado, em Resumo e Métodos. Confirma a adoção das diretrizes SciELO e a responsabilidade do autor. As instruções específicas observadas da revista não enunciam regra própria de IA na revisão.",
       "changedFields": []
     },
     {
@@ -3096,59 +3619,231 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"ASA–CSSA–SSSA\",\"AGR\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:09.302Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "changed",
+      "checkedAt": "2026-12-21T12:57:56Z",
+      "reason": "A versão publicada em 16/12 explicita análise de dados, gráficos e código na declaração. Mantém integridade dos dados, supervisão humana e vedação de IA na avaliação.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://www.sciencesocieties.org/publications/journals/author-resources/editorial-policies",
-          "owner": "ASA–CSSA–SSSA",
+          "owner": "ASA, CSSA e SSSA",
+          "section": "Editorial Policies, versão de 16/12/2026, autores, revisores e editores",
+          "lineRanges": [
+            [
+              23,
+              58
+            ]
+          ],
+          "queriedAt": "2026-12-21T12:57:56Z",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:09.302Z"
+          "access": "read",
+          "freshness": "today",
+          "sha256": "7570eda7b4bb2bdcaad5a8c6f12789f7b3ab2b3c8ff3892ae4f5169c9cc7808f"
         }
       ],
-      "changedFields": []
+      "changedFields": [
+        "loc",
+        "nota"
+      ],
+      "before": {
+        "nome": "ASA–CSSA–SSSA",
+        "tipo": "Sociedade/associação",
+        "area": "AGR",
+        "sub": "Agronomia/culturas/solos",
+        "geo": "EUA",
+        "ano": 2026,
+        "gen": "Restrita",
+        "loc": "Múltiplos",
+        "rev": "Vedado",
+        "img": "Restritas",
+        "verif": "P",
+        "url": "https://www.sciencesocieties.org/publications/journals/author-resources/editorial-policies",
+        "nota": "Atualizada em 30 de junho de 2026. Na escrita, IA apenas como apoio à legibilidade/linguagem, com controle humano; proíbe criar/alterar dados e resultados originais. Declarar na submissão e em seção própria antes das referências, com ferramenta, versão e validação; ferramentas básicas de gramática, ortografia e referências dispensam. A regra de escrita não regula uso como método de análise. Revisores e editores não podem usar IA generativa na avaliação nem enviar manuscritos a essas ferramentas."
+      },
+      "after": {
+        "nome": "ASA–CSSA–SSSA",
+        "tipo": "Sociedade/associação",
+        "area": "AGR",
+        "sub": "Agronomia/culturas/solos",
+        "geo": "EUA",
+        "ano": 2026,
+        "gen": "Restrita",
+        "loc": "Seção própria",
+        "rev": "Vedado",
+        "img": "Restritas",
+        "verif": "P",
+        "url": "https://www.sciencesocieties.org/publications/journals/author-resources/editorial-policies",
+        "nota": "Página das três sociedades atualizada em 16/12/2026. A declaração integra seção própria antes das referências desde a primeira submissão e abrange análise de dados, geração de gráficos ou código, com ferramenta, versão e verificação humana. Correções básicas de gramática, ortografia e referências são dispensadas. IA pode apoiar a escrita sob supervisão humana, sem autoria nem fabricação, alteração ou manipulação de dados e resultados originais. Imagens geradas podem esbarrar em direitos autorais ou restrições de publicação. O uso de IA na avaliação segue vedado a pareceristas e editores. Manuscritos são confidenciais e pareceristas não podem enviá-los a IA generativa."
+      },
+      "decisions": [
+        {
+          "field": "loc",
+          "reason": "A página orienta inserir a declaração em uma seção própria antes das referências a partir da submissão inicial, sem prescrever um segundo local próprio.",
+          "sourceUrls": [
+            "https://www.sciencesocieties.org/publications/journals/author-resources/editorial-policies"
+          ]
+        },
+        {
+          "field": "nota",
+          "reason": "A versão publicada em 16/12 explicita análise de dados, gráficos e código na declaração. Mantém integridade dos dados, supervisão humana e vedação de IA na avaliação.",
+          "sourceUrls": [
+            "https://www.sciencesocieties.org/publications/journals/author-resources/editorial-policies"
+          ]
+        }
+      ]
     },
     {
       "key": "[\"Sociedade/associação\",\"ADSA (J. Dairy Science)\",\"AGR\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:09.302Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T13:04:11Z",
+      "reason": "Para Journal of Dairy Science e JDS Communications, o apoio de IA na escrita continua restrito à linguagem e legibilidade sob autoria humana e com declaração em Notes. O texto de agentes não pode entrar diretamente no manuscrito. A regra de dados e figuras mantém a exceção metodológica reprodutível. Pareceristas e editores só podem revisar a linguagem do próprio texto sem material sigiloso.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://www.adsa.org/Publications/Journal-of-Dairy-Science/ADSA-Journals-AI-Policy",
-          "owner": "ADSA (J. Dairy Science)",
+          "owner": "American Dairy Science Association",
+          "section": "Artificial Intelligence Policy for Authors, Reviewers and Journal Editors",
+          "lineRanges": [
+            [
+              16,
+              54
+            ]
+          ],
+          "queriedAt": "2026-12-21T13:04:11Z",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:09.302Z"
+          "access": "read",
+          "freshness": "today",
+          "sha256": "8dd4c452b4c1b0cdcb3314c38e0c6878b89f448773554139322ddd5b3613df51"
         }
       ],
       "changedFields": []
     },
     {
       "key": "[\"Sociedade/associação\",\"ASAS (J. Animal Science)\",\"AGR\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:09.302Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T12:58:06Z",
       "sources": [
         {
           "url": "https://academic.oup.com/jas/pages/author-guidelines",
           "owner": "ASAS (J. Animal Science)",
+          "queriedAt": "2026-12-21T12:57:56Z",
+          "sha256": "1f5cc3ea773f0340aac1f5d9f9c5e71fb103f932e955e6fa0376f4c1561d9d22",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              77,
+              92
+            ],
+            [
+              156,
+              163
+            ],
+            [
+              204,
+              212
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 5067
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:09.302Z"
+          "access": "read",
+          "freshness": "today"
+        },
+        {
+          "url": "https://academic.oup.com/pages/for-authors/journals/preparing-and-submitting-your-manuscript/ai-principles-for-oxford-journals",
+          "owner": "ASAS (J. Animal Science)",
+          "queriedAt": "2026-12-21T12:58:06Z",
+          "sha256": "9708cb05f205bc2ec0a1ec0ebcadcec59df62063f9108ca344ea68d6b68eff70",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              2471,
+              2504
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 4458
+          },
+          "official": true,
+          "access": "read",
+          "freshness": "today"
+        },
+        {
+          "url": "https://academic.oup.com/pages/for-authors/journals/preparing-and-submitting-your-manuscript/ai-principles-for-oxford-journals/policy-on-ai-use-and-disclosure-for-oxford-journals-authors",
+          "owner": "ASAS (J. Animal Science)",
+          "queriedAt": "2026-12-21T12:57:54Z",
+          "sha256": "c55e9d64fc584a4c98f600c199f4881305a7e9f33809e4108073768743849710",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              2471,
+              2518
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 5234
+          },
+          "official": true,
+          "access": "read",
+          "freshness": "today"
+        },
+        {
+          "url": "https://academic.oup.com/pages/for-authors/journals/preparing-and-submitting-your-manuscript/ethics",
+          "owner": "ASAS (J. Animal Science)",
+          "queriedAt": "2026-12-21T12:58:06Z",
+          "sha256": "5f6b59c7c34116f622a3384bec2b1aaee994a5e4fd495f93e8b501c8ad0990e0",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              2547,
+              2556
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 1565
+          },
+          "official": true,
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas na recuperação do ciclo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. O Journal of Animal Science vincula a norma de autores OUP e mantém critérios próprios: carta, Métodos ou Agradecimentos, imagens documentadas e integridade. Os princípios gerais exigem sigilo e responsabilidade de pareceristas e editores, sem autorizar delegar o parecer.",
       "changedFields": []
     },
     {
@@ -3187,7 +3882,18 @@
           "queriedAt": "2026-12-19T13:03:09.438Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.scielo.br/journal/sa/about/#instructions",
+          "returnedUrl": "https://www.scielo.br/journal/sa/about/",
+          "requestedLine": 117,
+          "checkedAt": "2026-12-21T12:57:58Z",
+          "firstLine": 58,
+          "lastLine": 166,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Pesquisa Agropecuária Brasileira (Embrapa)\",\"AGR\",\"Brasil\"]",
@@ -3206,7 +3912,18 @@
           "queriedAt": "2026-12-19T13:03:09.438Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://apct.sede.embrapa.br/pab/en/about/submissions",
+          "returnedUrl": "https://apct.sede.embrapa.br/pab/en/about/submissions",
+          "requestedLine": 262,
+          "checkedAt": "2026-12-21T12:58:00Z",
+          "firstLine": 231,
+          "lastLine": 351,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Rev. Brasileira de Ciência do Solo (SBCS)\",\"AGR\",\"Brasil\"]",
@@ -3244,7 +3961,18 @@
           "queriedAt": "2026-12-19T13:03:09.438Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.scielo.br/journal/rarv/about/?ilang=en",
+          "returnedUrl": "https://www.scielo.br/journal/rarv/about/?ilang=en",
+          "requestedLine": 133,
+          "checkedAt": "2026-12-21T12:58:02Z",
+          "firstLine": 114,
+          "lastLine": 186,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Ciência Rural (UFSM)\",\"AGR\",\"Brasil\"]",
@@ -3408,7 +4136,18 @@
           "queriedAt": "2026-12-19T13:03:10.622Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.aom.org/publications/journals/publishing-with-aom/aom-artificial-intelligence-policy",
+          "returnedUrl": "https://www.aom.org/publications/journals/publishing-with-aom/aom-artificial-intelligence-policy/",
+          "requestedLine": 20,
+          "checkedAt": "2026-12-21T12:58:00Z",
+          "firstLine": 0,
+          "lastLine": 98,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Sociedade/associação\",\"National Communication Association\",\"SOC\",\"EUA\"]",
@@ -3427,7 +4166,18 @@
           "queriedAt": "2026-12-19T13:03:10.622Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.natcom.org/wp-content/uploads/2026/02/Guidance-on-AI-Use-for-Submitters.pdf",
+          "returnedUrl": "https://www.natcom.org/wp-content/uploads/2026/02/Guidance-on-AI-Use-for-Submitters.pdf",
+          "requestedLine": 28,
+          "checkedAt": "2026-12-21T12:58:00Z",
+          "firstLine": 0,
+          "lastLine": 58,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Sociedade/associação\",\"AALS (Direito)\",\"SOC\",\"EUA\"]",
@@ -3559,40 +4309,88 @@
     },
     {
       "key": "[\"Editora\",\"Edward Elgar\",\"SOC\",\"Reino Unido\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:11.276Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T12:58:00Z",
       "sources": [
         {
           "url": "https://www.e-elgar.com/author-hub/before-you-start-writingediting-2/",
           "owner": "Edward Elgar",
+          "queriedAt": "2026-12-21T12:58:00Z",
+          "sha256": "665a8cc7c9510cc12211caef715e3379d53ab9ba407170996c7c992765c2bac5",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              137,
+              216
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": " ",
+            "length": 7740
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:11.276Z"
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas na recuperação do ciclo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. Os recortes normativos oficiais correspondem à versão de comparação nos quatro eixos e preservam o escopo da ficha e as condições de confidencialidade.",
       "changedFields": []
     },
     {
       "key": "[\"Periódico\",\"RAC (ANPAD)\",\"SOC\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:11.276Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T12:58:01Z",
       "sources": [
         {
-          "url": "https://www.scielo.br/journal/rac/about/#instructions",
+          "url": "https://www.scielo.br/journal/rac/about/?ilang=pt_BR",
           "owner": "RAC (ANPAD)",
+          "queriedAt": "2026-12-21T12:58:01Z",
+          "sha256": "f62997645ef5ba499f510c5468089e702e168b21231f8b25991b49b436e048fb",
+          "section": "Cláusula própria de IA e recomendações a autores, revisores e editores",
+          "lineRanges": [
+            [
+              62,
+              88
+            ],
+            [
+              139,
+              149
+            ],
+            [
+              179,
+              190
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 8466
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:11.276Z"
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas na recuperação do ciclo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. A política do título detalha autoria humana, declarações diferenciadas, auxílio a revisores e editores e vedação de instruções ocultas. As fases de revisão preservam confidencialidade e julgamento humano. A nota foi ampliada para refletir o texto, mantendo os códigos.",
       "changedFields": []
     },
     {
@@ -4342,7 +5140,15 @@
           "queriedAt": "2026-12-19T13:03:13.094Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.nature.com/nature-portfolio/editorial-policies/ai",
+          "line": 75,
+          "checkedAt": "2026-12-21T12:58:02Z",
+          "access": "extraction-unavailable"
+        }
+      ]
     },
     {
       "key": "[\"Editora\",\"Wiley\",\"MUL\",\"Internacional\"]",
@@ -4361,7 +5167,18 @@
           "queriedAt": "2026-12-19T13:03:13.094Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://authors.wiley.com/ethics-guidelines/index.html",
+          "returnedUrl": "https://authors.wiley.com/ethics-guidelines/index.html",
+          "requestedLine": 108,
+          "checkedAt": "2026-12-21T13:00:37Z",
+          "firstLine": 74,
+          "lastLine": 162,
+          "access": "trecho-em-índice-com-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Editora\",\"Taylor & Francis\",\"MUL\",\"Internacional\"]",
@@ -4406,40 +5223,160 @@
     },
     {
       "key": "[\"Editora\",\"SAGE\",\"MUL\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:13.094Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "changed",
+      "checkedAt": "2026-12-21T13:03:27Z",
+      "reason": "A política atual explicita folha de rosto, corpo do manuscrito, Métodos e legendas conforme a finalidade. Amplia a descrição de usos substantivos e condiciona o acesso a material sigiloso a ferramenta e uso especificamente autorizados pela Sage, com sigilo preservado. A avaliação e a decisão permanecem humanas.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://www.sagepub.com/journals/publication-ethics-policies/artificial-intelligence-policy",
-          "owner": "SAGE",
+          "owner": "Sage",
+          "section": "Artificial intelligence policy: Authors, Peer reviewers and Journal editors",
+          "lineRanges": [
+            [
+              32,
+              153
+            ]
+          ],
+          "queriedAt": "2026-12-21T13:03:27Z",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:13.094Z"
+          "access": "read",
+          "freshness": "today",
+          "sha256": "940d994f5daf97565e101a30572c467687acdeaa60e68da3aeda0d370c45b9fe"
         }
       ],
-      "changedFields": []
+      "changedFields": [
+        "nota"
+      ],
+      "before": {
+        "nome": "SAGE",
+        "tipo": "Editora",
+        "area": "MUL",
+        "sub": "Multidisciplinar",
+        "geo": "Internacional",
+        "ano": null,
+        "gen": "Permitida",
+        "loc": "Múltiplos",
+        "rev": "Condicionado",
+        "img": "Permitidas c/ declaração",
+        "verif": "P",
+        "url": "https://www.sagepub.com/journals/publication-ethics-policies/artificial-intelligence-policy",
+        "nota": "Assistência à linguagem/estrutura dispensa declaração por autores e pareceristas. Uso generativo requer declaração na submissão e em Métodos ou Agradecimentos. Admitem-se visualizações e ilustrações representativas, não dados/imagens falsificados. A revisão humana não pode ser substituída nem manuscritos enviados a GenAI; a ajuda na redação do próprio parecer não autoriza avaliação automática."
+      },
+      "after": {
+        "nome": "SAGE",
+        "tipo": "Editora",
+        "area": "MUL",
+        "sub": "Multidisciplinar",
+        "geo": "Internacional",
+        "ano": null,
+        "gen": "Permitida",
+        "loc": "Múltiplos",
+        "rev": "Condicionado",
+        "img": "Permitidas c/ declaração",
+        "verif": "P",
+        "url": "https://www.sagepub.com/journals/publication-ethics-policies/artificial-intelligence-policy",
+        "nota": "A Sage exige declaração do uso substantivo na folha de rosto e no corpo do manuscrito. Detalhar uso metodológico em Métodos e identificar imagens geradas ou alteradas nas legendas. Correções básicas e funções rotineiras sem efeito substantivo são dispensadas. Ilustrações explicativas, visualizações de dados e dados sintéticos metodologicamente justificados podem ser usados sob validação humana e sem deturpar evidências. Pareceristas podem obter apoio limitado no próprio parecer. Uso material na revisão requer declaração. Material sigiloso só pode entrar em ferramenta e uso especificamente autorizados pela Sage e com sigilo preservado. Parecer científico e decisão editorial permanecem humanos."
+      },
+      "decisions": [
+        {
+          "field": "nota",
+          "reason": "A política atual explicita folha de rosto, corpo do manuscrito, Métodos e legendas conforme a finalidade. Amplia a descrição de usos substantivos e condiciona o acesso a material sigiloso a ferramenta e uso especificamente autorizados pela Sage, com sigilo preservado. A avaliação e a decisão permanecem humanas.",
+          "sourceUrls": [
+            "https://www.sagepub.com/journals/publication-ethics-policies/artificial-intelligence-policy"
+          ]
+        }
+      ]
     },
     {
       "key": "[\"Editora\",\"Oxford University Press\",\"MUL\",\"Reino Unido\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:13.094Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T12:58:06Z",
       "sources": [
         {
           "url": "https://academic.oup.com/pages/for-authors/journals/preparing-and-submitting-your-manuscript/ai-principles-for-oxford-journals",
           "owner": "Oxford University Press",
+          "queriedAt": "2026-12-21T12:58:06Z",
+          "sha256": "bdf5b701cba84a126caf845c04e22c81592be1ccc76558ec09aeaa5c687e7b6c",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              2470,
+              2507
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 4492
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:13.094Z"
+          "access": "read",
+          "freshness": "today"
+        },
+        {
+          "url": "https://academic.oup.com/pages/for-authors/journals/preparing-and-submitting-your-manuscript/ai-principles-for-oxford-journals/policy-on-ai-use-and-disclosure-for-oxford-journals-authors",
+          "owner": "Oxford University Press",
+          "queriedAt": "2026-12-21T12:57:54Z",
+          "sha256": "cb4b584a174f1b6e240c949310f8d979e83a122edeb0f1c369930b0a60343153",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              2470,
+              2518
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 5249
+          },
+          "official": true,
+          "access": "read",
+          "freshness": "today"
+        },
+        {
+          "url": "https://academic.oup.com/pages/for-authors/journals/preparing-and-submitting-your-manuscript/ethics",
+          "owner": "Oxford University Press",
+          "queriedAt": "2026-12-21T12:58:06Z",
+          "sha256": "a3ebb1818b2592fc05c23a71720f2a33ca03df20b183e71e3a7e16dfd665ec6e",
+          "section": "Disposições aplicáveis de autoria, transparência, avaliação, imagens ou sigilo conforme o escopo da fonte",
+          "lineRanges": [
+            [
+              2545,
+              2557
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 2652
+          },
+          "official": true,
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas na recuperação do ciclo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. Os princípios e a política para autores de 13/07/2026 confirmam as exceções, declaração em carta e Agradecimentos/Métodos, proteção de dados, responsabilização e distinção entre ilustrações e imagens factuais. A regra específica de cada título prevalece.",
       "changedFields": []
     },
     {
@@ -5763,7 +6700,18 @@
           "queriedAt": "2026-12-19T13:03:16.360Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://periodicos.sbu.unicamp.br/ojs/index.php/tla/ia",
+          "returnedUrl": "https://periodicos.sbu.unicamp.br/ojs/index.php/tla/ia",
+          "requestedLine": 14,
+          "checkedAt": "2026-12-21T12:58:06Z",
+          "firstLine": 0,
+          "lastLine": 38,
+          "access": "trecho-em-índice-com-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Journal of Open Source Software (JOSS)\",\"EXA\",\"Internacional\"]",
@@ -6079,7 +7027,18 @@
           "queriedAt": "2026-12-19T13:03:16.573Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://dukeupress.edu/critical-ai",
+          "returnedUrl": "https://dukeupress.edu/critical-ai",
+          "requestedLine": 320,
+          "checkedAt": "2026-12-21T12:58:04Z",
+          "firstLine": 248,
+          "lastLine": 424,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Revista da ANPEGE\",\"HUM\",\"Brasil\"]",
@@ -6098,7 +7057,18 @@
           "queriedAt": "2026-12-19T13:03:16.573Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://ojs.ufgd.edu.br/anpege/aipolicy",
+          "returnedUrl": "https://ojs.ufgd.edu.br/anpege/aipolicy",
+          "requestedLine": 117,
+          "checkedAt": "2026-12-21T12:58:04Z",
+          "firstLine": 71,
+          "lastLine": 194,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Sociedade/associação\",\"The Electrochemical Society (ECS)\",\"EXA\",\"EUA\"]",
@@ -6255,23 +7225,47 @@
           "queriedAt": "2026-12-19T13:03:17.389Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://revistadedireito.fae.edu/direito/politica-ia",
+          "returnedUrl": "https://revistadedireito.fae.edu/direito/politica-ia",
+          "requestedLine": 47,
+          "checkedAt": "2026-12-21T12:58:05Z",
+          "firstLine": 27,
+          "lastLine": 84,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Revista de Segurança, Desenvolvimento e Defesa\",\"HUM\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:17.389Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T12:58:05Z",
+      "reason": "A revista mantém responsabilidade humana, declaração e validação de linguagem, tradução, programação, visualização e dados. Veda IA na avaliação de manuscritos por pareceristas. O processamento externo de material confidencial exige autorização da revista e garantias institucionais. A equipe editorial pode usar apoio instrumental sob sigilo e decisão humana.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://rsdd.esd.gov.br/index.php/rsdd/polIA",
-          "owner": "Revista de Segurança, Desenvolvimento e Defesa",
+          "owner": "Escola Superior de Defesa / Revista de Segurança, Desenvolvimento e Defesa",
+          "section": "Diretrizes para autores, declaração, pareceristas e editores",
+          "lineRanges": [
+            [
+              68,
+              128
+            ]
+          ],
+          "queriedAt": "2026-12-21T12:58:05Z",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:17.389Z"
+          "access": "read",
+          "freshness": "today",
+          "sha256": "a02cb1b3a590e9e2aa52adaad4810c2fa54541cd3079b120e5152ae513facd56"
         }
       ],
       "changedFields": []
@@ -6397,7 +7391,7 @@
     {
       "key": "[\"Editora\",\"Editora UFPR\",\"MUL\",\"Brasil\"]",
       "outcome": "unresolved",
-      "reason": "A consulta inicial não retornou texto normativo legível. É preciso seguir a documentação oficial complementar para resolver a ficha. Os campos anteriores permanecem.",
+      "reason": "A página oficial e o Edital 01/2026 retornaram texto. Os itens 2.3.4.1 e 2.3.4.2 distinguem a declaração negativa para originais e traduções nos Anexos I e II do registro do apoio instrumental e de sua etapa. Falta cotejar os formulários e o manual para resolver os exemplos e o alcance da declaração da ficha vigente.",
       "checkedAt": "2026-12-19T13:03:17.693Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
@@ -6411,7 +7405,18 @@
           "queriedAt": "2026-12-19T13:03:17.693Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://editora.ufpr.br/publique-conosco/",
+          "returnedUrl": "https://editora.ufpr.br/publique-conosco/",
+          "requestedLine": 35,
+          "checkedAt": "2026-12-21T12:58:05Z",
+          "firstLine": 0,
+          "lastLine": 71,
+          "access": "trecho-em-índice-com-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Revista Direito GV\",\"SOC\",\"Brasil\"]",
@@ -6529,7 +7534,18 @@
           "queriedAt": "2026-12-19T13:03:18.112Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://periodicos.ufrn.br/informacao/IA",
+          "returnedUrl": "https://periodicos.ufrn.br/informacao/IA",
+          "requestedLine": 10,
+          "checkedAt": "2026-12-21T12:58:03Z",
+          "firstLine": 0,
+          "lastLine": 44,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Revista Digital Constituição e Garantia de Direitos\",\"SOC\",\"Brasil\"]",
@@ -6581,25 +7597,56 @@
           "queriedAt": "2026-12-19T13:03:18.112Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.periodicos.ufrn.br/RevSaridh/diretrizesdeusodeia",
+          "returnedUrl": "https://www.periodicos.ufrn.br/RevSaridh/diretrizesdeusodeia",
+          "requestedLine": 10,
+          "checkedAt": "2026-12-21T12:58:04Z",
+          "firstLine": 0,
+          "lastLine": 54,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Editora\",\"Oxford University Press (livros)\",\"MUL\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:18.112Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T12:58:04Z",
       "sources": [
         {
           "url": "https://academic.oup.com/pages/for-authors/books/author-use-of-artificial-intelligence",
-          "owner": "Oxford University Press (livros)",
+          "owner": "Oxford University Press",
+          "queriedAt": "2026-12-21T12:58:04Z",
+          "sha256": "edce7e4f6603586b2a3600b1e7ca54e97a19a0eb24cbd5dfa39a7c341b804c9b",
+          "section": "Livro, referência e publicação de pesquisa por artigo: autoria, regras, declaração e revisão",
+          "lineRanges": [
+            [
+              2491,
+              2533
+            ]
+          ],
+          "normalization": {
+            "diff": 0,
+            "trimLinks": false,
+            "keepBlank": false,
+            "sep": "\n",
+            "length": 5234
+          },
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:18.112Z"
+          "access": "read",
+          "freshness": "today"
         }
       ],
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "reason": "As seções da fonte oficial recapturadas na recuperação do ciclo, com aplicação comprovada a esta identidade, coincidem por SHA-256 com o contraste verificado no ciclo anterior. As orientações para livros da OUP mantêm autorização editorial escrita para conteúdo criado por IA, declaração em múltiplas etapas, limites de dados e imagens e vedação à entrada de propostas e manuscritos por pareceristas em ferramentas generativas.",
       "changedFields": []
     },
     {
@@ -6619,7 +7666,18 @@
           "queriedAt": "2026-12-19T13:03:18.112Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://press.princeton.edu/resources/prepare-and-submit-your-manuscript",
+          "returnedUrl": "https://press.princeton.edu/resources/prepare-and-submit-your-manuscript",
+          "requestedLine": 97,
+          "checkedAt": "2026-12-21T12:58:04Z",
+          "firstLine": 66,
+          "lastLine": 229,
+          "access": "trecho-em-índice-com-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Engineering Perspective\",\"ENG\",\"Internacional\"]",
@@ -6638,7 +7696,18 @@
           "queriedAt": "2026-12-19T13:03:18.259Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://dergipark.org.tr/en/pub/engineeringperspective/page/20603",
+          "returnedUrl": "https://dergipark.org.tr/en/pub/engineeringperspective/page/20603",
+          "requestedLine": 77,
+          "checkedAt": "2026-12-21T12:58:08Z",
+          "firstLine": 61,
+          "lastLine": 107,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Transactions on Engineering and Computing Sciences\",\"ENG\",\"Internacional\"]",
@@ -6690,7 +7759,18 @@
           "queriedAt": "2026-12-19T13:03:18.259Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://periodicos.ufc.br/revistacienciaagronomica/politicaeditorial",
+          "returnedUrl": "https://periodicos.ufc.br/revistacienciaagronomica/politicaeditorial",
+          "requestedLine": 117,
+          "checkedAt": "2026-12-21T12:58:08Z",
+          "firstLine": 89,
+          "lastLine": 191,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Sociedade/associação\",\"American Institute of Aeronautics and Astronautics (AIAA)\",\"ENG\",\"EUA\"]",
@@ -6760,19 +7840,36 @@
     },
     {
       "key": "[\"Periódico\",\"Reviews in Agricultural Science\",\"AGR\",\"Japão\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:19.360Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T12:58:08Z",
+      "reason": "O guia de 2026 mantém declaração após a disponibilidade de dados, verificação humana de texto, figuras, tabelas e referências e salvaguardas contra distorção da evidência. As obrigações de editores e revisores preservam o sigilo, sem cláusula de IA para pareceristas. O exame editorial de indícios de conteúdo gerativo exige apreciação humana.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://www.jstage.jst.go.jp/guide/ras/8/51785/-char/en/INSTRUCTIONS_TO_AUTHORS_20260612.pdf",
-          "owner": "Reviews in Agricultural Science",
+          "owner": "Reviews in Agricultural Science / Japanese Society for Agricultural Science",
+          "section": "Instruções de 2026: uso de IA e responsabilidades de editores e pareceristas",
+          "lineRanges": [
+            [
+              212,
+              252
+            ],
+            [
+              288,
+              324
+            ]
+          ],
+          "queriedAt": "2026-12-21T12:58:08Z",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:19.360Z"
+          "access": "read",
+          "freshness": "today",
+          "sha256": "8f5076cd0521d8117a3d380fe86020326a930664bf946f288ad5b2d786911d11"
         }
       ],
       "changedFields": []
@@ -6794,7 +7891,18 @@
           "queriedAt": "2026-12-19T13:03:19.360Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.scielo.br/journal/rcf/about/",
+          "returnedUrl": "https://www.scielo.br/journal/rcf/about/",
+          "requestedLine": 40,
+          "checkedAt": "2026-12-21T12:58:09Z",
+          "firstLine": 0,
+          "lastLine": 85,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Nature Computational Science\",\"EXA\",\"Internacional\"]",
@@ -6813,7 +7921,15 @@
           "queriedAt": "2026-12-19T13:03:19.360Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.nature.com/natcomputsci/natcomputsci/editorial-policies/ai",
+          "line": 57,
+          "checkedAt": "2026-12-21T12:58:08Z",
+          "access": "extraction-unavailable"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Nature Geoscience\",\"EXA\",\"Internacional\"]",
@@ -6832,7 +7948,15 @@
           "queriedAt": "2026-12-19T13:03:19.360Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.nature.com/ngeo/editorial-policies/ai",
+          "line": 78,
+          "checkedAt": "2026-12-21T12:58:10Z",
+          "access": "extraction-unavailable"
+        }
+      ]
     },
     {
       "key": "[\"Editora\",\"Vilnius Gediminas Technical University (VILNIUS TECH)\",\"ENG\",\"Europa\"]",
@@ -6851,7 +7975,18 @@
           "queriedAt": "2026-12-19T13:03:19.360Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://bmee.vilniustech.lt/index.php/JCEM/publishing-policies",
+          "returnedUrl": "https://bmee.vilniustech.lt/index.php/JCEM/publishing-policies",
+          "requestedLine": 2,
+          "checkedAt": "2026-12-21T12:58:10Z",
+          "firstLine": 0,
+          "lastLine": 145,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Rev Rene\",\"SAU\",\"Brasil\"]",
@@ -6937,7 +8072,15 @@
           "queriedAt": "2026-12-19T13:03:20.076Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://periodicos.fclar.unesp.br/iniciativa/pt_BR/usoIA",
+          "line": 37,
+          "checkedAt": "2026-12-21T12:58:08Z",
+          "access": "extraction-unavailable"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Vivência: Revista de Antropologia (UFRN)\",\"HUM\",\"Brasil\"]",
@@ -6989,7 +8132,18 @@
           "queriedAt": "2026-12-19T13:03:20.076Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://rbg.ibge.gov.br/index.php/rbg/about/submissions",
+          "returnedUrl": "https://rbg.ibge.gov.br/index.php/rbg/about/submissions",
+          "requestedLine": 22,
+          "checkedAt": "2026-12-21T12:58:08Z",
+          "firstLine": 0,
+          "lastLine": 112,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Antropolítica: Revista Contemporânea de Antropologia (UFF)\",\"HUM\",\"Brasil\"]",
@@ -7008,23 +8162,51 @@
           "queriedAt": "2026-12-19T13:03:20.076Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://periodicos.uff.br/antropolitica/politicas",
+          "returnedUrl": "https://periodicos.uff.br/antropolitica/politicas",
+          "requestedLine": 54,
+          "checkedAt": "2026-12-21T12:58:08Z",
+          "firstLine": 29,
+          "lastLine": 120,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Revista Brasileira de Ensino de Física (RBEF)\",\"EXA\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:19.955Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-21T13:03:27Z",
+      "reason": "O título mantém apoio linguístico sob responsabilidade humana, declaração para uso substantivo e descrição metodológica. A revisão com IA é desaconselhada e o apoio na redação do parecer requer proteção do manuscrito. Mantém decisões humanas. A cláusula de IA não estabelece regra específica para imagens gerativas.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://www.scielo.br/journal/rbef/about/#about",
-          "owner": "Revista Brasileira de Ensino de Física (RBEF)",
+          "owner": "Revista Brasileira de Ensino de Física / Sociedade Brasileira de Física",
+          "section": "Use of Artificial Intelligence Tools e avaliação por pares",
+          "lineRanges": [
+            [
+              100,
+              103
+            ],
+            [
+              157,
+              166
+            ]
+          ],
+          "queriedAt": "2026-12-21T13:03:27Z",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:19.955Z"
+          "access": "read",
+          "freshness": "today",
+          "sha256": "9f95fd683cbf7a95f5ab2f4e699c8ab2033d7f1c1d680622ae3e4a7245bfa804"
         }
       ],
       "changedFields": []
@@ -7046,7 +8228,18 @@
           "queriedAt": "2026-12-19T13:03:19.955Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://journals2.ums.ac.id/index.php/fg/aipolicy",
+          "returnedUrl": "https://journals2.ums.ac.id/index.php/fg/aipolicy",
+          "requestedLine": 22,
+          "checkedAt": "2026-12-21T12:58:08Z",
+          "firstLine": 0,
+          "lastLine": 64,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Revista de Geografia (PPGEO/UFJF)\",\"HUM\",\"Brasil\"]",
@@ -7065,7 +8258,18 @@
           "queriedAt": "2026-12-19T13:03:19.955Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://periodicos.ufjf.br/index.php/geografia/about/submissions",
+          "returnedUrl": "https://periodicos.ufjf.br/index.php/geografia/about/submissions",
+          "requestedLine": 89,
+          "checkedAt": "2026-12-21T12:58:08Z",
+          "firstLine": 62,
+          "lastLine": 149,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"GEOUSP — Espaço e Tempo\",\"HUM\",\"Brasil\"]",
@@ -7084,7 +8288,18 @@
           "queriedAt": "2026-12-19T13:03:19.955Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://new.scielo.br/journal/geo/about/?ilang=pt_BR",
+          "returnedUrl": "https://new.scielo.br/journal/geo/about/?ilang=pt_BR",
+          "requestedLine": 193,
+          "checkedAt": "2026-12-21T12:58:11Z",
+          "firstLine": 115,
+          "lastLine": 308,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Editora\",\"UCL Press (livros)\",\"MUL\",\"Reino Unido\"]",
@@ -7185,7 +8400,15 @@
           "queriedAt": "2026-12-19T13:03:19.710Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://publications.ersnet.org/authors/generative-artificial-intelligence",
+          "line": 36,
+          "checkedAt": "2026-12-21T12:58:11Z",
+          "access": "extraction-unavailable"
+        }
+      ]
     },
     {
       "key": "[\"Editora\",\"Bristol University Press / Policy Press (periódicos)\",\"SOC\",\"Reino Unido\"]",
@@ -7204,7 +8427,18 @@
           "queriedAt": "2026-12-19T13:03:19.710Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://bristoluniversitypress.co.uk/journals/author-toolkit/publication-ethics-policy/authors",
+          "returnedUrl": "https://bristoluniversitypress.co.uk/journals/author-toolkit/publication-ethics-policy/authors",
+          "requestedLine": 8,
+          "checkedAt": "2026-12-21T12:58:12Z",
+          "firstLine": 0,
+          "lastLine": 84,
+          "access": "trecho-em-índice-sem-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Educação em Revista (UFMG)\",\"HUM\",\"Brasil\"]",
@@ -7223,7 +8457,18 @@
           "queriedAt": "2026-12-19T13:03:19.710Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://www.scielo.br/journal/edur/about/",
+          "returnedUrl": "https://www.scielo.br/journal/edur/about/",
+          "requestedLine": 198,
+          "checkedAt": "2026-12-21T12:58:12Z",
+          "firstLine": 176,
+          "lastLine": 269,
+          "access": "trecho-em-índice-com-rastreio-do-dia"
+        }
+      ]
     },
     {
       "key": "[\"Sociedade/associação\",\"Fórum de Editores da ANPOLL (FEANPOLL)\",\"LLA\",\"Brasil\"]",
@@ -7242,7 +8487,15 @@
           "queriedAt": "2026-12-19T13:03:19.710Z"
         }
       ],
-      "changedFields": []
+      "changedFields": [],
+      "followUpAttempts": [
+        {
+          "url": "https://anpoll.org.br/forumeditores/wp-content/uploads/2025/10/RESOLUCAO-SOBRE-ETICA-E-INTEGRIDADE-NA-PUBLICACAO-CIENTIFICA-DO-FORUM-DE-EDITORES-DE-PERIODICOS-DA-ANPOLL-2.pdf",
+          "line": 151,
+          "checkedAt": "2026-12-21T12:58:11Z",
+          "access": "extraction-unavailable"
+        }
+      ]
     },
     {
       "key": "[\"Sociedade/associação\",\"Wilson Ornithological Society\",\"BIO\",\"EUA\"]",
@@ -9119,10 +10372,10 @@
   ],
   "summary": {
     "total": 218,
-    "unchanged": 84,
-    "changed": 3,
+    "unchanged": 103,
+    "changed": 5,
     "added": 11,
-    "unresolved": 120,
+    "unresolved": 99,
     "canClose": false
   }
 }
