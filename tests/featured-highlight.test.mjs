@@ -15,7 +15,7 @@ test("os destaques mudam à meia-noite pelo horário de Brasília", async ({ moc
     "./radarPeriod": moduleUrl(compile("radarPeriod.ts")),
   };
   const feature = compile("FeaturedDebate.tsx").replace(/from "([^"]+)"/g, (_, specifier) => `from "${dependencies[specifier] ?? import.meta.resolve(specifier)}"`);
-  const { FeaturedDebate, featuredEdition, featuredPeriod } = await import(moduleUrl(feature));
+  const { FeaturedDebate, featuredEdition, featuredPeriod, isPastFeaturedEdition } = await import(moduleUrl(feature));
   assert.equal(featuredEdition(new Date("2026-11-28T02:59:59.999Z")), "education");
   assert.equal(featuredEdition(new Date("2026-11-28T03:00:00.000Z")), "cnpq");
   assert.equal(featuredEdition(new Date("2026-12-06T02:59:59.999Z")), "cnpq");
@@ -39,6 +39,37 @@ test("os destaques mudam à meia-noite pelo horário de Brasília", async ({ moc
       assert.ok(markup.includes(asset));
       assert.ok(fs.existsSync(`public/${asset}`));
     }
+  }
+
+  const anthropicLaunch = new Date("2026-12-27T03:00:00.000Z");
+  const productivityLaunch = new Date("2027-01-03T03:00:00.000Z");
+  assert.equal(featuredEdition(new Date(anthropicLaunch.getTime() - 1)), "fieldGuide");
+  assert.equal(featuredEdition(anthropicLaunch), "anthropic");
+  assert.equal(featuredEdition(new Date(productivityLaunch.getTime() - 1)), "anthropic");
+  assert.equal(featuredEdition(productivityLaunch), "productivity");
+  assert.equal(isPastFeaturedEdition("anthropic-salvaguardas-20261227", "fieldGuide"), false);
+  assert.equal(isPastFeaturedEdition("anthropic-salvaguardas-20261227", "anthropic"), false);
+  assert.equal(isPastFeaturedEdition("anthropic-salvaguardas-20261227", "productivity"), true);
+  assert.equal(isPastFeaturedEdition("guia-llms-20261220", "anthropic"), true);
+  assert.equal(isPastFeaturedEdition("retrospectiva-ia-20261206", "productivity"), true);
+
+  mock.timers.setTime(productivityLaunch.getTime());
+  for (const [language, title, period, alt, prefix] of [
+    ["pt", "Quem ganha mais produtividade com a IA?", "3 a 9 jan 2027", "Dois profissionais de gerações diferentes", "/observatorio-ia/?item="],
+    ["en", "Who gets the biggest productivity gains from AI?", "Jan 3–9, 2027", "Two professionals from different generations", "/observatorio-ia/en/?item="],
+  ]) {
+    const markup = renderToStaticMarkup(createElement(FeaturedDebate, { language, weeklyBadge: true }));
+    assert.ok(markup.includes(title));
+    assert.ok(markup.includes("<strong>Carlos Hiroshi Usirono</strong>"));
+    assert.ok(markup.includes(`alt="${alt}`));
+    assert.ok(markup.includes(`${prefix}documento-estadao-usirono-ia-experientes-20261221#item`));
+    for (const source of ["estadao.com.br/opiniao/espaco-aberto/como-a-ia-devolveu-vantagem-aos-experientes", "academic.oup.com/qje", "pubmed.ncbi.nlm.nih.gov/37440646", "10.1287/orsc.2025.21838", "10.1287/mnsc.2024.06909", "meta-analysis.cz/ai-productivity/paper"]) assert.ok(markup.includes(source));
+    for (const width of [640, 1280]) {
+      const asset = `covers/ia-experiencia-produtividade-2027-01-03-${width}.webp`;
+      assert.ok(markup.includes(asset));
+      assert.ok(fs.existsSync(`public/${asset}`));
+    }
+    assert.equal(featuredPeriod(language), period);
   }
 });
 

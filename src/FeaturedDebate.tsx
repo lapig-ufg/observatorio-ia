@@ -391,17 +391,146 @@ const fieldGuideEditions = {
   },
 } as const;
 
-const editions = { course: courseEditions, education: educationEditions, cnpq: cnpqEditions, retrospective: retrospectiveEditions, fieldGuide: fieldGuideEditions } as const;
+const anthropicLinks = {
+  announcement: "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+  metr: "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+  lambert: "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+  evaluation: "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+} as const;
+
+const anthropicEditions = {
+  pt: {
+    startsOn: "2026-12-27",
+    kicker: "Em destaque...",
+    period: "27 dez 2026 a 2 jan 2027",
+    eyebrow: "Segurança e pesquisa independente",
+    title: "Claude, segurança e pesquisa independente",
+    lead: "A Anthropic quer reduzir a assistência de seus modelos públicos à pesquisa sobre pré-treinamento de grandes modelos de linguagem. Como saber se a redução de risco compensa o custo para quem estuda esses sistemas fora dos grandes laboratórios?",
+    imageAlt: "Artigos científicos e uma tabela comparativa impressa sobre uma mesa.",
+    imageCredit: "Ilustração do acervo do Observatório UFG-IA, gerada com IA",
+    explore: "Riscos, acesso e escrutínio",
+    first: "A empresa prevê bloqueios visíveis para essas tarefas a partir do próximo Claude Opus e relata mudanças no treinamento dos modelos públicos para desacelerar ganhos de capacidade nessa área. Os modelos internos de pesquisa ficam isentos. O alcance das salvaguardas no uso real ainda precisa ser medido.",
+    second: "Uma avaliação independente pode medir a redução da assistência considerada de alto risco, a frequência de bloqueios de tarefas legítimas e as condições de acesso para verificar e publicar os resultados.",
+    quick: [{ kind: "document", label: "Ler o comunicado da Anthropic (em inglês)", href: anthropicLinks.announcement }],
+    cards: [
+      { meta: "Evidência", title: "O que se mediu dentro do laboratório", description: "Em novembro, a METR estimou que, desde outubro de 2025, o ritmo de melhora das pontuações da Anthropic em um índice de testes foi 1,9 vez o anterior, com intervalo de confiança de 95% de 1,5 a 2,8 vezes. O resultado é específico daquele índice e não mede o efeito das salvaguardas de dezembro.", links: [{ kind: "document", label: "Ler o relatório da METR (em inglês)", href: anthropicLinks.metr }] },
+      { meta: "Acesso", title: "Quem pode replicar e contestar", description: "A Anthropic reconhece que os bloqueios podem atingir trabalho legítimo. Nathan Lambert argumenta que concentrar o acesso aos meios de avaliar esses sistemas enfraquece o escrutínio externo.", links: [{ kind: "document", label: "Ler Nathan Lambert (em inglês)", href: anthropicLinks.lambert }] },
+      { meta: "Governança", title: "Como avaliar as salvaguardas", description: "Acesso suficiente para verificar resultados, indicadores de bloqueios indevidos e liberdade para publicar achados desfavoráveis permitem avaliar o ganho real de segurança. A própria Anthropic propõe garantias para avaliadores externos.", links: [{ kind: "document", label: "Ver a proposta para avaliadores (em inglês)", href: anthropicLinks.evaluation }] },
+    ],
+  },
+  en: {
+    kicker: "Featured",
+    period: "Dec 27, 2026–Jan 2, 2027",
+    eyebrow: "Safety and independent research",
+    title: "Claude, safety and independent research",
+    lead: "Anthropic wants its public models to provide less assistance with large language model pretraining research. How can we tell whether the reduction in risk justifies the cost to researchers who study these systems outside major labs?",
+    imageAlt: "Research articles and a printed comparison table on a desk.",
+    imageCredit: "AI-generated illustration from the UFG-AI Observatory collection",
+    explore: "Risk, access and scrutiny",
+    first: "The company plans visible blocks on these tasks starting with its next Claude Opus model. It also reports changes to public-model training to slow capability gains in this area. Internal research models are exempt. The effects of the safeguards in practice still need to be measured.",
+    second: "Independent evaluation can measure how much high-risk assistance is reduced, how often legitimate tasks are blocked, and whether outside researchers have the access needed to verify and publish the results.",
+    quick: [{ kind: "document", label: "Read Anthropic’s announcement", href: anthropicLinks.announcement }],
+    cards: [
+      { meta: "Evidence", title: "What was measured inside the lab", description: "In November, METR estimated that since October 2025 Anthropic’s scores on a benchmark index had improved at 1.9 times their previous rate, with a 95% confidence interval of 1.5 to 2.8 times. The finding concerns that index and does not measure the effect of the December safeguards.", links: [{ kind: "document", label: "Read METR’s report", href: anthropicLinks.metr }] },
+      { meta: "Access", title: "Who can replicate and challenge the results", description: "Anthropic acknowledges that the blocks can affect legitimate work. Nathan Lambert argues that concentrating the means to evaluate these systems weakens external scrutiny.", links: [{ kind: "document", label: "Read Nathan Lambert’s analysis", href: anthropicLinks.lambert }] },
+      { meta: "Governance", title: "How to evaluate the safeguards", description: "Adequate access, figures on misplaced blocks and the freedom to publish unfavorable results would make it possible to assess the safety gains. Anthropic itself proposes safeguards for outside evaluators.", links: [{ kind: "document", label: "See the proposal for external evaluators", href: anthropicLinks.evaluation }] },
+    ],
+  },
+} as const;
+
+const productivityLinks = {
+  article: "https://www.estadao.com.br/opiniao/espaco-aberto/como-a-ia-devolveu-vantagem-aos-experientes/",
+  itemPt: "https://lapig-ufg.github.io/observatorio-ia/?item=documento-estadao-usirono-ia-experientes-20261221#item",
+  itemEn: "https://lapig-ufg.github.io/observatorio-ia/en/?item=documento-estadao-usirono-ia-experientes-20261221#item",
+  support: "https://academic.oup.com/qje/article/140/2/889/7990658",
+  writing: "https://pubmed.ncbi.nlm.nih.gov/37440646/",
+  consulting: "https://doi.org/10.1287/orsc.2025.21838",
+  kenya: "https://doi.org/10.1287/mnsc.2024.06909",
+  research: "https://meta-analysis.cz/ai-productivity/paper/",
+} as const;
+
+const productivityEditions = {
+  pt: {
+    startsOn: "2027-01-03",
+    kicker: "Em destaque...",
+    period: "3 a 9 jan 2027",
+    eyebrow: "IA, trabalho e experiência",
+    title: "Quem ganha mais produtividade com a IA?",
+    author: "Carlos Hiroshi Usirono",
+    affiliation: "Autor do artigo que motiva a análise · Estadão, Espaço Aberto",
+    lead: "Aos 64 anos, Usirono relata que passou a preparar simulações, análises estatísticas e casos de MBA em uma fração do tempo. Ele atribui o ganho à combinação de velocidade com o repertório de quem sabe formular uma pergunta e avaliar a resposta. Quem melhora mais, quem está começando ou quem já domina a tarefa?",
+    imageAlt: "Dois profissionais de gerações diferentes conferem juntos uma proposta no computador e fazem anotações no papel.",
+    imageCredit: "Ilustração editorial gerada com IA · Observatório UFG-IA",
+    explore: "O que os estudos mediram",
+    first: "Ganhar mais em termos relativos e terminar na frente são coisas diferentes. Se uma pessoa passa de 5 para 7 entregas por hora e outra de 10 para 13, a primeira ganha 40% e a segunda, 30%. A segunda ganha mais entregas por hora e termina com a maior produção. O exemplo pressupõe entregas comparáveis em qualidade.",
+    second: "A IA pode acelerar quem está aprendendo e ampliar o alcance de quem já tem repertório para orientar e conferir o trabalho. Para comparar os ganhos, vale medir o tempo até a entrega validada, incluindo revisão e retrabalho, e informar o desempenho antes e depois.",
+    quick: [
+      { kind: "document", label: "Ler o artigo no Estadão", href: productivityLinks.article },
+      { kind: "document", label: "Ver a ficha no acervo", href: productivityLinks.itemPt },
+    ],
+    cards: [
+      { meta: "Atendimento e redação", title: "Quando a IA encurta a curva de aprendizagem", description: "Entre 5.172 agentes de atendimento, os casos resolvidos por hora subiram 15% em média. Os maiores ganhos vieram entre recém-chegados e agentes de menor desempenho inicial. Em um experimento separado com 453 profissionais, as tarefas de redação levaram 40% menos tempo e a qualidade dos textos subiu 18% em média. A diferença de desempenho diminuiu.", links: [{ kind: "document", label: "Estudo de atendimento", href: productivityLinks.support }, { kind: "document", label: "Experimento de redação", href: productivityLinks.writing }] },
+      { meta: "Consultoria", title: "A mesma ferramenta ajuda em umas tarefas e atrapalha em outras", description: "No experimento com a Boston Consulting Group, consultores de menor pontuação inicial ganharam mais nas tarefas que o GPT-4 executava bem. Quem partia de pontuação mais alta também melhorou. Em outra tarefa, que exigia interpretar evidências para recomendar uma ação, os grupos com IA acertaram, em média, 19 pontos percentuais a menos que o controle.", links: [{ kind: "document", label: "Experimento com consultores", href: productivityLinks.consulting }] },
+      { meta: "Pequenos negócios", title: "O valor de escolher quais conselhos aplicar", description: "Entre 640 donos de negócios no Quênia, oferecer um assistente no WhatsApp teve efeito médio indistinguível de zero no índice de faturamento e lucros. Em relação ao controle, os negócios que partiam de desempenho abaixo da mediana perderam 0,08 desvio-padrão. Para os que estavam acima da mediana, a estimativa foi de +0,16 desvio-padrão, com intervalo de confiança que inclui zero. O desempenho inicial do negócio definiu os grupos.", links: [{ kind: "document", label: "Experimento no Quênia", href: productivityLinks.kenya }] },
+      { meta: "Pesquisa acadêmica", title: "Ganhos em diferentes etapas da carreira", description: "Em um estudo preliminar com 276 pesquisadores, Aparicio e colegas encontraram benefícios da IA para reproduzir resultados e detectar erros. As diferenças de ganho entre etapas da carreira foram imprecisas e variaram conforme a tarefa.", links: [{ kind: "document", label: "Ler o documento de trabalho", href: productivityLinks.research }] },
+    ],
+  },
+  en: {
+    kicker: "Featured",
+    period: "Jan 3–9, 2027",
+    eyebrow: "AI, work and experience",
+    title: "Who gets the biggest productivity gains from AI?",
+    author: "Carlos Hiroshi Usirono",
+    affiliation: "Author of the article behind this analysis · Estadão, Espaço Aberto",
+    lead: "At 64, Usirono reports preparing simulations, statistical analyses and MBA case studies in a fraction of the time. He attributes the gain to combining speed with the experience needed to frame a question and assess the answer. Who improves most, people just starting out or people who already know the task well?",
+    imageAlt: "Two professionals from different generations review a proposal on a laptop and make notes on paper together.",
+    imageCredit: "AI-generated editorial illustration · UFG-AI Observatory",
+    explore: "What the studies measured",
+    first: "Improving most in relative terms and finishing ahead are different outcomes. If one person goes from 5 to 7 completed tasks per hour and another from 10 to 13, the first gains 40% and the second, 30%. The second gains more tasks per hour and finishes with higher output. The example assumes comparable quality.",
+    second: "AI can help people learn faster and expand what people with relevant expertise can do when they guide and check the work. To compare gains, measure the time to a validated result, including review and rework, and report performance before and after.",
+    quick: [
+      { kind: "document", label: "Read the Estadão article (Portuguese)", href: productivityLinks.article },
+      { kind: "document", label: "See the English catalog entry", href: productivityLinks.itemEn },
+    ],
+    cards: [
+      { meta: "Customer support and writing", title: "When AI shortens the learning curve", description: "Among 5,172 support agents, issues resolved per hour rose 15% on average. New hires and agents with lower baseline performance gained the most. In a separate experiment with 453 professionals, writing tasks took 40% less time and quality scores rose 18% on average. The performance gap narrowed.", links: [{ kind: "document", label: "Customer support study", href: productivityLinks.support }, { kind: "document", label: "Writing experiment", href: productivityLinks.writing }] },
+      { meta: "Consulting", title: "The same tool helps on some tasks and hurts on others", description: "In the Boston Consulting Group experiment, consultants with lower baseline scores gained the most on tasks GPT-4 handled well. Those with higher scores also improved. On a separate task that required interpreting evidence to recommend an action, average accuracy in the AI groups was 19 percentage points lower than in the control group.", links: [{ kind: "document", label: "Consulting experiment", href: productivityLinks.consulting }] },
+      { meta: "Small businesses", title: "What matters is which advice people put into practice", description: "Among 640 business owners in Kenya, offering an assistant on WhatsApp had an average effect on revenue and profit that was statistically indistinguishable from zero. On the combined index, the effect was −0.08 standard deviations for businesses below the baseline median and +0.16 above it, with a confidence interval that includes zero for the latter. Baseline business performance defined the groups.", links: [{ kind: "document", label: "Kenya field experiment", href: productivityLinks.kenya }] },
+      { meta: "Academic research", title: "Gains across career stages", description: "In a preliminary study involving 276 researchers, Aparicio and colleagues found that AI helped participants reproduce results and detect errors. Differences in gains across career stages were imprecise and varied by task.", links: [{ kind: "document", label: "Read the working paper", href: productivityLinks.research }] },
+    ],
+  },
+} as const;
+
+const editions = { course: courseEditions, education: educationEditions, cnpq: cnpqEditions, retrospective: retrospectiveEditions, fieldGuide: fieldGuideEditions, anthropic: anthropicEditions, productivity: productivityEditions } as const;
+type EditionKey = keyof typeof editions;
+const archivedEditions: Partial<Record<string, EditionKey>> = {
+  "do-chat-ao-agente-20261115": "course",
+  "ia-educacao-brasileira-20261120": "education",
+  "ia-pesquisa-ensino-cnpq-20261128": "cnpq",
+  "retrospectiva-ia-20261206": "retrospective",
+  "guia-llms-20261220": "fieldGuide",
+  "anthropic-salvaguardas-20261227": "anthropic",
+};
+
+export function isPastFeaturedEdition(eventLabel: string, current: EditionKey) {
+  const key = archivedEditions[eventLabel];
+  return key === undefined || editions[key].pt.startsOn < editions[current].pt.startsOn;
+}
+
 const coverImages = {
   course: { src: "do-chat-ao-agente/assets/img/domino.jpg", width: 1600, height: 900 },
   education: { src: "covers/ia-educacao-brasileira-2026-11-22-1280.webp", small: "covers/ia-educacao-brasileira-2026-11-22-640.webp", width: 1280, height: 720 },
   cnpq: { src: "covers/ia-pesquisa-cnpq-2026-11-29-1280.webp", small: "covers/ia-pesquisa-cnpq-2026-11-29-640.webp", width: 1280, height: 720 },
   retrospective: { src: "covers/retrospectiva-ia-2026-ilustracao-1280.webp", small: "covers/retrospectiva-ia-2026-ilustracao-640.webp", width: 1280, height: 853 },
   fieldGuide: { src: "covers/guia-llms-trabalho-analitico-2026-12-20-1280.webp", small: "covers/guia-llms-trabalho-analitico-2026-12-20-640.webp", width: 1280, height: 853 },
+  anthropic: { src: "covers/politicas-publicacao-cientifica-2026-10-18-1280.webp", small: "covers/politicas-publicacao-cientifica-2026-10-18-640.webp", width: 1280, height: 720 },
+  productivity: { src: "covers/ia-experiencia-produtividade-2027-01-03-1280.webp", small: "covers/ia-experiencia-produtividade-2027-01-03-640.webp", width: 1280, height: 853 },
 } as const;
 
 export function featuredEdition(now = new Date()) {
   const date = radarDateWindow(now).end;
+  if (date >= productivityEditions.pt.startsOn) return "productivity";
+  if (date >= anthropicEditions.pt.startsOn) return "anthropic";
   if (date >= fieldGuideEditions.pt.startsOn) return "fieldGuide";
   if (date >= retrospectiveEditions.pt.startsOn) return "retrospective";
   if (date >= cnpqEditions.pt.startsOn) return "cnpq";

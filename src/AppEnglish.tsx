@@ -145,6 +145,29 @@ const ecosystemInitiativeTranslationsEnglish: Record<string, Pick<Initiative, "n
 
 const featuredHistoryEnglish = [
   {
+    "date": "Dec 27, 2026–Jan 2, 2027",
+    "source": "Anthropic · UFG-AI Observatory curation",
+    "title": "Claude, safety and independent research",
+    "summary": "This edition examines Anthropic’s pretraining research safeguards and their implications for replication and independent scrutiny.",
+    "links": [
+      { "label": "Read the announcement", "href": "https://www.anthropic.com/news/expanding-safeguards-ai-research" },
+      { "label": "See METR’s assessment", "href": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" },
+      { "label": "See the English catalog entry", "href": "https://lapig-ufg.github.io/observatorio-ia/en/?item=documento-anthropic-salvaguardas-pesquisa-ia-20261218#item" }
+    ],
+    "eventLabel": "anthropic-salvaguardas-20261227"
+  },
+  {
+    "date": "Dec 20–26, 2026",
+    "source": "Mário Barroso · The Nature Conservancy (TNC Brasil)",
+    "title": "A field guide to using LLMs in analytical work",
+    "summary": "The guide pairs conservation and spatial analysis examples with practices for checking responses, documenting use and protecting data. This edition connects those practices with CAPES Ordinance No. 494.",
+    "links": [
+      { "label": "Read Mário Barroso’s guide", "href": "https://barroso2501.github.io/guia-llm-conservacao/" },
+      { "label": "Read CAPES Ordinance No. 494 (Portuguese PDF)", "href": "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file" }
+    ],
+    "eventLabel": "guia-llms-20261220"
+  },
+  {
     "date": "Dec 6–19, 2026",
     "source": "Laerte Guimarães Ferreira · UFG-AI Observatory",
     "title": "AI in 2026: A Year in Review",

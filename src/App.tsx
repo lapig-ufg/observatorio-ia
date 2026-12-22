@@ -91,6 +91,29 @@ const ecosystemFeaturedInitiatives: Initiative[] = [
 
 const featuredHistory = [
   {
+    "date": "27 de dezembro de 2026 a 2 de janeiro de 2027",
+    "source": "Anthropic · curadoria do Observatório UFG-IA",
+    "title": "Claude, segurança e pesquisa independente",
+    "summary": "A edição examina as salvaguardas da Anthropic para pesquisa de pré-treinamento e suas implicações para a replicação e o escrutínio independente.",
+    "links": [
+      { "label": "Ler o comunicado (em inglês)", "href": "https://www.anthropic.com/news/expanding-safeguards-ai-research" },
+      { "label": "Ver a avaliação da METR (em inglês)", "href": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" },
+      { "label": "Ver a ficha no acervo", "href": "https://lapig-ufg.github.io/observatorio-ia/?item=documento-anthropic-salvaguardas-pesquisa-ia-20261218#item" }
+    ],
+    "eventLabel": "anthropic-salvaguardas-20261227"
+  },
+  {
+    "date": "20 a 26 de dezembro de 2026",
+    "source": "Mário Barroso · The Nature Conservancy (TNC Brasil)",
+    "title": "Guia de campo para usar LLMs no trabalho analítico",
+    "summary": "O guia combina exemplos de conservação e análise espacial com práticas de verificação, documentação e proteção de dados. A edição aproxima essas práticas da Portaria CAPES nº 494.",
+    "links": [
+      { "label": "Ler o guia de Mário Barroso", "href": "https://barroso2501.github.io/guia-llm-conservacao/" },
+      { "label": "Ler a Portaria CAPES nº 494 (PDF)", "href": "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file" }
+    ],
+    "eventLabel": "guia-llms-20261220"
+  },
+  {
     "date": "6 a 19 de dezembro de 2026",
     "source": "Laerte Guimarães Ferreira · Observatório UFG-IA",
     "title": "Retrospectiva IA 2026",

@@ -9,18 +9,19 @@ const bootstrap = readFileSync('public/analytics-bootstrap.js', 'utf8');
 test('published manifest includes every material in the latest scheduled edition', () => {
   const m = featuredManifest(source);
   assert.equal(m.schemaVersion, 1);
-  assert.equal(m.startsOn, '2026-12-19');
-  assert.equal(m.edition, 'Guia de campo para usar LLMs no trabalho analítico');
-  assert.deepEqual(m.editionAliases, ['A field guide to using LLMs in analytical work']);
-  assert.deepEqual(m.materials, [{
-    kind: 'document',
-    title: 'Ler o guia de Mário Barroso',
-    href: 'https://barroso2501.github.io/guia-llm-conservacao/',
-  }, {
-    kind: 'document',
-    title: 'Ler a Portaria CAPES nº 494 (PDF)',
-    href: 'https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file',
-  }]);
+  assert.equal(m.startsOn, '2027-01-03');
+  assert.equal(m.edition, 'Quem ganha mais produtividade com a IA?');
+  assert.deepEqual(m.editionAliases, ['Who gets the biggest productivity gains from AI?']);
+  assert.ok(m.materials.every(item => item.kind === 'document' && item.title));
+  assert.deepEqual(m.materials.map(item => item.href), [
+    'https://academic.oup.com/qje/article/140/2/889/7990658',
+    'https://pubmed.ncbi.nlm.nih.gov/37440646/',
+    'https://doi.org/10.1287/orsc.2025.21838',
+    'https://doi.org/10.1287/mnsc.2024.06909',
+    'https://meta-analysis.cz/ai-productivity/paper/',
+    'https://www.estadao.com.br/opiniao/espaco-aberto/como-a-ia-devolveu-vantagem-aos-experientes/',
+    'https://lapig-ufg.github.io/observatorio-ia/?item=documento-estadao-usirono-ia-experientes-20261221#item',
+  ]);
   assert.throws(() => featuredManifest(source.replaceAll('kind: "document"', 'kind: "unknown"')), /Invalid featured/);
   assert.throws(() => featuredManifest(source.replaceAll('href:', 'missingHref:')), /Missing featured/);
 });
