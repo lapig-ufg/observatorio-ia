@@ -71,6 +71,32 @@ test("os destaques mudam à meia-noite pelo horário de Brasília", async ({ moc
     }
     assert.equal(featuredPeriod(language), period);
   }
+
+  const skydiveLaunch = new Date("2027-01-10T03:00:00.000Z");
+  assert.equal(featuredEdition(new Date(skydiveLaunch.getTime() - 1)), "productivity");
+  assert.equal(featuredEdition(skydiveLaunch), "skydive");
+  assert.equal(isPastFeaturedEdition("usirono-produtividade-20270103", "anthropic"), false);
+  assert.equal(isPastFeaturedEdition("usirono-produtividade-20270103", "productivity"), false);
+  assert.equal(isPastFeaturedEdition("usirono-produtividade-20270103", "skydive"), true);
+  mock.timers.setTime(skydiveLaunch.getTime());
+  for (const [language, title, period, alt] of [
+    ["pt", "Quando a IA opera seu computador, o que você autoriza?", "10 a 16 jan 2027", "Uma mão repousa no trackpad"],
+    ["en", "When AI operates your computer, what are you authorizing?", "Jan 10–16, 2027", "A hand rests on the trackpad"],
+  ]) {
+    const markup = renderToStaticMarkup(createElement(FeaturedDebate, { language, weeklyBadge: true }));
+    const opening = markup.split('<details')[0];
+    assert.ok(opening.includes(title));
+    assert.ok(opening.includes(`alt="${alt}`));
+    assert.ok(opening.includes('href="https://drive.google.com/file/d/1zWtY4ZLJPxaRMn3SKddFDcq47EkMIM8O/view"'));
+    assert.ok(opening.includes('href="https://www.youtube.com/watch?v=yvkDQRxMd84"'));
+    if (language === "en") assert.ok(opening.includes("(Portuguese, 17:16)"));
+    for (const width of [640, 1280]) {
+      const asset = `covers/skydive-permissoes-2027-01-10-${width}.webp`;
+      assert.ok(opening.includes(asset));
+      assert.ok(fs.existsSync(`public/${asset}`));
+    }
+    assert.equal(featuredPeriod(language), period);
+  }
 });
 
 test("destaque bilíngue abre os gráficos no idioma da edição e preserva as edições anteriores", () => {

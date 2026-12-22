@@ -501,7 +501,64 @@ const productivityEditions = {
   },
 } as const;
 
-const editions = { course: courseEditions, education: educationEditions, cnpq: cnpqEditions, retrospective: retrospectiveEditions, fieldGuide: fieldGuideEditions, anthropic: anthropicEditions, productivity: productivityEditions } as const;
+const skydiveLinks = {
+  episode: "https://www.youtube.com/watch?v=yvkDQRxMd84",
+  ibm: "https://www.ibm.com/think/podcasts/mixture-of-experts/openai-skydive-gpt-6-3-astra-ai-agent-security",
+  help: "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows",
+  leastPrivilege: "https://csrc.nist.gov/glossary/term/least_privilege",
+  agentIdentity: "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation",
+  search: "https://www.youtube.com/watch?v=yvkDQRxMd84&t=1577s",
+} as const;
+
+const skydiveEditions = {
+  pt: {
+    startsOn: "2027-01-10",
+    kicker: "Em destaque...",
+    period: "10 a 16 jan 2027",
+    eyebrow: "Skydive e permissões dos agentes",
+    title: "Quando a IA opera seu computador, o que você autoriza?",
+    lead: "Você pede à IA que compare dois mapas. Ela pode abrir os arquivos, ler a legenda e preparar uma figura. A mesma interface pode chegar ao botão de publicar. O caso do Skydive aproxima o debate do Mixture of Experts do nosso podcast Quando a IA age no mundo real. Que decisões precisam continuar com a pessoa?",
+    imageAlt: "Uma mão repousa no trackpad de um computador que mostra dois mapas e um cursor perto do símbolo de compartilhamento.",
+    imageCredit: "Ilustração editorial gerada com IA · Observatório UFG-IA",
+    explore: "Permissões e supervisão na prática",
+    first: "Depois de discutir quem ganha produtividade com a IA, esta edição examina como delegar trabalho com segurança. David Zax, Olivia Buzek, Volkmar Uhlig e Aaron Baughman questionam, no Mixture of Experts, se os controles de acesso conseguem delimitar bem o que um agente pode fazer num computador com arquivos e contas abertas.",
+    second: "A Retrospectiva IA 2026 acompanha a chegada dos agentes que mexem em arquivos, executam programas e usam o navegador. O Skydive traz essa mudança para a mesa de trabalho. Ao delegar uma tarefa, defina a que a IA terá acesso, em que ponto precisa pedir autorização e como você irá conferir o resultado.",
+    quick: [
+      { kind: "audio", label: "Ouvir Quando a IA age no mundo real (17min16s)", href: retrospectiveLinks.audio },
+      { kind: "document", label: "Assistir ao episódio do Mixture of Experts (em inglês)", href: skydiveLinks.episode },
+    ],
+    cards: [
+      { meta: "Permissões", title: "Ver a tela, clicar e digitar", description: "No Mac, a documentação do Skydive distingue a permissão para ver a tela da permissão para clicar e digitar. O microfone é opcional para quem prefere escrever. Para cada tarefa, ainda é preciso decidir quais arquivos consultar, quais aplicativos usar e o que pode sair do computador.", links: [{ kind: "document", label: "Consultar a documentação do Skydive (em inglês)", href: skydiveLinks.help }, { kind: "document", label: "Ver o episódio no site da IBM (em inglês)", href: skydiveLinks.ibm }] },
+      { meta: "Exemplo no laboratório", title: "Um mapa, três decisões", description: "Uma equipe pode autorizar o agente a consultar mapas públicos e salvar uma comparação numa pasta de trabalho. Sobrescrever uma camada de referência, enviar arquivos por e-mail ou publicar são decisões adicionais. Uma aprovação para publicar deve mostrar o arquivo, a versão e o destinatário. Confirmações frequentes para ações triviais podem levar a pessoa a aprovar por hábito.", links: [{ kind: "document", label: "Princípio do menor privilégio (NIST, em inglês)", href: skydiveLinks.leastPrivilege }, { kind: "document", label: "Identidade e acesso de agentes (NIST, em inglês)", href: skydiveLinks.agentIdentity }] },
+      { meta: "Supervisão", title: "Parar a tarefa e conferir o que já aconteceu", description: "O controle de interrupção encerra a tarefa atual. Se o agente já alterou um arquivo ou enviou uma mensagem, é preciso verificar o que ocorreu e corrigir o que for reversível. O painel também discute como uma busca pode favorecer fontes que confirmam a primeira hipótese do modelo. Antes de divulgar a análise, confira se as fontes são independentes e procure evidências que possam mudar a conclusão.", links: [{ kind: "document", label: "Assistir ao debate sobre buscas com IA (26min17s, em inglês)", href: skydiveLinks.search }] },
+      { meta: "Observatório UFG-IA", title: "Quando a IA age no mundo real", description: "O podcast em português complementa a Retrospectiva IA 2026, que situa a passagem da conversa para a execução de tarefas. A edição retoma essa mudança a partir das permissões dos agentes.", links: [{ kind: "panorama", label: "Explorar a Retrospectiva no Panorama", href: retrospectiveLinks.panoramaPt }] },
+    ],
+  },
+  en: {
+    kicker: "Featured",
+    period: "Jan 10–16, 2027",
+    eyebrow: "Skydive and agent permissions",
+    title: "When AI operates your computer, what are you authorizing?",
+    lead: "You ask AI to compare two maps. It can open the files, read their legends and prepare a figure. That same interface can reach the Publish button. The Skydive case connects the Mixture of Experts discussion with our Portuguese-language podcast Quando a IA age no mundo real. Which decisions should people retain?",
+    imageAlt: "A hand rests on the trackpad of a laptop showing two maps and a pointer near a sharing symbol.",
+    imageCredit: "AI-generated editorial illustration · UFG-AI Observatory",
+    explore: "Agent permissions and oversight in practice",
+    first: "After looking at who gains productivity from AI, this edition examines how to delegate work safely. On Mixture of Experts, David Zax, Olivia Buzek, Volkmar Uhlig and Aaron Baughman ask whether access controls can limit what an agent may do on a computer with files and accounts already open.",
+    second: "AI in Review 2026 traces the arrival of agents that work with files, run programs and use the browser. Skydive brings that change to the desktop. When delegating a task, decide what the agent may access, when it must ask for permission and how you will check the result.",
+    quick: [
+      { kind: "audio", label: "Listen to Quando a IA age no mundo real (Portuguese, 17:16)", href: retrospectiveLinks.audio },
+      { kind: "document", label: "Watch the Mixture of Experts episode", href: skydiveLinks.episode },
+    ],
+    cards: [
+      { meta: "Permissions", title: "Viewing the screen, clicking and typing", description: "On Mac, Skydive’s documentation distinguishes permission to view the screen from permission to click and type. The microphone is optional for people who prefer to type. Each task still requires a decision about which files the agent may consult, which apps it may use and what it may send off the computer.", links: [{ kind: "document", label: "Read the Skydive documentation", href: skydiveLinks.help }, { kind: "document", label: "See the episode on IBM’s website", href: skydiveLinks.ibm }] },
+      { meta: "Research example", title: "One map, three decisions", description: "A team could authorize the agent to read public maps and save a comparison in a working folder. Overwriting a reference layer, emailing files and publishing are separate decisions. A publishing approval should show the file, version and recipient. Frequent prompts for trivial actions can train people to approve requests by habit.", links: [{ kind: "document", label: "Least privilege (NIST)", href: skydiveLinks.leastPrivilege }, { kind: "document", label: "Identity and access for agents (NIST)", href: skydiveLinks.agentIdentity }] },
+      { meta: "Oversight", title: "Stop the task and check what happened", description: "The stop control ends the current task. If the agent has already changed a file or sent a message, someone still needs to check what happened and reverse what can be reversed. The panel also discusses how search can favor sources that support the model’s initial hypothesis. Before publishing the analysis, check whether the sources are independent and look for evidence that could change the conclusion.", links: [{ kind: "document", label: "Watch the discussion of AI-assisted search (26:17)", href: skydiveLinks.search }] },
+      { meta: "UFG-AI Observatory", title: "When AI acts in the real world", description: "The Portuguese-language podcast accompanies AI in Review 2026, which looks at the shift from conversation to action. This edition revisits that shift through the permissions agents are given.", links: [{ kind: "panorama", label: "Explore the retrospective in the Panorama", href: retrospectiveLinks.panoramaEn }] },
+    ],
+  },
+} as const;
+
+const editions = { course: courseEditions, education: educationEditions, cnpq: cnpqEditions, retrospective: retrospectiveEditions, fieldGuide: fieldGuideEditions, anthropic: anthropicEditions, productivity: productivityEditions, skydive: skydiveEditions } as const;
 type EditionKey = keyof typeof editions;
 const archivedEditions: Partial<Record<string, EditionKey>> = {
   "do-chat-ao-agente-20261115": "course",
@@ -510,6 +567,7 @@ const archivedEditions: Partial<Record<string, EditionKey>> = {
   "retrospectiva-ia-20261206": "retrospective",
   "guia-llms-20261220": "fieldGuide",
   "anthropic-salvaguardas-20261227": "anthropic",
+  "usirono-produtividade-20270103": "productivity",
 };
 
 export function isPastFeaturedEdition(eventLabel: string, current: EditionKey) {
@@ -525,10 +583,12 @@ const coverImages = {
   fieldGuide: { src: "covers/guia-llms-trabalho-analitico-2026-12-20-1280.webp", small: "covers/guia-llms-trabalho-analitico-2026-12-20-640.webp", width: 1280, height: 853 },
   anthropic: { src: "covers/politicas-publicacao-cientifica-2026-10-18-1280.webp", small: "covers/politicas-publicacao-cientifica-2026-10-18-640.webp", width: 1280, height: 720 },
   productivity: { src: "covers/ia-experiencia-produtividade-2027-01-03-1280.webp", small: "covers/ia-experiencia-produtividade-2027-01-03-640.webp", width: 1280, height: 853 },
+  skydive: { src: "covers/skydive-permissoes-2027-01-10-1280.webp", small: "covers/skydive-permissoes-2027-01-10-640.webp", width: 1280, height: 853 },
 } as const;
 
 export function featuredEdition(now = new Date()) {
   const date = radarDateWindow(now).end;
+  if (date >= skydiveEditions.pt.startsOn) return "skydive";
   if (date >= productivityEditions.pt.startsOn) return "productivity";
   if (date >= anthropicEditions.pt.startsOn) return "anthropic";
   if (date >= fieldGuideEditions.pt.startsOn) return "fieldGuide";

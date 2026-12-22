@@ -9,18 +9,20 @@ const bootstrap = readFileSync('public/analytics-bootstrap.js', 'utf8');
 test('published manifest includes every material in the latest scheduled edition', () => {
   const m = featuredManifest(source);
   assert.equal(m.schemaVersion, 1);
-  assert.equal(m.startsOn, '2027-01-03');
-  assert.equal(m.edition, 'Quem ganha mais produtividade com a IA?');
-  assert.deepEqual(m.editionAliases, ['Who gets the biggest productivity gains from AI?']);
-  assert.ok(m.materials.every(item => item.kind === 'document' && item.title));
+  assert.equal(m.startsOn, '2027-01-10');
+  assert.equal(m.edition, 'Quando a IA opera seu computador, o que você autoriza?');
+  assert.deepEqual(m.editionAliases, ['When AI operates your computer, what are you authorizing?']);
+  assert.ok(m.materials.every(item => item.title));
+  assert.equal(m.materials.find(item => item.href.includes('1zWtY4ZLJPxaRMn3SKddFDcq47EkMIM8O'))?.kind, 'audio');
   assert.deepEqual(m.materials.map(item => item.href), [
-    'https://academic.oup.com/qje/article/140/2/889/7990658',
-    'https://pubmed.ncbi.nlm.nih.gov/37440646/',
-    'https://doi.org/10.1287/orsc.2025.21838',
-    'https://doi.org/10.1287/mnsc.2024.06909',
-    'https://meta-analysis.cz/ai-productivity/paper/',
-    'https://www.estadao.com.br/opiniao/espaco-aberto/como-a-ia-devolveu-vantagem-aos-experientes/',
-    'https://lapig-ufg.github.io/observatorio-ia/?item=documento-estadao-usirono-ia-experientes-20261221#item',
+    'https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows',
+    'https://www.ibm.com/think/podcasts/mixture-of-experts/openai-skydive-gpt-6-3-astra-ai-agent-security',
+    'https://csrc.nist.gov/glossary/term/least_privilege',
+    'https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation',
+    'https://www.youtube.com/watch?v=yvkDQRxMd84&t=1577s',
+    'https://lapig-ufg.github.io/observatorio-ia/#panorama?retrospectiva',
+    'https://drive.google.com/file/d/1zWtY4ZLJPxaRMn3SKddFDcq47EkMIM8O/view',
+    'https://www.youtube.com/watch?v=yvkDQRxMd84',
   ]);
   assert.throws(() => featuredManifest(source.replaceAll('kind: "document"', 'kind: "unknown"')), /Invalid featured/);
   assert.throws(() => featuredManifest(source.replaceAll('href:', 'missingHref:')), /Missing featured/);

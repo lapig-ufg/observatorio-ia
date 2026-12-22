@@ -91,6 +91,17 @@ const ecosystemFeaturedInitiatives: Initiative[] = [
 
 const featuredHistory = [
   {
+    "date": "3 a 9 de janeiro de 2027",
+    "source": "Carlos Hiroshi Usirono · Estadão · análise do Observatório UFG-IA",
+    "title": "Quem ganha mais produtividade com a IA?",
+    "summary": "A edição confronta o relato de Usirono com cinco estudos sobre produtividade, experiência e domínio da tarefa.",
+    "links": [
+      { "label": "Ler o artigo no Estadão", "href": "https://www.estadao.com.br/opiniao/espaco-aberto/como-a-ia-devolveu-vantagem-aos-experientes/" },
+      { "label": "Ver a ficha no acervo", "href": "https://lapig-ufg.github.io/observatorio-ia/?item=documento-estadao-usirono-ia-experientes-20261221#item" }
+    ],
+    "eventLabel": "usirono-produtividade-20270103"
+  },
+  {
     "date": "27 de dezembro de 2026 a 2 de janeiro de 2027",
     "source": "Anthropic · curadoria do Observatório UFG-IA",
     "title": "Claude, segurança e pesquisa independente",

@@ -145,6 +145,17 @@ const ecosystemInitiativeTranslationsEnglish: Record<string, Pick<Initiative, "n
 
 const featuredHistoryEnglish = [
   {
+    "date": "Jan 3–9, 2027",
+    "source": "Carlos Hiroshi Usirono · Estadão · UFG-AI Observatory analysis",
+    "title": "Who gets the biggest productivity gains from AI?",
+    "summary": "This edition compares Usirono’s account with five studies on productivity, experience and task expertise.",
+    "links": [
+      { "label": "Read the Estadão article (Portuguese)", "href": "https://www.estadao.com.br/opiniao/espaco-aberto/como-a-ia-devolveu-vantagem-aos-experientes/" },
+      { "label": "See the English catalog entry", "href": "https://lapig-ufg.github.io/observatorio-ia/en/?item=documento-estadao-usirono-ia-experientes-20261221#item" }
+    ],
+    "eventLabel": "usirono-produtividade-20270103"
+  },
+  {
     "date": "Dec 27, 2026–Jan 2, 2027",
     "source": "Anthropic · UFG-AI Observatory curation",
     "title": "Claude, safety and independent research",
