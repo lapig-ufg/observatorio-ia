@@ -3,7 +3,7 @@
   "cycle": "2026-12-19",
   "baseCommit": "ac7b62fd8af8dfd5e1b6cfe49e76d3b0421cd203",
   "startedAt": "2026-12-19T13:00:23.012Z",
-  "finishedAt": "2026-12-21T13:05:35.000Z",
+  "finishedAt": "2026-12-22T14:00:10.251Z",
   "scope": "Revisão parcial do ciclo de 19/12/2026, com os instantes reais das consultas de recuperação registradas no histórico.",
   "discovery": {
     "version": 1,
@@ -996,65 +996,86 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"London Mathematical Society\",\"EXA\",\"Reino Unido\"]",
-      "outcome": "unresolved",
-      "reason": "A política de dezembro e o comunicado oficial sustentam a transição não retroativa para revisão com uso condicionado de IA. O código de ética oficial vinculado segue vedando enviar manuscritos a IA, sem delimitar a incidência dessa cláusula às submissões anteriores. A divergência em avaliação e sigilo mantém a ficha em aberto.",
-      "checkedAt": "2026-12-20T13:47:51.556Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "changed",
+      "checkedAt": "2026-12-22T13:56:37.712Z",
+      "reason": "A política de dezembro desloca a declaração substantiva para a metodologia e descreve os dados e figuras sujeitos a relato. Permite usar conteúdo da submissão em ferramentas que cumpram as condições, com opção de avaliação inteiramente humana para autores que não usaram IA.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://www.lms.ac.uk/publications/policies/AI",
           "owner": "London Mathematical Society",
+          "section": "Use of AI in Research; Authorship; Methodology; Peer Review",
+          "queriedAt": "2026-12-22T13:56:37.712Z",
+          "freshness": "today",
           "official": true,
           "access": "read",
-          "section": "Política de dezembro, metodologia e regra condicionada de avaliação",
-          "sha256": "308db1a72aa017d4ce7a11ceea7568195208232e23db13109bf5efc66dd368ab",
-          "queriedAt": "2026-12-20T13:46:40Z",
-          "lineRanges": [
-            [
-              21,
-              125
-            ]
-          ],
-          "normalization": "Unicode NFC, espaços condensados, quebras de linha preservadas",
-          "sourceTool": "web oficial"
-        },
-        {
-          "url": "https://www.lms.ac.uk/publications/policies/ethicalpolicy",
-          "owner": "London Mathematical Society",
-          "official": true,
-          "access": "read",
-          "section": "Código de ética oficial vinculado, §§3.4–3.5",
-          "sha256": "8cdabca5dcd68c68ac83d96a02f254627345177252f134facf5d050734da62cf",
-          "queriedAt": "2026-12-20T13:42:09Z",
-          "lineRanges": [
-            [
-              221,
-              237
-            ]
-          ],
-          "normalization": "Unicode NFC, espaços condensados, quebras de linha preservadas",
-          "sourceTool": "web oficial"
-        },
-        {
-          "url": "https://www.lms.ac.uk/publications/news/Dec26AIpolicy",
-          "owner": "London Mathematical Society",
-          "official": true,
-          "access": "read",
-          "section": "Adoção da política e transição não retroativa",
-          "sha256": "cb654221fbfb9e71a16fecd59da43122d9fbee887ba984d8629a9d76a25e5cee",
-          "queriedAt": "2026-12-20T13:42:09Z",
-          "lineRanges": [
-            [
-              12,
-              17
-            ]
-          ],
-          "normalization": "Unicode NFC, espaços condensados, quebras de linha preservadas",
-          "sourceTool": "web oficial"
+          "sha256": "7963befa6c7b27165303dacbb544b1f178c0c8fa8a52637c053cae74d5e0a4c9"
         }
       ],
-      "changedFields": []
+      "changedFields": [
+        "loc",
+        "img",
+        "nota"
+      ],
+      "before": {
+        "nome": "London Mathematical Society",
+        "tipo": "Sociedade/associação",
+        "area": "EXA",
+        "sub": "Matemática",
+        "geo": "Reino Unido",
+        "ano": 2026,
+        "gen": "Permitida",
+        "loc": "Seção própria",
+        "rev": "Condicionado",
+        "img": "Não trata",
+        "verif": "P",
+        "url": "https://www.lms.ac.uk/publications/policies/AI",
+        "nota": "AI Declaration obrigatória, inclusive para confirmar ausência de uso; abrange ideias, cálculos, provas e linguagem, com nome/modelo e finalidade. Revisores não podem carregar o manuscrito nem delegar sua avaliação, mas podem aprimorar a linguagem do próprio parecer já redigido, declarando o uso. Editores também podem aprimorar seu próprio feedback sem enviar manuscrito."
+      },
+      "after": {
+        "nome": "London Mathematical Society",
+        "tipo": "Sociedade/associação",
+        "area": "EXA",
+        "sub": "Matemática",
+        "geo": "Reino Unido",
+        "ano": 2026,
+        "gen": "Permitida",
+        "loc": "Múltiplos",
+        "rev": "Condicionado",
+        "img": "Permitidas c/ declaração",
+        "verif": "P",
+        "url": "https://www.lms.ac.uk/publications/policies/AI",
+        "nota": "A política de dezembro de 2026 pede descrever o uso substantivo de IA na metodologia, incluída no início do manuscrito e no formulário de submissão. Informar nome e modelo da ferramenta e relatar usos para produzir dados e figuras. Edição linguística leve é dispensada. Na ausência de uso substantivo de IA ou computação, a metodologia deve indicá-la. Autores que não usaram IA na pesquisa nem na preparação do texto podem escolher avaliação inteiramente humana. A LMS admite enviar conteúdo do manuscrito para ferramentas cujos termos vedem treinamento com o material e não reivindiquem direitos sobre entradas ou saídas, respeitando a escolha de revisão humana. Admite apoio técnico, mas reserva o juízo geral de qualidade e interesse a pessoas e veda o uso deliberado de IA para desenvolver resultados inéditos da submissão."
+      },
+      "decisions": [
+        {
+          "field": "loc",
+          "reason": "Exige a metodologia no manuscrito e seu conteúdo também no formulário de submissão.",
+          "sourceUrls": [
+            "https://www.lms.ac.uk/publications/policies/AI"
+          ]
+        },
+        {
+          "field": "img",
+          "reason": "A produção de dados, figuras e visualizações aparece no checklist de uso substantivo a relatar na metodologia.",
+          "sourceUrls": [
+            "https://www.lms.ac.uk/publications/policies/AI"
+          ]
+        },
+        {
+          "field": "nota",
+          "reason": "A política de dezembro desloca a declaração substantiva para a metodologia e descreve os dados e figuras sujeitos a relato. Permite usar conteúdo da submissão em ferramentas que cumpram as condições, com opção de avaliação inteiramente humana para autores que não usaram IA.",
+          "sourceUrls": [
+            "https://www.lms.ac.uk/publications/policies/AI"
+          ]
+        }
+      ]
     },
     {
       "key": "[\"Sociedade/associação\",\"SIAM\",\"EXA\",\"EUA\"]",
@@ -1225,33 +1246,39 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"ACL (Ling. Computacional)\",\"EXA\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:02.564Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-22T13:57:49.007Z",
+      "reason": "A política central mantém autoria humana, declaração em Agradecimentos para geração de conteúdo, exceções para correções simples e assistência revisória delimitada. A chamada ARR explicita o checklist e a documentação de código. O sigilo protege manuscritos e pareceres. A integridade científica veda manipulação enganosa sem fixar regime autônomo para imagens geradas.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics",
-          "owner": "ACL (Ling. Computacional)",
+          "owner": "Association for Computational Linguistics",
+          "section": "Scope, Scientific Integrity, Generative Assistance in Authorship and Peer Review",
+          "queriedAt": "2026-12-22T13:57:49.007Z",
+          "freshness": "today",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:02.564Z"
+          "access": "read",
+          "sha256": "3f7125ed8f34de59beee1bed916d4d7a0ac3e3e7ebec0cf25de5f6f72cd2f981"
+        },
+        {
+          "url": "https://aclrollingreview.org/cfp",
+          "owner": "ACL Rolling Review",
+          "section": "Generative AI and Responsible NLP Checklist",
+          "queriedAt": "2026-12-22T13:56:37.712Z",
+          "freshness": "today",
+          "official": true,
+          "access": "read",
+          "sha256": "d3599bb6c13409cd12d8ef54034c8c9a3979ed478bf5d263c2aee03b19b42993"
         }
       ],
-      "changedFields": [],
-      "followUpAttempts": [
-        {
-          "url": "https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics",
-          "returnedUrl": "https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics",
-          "requestedLine": 121,
-          "checkedAt": "2026-12-21T12:57:45Z",
-          "firstLine": 29,
-          "lastLine": 180,
-          "access": "trecho-em-índice-com-rastreio-do-dia"
-        }
-      ]
+      "changedFields": []
     },
     {
       "key": "[\"Evento/conferência\",\"NeurIPS\",\"EXA\",\"Internacional\"]",
@@ -1500,33 +1527,59 @@
     },
     {
       "key": "[\"Editora\",\"Periódicos Copernicus/EGU (HESS, ESSD, GMD, BG)\",\"EXA\",\"Europa\"]",
-      "outcome": "unresolved",
-      "reason": "Três políticas dos títulos agrupados foram cotejadas. O endereço de IA de Biogeosciences não foi extraído na consulta direta de 21/12. O texto encontrado em busca tinha rastreio anterior e as obrigações editoriais isoladas não cobrem a ficha.",
-      "checkedAt": "2026-12-19T13:03:03.632Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-22T13:57:15.745Z",
+      "reason": "HESS, ESSD, GMD e Biogeosciences têm políticas coincidentes quanto à edição assistiva, proibição de gerar texto ou interpretações, declaração de ilustrações e sigilo de manuscritos e pareceres. Os quatro títulos têm políticas operacionais próprias publicadas.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://www.hydrology-and-earth-system-sciences.net/policies/ai_policy.html",
-          "owner": "Periódicos Copernicus/EGU (HESS, ESSD, GMD, BG)",
+          "owner": "Copernicus/EGU · HESS",
+          "section": "AI policy for authors, editors and referees",
+          "queriedAt": "2026-12-22T13:57:15.745Z",
+          "freshness": "today",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:03.632Z"
+          "access": "read",
+          "sha256": "4bf31401c2c40e1d383bfcf13bae2bf5f50c79cb11b72c033de5b4016240a2d8"
+        },
+        {
+          "url": "https://www.earth-system-science-data.net/policies/ai_policy.html",
+          "owner": "Copernicus/EGU · ESSD",
+          "section": "AI policy for authors, editors and referees",
+          "queriedAt": "2026-12-22T13:57:15.745Z",
+          "freshness": "today",
+          "official": true,
+          "access": "read",
+          "sha256": "4bf31401c2c40e1d383bfcf13bae2bf5f50c79cb11b72c033de5b4016240a2d8"
+        },
+        {
+          "url": "https://www.geoscientific-model-development.net/policies/ai_policy.html",
+          "owner": "Copernicus/EGU · GMD",
+          "section": "AI policy for authors, editors and referees",
+          "queriedAt": "2026-12-22T13:57:15.745Z",
+          "freshness": "today",
+          "official": true,
+          "access": "read",
+          "sha256": "4bf31401c2c40e1d383bfcf13bae2bf5f50c79cb11b72c033de5b4016240a2d8"
+        },
+        {
+          "url": "https://www.biogeosciences.net/policies/ai_policy.html",
+          "owner": "Copernicus/EGU · Biogeosciences",
+          "section": "AI policy for authors, editors and referees",
+          "queriedAt": "2026-12-22T13:57:15.745Z",
+          "freshness": "today",
+          "official": true,
+          "access": "read",
+          "sha256": "4bf31401c2c40e1d383bfcf13bae2bf5f50c79cb11b72c033de5b4016240a2d8"
         }
       ],
-      "changedFields": [],
-      "followUpAttempts": [
-        {
-          "url": "https://www.hydrology-and-earth-system-sciences.net/policies/ai_policy.html",
-          "returnedUrl": "https://www.hydrology-and-earth-system-sciences.net/policies/ai_policy.html",
-          "requestedLine": 175,
-          "checkedAt": "2026-12-21T12:57:46Z",
-          "firstLine": 0,
-          "lastLine": 180,
-          "access": "trecho-em-índice-com-rastreio-do-dia"
-        }
-      ]
+      "changedFields": []
     },
     {
       "key": "[\"Sociedade/associação\",\"Geological Society of America (GSA)\",\"EXA\",\"EUA\"]",
@@ -5152,33 +5205,29 @@
     },
     {
       "key": "[\"Editora\",\"Wiley\",\"MUL\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:13.094Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-22T13:55:03.416Z",
+      "reason": "A política Wiley mantém uso responsável sob supervisão humana, com declaração de uso substancial, exceção para correções básicas e restrições para fotografias. O parecer pode receber apoio de linguagem com declaração, preservando o sigilo de manuscritos, figuras e tabelas.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://authors.wiley.com/ethics-guidelines/index.html",
           "owner": "Wiley",
+          "section": "Artificial Intelligence and Peer Review",
+          "queriedAt": "2026-12-22T13:55:03.416Z",
+          "freshness": "today",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:13.094Z"
+          "access": "read",
+          "sha256": "5abc00ab3984e53f36acde7286413899176b52648d9eacbbefaa4913414876c8"
         }
       ],
-      "changedFields": [],
-      "followUpAttempts": [
-        {
-          "url": "https://authors.wiley.com/ethics-guidelines/index.html",
-          "returnedUrl": "https://authors.wiley.com/ethics-guidelines/index.html",
-          "requestedLine": 108,
-          "checkedAt": "2026-12-21T13:00:37Z",
-          "firstLine": 74,
-          "lastLine": 162,
-          "access": "trecho-em-índice-com-rastreio-do-dia"
-        }
-      ]
+      "changedFields": []
     },
     {
       "key": "[\"Editora\",\"Taylor & Francis\",\"MUL\",\"Internacional\"]",
@@ -6666,19 +6715,36 @@
     },
     {
       "key": "[\"Periódico\",\"Cadernos de Linguística\",\"LLA\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:15.997Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-22T13:56:37.712Z",
+      "reason": "O periódico exige declarar IA em Métodos e no fim do artigo, registrar prompts, validar figuras e identificar e justificar dados sintéticos. A norma de revisão admite apoio linguístico declarado em parecer já escrito e veda enviar conteúdo do manuscrito a ferramentas externas. A triagem formal prevê controles contratuais de sigilo.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://cadernos.abralin.org/index.php/cadernos/ai",
-          "owner": "Cadernos de Linguística",
+          "owner": "Cadernos de Linguística (ABRALIN)",
+          "section": "AI Policy for Authors and the Journal",
+          "queriedAt": "2026-12-22T13:55:32.296Z",
+          "freshness": "yesterday",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:15.997Z"
+          "access": "read",
+          "sha256": "8d35fc70d7ad9fcf87d21b37b215638935ebd3893f7878e3865c42e348668f0a"
+        },
+        {
+          "url": "https://cadernos.abralin.org/index.php/cadernos/reviewer",
+          "owner": "Cadernos de Linguística (ABRALIN)",
+          "section": "Reviewer Guidelines: Use of AI in Peer Review",
+          "queriedAt": "2026-12-22T13:56:37.712Z",
+          "freshness": "today",
+          "official": true,
+          "access": "read",
+          "sha256": "97c633f93aad1c7ca8dfd80373ef131d7075c76d5e4527d5c96f862537b18529"
         }
       ],
       "changedFields": []
@@ -7121,22 +7187,70 @@
     },
     {
       "key": "[\"Editora\",\"Edinburgh University Press\",\"MUL\",\"Reino Unido\"]",
-      "outcome": "unresolved",
-      "reason": "A política em PDF veda gerar resumo e palavras-chave no texto principal, mas a matriz de aplicações lista usos auxiliares para os mesmos elementos. Falta esclarecer a fronteira aplicável à codificação.",
-      "checkedAt": "2026-12-19T13:03:16.573Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "changed",
+      "checkedAt": "2026-12-22T13:57:33.391Z",
+      "reason": "A diretriz enumera o formulário e os Agradecimentos como locais de declaração, com seção adicional a pedido da editora. Distingue imagens geradas de apoio autorizado em gráficos ou fluxogramas, sob proteção contra treinamento. Preserva a revisão humana com apoio linguístico restrito.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://edinburghuniversitypress.com/publish-with-us/ai-policy",
           "owner": "Edinburgh University Press",
+          "section": "AI Policy: disclosure, assistive use, reviewers, translation and images",
+          "queriedAt": "2026-12-22T13:57:33.391Z",
+          "freshness": "today",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:16.573Z"
+          "access": "read",
+          "sha256": "26795768cc66f9b12210ea171b068c539312859bc9cddffc69935c47c686febf"
         }
       ],
-      "changedFields": []
+      "changedFields": [
+        "nota"
+      ],
+      "before": {
+        "nome": "Edinburgh University Press",
+        "tipo": "Editora",
+        "area": "MUL",
+        "sub": "Multidisciplinar",
+        "geo": "Reino Unido",
+        "ano": null,
+        "gen": "Restrita",
+        "loc": "Múltiplos",
+        "rev": "Condicionado",
+        "img": "Restritas",
+        "verif": "P",
+        "url": "https://edinburghuniversitypress.com/publish-with-us/ai-policy",
+        "nota": "Política para livros e periódicos da editora. Admite edição linguística assistiva limitada com validação humana e declaração na submissão por formulário. Pode pedir declaração também no início do livro ou antes das referências do artigo. A IA não deve ser a autora principal do texto. Veda enviar manuscritos inéditos integrais a chatbots e usar IA para gerar dados ou análises. Figuras geradas ficam vedadas salvo exemplos de que o texto trata. Pareceristas podem usar auxílio linguístico em trechos próprios sem informação identificável ou sigilosa. É vedado gerar o parecer ou enviar manuscrito submetido."
+      },
+      "after": {
+        "nome": "Edinburgh University Press",
+        "tipo": "Editora",
+        "area": "MUL",
+        "sub": "Multidisciplinar",
+        "geo": "Reino Unido",
+        "ano": null,
+        "gen": "Restrita",
+        "loc": "Múltiplos",
+        "rev": "Condicionado",
+        "img": "Restritas",
+        "verif": "P",
+        "url": "https://edinburghuniversitypress.com/publish-with-us/ai-policy",
+        "nota": "A política para livros e periódicos permite edição linguística assistiva limitada com verificação humana. O uso é informado no formulário de submissão e nos Agradecimentos. A editora pode solicitar declaração adicional no início do livro ou antes das referências do artigo. Veda enviar manuscritos inéditos integrais a ferramentas de IA e usar IA para gerar dados ou análises. Imagens geradas são vedadas, salvo exemplos analisados no próprio manuscrito. Apoio à apresentação de dados em gráficos ou fluxogramas exige que o material não seja usado para treinar o modelo. Pareceristas podem aprimorar trechos do próprio parecer sem expor informação sigilosa ou identificável. É vedado gerar o parecer ou enviar o manuscrito."
+      },
+      "decisions": [
+        {
+          "field": "nota",
+          "reason": "A diretriz enumera o formulário e os Agradecimentos como locais de declaração, com seção adicional a pedido da editora. Distingue imagens geradas de apoio autorizado em gráficos ou fluxogramas, sob proteção contra treinamento. Preserva a revisão humana com apoio linguístico restrito.",
+          "sourceUrls": [
+            "https://edinburghuniversitypress.com/publish-with-us/ai-policy"
+          ]
+        }
+      ]
     },
     {
       "key": "[\"Editora\",\"Bloomsbury Publishing\",\"MUL\",\"Reino Unido\"]",
@@ -7210,33 +7324,29 @@
     },
     {
       "key": "[\"Periódico\",\"Revista de Direito FAE\",\"SOC\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:17.389Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "checkedAt": "2026-12-22T13:57:33.391Z",
+      "reason": "A FAE mantém a permissão de apoio limitado, inclusive paráfrase e síntese declaradas de texto próprio. Exige declaração e descrição metodológica, admite gráficos de dados reais com atribuição e protege manuscritos e comunicações da avaliação. Permanecem vedadas imagens geradas e delegação de julgamento.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
           "url": "https://revistadedireito.fae.edu/direito/politica-ia",
           "owner": "Revista de Direito FAE",
+          "section": "Usos permitidos e vedados, declaração, metodologia e avaliação",
+          "queriedAt": "2026-12-22T13:57:33.391Z",
+          "freshness": "today",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:17.389Z"
+          "access": "read",
+          "sha256": "e2c7194e5c60f0b41877f82a09cbe3ee9508a8e85776ab1840887a7c9dcb1ffd"
         }
       ],
-      "changedFields": [],
-      "followUpAttempts": [
-        {
-          "url": "https://revistadedireito.fae.edu/direito/politica-ia",
-          "returnedUrl": "https://revistadedireito.fae.edu/direito/politica-ia",
-          "requestedLine": 47,
-          "checkedAt": "2026-12-21T12:58:05Z",
-          "firstLine": 27,
-          "lastLine": 84,
-          "access": "trecho-em-índice-sem-rastreio-do-dia"
-        }
-      ]
+      "changedFields": []
     },
     {
       "key": "[\"Periódico\",\"Revista de Segurança, Desenvolvimento e Defesa\",\"HUM\",\"Brasil\"]",
@@ -10372,10 +10482,10 @@
   ],
   "summary": {
     "total": 218,
-    "unchanged": 103,
-    "changed": 5,
+    "unchanged": 108,
+    "changed": 7,
     "added": 11,
-    "unresolved": 99,
+    "unresolved": 92,
     "canClose": false
   }
 }

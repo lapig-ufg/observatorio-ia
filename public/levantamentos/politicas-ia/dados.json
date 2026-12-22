@@ -188,12 +188,12 @@
       "geo": "Reino Unido",
       "ano": 2026,
       "gen": "Permitida",
-      "loc": "Seção própria",
+      "loc": "Múltiplos",
       "rev": "Condicionado",
-      "img": "Não trata",
+      "img": "Permitidas c/ declaração",
       "verif": "P",
       "url": "https://www.lms.ac.uk/publications/policies/AI",
-      "nota": "AI Declaration obrigatória, inclusive para confirmar ausência de uso; abrange ideias, cálculos, provas e linguagem, com nome/modelo e finalidade. Revisores não podem carregar o manuscrito nem delegar sua avaliação, mas podem aprimorar a linguagem do próprio parecer já redigido, declarando o uso. Editores também podem aprimorar seu próprio feedback sem enviar manuscrito."
+      "nota": "A política de dezembro de 2026 pede descrever o uso substantivo de IA na metodologia, incluída no início do manuscrito e no formulário de submissão. Informar nome e modelo da ferramenta e relatar usos para produzir dados e figuras. Edição linguística leve é dispensada. Na ausência de uso substantivo de IA ou computação, a metodologia deve indicá-la. Autores que não usaram IA na pesquisa nem na preparação do texto podem escolher avaliação inteiramente humana. A LMS admite enviar conteúdo do manuscrito para ferramentas cujos termos vedem treinamento com o material e não reivindiquem direitos sobre entradas ou saídas, respeitando a escolha de revisão humana. Admite apoio técnico, mas reserva o juízo geral de qualidade e interesse a pessoas e veda o uso deliberado de IA para desenvolver resultados inéditos da submissão."
     },
     {
       "nome": "SIAM",
@@ -2519,7 +2519,7 @@
       "img": "Restritas",
       "verif": "P",
       "url": "https://edinburghuniversitypress.com/publish-with-us/ai-policy",
-      "nota": "Política para livros e periódicos da editora. Admite edição linguística assistiva limitada com validação humana e declaração na submissão por formulário. Pode pedir declaração também no início do livro ou antes das referências do artigo. A IA não deve ser a autora principal do texto. Veda enviar manuscritos inéditos integrais a chatbots e usar IA para gerar dados ou análises. Figuras geradas ficam vedadas salvo exemplos de que o texto trata. Pareceristas podem usar auxílio linguístico em trechos próprios sem informação identificável ou sigilosa. É vedado gerar o parecer ou enviar manuscrito submetido."
+      "nota": "A política para livros e periódicos permite edição linguística assistiva limitada com verificação humana. O uso é informado no formulário de submissão e nos Agradecimentos. A editora pode solicitar declaração adicional no início do livro ou antes das referências do artigo. Veda enviar manuscritos inéditos integrais a ferramentas de IA e usar IA para gerar dados ou análises. Imagens geradas são vedadas, salvo exemplos analisados no próprio manuscrito. Apoio à apresentação de dados em gráficos ou fluxogramas exige que o material não seja usado para treinar o modelo. Pareceristas podem aprimorar trechos do próprio parecer sem expor informação sigilosa ou identificável. É vedado gerar o parecer ou enviar o manuscrito."
     },
     {
       "nome": "Bloomsbury Publishing",
@@ -3308,13 +3308,13 @@
     ],
     [
       "Cobertura e limites",
-      "A revisão parcial do ciclo de 19/12/2026 cotejou 119 de 218 fichas, incorporou 11 políticas e atualizou cinco fichas. Restam 99 em aberto. A última revisão integral corresponde a 28/11/2026."
+      "A revisão parcial do ciclo de 19/12/2026 cotejou 126 de 218 fichas, incorporou 11 políticas e atualizou 7 fichas. Restam 92 em aberto. A última revisão integral corresponde a 28/11/2026."
     ]
   ],
   "cross": [
     [
       "Escopo da comparação",
-      "Amostra intencional de 218 identidades. A revisão parcial do ciclo de 19/12/2026 cotejou 119 de 218 fichas, incorporou 11 políticas e atualizou cinco fichas. Restam 99 em aberto. A última revisão integral corresponde a 28/11/2026."
+      "Amostra intencional de 218 identidades. A revisão parcial do ciclo de 19/12/2026 cotejou 126 de 218 fichas, incorporou 11 políticas e atualizou 7 fichas. Restam 92 em aberto. A última revisão integral corresponde a 28/11/2026."
     ],
     [
       "Geração de texto",
@@ -3345,11 +3345,11 @@
         "**Base codificada na área.** 29 Permitida, 3 Restrita, 2 Vedada, 3 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
         "**Revisão.** 28 com uso condicionado, 3 com vedação e 6 sem disposição codificada. As condições constam das notas e fontes.",
         "**Imagens.** 23 de 37 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial do ciclo de 19/12/2026.** 19 de 38 registros da área foram reconciliados. Fontes reconciliadas incluem American Chemical Society (ACS), SIAM, American Statistical Association."
+        "**Revisão parcial do ciclo de 19/12/2026.** 22 de 38 registros da área foram reconciliados. Fontes reconciliadas incluem American Chemical Society (ACS), London Mathematical Society, SIAM."
       ],
       "brasil": "4 de 5 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 19/38 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 22/38 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "BIO": {
       "sub": "Biologia geral, Genética, Botânica, Zoologia, Ecologia, Morfologia, Fisiologia, Bioquímica, Biofísica, Farmacologia, Imunologia, Microbiologia, Parasitologia",
@@ -3410,11 +3410,11 @@
         "**Base codificada na área.** 8 Permitida, 5 Restrita, 4 Vedada, 1 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
         "**Revisão.** 8 com uso condicionado, 5 com vedação e 5 sem disposição codificada. As condições constam das notas e fontes.",
         "**Imagens.** 11 de 18 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial do ciclo de 19/12/2026.** 8 de 18 registros da área foram reconciliados. Fontes reconciliadas incluem AEA / American Economic Review, CSWE (Serviço Social), Emerald."
+        "**Revisão parcial do ciclo de 19/12/2026.** 9 de 18 registros da área foram reconciliados. Fontes reconciliadas incluem AEA / American Economic Review, CSWE (Serviço Social), Emerald."
       ],
       "brasil": "9 de 9 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 8/18 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 9/18 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "HUM": {
       "sub": "Filosofia, Sociologia, Antropologia, Arqueologia, História, Geografia, Psicologia, Educação, Ciência Política, Teologia",
@@ -3436,11 +3436,11 @@
         "**Base codificada na área.** 11 Permitida, 2 Restrita, 2 Vedada, 1 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
         "**Revisão.** 10 com uso condicionado, 2 com vedação e 4 sem disposição codificada. As condições constam das notas e fontes.",
         "**Imagens.** 11 de 16 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial do ciclo de 19/12/2026.** 6 de 16 registros da área foram reconciliados. Fontes reconciliadas incluem John Benjamins Publishing Company, Revista da Abralin, International Journal of Learner Corpus Research."
+        "**Revisão parcial do ciclo de 19/12/2026.** 7 de 16 registros da área foram reconciliados. Fontes reconciliadas incluem John Benjamins Publishing Company, Revista da Abralin, Cadernos de Linguística."
       ],
       "brasil": "10 de 10 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 6/16 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 7/16 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "MUL": {
       "sub": "Editoras e periódicos multidisciplinares, academias, redes de indexação e entidades gerais",
@@ -3449,11 +3449,11 @@
         "**Base codificada na área.** 20 Permitida, 10 Restrita, 2 Vedada, 2 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
         "**Revisão.** 23 com uso condicionado, 4 com vedação e 7 sem disposição codificada. As condições constam das notas e fontes.",
         "**Imagens.** 28 de 34 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial do ciclo de 19/12/2026.** 36 de 48 registros da área foram reconciliados. Fontes reconciliadas incluem CSE, ALLEA — Código Europeu de Integridade, Comissão Europeia — ERA Living Guidelines."
+        "**Revisão parcial do ciclo de 19/12/2026.** 38 de 48 registros da área foram reconciliados. Fontes reconciliadas incluem CSE, ALLEA — Código Europeu de Integridade, Comissão Europeia — ERA Living Guidelines."
       ],
       "brasil": "0 de 1 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 36/48 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 38/48 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
     }
   },
   "brasil": [
@@ -3463,7 +3463,7 @@
     "**Declaração:** a Scientia Agricola exige Métodos para o uso e declaração antes das referências; a seção de formato do manuscrito exige essa declaração mesmo sem uso. A descrição anterior foi corrigida. Na Educação & Sociedade, o uso auxiliar é mencionado ao final, sem título obrigatório de seção.",
     "**SciELO:** o guia preliminar de 14/09/2023 orienta transparência no Resumo e em Métodos ou equivalente. Adoção e exceções devem ser confirmadas nas instruções do periódico; o guia não prova regra idêntica em toda a rede.",
     "**CNPq e CAPES.** Na pesquisa apoiada pelo CNPq, a Portaria nº 3.004/2026 detalha a declaração e veda enviar documentos de terceiros a IA generativa na avaliação. A Portaria CAPES nº 494/2026, vigente desde 14/12, obriga declarar o uso de IA em trabalhos acadêmicos, propostas e relatórios abrangidos. Veda a avaliadores enviar documentos a sistemas fora da infraestrutura da agência ou usar IA para redigir o parecer ou fundamentar a decisão. Consulte as duas normas e o edital aplicável. FAPESP e FAPEG têm escopos próprios.",
-    "**Cobertura.** A revisão parcial do ciclo de 19/12 cotejou 29 de 65 periódicos brasileiros. O histórico registra as datas reais das consultas."
+    "**Cobertura.** A revisão parcial do ciclo de 19/12 cotejou 31 de 65 periódicos brasileiros. O histórico registra as datas reais das consultas."
   ],
   "checks": [
     "**Destino e papel:** ler as regras do periódico/evento para o tipo de artigo e para seu papel. A política geral da editora não prova, sozinha, a regra operacional de todo título.",
@@ -3472,7 +3472,7 @@
     "**Declaração:** conferir locais cumulativos ou alternativos, formato e dispensas. Não presumir que edição linguística sempre exige declaração, nem que sempre é dispensada.",
     "**Método:** relatar de forma reproduzível o uso de IA em coleta, processamento, análise ou visualização; isso não equivale à permissão de gerar o texto científico.",
     "**Imagens:** distinguir ilustração conceitual, gráfico derivado dos dados e imagem experimental. Nunca fabricar evidência. Observar autorização, legenda e declaração geral quando exigidas.",
-    "**Parecer:** julgamento e responsabilidade permanecem humanos. Assistência linguística permitida não autoriza upload do manuscrito, resumo automático ou geração de avaliação.",
+    "**Parecer:** julgamento e responsabilidade permanecem humanos. Confira se a norma admite apenas polimento linguístico, ou também apoio técnico com tratamento de material sob sigilo. A London Mathematical Society exige condições contratuais e prevê opção por revisão inteiramente humana para autores que não usaram IA.",
     "**Propostas:** conferir a agência e o edital. NSF encoraja transparência na descrição do projeto; UKRI dispensa uso mínimo e restringe avaliadores à linguagem sem conteúdo confidencial.",
     "**Limitação desta edição:** conferir o histórico de revisão. Pendência de acesso ou de confirmação normativa não é autorização, ausência nem revogação de regra."
   ],
@@ -3648,7 +3648,7 @@
     ],
     [
       "Revisão parcial do ciclo de 19/12/2026",
-      "A revisão parcial do ciclo de 19/12/2026 cotejou 119 de 218 fichas, incorporou 11 políticas e atualizou cinco fichas. Restam 99 em aberto. A última revisão integral corresponde a 28/11/2026. A retomada de 21/12 atualizou as fichas da Sage e das sociedades ASA, CSSA e SSSA."
+      "A revisão parcial do ciclo de 19/12/2026 cotejou 126 de 218 fichas, incorporou 11 políticas e atualizou 7 fichas. Restam 92 em aberto. A última revisão integral corresponde a 28/11/2026. A retomada de 22/12 atualizou as fichas da London Mathematical Society e da Edinburgh University Press."
     ],
     [
       "Amostra",
@@ -3693,11 +3693,11 @@
       "data": "2026-12-19",
       "status": "parcial",
       "inventory": 218,
-      "verified": 119,
-      "changed": 5,
+      "verified": 126,
+      "changed": 7,
       "added": 11,
-      "unresolved": 99,
-      "finishedAt": "2026-12-21T13:05:35.000Z",
+      "unresolved": 92,
+      "finishedAt": "2026-12-22T14:00:10.251Z",
       "history": "levantamentos/politicas-ia/revisao-2026-12-19.json"
     }
   }
