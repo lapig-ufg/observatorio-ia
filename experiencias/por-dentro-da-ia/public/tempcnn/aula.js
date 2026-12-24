@@ -7,7 +7,7 @@ const classes=L(['Agricultura','Pastagem','ILP','Outras'],['Cropland','Pasture',
 const colors=['#a25d0a','#40804d','#006961','#655692']
 const chapters=L(['Campo','Série','Encoder','Decisão','Mapa','Teste'],['Field','Series','Encoder','Decision','Map','Test'])
 const starts=[0,1,3,6,9,11]
-const nexts=L(['Ver os 13 meses','Preparar a curva','Aplicar um filtro','Montar o encoder','Ensinar a rede','Calcular os logits','Aplicar softmax','Corrigir um erro','Mudar a curva','Construir o mapa','Conferir os erros','Recomeçar'],['See all 13 months','Prepare the curve','Apply a filter','Build the encoder','Train the network','Compute logits','Apply softmax','Correct an error','Edit the curve','Build the map','Check errors','Restart'])
+const nexts=L(['Ver os 13 meses','Preparar a curva','Conhecer os filtros','Montar o encoder','Ensinar a rede','Calcular os logits','Aplicar softmax','Corrigir um erro','Mudar a curva','Construir o mapa','Conferir os erros','Recomeçar'],['See all 13 months','Prepare the curve','Explore filters','Build the encoder','Train the network','Compute logits','Apply softmax','Correct an error','Edit the curve','Build the map','Check errors','Restart'])
 const intro=(title,lead)=>`<div class="intro"><div class="eyebrow">TempCNN &nbsp; / &nbsp; ${L('Passo','Step')} ${step+1} ${L('de','of')} 12</div><h1 tabindex="-1" id="title">${title}</h1><p class="lead">${lead}</p></div>`
 const grid=(a,b)=>`<section class="grid"><div class="panel">${a}</div><aside>${b}</aside></section>`
 const more=(a,b)=>`<details><summary>${a}</summary>${b}</details>`
@@ -15,9 +15,9 @@ const info=(t,s)=>`<h2>${t}</h2><p>${s}</p>`
 const seg=(labels,idx,fn)=>`<div class="seg">${labels.map((v,i)=>`<button aria-pressed="${idx===i}" onclick="${fn}(${i})">${v}</button>`).join('')}</div>`
 const legend=(a,b)=>`<div class="legend"><span class="key"><i class="dot"></i>${a}</span><span class="key"><i class="dot orange"></i>${b}</span></div>`
 const range=(id,min,max,n,label,inc=1)=>`<input type="range" id="${id}" aria-label="${label}" min="${min}" max="${max}" step="${inc}" value="${n}" oninput="setValue('${id}',+this.value)">`
-const auto=(v,end)=>`<div class="controls space"><button id="play" onclick="play('${v}',${end})">▶ ${L('Animar','Play')}</button>${range(v,0,end,state[v],v==='epoch'?L('Etapa do treino','Training stage'):L('Mês','Month'))}<b id="when"></b></div>`
+const auto=(v,end)=>`<div class="controls space"><button id="play" onclick="play('${v}',${end})">▶ ${L('Animar','Play')}</button>${range(v,0,end,state[v],(v==='epoch'||v==='snap')?L('Etapa do treino','Training stage'):L('Mês','Month'))}<b id="when"></b></div>`
 let step=0,timer
-function initial(){return {pick:0,time:6,prep:5,gap:false,win:5,branch:0,filter:14,chan:0,epoch:0,frame:53,unit:0,cls:2,boost:0,train:[0,0,0,0],updates:0,edit:7,y:examples[0].slice(),tile:4,layer:0,mode:0,row:2,col:0}}
+function initial(){return {part:0,snap:0,toy:toyStart(),pick:0,time:6,prep:5,gap:false,win:5,branch:0,filter:14,chan:0,epoch:0,frame:53,unit:0,cls:2,boost:0,train:[0,0,0,0],updates:0,edit:7,y:examples[0].slice(),tile:4,layer:0,mode:0,row:2,col:0}}
 let state=initial()
 const point=()=>seg([L('Ponto A','Point A'),L('Ponto B','Point B')],state.pick,'choose')
 const letter=()=>state.pick?'B':'A'
@@ -32,7 +32,7 @@ function play(key,end){
  $('play').textContent='Ⅱ '+L('Pausar','Pause')
  state[key]=0
  function tick(){ $(key).value=state[key];update();if(state[key]===end)stop() }
- timer=setInterval(()=>{state[key]++;tick()},key==='epoch'?1050:730);tick()
+ timer=setInterval(()=>{state[key]++;tick()},(key==='epoch'||key==='snap')?1050:730);tick()
 }
 function chart(id,series,sel=null,band=0,action='',height=190){
  const w=Math.max(266,Math.floor($(id).clientWidth)),left=36,r=18,dx=(w-left-r)/12, x=i=>left+i*dx
@@ -60,22 +60,23 @@ function answer(i){
  document.querySelectorAll('.choice button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  $('answer').innerHTML=(i===2?L('<b>Exato.</b> ','<b>Exactly.</b> '):L('<b>É uma hipótese.</b> ','<b>That’s a hypothesis.</b> '))+L('Os dois pontos têm EVI2 de 0,56. Esse índice indica o vigor da vegetação. Sozinho, ele não revela o uso anterior ou posterior da área.','Both points have an EVI2 of 0.56. This index reflects vegetation vigor. On its own it tells us little about earlier or later land use.')
 }
-function go(n,focus=true){
+function go(n,focus=true,part=0){
+ state.part=part
  $('back').style.display=n%12===0?'none':'block'
  stop()
  if(n===4&&step===3){state.chan=state.branch*16+state.filter;state.frame=0;state.win=0}
  if(n===12){state=initial();n=0}
  step=Math.max(0,n)
- history.replaceState(null,'','#'+(step+1))
+ history.replaceState(null,'','#'+(step+1)+(step===3?'abcd'[part]:''))
  $('nav').innerHTML=chapters.map((v,i)=>`<button ${step>=starts[i]&&step<(starts[i+1]??12)?'aria-current="step"':''} onclick="go(${starts[i]})"><i>${i+1}</i>${v}</button>`).join('')
- $('main').innerHTML=`<div id="screen"></div><footer>${step?`<button class="bare" onclick="go(step-1)">← ${L('Voltar','Back')}</button>`:`<a class="bare" href="${location.protocol==='file:'?'https://lapig-ufg.github.io/observatorio-ia/por-dentro-da-ia/':'../'}">← ${L('Todas as aulas','All lessons (PT)')}</a>`}<span>${step+1} / 12</span><button id="next" class="primary" onclick="go(step+1)">${nexts[step]} &nbsp;${step===11?'↻':'→'}</button></footer>`
+ $('main').innerHTML=`<div id="screen"></div><footer>${step?`<button class="bare" onclick="advance(-1)">← ${L('Voltar','Back')}</button>`:`<a class="bare" href="${location.protocol==='file:'?'https://lapig-ufg.github.io/observatorio-ia/por-dentro-da-ia/':'../'}">← ${L('Todas as aulas','All lessons (PT)')}</a>`}<span>${step+1} / 12</span><button id="next" class="primary" onclick="advance(1)">${step===3?filterNext():nexts[step]} &nbsp;${step===11?'↻':'→'}</button></footer>`
  refresh()
  if(focus)$('title').focus({preventScroll:true})
  scrollTo(0,0)
 }
 function refresh(){stopBuild();
  const s=state
- $('screen').innerHTML=pages[step](s)+question(step)
+ $('screen').innerHTML=step===3?filterNav()+[bankPage,trainPage,historyPage,pages[3]][s.part](s):pages[step](s)+question(step)
  update()
 }
 const pages=[
@@ -85,7 +86,7 @@ s=>intro(L('O que mudou depois de janeiro?','What changed after January?'),L('Ca
 `<div class="space">${grid(legend('A · EVI2','B · EVI2')+'<div id="plot"></div>'+auto('time',12),'<div id="read"></div>')}</div>`,
 s=>intro(L('Como uma imagem vira um número?','How does an image become a number?'),L('O Sentinel-2 mede a luz refletida. Com o vermelho e o infravermelho próximo, calculamos o EVI2. A mediana dos valores válidos representa o mês.','Sentinel-2 measures reflected light. We use red and near-infrared reflectance to calculate EVI2. The median of the valid observations represents each month.'))+
  grid(`<div class="row">${point()}<button aria-pressed="${s.gap}" onclick="state.gap=!state.gap;refresh()">${s.gap?L('Retirar nuvem','Clear cloud'):L('Simular nuvem','Simulate cloud')}</button></div><div id="plot" class="space"></div>${range('prep',0,12,s.prep,L('Mês','Month'))}<p id="read" class="sub"></p>`+more(L('Ver a fórmula do EVI2','Show the EVI2 formula'),`<p>EVI2 = 2.5 × (B8 − B4) / (B8 + 2.4 × B4 + 1)</p><p>${L('Use reflectâncias em escala unitária. Com B8 = 0,40 e B4 = 0,08, o resultado é 0,503, arredondado a três casas.','Use unit-scale reflectance. For B8 = 0.40 and B4 = 0.08 the result is 0.503 to three decimals.')}</p>`),'<div id="side"></div>'),
-s=>intro(L('O que um filtro procura?','What does a filter look for?'),L('Um filtro combina meses vizinhos com pesos aprendidos. Deslize a faixa dourada. Os meses mudam, os pesos permanecem iguais. Essa operação é a convolução temporal.','A filter combines neighboring months using learned weights. Slide the gold band. The months change while the weights stay fixed. This operation is temporal convolution.'))+
+s=>intro(L('O que um filtro procura?','What does a filter look for?'),L('Agora usamos o classificador treinado. Deslize a faixa dourada. O filtro combina meses vizinhos, sempre com os mesmos pesos. Essa operação é a convolução temporal.','Now we use the trained classifier. Slide the gold band. The filter combines neighboring months with the same weights at each position. This is temporal convolution.'))+
  grid(`<div class="row">${point()}${seg(['3','5','7'].map(k=>k+L(' meses',' months')),s.branch,'branch')}</div><div id="plot" class="space"></div><div class="window" id="window"></div><div id="bars"></div>${auto('win',12)}`,
  `<div class="row">${tag(L('Primeira camada','First layer'))}<select aria-label="${L('Filtro','Filter')}" onchange="state.filter=+this.value;update()">${Array.from({length:16},(_,i)=>`<option value="${i}" ${i===s.filter?'selected':''}>${L('Filtro','Filter')} ${i+1}</option>`).join('')}</select></div><div id="read"></div>`+more(L('Fazer a conta','Show the math'),'<div class="math" id="calc"></div>')),
 s=>intro(L('O encoder reúne as pistas','The encoder combines the clues'),L('O encoder é a parte da rede que transforma a curva em uma matriz de características. Três ramos leem a mesma série em paralelo. Cada um aplica duas camadas de 16 filtros.','The encoder is the part of the network that turns a curve into a matrix of features. Three branches read the same series in parallel. Each applies two layers of 16 filters.'))+
@@ -141,7 +142,10 @@ function update(){
  $('read').innerHTML=`<b>${month(i)} · ${fmt(v)}</b> · `+(s.gap?L('Estimativa em verde. A linha tracejada mostra a curva original. ','Estimate in green. Dashes show the original. ')+(i===0||i===12?L('Na borda, repetimos o valor válido mais próximo.','At an edge, repeat the closest valid value.'):`(${fmt(y[i-1])} + ${fmt(y[i+1])}) / 2 ≈ ${fmt(v,3)}`):L('Simule uma nuvem para estimar um mês ausente.','Simulate a cloud to estimate a missing month.'))
  $('side').innerHTML=tag(L('Entrada · 13 linhas × 1 coluna','Input · 13 rows × 1 column'))+info(L('Acima ou abaixo da média?','Above or below average?'),L('A padronização compara o valor com o mesmo mês no treino. Subtraímos a média e dividimos pelo desvio padrão.','Standardization compares the value with the same month in training. Subtract the mean and divide by the standard deviation.'))+`<p class="math">(${fmt(v,3)} − ${fmt(M.mean[i],3)}) / ${fmt(M.scale[i],3)} ≈ ${fmt(d.z[i])}</p><p class="sub">${L('Zero indica a média. O teste da nuvem termina aqui. Seguimos com os 13 valores originais.','Zero is average. The cloud experiment ends here. We continue with the original 13 values.')}</p>`
  }
- if(step===3){
+ if(step===3&&s.part===0)showBank()
+ if(step===3&&s.part===1)showTraining()
+ if(step===3&&s.part===2)showSnapshots()
+ if(step===3&&s.part===3){
  i=s.win;let h=s.branch,f=s.filter,B=M.heads[h][0],a=r.first[h].map(row=>row[f]),k=2*h+3,peak=Math.max(...a),weights=B.kernel.map(v=>v[0][f]),z=weights.map((_,j)=>r.z[i+j-h-1]??0),raw=sum(z.map((v,j)=>v*weights[j]))+B.bias[f]
  chart('plot',[y],i,h+1,'changeMonth',160)
  $('window').innerHTML=z.map((v,j)=>{const n=i+j-h-1;return `<span><b>${months[n]?.slice(0,3)??'—'}</b>${fmt(v)}<br>× ${fmt(weights[j])}</span>`}).join('')+`<small>${L('valor padronizado × peso','standardized value × weight')}</small>`

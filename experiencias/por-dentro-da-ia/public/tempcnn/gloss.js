@@ -39,6 +39,10 @@ const terms=[
 ['precisão','precision','Entre as previsões de ILP, qual fração está correta? Leia a coluna da ILP.','What fraction of ICL predictions is correct? Read down the ICL column.'],
 ['revocação','recall','Entre os exemplos de referência de ILP, qual fração o modelo encontrou? Leia a linha da ILP.','What fraction of reference ICL samples did the model find? Read across the ICL row.'],
 ['classe','class','Uma categoria possível da previsão. A rede escolhe entre agricultura, pastagem, ILP e outros usos ou coberturas.','One of the prediction categories. The network chooses among cropland, pasture, ICL and other uses or covers.'],
+['hiperparâmetro','hyperparameter','Uma escolha feita antes de treinar. A equipe pode comparar configurações com dados de validação. A quantidade de filtros é uma dessas escolhas.','A setting chosen before training. The team can compare settings using validation data. Filter count is one such choice.'],
+['gradiente','gradient','Um número por peso. Indica quanto o erro mudaria para uma pequena variação daquele peso. Na descida do gradiente damos um pequeno passo no sentido contrário.','One number per weight. It tells us how sensitive the loss is to small changes in that weight. Gradient descent takes a small step in the opposite direction.'],
+['retropropagação','backpropagation','Cálculo que parte da perda e percorre a rede de trás para a frente, obtendo os gradientes dos pesos. O otimizador usa esses valores para ajustar os pesos.','A calculation that begins at the loss and works backward through the network to find the weight gradients. An optimizer uses them to update the weights.'],
+['lote','batch','Conjunto de exemplos que a rede usa para calcular uma atualização dos pesos. Uma época costuma conter muitos lotes.','A group of examples used to compute a single update. An epoch usually contains many batches.'],
 ['interpolados','interpolated','Valores estimados entre meses observados, seguindo a reta entre as duas medições. Uma estimativa pode ocultar uma mudança rápida.','Values estimated on a line between observed months. An estimate can hide a rapid change.']
 ]
 function explain(j){stop();
@@ -83,8 +87,14 @@ if(en){
 }
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')||e.target.closest('input,select'))return
- if(e.key==='ArrowRight'||e.key==='ArrowLeft')go(step+(e.key==='ArrowRight'?1:-1))
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft')advance((e.key==='ArrowRight'?1:-1))
 })
 let delay
 window.addEventListener('resize',()=>{clearTimeout(delay);delay=setTimeout(update,150)})
-go(/^#([1-9]|1[0-2])$/.test(location.hash)?+location.hash.slice(1)-1:0,false)
+function openStep(){
+const filterLink=location.hash.match(/^#4([a-d])?$/)
+if(filterLink)go(3,false,'abcd'.indexOf(filterLink[1]||'a'))
+else go(/^#([1-9]|1[0-2])$/.test(location.hash)?+location.hash.slice(1)-1:0,false)
+}
+window.addEventListener('hashchange',openStep)
+openStep()

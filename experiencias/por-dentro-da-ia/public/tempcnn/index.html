@@ -154,6 +154,30 @@ h1,h2{color:#113e34;font-weight:700;letter-spacing:-.035em}h1{font-size:clamp(34
 #stageTitle{font-size:15px;margin-top:9px;min-height:46px}.check{padding:16px 0 0;border-top:1px solid var(--line);font-size:16px}.check button{font-size:14px;padding:7px 13px}#reply{flex-basis:100%}
 @media(max-width:650px){.stagekeys button{font-size:11px;line-height:1.2}.assembly button{padding:7px;font-size:12px}.stagekeys button{padding:5px 1px;font-size:11px}}
 
+.filter-tabs{display:flex;gap:5px;margin:20px 0 0;flex-wrap:wrap}
+.filter-tabs button{font-size:14px;padding:8px 15px}
+.filter-tabs+.intro{margin-top:18px}
+#bank{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+#bank button{display:flex;gap:7px;padding:8px 10px;align-items:center;justify-content:start;font-size:13px}
+#bank button b{width:18px}
+#bank button span{flex:1;height:44px;display:flex;align-items:end;gap:1px;border-bottom:1px solid #91b7a9}
+#bank i{background:var(--teal);flex:1}
+#bank [aria-pressed=true] i{background:#f9dc97}
+.coeff,.weightblocks{display:flex;gap:6px;margin:15px 0;flex-wrap:wrap;text-align:center;font-variant-numeric:tabular-nums}
+.coeff span,.weightblocks>div{flex:1;background:white;font-weight:620;border-radius:7px;padding:7px;min-width:64px}
+.coeff small,.weightblocks small{display:block;font-weight:normal}
+.weightblocks>div{background:var(--paper);padding:9px 3px}
+.weightblocks b{font-size:23px}
+.sampleline{display:grid;width:100%;grid-template-columns:1.35fr 1fr 1fr;gap:4px;padding:7px 13px;margin-top:4px;text-align:right;font-variant-numeric:tabular-nums}
+.sampleline span:first-child{display:flex;align-items:center;gap:12px}
+.snapshot{display:grid;grid-template-columns:34px 1fr 76px;align-items:center;text-align:right;font-variant-numeric:tabular-nums;font-size:15px;border-bottom:1px solid var(--line);padding:8px 0}
+.snapshot strong{grid-row:span 2;text-align:left}
+.snapshot .axis{height:19px}.snapshot .axis i{height:11px}
+@media(max-width:650px){
+ .filter-tabs{display:grid;grid-template-columns:1fr 1fr}.filter-tabs button{padding:6px;font-size:13px}
+ #bank{grid-template-columns:repeat(2,1fr);gap:4px}#bank button span{height:28px}#bank button{padding:6px}
+ .weightblocks b{font-size:18px}.sampleline{padding:6px 3px;font-size:13px}.sampleline span:first-child{gap:5px}.sampleline svg{width:32px}
+}
 </style>
 <header><div class="line">
 <a class="brand" href="/observatorio-ia/#experiencias-interativas" id="home"><img src="../brand/observatorio-coruja.svg" alt=""><div><b>Observatório</b><span>UFG · INTELIGÊNCIA ARTIFICIAL</span></div></a>
@@ -170,6 +194,7 @@ h1,h2{color:#113e34;font-weight:700;letter-spacing:-.035em}h1{font-size:clamp(34
 <div style="width:fit-content;margin:0 auto 18px"><a id="back" class="bare" href="../"></a></div><script src="parametros.js"></script>
 <script src="motor.js"></script>
 <script src="paisagem.js"></script>
+<script src="filtros.js"></script>
 <script src="aula.js"></script>
 <script src="gloss.js"></script>
 </html>

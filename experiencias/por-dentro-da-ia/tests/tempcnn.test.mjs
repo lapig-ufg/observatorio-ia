@@ -49,3 +49,30 @@ test("pretraining uses its own parameters and test totals use the slide matrix",
   assert.equal(matrix.reduce((a,row)=>a+row[2],0), 315);
   assert.equal(matrix[2].reduce((a,b)=>a+b),364);
 });
+
+test("TempCNN demonstrates per-channel weights, MSE updates and saved snapshots", () => {
+  assert.match(read("index.html"), /filtros\.js[\s\S]*aula\.js[\s\S]*gloss\.js/);
+  const demo=vm.runInNewContext(["parametros.js", "motor.js", "filtros.js"].map(read).join("\n")+
+    "\n;({toyStart,trainingStep,savedKernel,S,M})");
+  let w=demo.toyStart().w;
+  for (let i=0;i<60;i++){
+    const {loss,next}=demo.trainingStep(w);
+    assert.ok(demo.trainingStep(next).loss < loss);
+    w=next;
+  }
+  assert.ok(Math.abs(w[1]-1)<0.001 && Math.abs(w[0]+0.5)<0.001 && Math.abs(w[2]+0.5)<0.001);
+  for(const [h,head] of demo.M.heads.entries()){
+    for(const [layer,b] of head.entries()){
+      assert.equal(b.kernel.length,3+2*h);
+      assert.equal(b.kernel[0].length,layer ? 16 : 1);
+      assert.equal(b.kernel[0][0].length,16);
+    }
+    for(let f=0;f<16;f++)for(let i=0;i<demo.S.fotos.length;i++){
+      const w=demo.savedKernel(i,h,f);
+      assert.equal(w.length,3+2*h);
+      assert.ok(w.every(Number.isFinite));
+    }
+  }
+  assert.equal(demo.savedKernel(0,0,14)[1],-0.19915);
+  assert.equal(demo.savedKernel(5,0,14)[1],-0.08428);
+});
