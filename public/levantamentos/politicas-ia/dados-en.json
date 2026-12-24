@@ -688,7 +688,7 @@
       "img": "Restritas",
       "verif": "P",
       "url": "https://www.jneurosci.org/content/information-authors",
-      "nota": "The October 2026 instructions allow AI for language editing and require disclosure in Acknowledgements at submission. This editing permission was not extended to autonomous generation of scientific content. SfN rules, explicitly adopted by the journal, prohibit sharing manuscripts or confidential information with AI. Conditional codes this upload prohibition: that provision neither expressly authorises editing reports nor literally prohibits all auxiliary uses. Images must not have features selectively introduced, obscured, moved or removed; adjustments must be uniform and transparent, with originals retained. These visual-integrity requirements do not constitute general permission for synthetic illustrations."
+      "nota": "The December 2026 instructions allow AI for language editing and require disclosure in Acknowledgements at submission. This editing permission was not extended to autonomous generation of scientific content. SfN rules, explicitly adopted by the journal, prohibit sharing manuscripts or confidential information with AI. Conditional codes this upload prohibition: that provision neither expressly authorises editing reports nor literally prohibits all auxiliary uses. Images must not have features selectively introduced, obscured, moved or removed; adjustments must be uniform and transparent, with originals retained. These visual-integrity requirements do not constitute general permission for synthetic illustrations."
     },
     {
       "nome": "Cell (Cell Press)",
@@ -1090,10 +1090,10 @@
       "gen": "Permitida",
       "loc": "Múltiplos",
       "rev": "Condicionado",
-      "img": "Restritas",
+      "img": "Permitidas c/ declaração",
       "verif": "H",
       "url": "https://journals.sagepub.com/author-instructions/ain?mal-proceed=true",
-      "nota": "The Mary Ann Liebert portfolio moved to the Sage platform in 2026. The historical AI in Neuroscience source redirects to instructions expressly adopting Sage's policy: language, grammar and structure assistance is exempt; substantive generation and methodological AI use are disclosed at submission and in Methods or Acknowledgements. Disclosed representative illustrations and visualisations are allowed, not fabricated images presented as original evidence. Reviewers may improve presentation of their own review, without uploading the manuscript to AI or delegating assessment. Inherited coding is demonstrated for this title and the indicated general policy; it does not certify every portfolio journal's exceptions."
+      "nota": "The instructions for AI in Neuroscience link to Sage’s policy. Disclose substantive use on the title page and in the main manuscript. Describe methodological uses in Methods and identify images in captions. Basic corrections are exempt. Sage allows explanatory illustrations and faithful data visualisations without fabricated evidence. Reviewers may organise notes and improve their own text. Material assistance must be disclosed. Confidential material requires explicit Sage authorisation for both the tool and its use, with confidentiality maintained. Assessment and decisions remain human. Adoption was verified for this title in the Mary Ann Liebert portfolio."
     },
     {
       "nome": "Cadernos de Saúde Pública (Fiocruz)",
@@ -1252,13 +1252,13 @@
       "sub": "Agricultural production",
       "geo": "Brasil",
       "ano": null,
-      "gen": "Sem regra",
-      "loc": "—",
+      "gen": "Restrita",
+      "loc": "Múltiplos",
       "rev": "Não trata",
       "img": "Não trata",
-      "verif": "A",
-      "url": "https://apct.sede.embrapa.br/pab/en/about/submissions",
-      "nota": "On 17 October 2026, the full submission instructions on the PAB/Embrapa portal, including authorship, structure, Methods, Acknowledgements, assessment, figures and checklist, and the SciELO version were examined. No specific generative-AI clause on writing, disclosure, reviewers or images was located on these pages. General requirements cover originality, reproducibility, author responsibility and identification of figure sources. No rule means absence located in this public corpus, not unrestricted permission or proof of absence in every internal document or call. Confirm with the editorial office before submission."
+      "verif": "P",
+      "url": "https://www.scielo.br/journal/pab/about/?ilang=pt_BR",
+      "nota": "Pesquisa Agropecuária Brasileira allows AI in manuscript preparation, writing, revision and translation solely for linguistic or methodological support. Disclose any use in both the submission cover letter and Materials and Methods. Specify the tool, version and purpose. Humans retain authorship and responsibility. Failure to disclose is considered serious misconduct. The journal’s Portuguese and English instructions on SciELO address review, data and figures without setting specific AI rules for reviewers or images in those sections. The date of the change could not be established."
     },
     {
       "nome": "Rev. Brasileira de Ciência do Solo (SBCS)",
@@ -1765,10 +1765,10 @@
       "gen": "Permitida",
       "loc": "Múltiplos",
       "rev": "Vedado",
-      "img": "Permitidas c/ declaração",
+      "img": "Restritas",
       "verif": "P",
       "url": "https://www.cambridge.org/core/journals/proceedings-of-the-linguistic-society-of-america/information/author-instructions/preparing-your-materials",
-      "nota": "Rule of Proceedings of the Linguistic Society of America, not all LSA publications. Disclose text/translation in Acknowledgements or a note, data in Methods and images in captions, with tool, version, dates and description; minimal non-generative uses are exempt. Reviews must result from the reviewer's writing and judgement; assistance is limited to minimal non-generative correction. Manuscripts and reviews must not be shared with AI; the page itself requests prior consultation with the editor about sharing."
+      "nota": "The LSA Proceedings require disclosure of text generation and translation in Acknowledgements or a note, data use in Methods and images in captions. Give the tool, version, dates where possible and how it was used. Authors should avoid AI-generated photographs and decorative images. Some graphs and diagrams of their own results are allowed if they hold the necessary rights and avoid misrepresentation. Reviewers must write and judge independently, with only minimal non-generative corrections. The confidentiality guidance bars sharing manuscripts or reports with AI and calls for prior editorial clearance on sharing."
     },
     {
       "nome": "College Art Association (CAA)",
@@ -2489,7 +2489,7 @@
       "img": "Permitidas c/ declaração",
       "verif": "P",
       "url": "https://ojs.ufgd.edu.br/anpege/aipolicy",
-      "nota": "Policy updated on 2 December 2026. ANPEGE uses CNPq guidelines as an editorial reference for all submissions, irrespective of funding, and distinguishes generative from predictive AI. It permits supervised support for writing, translation and analysis of real data. The cover letter and a dedicated section before the references must declare use or non-use. When AI is used, identify the tool, version where available, stage, purpose and oversight. Substantive uses must also be described in Methods. Reviewers may refine their own text without confidential content. They may not upload submission material or delegate judgement. Reproducible visualisations of real data and labelled schematic figures are allowed. Fabricating or manipulating evidence is prohibited."
+      "nota": "Policy updated on 2 December 2026. ANPEGE uses CNPq guidelines as an editorial reference for all submissions, irrespective of funding, and distinguishes generative from predictive AI. It permits supervised support for writing, translation and analysis of real data. The cover letter and a dedicated section before the references must declare use or non-use. When AI is used, identify the tool, version where available, stage, purpose and oversight. Substantive uses must also be described in Methods. Reviewers may refine their own text, consult public sources and organise personal notes without disclosing confidential information. They may not upload submission material or delegate judgement. Reproducible visualisations of real data and labelled schematic figures are allowed. Fabricating or manipulating evidence is prohibited."
     },
     {
       "nome": "The Electrochemical Society (ECS)",
@@ -2574,12 +2574,12 @@
       "geo": "EUA",
       "ano": null,
       "gen": "Restrita",
-      "loc": "Agradecimentos",
+      "loc": "Múltiplos",
       "rev": "Vedado",
       "img": "Restritas",
       "verif": "P",
       "url": "https://apsjournals.apsnet.org/page/ethics",
-      "nota": "Policy for American Phytopathological Society journals. Language and writing assistance is allowed when the result reflects the authors’ original work without new concepts, findings, or interpretations. Disclose this use in Acknowledgments. Human authorship and oversight are required, AI-based image manipulation is prohibited, and reviewers must not use AI or LLMs when reviewing confidential manuscripts. The policy page gives no effective date."
+      "nota": "Policy for American Phytopathological Society journals. Language and writing assistance is allowed when the result reflects the authors’ original work without new concepts, findings, or interpretations. Disclose writing assistance in Acknowledgments. For data analysis or classification, describe the tools and process in Materials and Methods. Human authorship and oversight are required, AI-based image manipulation is prohibited, and reviewers must not use AI or LLMs when reviewing confidential manuscripts. The policy page gives no effective date."
     },
     {
       "nome": "University of Pennsylvania Press",
@@ -3304,21 +3304,21 @@
     ],
     [
       "Brazil: dataset description, not a census",
-      "58 of 65 Brazilian journals have a coded AI clause (89% of this sample). These figures describe the published dataset."
+      "59 of 65 Brazilian journals have a coded AI clause (91% of this sample). These figures describe the published dataset."
     ],
     [
       "Coverage and limits",
-      "The partial review for the 19 December 2026 cycle checked 126 of 218 records, added 11 policies and updated 7 records. Another 92 are still open. The last full review covers the 28 November 2026 cycle."
+      "The partial review for the 19 December 2026 cycle checked 200 of 218 records, added 11 policies and updated 13 records. Another 18 are still open. The last full review covers the 28 November 2026 cycle."
     ]
   ],
   "cross": [
     [
       "Scope of comparison",
-      "Purposive sample of 218 entities. The partial review for the 19 December 2026 cycle checked 126 of 218 records, added 11 policies and updated 7 records. Another 92 are still open. The last full review covers the 28 November 2026 cycle."
+      "Purposive sample of 218 entities. The partial review for the 19 December 2026 cycle checked 200 of 218 records, added 11 policies and updated 13 records. Another 18 are still open. The last full review covers the 28 November 2026 cycle."
     ],
     [
       "Text generation",
-      "130 Allowed, 52 Restricted, 17 Prohibited, 16 No rule located and 3 Not applicable. See notes for exceptions and AI as a research method."
+      "130 Allowed, 53 Restricted, 17 Prohibited, 15 No rule located and 3 Not applicable. See notes for exceptions and AI as a research method."
     ],
     [
       "Peer review",
@@ -3334,7 +3334,7 @@
     ],
     [
       "Brazil",
-      "58/65 journals have a coded clause (89% of the sample). 31/65 have a coded provision for reviewers."
+      "59/65 journals have a coded clause (91% of the sample). 31/65 have a coded provision for reviewers."
     ]
   ],
   "trends": {
@@ -3345,11 +3345,11 @@
         "**Coded dataset in this area:** 29 Allowed; 3 Restricted; 2 Prohibited; 3 No rule located; 0 Not applicable. Cross-disciplinary bodies and funding agencies are excluded from these comparisons.",
         "**Reviewing:** 28 records with conditional use, 3 with prohibition and 6 with no coded provision. Read the conditions in each note and source.",
         "**Images:** 24 of 37 comparable records have a coded rule; conceptual illustrations are not experimental data.",
-        "**Review cycle of 19 December 2026:** 22 of 38 area records. Reconciled sources include American Chemical Society (ACS), London Mathematical Society, SIAM."
+        "**Review cycle of 19 December 2026:** 34 of 38 area records. Reconciled sources include American Chemical Society (ACS), American Physical Society (APS), American Mathematical Society."
       ],
       "brasil": "4 of 5 Brazilian journals in this area have a rule in the reviewed dataset. The history records each record's status and corpus limits; do not extrapolate absence to the entire institution.",
       "pratica": "Check the title's current instructions, contribution type and your role (author, reviewer or editor). Separate assisted writing from scientific methods and record tool, version, purpose and human verification.",
-      "confianca": "Coverage: 22/38 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
+      "confianca": "Coverage: 34/38 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
     },
     "BIO": {
       "sub": "General Biology, Genetics, Botany, Zoology, Ecology, Morphology, Physiology, Biochemistry, Biophysics, Pharmacology, Immunology, Microbiology, Parasitology",
@@ -3358,11 +3358,11 @@
         "**Coded dataset in this area:** 6 Allowed; 8 Restricted; 0 Prohibited; 0 No rule located; 0 Not applicable. Cross-disciplinary bodies and funding agencies are excluded from these comparisons.",
         "**Reviewing:** 7 records with conditional use, 0 with prohibition and 7 with no coded provision. Read the conditions in each note and source.",
         "**Images:** 11 of 14 comparable records have a coded rule; conceptual illustrations are not experimental data.",
-        "**Review cycle of 19 December 2026:** 7 of 14 area records. Reconciled sources include Ecological Society of America (ESA), American Society for Microbiology (ASM), ASPB (The Plant Cell)."
+        "**Review cycle of 19 December 2026:** 14 of 14 area records. Reconciled sources include Ecological Society of America (ESA), American Society for Microbiology (ASM), EMBO Press."
       ],
       "brasil": "4 of 4 Brazilian journals in this area have a rule in the reviewed dataset. The history records each record's status and corpus limits; do not extrapolate absence to the entire institution.",
       "pratica": "Check the title's current instructions, contribution type and your role (author, reviewer or editor). Separate assisted writing from scientific methods and record tool, version, purpose and human verification.",
-      "confianca": "Coverage: 7/14 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
+      "confianca": "Coverage: 14/14 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
     },
     "ENG": {
       "sub": "Civil, mining, materials, chemical, nuclear, sanitary, production, mechanical, electrical, biomedical, naval, aerospace and transport engineering",
@@ -3371,11 +3371,11 @@
         "**Coded dataset in this area:** 9 Allowed; 1 Restricted; 3 Prohibited; 1 No rule located; 0 Not applicable. Cross-disciplinary bodies and funding agencies are excluded from these comparisons.",
         "**Reviewing:** 6 records with conditional use, 4 with prohibition and 4 with no coded provision. Read the conditions in each note and source.",
         "**Images:** 8 of 14 comparable records have a coded rule; conceptual illustrations are not experimental data.",
-        "**Review cycle of 19 December 2026:** 8 of 14 area records. Reconciled sources include IEEE, ASME, IET (livros)."
+        "**Review cycle of 19 December 2026:** 13 of 14 area records. Reconciled sources include IEEE, ASME, ASCE."
       ],
       "brasil": "2 of 3 Brazilian journals in this area have a rule in the reviewed dataset. The history records each record's status and corpus limits; do not extrapolate absence to the entire institution.",
       "pratica": "Check the title's current instructions, contribution type and your role (author, reviewer or editor). Separate assisted writing from scientific methods and record tool, version, purpose and human verification.",
-      "confianca": "Coverage: 8/14 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
+      "confianca": "Coverage: 13/14 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
     },
     "SAU": {
       "sub": "Medicine, Dentistry, Pharmacy, Nursing, Nutrition, Public Health, Speech-Language Pathology, Physiotherapy and Occupational Therapy, Physical Education",
@@ -3384,24 +3384,24 @@
         "**Coded dataset in this area:** 18 Allowed; 1 Restricted; 0 Prohibited; 0 No rule located; 0 Not applicable. Cross-disciplinary bodies and funding agencies are excluded from these comparisons.",
         "**Reviewing:** 11 records with conditional use, 3 with prohibition and 5 with no coded provision. Read the conditions in each note and source.",
         "**Images:** 16 of 19 comparable records have a coded rule; conceptual illustrations are not experimental data.",
-        "**Review cycle of 19 December 2026:** 12 of 22 area records. Reconciled sources include ICMJE, JAMA Network (AMA), BMJ."
+        "**Review cycle of 19 December 2026:** 20 of 22 area records. Reconciled sources include ICMJE, WAME, NEJM."
       ],
       "brasil": "6 of 6 Brazilian journals in this area have a rule in the reviewed dataset. The history records each record's status and corpus limits; do not extrapolate absence to the entire institution.",
       "pratica": "Check the title's current instructions, contribution type and your role (author, reviewer or editor). Separate assisted writing from scientific methods and record tool, version, purpose and human verification.",
-      "confianca": "Coverage: 12/22 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
+      "confianca": "Coverage: 20/22 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
     },
     "AGR": {
       "sub": "Agronomy, Forest Resources and Forestry, Agricultural Engineering, Animal Science, Veterinary Medicine, Fisheries, Food Science and Technology",
       "headline": "Use as a research method differs from generating the manuscript",
       "trends": [
-        "**Coded dataset in this area:** 6 Allowed; 7 Restricted; 0 Prohibited; 3 No rule located; 0 Not applicable. Cross-disciplinary bodies and funding agencies are excluded from these comparisons.",
+        "**Coded dataset in this area:** 6 Allowed; 8 Restricted; 0 Prohibited; 2 No rule located; 0 Not applicable. Cross-disciplinary bodies and funding agencies are excluded from these comparisons.",
         "**Reviewing:** 5 records with conditional use, 2 with prohibition and 9 with no coded provision. Read the conditions in each note and source.",
         "**Images:** 10 of 16 comparable records have a coded rule; conceptual illustrations are not experimental data.",
-        "**Review cycle of 19 December 2026:** 7 of 16 area records. Reconciled sources include ASA–CSSA–SSSA, ADSA (J. Dairy Science), ASAS (J. Animal Science)."
+        "**Review cycle of 19 December 2026:** 15 of 16 area records. Reconciled sources include ASA–CSSA–SSSA, ADSA (J. Dairy Science), ASAS (J. Animal Science)."
       ],
-      "brasil": "8 of 11 Brazilian journals in this area have a rule in the reviewed dataset. The history records each record's status and corpus limits; do not extrapolate absence to the entire institution.",
+      "brasil": "9 of 11 Brazilian journals in this area have a rule in the reviewed dataset. The history records each record's status and corpus limits; do not extrapolate absence to the entire institution.",
       "pratica": "Check the title's current instructions, contribution type and your role (author, reviewer or editor). Separate assisted writing from scientific methods and record tool, version, purpose and human verification.",
-      "confianca": "Coverage: 7/16 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
+      "confianca": "Coverage: 15/16 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
     },
     "SOC": {
       "sub": "Law, Management, Tourism, Economics, Architecture and Urbanism, Urban and Regional Planning, Demography, Information Science, Museology, Communication, Social Work, Industrial Design",
@@ -3410,11 +3410,11 @@
         "**Coded dataset in this area:** 8 Allowed; 5 Restricted; 4 Prohibited; 1 No rule located; 0 Not applicable. Cross-disciplinary bodies and funding agencies are excluded from these comparisons.",
         "**Reviewing:** 8 records with conditional use, 5 with prohibition and 5 with no coded provision. Read the conditions in each note and source.",
         "**Images:** 11 of 18 comparable records have a coded rule; conceptual illustrations are not experimental data.",
-        "**Review cycle of 19 December 2026:** 9 of 18 area records. Reconciled sources include AEA / American Economic Review, CSWE (Serviço Social), Emerald."
+        "**Review cycle of 19 December 2026:** 17 of 18 area records. Reconciled sources include AEA / American Economic Review, Econometric Society, Academy of Management (AOM)."
       ],
       "brasil": "9 of 9 Brazilian journals in this area have a rule in the reviewed dataset. The history records each record's status and corpus limits; do not extrapolate absence to the entire institution.",
       "pratica": "Check the title's current instructions, contribution type and your role (author, reviewer or editor). Separate assisted writing from scientific methods and record tool, version, purpose and human verification.",
-      "confianca": "Coverage: 9/18 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
+      "confianca": "Coverage: 17/18 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
     },
     "HUM": {
       "sub": "Philosophy, Sociology, Anthropology, Archaeology, History, Geography, Psychology, Education, Political Science, Theology",
@@ -3423,11 +3423,11 @@
         "**Coded dataset in this area:** 10 Allowed; 12 Restricted; 4 Prohibited; 5 No rule located; 0 Not applicable. Cross-disciplinary bodies and funding agencies are excluded from these comparisons.",
         "**Reviewing:** 15 records with conditional use, 2 with prohibition and 14 with no coded provision. Read the conditions in each note and source.",
         "**Images:** 21 of 31 comparable records have a coded rule; conceptual illustrations are not experimental data.",
-        "**Review cycle of 19 December 2026:** 16 of 32 area records. Reconciled sources include American Psychological Association, American Association of Geographers, Current Anthropology / AAA."
+        "**Review cycle of 19 December 2026:** 28 of 32 area records. Reconciled sources include American Psychological Association, American Association of Geographers, American Historical Association."
       ],
       "brasil": "15 of 16 Brazilian journals in this area have a rule in the reviewed dataset. The history records each record's status and corpus limits; do not extrapolate absence to the entire institution.",
       "pratica": "Check the title's current instructions, contribution type and your role (author, reviewer or editor). Separate assisted writing from scientific methods and record tool, version, purpose and human verification.",
-      "confianca": "Coverage: 16/32 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
+      "confianca": "Coverage: 28/32 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
     },
     "LLA": {
       "sub": "Linguistics, Literature, Arts",
@@ -3436,11 +3436,11 @@
         "**Coded dataset in this area:** 11 Allowed; 2 Restricted; 2 Prohibited; 1 No rule located; 0 Not applicable. Cross-disciplinary bodies and funding agencies are excluded from these comparisons.",
         "**Reviewing:** 10 records with conditional use, 2 with prohibition and 4 with no coded provision. Read the conditions in each note and source.",
         "**Images:** 11 of 16 comparable records have a coded rule; conceptual illustrations are not experimental data.",
-        "**Review cycle of 19 December 2026:** 7 of 16 area records. Reconciled sources include John Benjamins Publishing Company, Revista da Abralin, Cadernos de Linguística."
+        "**Review cycle of 19 December 2026:** 15 of 16 area records. Reconciled sources include Modern Language Association (MLA), Linguistic Society of America (PLSA), College Art Association (CAA)."
       ],
       "brasil": "10 of 10 Brazilian journals in this area have a rule in the reviewed dataset. The history records each record's status and corpus limits; do not extrapolate absence to the entire institution.",
       "pratica": "Check the title's current instructions, contribution type and your role (author, reviewer or editor). Separate assisted writing from scientific methods and record tool, version, purpose and human verification.",
-      "confianca": "Coverage: 7/16 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
+      "confianca": "Coverage: 15/16 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
     },
     "MUL": {
       "sub": "Multidisciplinary publishers and journals, academies, indexing networks and general bodies",
@@ -3449,21 +3449,21 @@
         "**Coded dataset in this area:** 20 Allowed; 10 Restricted; 2 Prohibited; 2 No rule located; 0 Not applicable. Cross-disciplinary bodies and funding agencies are excluded from these comparisons.",
         "**Reviewing:** 23 records with conditional use, 4 with prohibition and 7 with no coded provision. Read the conditions in each note and source.",
         "**Images:** 28 of 34 comparable records have a coded rule; conceptual illustrations are not experimental data.",
-        "**Review cycle of 19 December 2026:** 38 of 48 area records. Reconciled sources include CSE, ALLEA — Código Europeu de Integridade, Comissão Europeia — ERA Living Guidelines."
+        "**Review cycle of 19 December 2026:** 44 of 48 area records. Reconciled sources include COPE, CSE, EASE."
       ],
       "brasil": "0 of 1 Brazilian journals in this area have a rule in the reviewed dataset. The history records each record's status and corpus limits; do not extrapolate absence to the entire institution.",
       "pratica": "Check the title's current instructions, contribution type and your role (author, reviewer or editor). Separate assisted writing from scientific methods and record tool, version, purpose and human verification.",
-      "confianca": "Coverage: 38/48 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
+      "confianca": "Coverage: 44/48 records reconciled across all four fields for the 19 December 2026 cycle, within the described corpora. See the review history for actual consultation dates. A/NL do not establish universal absence. Purposive sample and AI-assisted coding, without independent duplicate extraction."
     }
   },
   "brasil": [
-    "**Brazilian sample.** 58 of 65 Brazilian journals have a coded AI clause (89% of the sample). Of those with a clause, 29 allow, 23 restrict, and 6 prohibit generating text.",
-    "**Additions on 19 December.** Ciência Animal Brasileira (UFG) requires disclosure in Materials and Methods, in a dedicated section, and on generated figures. PRACS (UNIFAP) requests a form recording the tool, prompts and purpose.",
+    "**Brazilian sample.** 59 of 65 Brazilian journals have a coded AI clause (91% of the sample). Of those with a clause, 29 allow, 24 restrict, and 6 prohibit generating text.",
+    "**Additions on 19 December.** Ciência Animal Brasileira (UFG) requires disclosure in Materials and Methods, in a dedicated section, and on generated figures. PRACS (UNIFAP) requests a form recording the tool, prompts and purpose. Pesquisa Agropecuária Brasileira requires disclosure in the cover letter and in Materials and Methods.",
     "**Reviewers.** RBG, Gestão & Produção and RBLA allow some language support for a reviewer’s own report. RAE’s instructions prohibit AI assistance in assessment and uploading the review report for editing. Check the rules of each journal.",
     "**Disclosure:** Scientia Agricola requires Methods for AI use plus a statement before References; the manuscript-format section requires that statement even when AI was not used. The previous description was corrected. In Educação & Sociedade, auxiliary use is mentioned at the end without a mandatory section heading.",
     "**SciELO:** the preliminary guide of 14 September 2023 advises transparency in the Abstract and Methods or equivalent. Adoption and exceptions must be confirmed in journal instructions; the guide does not establish an identical rule throughout the network.",
     "**CNPq and CAPES.** For CNPq-supported research, Ordinance 3,004/2026 details disclosure and bars reviewers from submitting third-party documents to generative AI. CAPES Ordinance 494/2026, effective 14 December, requires AI disclosure in covered academic work, proposals and reports. It prohibits reviewers from sending documents to systems outside the agency’s infrastructure or using AI to draft a report or support a decision. Consult both instruments and the relevant call. FAPESP and FAPEG have separate rules.",
-    "**Coverage.** The partial review for the 19 December cycle checked 31 of 65 Brazilian journals. The history records the actual consultation dates."
+    "**Coverage.** The partial review for the 19 December cycle checked 61 of 65 Brazilian journals. The history records the actual consultation dates."
   ],
   "checks": [
     "**Target and role:** read the journal/event rules for the article type and your role. The publisher's general policy alone does not establish every title's operational rule.",
@@ -3648,7 +3648,7 @@
     ],
     [
       "Partial review for the 19 December 2026 cycle",
-      "The partial review for the 19 December 2026 cycle checked 126 of 218 records, added 11 policies and updated 7 records. Another 92 are still open. The last full review covers the 28 November 2026 cycle. The 22 December follow-up updated the records for the London Mathematical Society and Edinburgh University Press."
+      "The partial review for the 19 December 2026 cycle checked 200 of 218 records, added 11 policies and updated 13 records. Another 18 are still open. The last full review covers the 28 November 2026 cycle. On 24 December the journal instructions for Pesquisa Agropecuária Brasileira on SciELO confirmed an AI clause. Its adoption date could not be established."
     ],
     [
       "Sample",
@@ -3693,18 +3693,18 @@
       "data": "2026-12-19",
       "status": "parcial",
       "inventory": 218,
-      "verified": 126,
-      "changed": 7,
+      "verified": 200,
+      "changed": 13,
       "added": 11,
-      "unresolved": 92,
-      "finishedAt": "2026-12-22T14:00:10.251Z",
+      "unresolved": 18,
+      "finishedAt": "2026-12-24T13:24:24.923606+00:00",
       "history": "levantamentos/politicas-ia/revisao-2026-12-19.json"
     }
   },
   "translation": {
     "language": "en",
     "sourceLanguage": "pt-BR",
-    "sourceSha256": "e5237180f6daaeb6e319dfe752ba9ff95690e8d365430d42bb4787fbd888de68",
+    "sourceSha256": "94614ab782c0d87884a37b5f99a15907303b90e24f03c8010e44e8ab418c0e0c",
     "sourceReference": "2026-11-28",
     "kind": "editorial-not-official",
     "preserved": [
