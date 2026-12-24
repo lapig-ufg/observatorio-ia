@@ -9,17 +9,26 @@ function storyButton(mlp=false){
 function openStory(scene=0){
  const r=active(),x=r.latent.flat(),c=r.best
  const u=maxIndex(denseTrace(r.hidden,M.dense[1],c).parts.map(Math.abs))
- const q=maxIndex(denseTrace(x,M.dense[0],u).parts.map(Math.abs))
+ const q=state.prep*48+14
  reel={scene,r,x,c,u,q,month:state.prep}
- const select=(id,name,items)=>`<label>${name} <select id="pick${id}" onchange="freeze();reel.${id}=+this.value;paintStory()">${items.map((a,i)=>`<option value="${i}">${a}</option>`).join('')}</select></label>`
+ const select=(id,name,items)=>`<label>${name} <select id="pick${id}" onchange="changePath('${id}',+this.value)">${items.map((a,i)=>`<option value="${i}">${a}</option>`).join('')}</select></label>`
  theater(L('Do pixel à decisão','From pixel to decision'),`
  <div class="row"><div id="sceneTag" class="eyebrow"></div><div class="group commands"><button class="primary" id="motion" onclick="playStory()">▶ ${L('Reproduzir','Play')}</button><button onclick="jumpStory(reel.scene-1)">← ${L('Voltar','Back')}</button><button id="forwardMovie" onclick="jumpStory(reel.scene+1)"></button></div></div>
  <div id="chapters">${L(['Pixel','Escala','Filtros','Lista','Neurônios','Notas','Decisão'],['Pixel','Scale','Filters','List','Neurons','Scores','Decision']).map((v,i)=>`<button onclick="jumpStory(${i})"><span>${i+1}</span> ${v}</button>`).join('')}</div>
  <div id="storyTitle"></div><div id="drawing"></div><button id="zoom" onclick="freeze();this.setAttribute('aria-pressed',$('drawing').classList.toggle('zoom'))">${L('Ampliar desenho ↔','Zoom drawing ↔')}</button><div id="dialogue" aria-live="polite"></div>
- <div id="selectPath" class="commands group">${select('q',L('Entrada','Input'),x.map((_,j)=>j+1))}${select('u',L('Neurônio','Neuron'),r.hidden.map((_,j)=>j+1))}${select('c',L('Classe','Class'),classes)}</div>
- <div id="pathSummary"></div><div id="storyWhy"></div><details id="origin" ontoggle="if(this.open){freeze();if($('contrast'))$('contrast').open=false;this.scrollIntoView({block:'nearest'})}"><summary id="originTitle"></summary><div id="storyMath"></div><details id="ledger" ontoggle="if(this.open)drawLedger()"><summary id="ledgerName"></summary><div id="allProducts"></div></details></details>`)
+ <div id="selectPath" class="commands group">${select('q',L('Entrada','Input'),x.map((_,j)=>j+1))}${select('u',L('Neurônio','Neuron'),r.hidden.map((_,j)=>j+1))}${select('c',L('Classe','Class'),classes)}<button onclick="resetStoryPath()">${L('Restaurar exemplo','Reset example')}</button></div>
+ <div id="pathSummary"></div><div id="storyWhy"></div><details id="origin" ontoggle="if(this.open){freeze();if($('contrast'))$('contrast').open=false;if($('filmGuide'))$('filmGuide').open=false;this.scrollIntoView({block:'nearest'})}"><summary id="originTitle"></summary><div id="storyMath"></div><details id="ledger" ontoggle="if(this.open)drawLedger()"><summary id="ledgerName"></summary><p class="sub">${L('A coluna final soma os produtos até a linha indicada, antes do viés.','The last column adds the products through that row, before bias.')}</p><div id="allProducts"></div></details></details><div id="guideMount"></div>`)
  paintStory()
  if(!scene&&!matchMedia('(prefers-reduced-motion: reduce)').matches)playStory()
+}
+function resetStoryPath(){
+ freeze()
+ const {r,month}=reel
+ reel.q=month*48+14
+ reel.c=r.best
+ reel.u=maxIndex(denseTrace(r.hidden,M.dense[1],r.best).parts.map(Math.abs))
+ reel.part=0
+ paintStory()
 }
 function jumpStory(i){
  freeze()
@@ -30,6 +39,7 @@ function jumpStory(i){
 function playStory(){
  if(clockId)return freeze()
  $('origin').open=false
+ if($('filmGuide'))$('filmGuide').open=false
  if(reel.scene===6){reel.scene=0;paintStory()}
  function next(){
   reel.scene++;paintStory()
@@ -39,38 +49,29 @@ function playStory(){
  schedule(next,10500)
 }
 function paintStory(){
- const {scene:s,r,x,c,u,q}=reel,i=reel.month,a=Math.floor(q/48),b=q%48
+ const {scene:s,r,x,c,u,q}=reel,i=reel.month
  const d=denseTrace(x,M.dense[0],u),o=denseTrace(r.hidden,M.dense[1],c)
- const t=v=>fmt(v,3)
+ const t=f4
  const titles=L(['Como reconhecer uma área de integração lavoura-pecuária?','Este mês foi mais verde que o habitual?','Por que usar filtros?','Como guardar todas essas respostas?','Como um neurônio combina as pistas?','Como a rede dá uma nota a cada classe?','Qual foi a escolha da rede?'],['How do we recognize a crop–livestock system?','Was this month greener than usual?','Why use filters?','How do we keep all those responses?','How does one neuron combine the clues?','How does the network score each class?','What did the network choose?'])
  const captions=L([
  'O quadrado amarelo representa um pedaço de terreno. Cada ponto da curva mostra o índice de vegetação EVI2 desse mesmo local em um mês. Quanto mais alto o ponto, maior o índice.',
  'Cada mês tem sua própria variação. Comparamos o EVI2 com a média do mês no pré-treino e dividimos pelo desvio padrão. Assim, um valor de +1 significa um desvio acima da média, em qualquer mês.',
  'Um valor isolado pode fazer parte de uma subida ou de uma queda. Os filtros comparam meses vizinhos para reconhecer padrões. O encoder usa três ramos, com janelas de 3, 5 e 7 meses. Cada ramo tem duas camadas de 16 filtros.',
- 'Em cada ramo, os 16 filtros da segunda camada combinam as 16 respostas da primeira e produzem 16 novas respostas por mês. Juntamos os três grupos e lemos uma linha de cada vez. A lista preserva a ordem da tabela. Em laranja, acompanhe um dos 624 valores até a próxima cena.',
+ 'Cada filtro da segunda camada combina as 16 respostas da primeira em vários meses. Juntamos os três ramos numa tabela e lemos uma linha de cada vez. Em laranja, siga uma célula até sua posição na lista.',
  'Aqui começa o perceptron multicamadas (MLP). Clique num círculo para escolher um neurônio. Cada um recebe os 624 valores, dá um peso a cada um e soma os produtos com um viés. A ReLU troca resultados negativos por zero. O desenho mostra apenas algumas conexões.',
- 'Cada classe recebe os 32 resultados da camada anterior. Muda o conjunto de pesos e o viés. A soma ponderada com o viés é a nota da classe, chamada logit. Em laranja, um dos caminhos.',
+ 'Cada classe recebe os 32 resultados dos neurônios. Muda o conjunto de pesos e o viés. A soma ponderada com o viés é a nota da classe, chamada logit. Em laranja, um dos caminhos.',
  'O softmax transforma as quatro notas em proporções. A maior aponta a classe escolhida. Para saber se a rede acertou neste ponto, precisaríamos de uma referência de campo.'
  ],[
  'The yellow square represents a patch of land. Each dot on the curve shows the EVI2 vegetation index for the same place in one month. Higher dots indicate higher values.',
  'Each month has its own spread. Subtract its pretraining mean and divide by its standard deviation. Now +1 means one standard deviation above the mean in any month.',
  'A single value can belong to a rise or a fall. Filters compare nearby months to recognize patterns. The encoder uses three branches with 3, 5 and 7 month windows. Each branch has two layers of 16 filters.',
- 'In each branch, the 16 filters of the second layer combine the first 16 responses and deliver 16 new responses per month. We join the three groups and read one row at a time. The list keeps the table order. Follow the orange value into the next scene.',
+ 'Each filter in layer two combines the 16 responses of layer one over several months. We join the three branches in a table and read one row at a time. Follow the orange cell to its place on the list.',
  'Here the multilayer perceptron (MLP) starts. Select a central circle to choose a neuron. Each takes all 624 inputs, weights each one and adds the products and a bias. ReLU sets negative results to zero. Only some connections are drawn.',
  'Each class receives all 32 results. The weights and bias change. The weighted sum plus bias is the class score, called a logit. Orange traces one path.',
  'Softmax turns four scores into proportions. The largest indicates the chosen class. Checking the prediction for this point requires a field reference.'
  ])
  const dot=(a,w,p)=>`${t(a)} × (${t(w)}) ≈ ${t(p)}`
- const detail=(v,j)=>`${L('Soma dos','Sum of')} ${v.parts.length} ${L('produtos + viés','products + bias')} ≈ ${t(v.total)} + (${t(v.bias)}) ≈ ${t(v.raw)}${j?' → ReLU → '+t(r.hidden[u]):''}`
- const notes=[
- s===0?pixelOrigin(r,i):'',
- s===1?scaleOrigin(r,i):'',
- s===2?filterOrigin(r,i):'',
- `13 × (16 + 16 + 16) = 624. ${month(a)} · ${L('coluna','column')} ${b+1} → ${a} × 48 + ${b+1} = ${q+1} → ${t(x[q])}.`,
- `${month(a)} · ${L('coluna','column')} ${b+1} → ${L('entrada','input')} ${q+1}. ${dot(x[q],M.dense[0][0][q][u],d.parts[q])}. ${detail(d,true)}`,
- `${L('Neurônio','Neuron')} ${u+1} → ${classes[c]} · ${dot(r.hidden[u],M.dense[1][0][u][c],o.parts[u])}. ${detail(o,false)}`,
- `${classes[r.best]} · exp(${t(r.logits[r.best])}) ÷ ${t(sum(r.logits.map(v=>Math.exp(v))))} ≈ ${pct(r.prob[r.best])}. ${L('O divisor soma as exponenciais das quatro notas.','The denominator sums the exponentials of all four scores.')}`
- ]
+ const notes=s===0?pixelOrigin(r,i):s===1?scaleOrigin(r,i):s===2?filterOrigin(r,i):calcPanel(s)
  $('sceneTag').textContent=L('Ponto ','Point ')+letter()+' · '+L('Cena ','Scene ')+(s+1)+' / 7'
  $('forwardMovie').textContent=s===6?L('Recomeçar ↺','Restart ↺'):L('Avançar →','Next →')
  Array.from($('chapters').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===s))
@@ -82,9 +83,18 @@ function paintStory(){
   why.innerHTML=s===2?whyFilters():s===4?sizePanel():''
  }
  $('originTitle').textContent=originTitle(s,i)
- $('storyMath').innerHTML=notes[s]+(s===4||s===5?'. '+L('Pesos e vieses vêm do classificador treinado. Os valores exibidos são arredondados.','Weights and biases come from the trained classifier. Numbers are rounded for display.'):'')
- $('selectPath').style.display=s===4||s===5?'flex':'none'
- for(const key of ['q','u','c'])$('pick'+key).value=reel[key]
+ const changed=reel.shown!==s
+ if(changed){
+  reel.shown=s;reel.part=0;$('allProducts').replaceChildren()
+  $('guideMount').innerHTML=s===0||s===6?learningGuide('filmGuide',i):''
+ }
+ if(s<3||changed)$('storyMath').innerHTML=notes
+ $('selectPath').style.display=s>=3?'flex':'none'
+ for(const key of ['q','u','c']){
+  const el=$('pick'+key)
+  el.value=reel[key]
+  el.parentElement.hidden=key==='q'?s>4:key==='u'?s!==4&&s!==5:s<4
+ }
  const mlp=s===4||s===5
  $('ledger').hidden=$('pathSummary').hidden=!mlp
  if(mlp){
@@ -92,8 +102,9 @@ function paintStory(){
   $('pathSummary').textContent=s===4?
    L('Entrada ','Input ')+(q+1)+' → '+L('neurônio ','neuron ')+(u+1)+' · '+dot(x[q],M.dense[0][0][q][u],d.parts[q]):
    L('Neurônio ','Neuron ')+(u+1)+' → '+classes[c]+' · '+dot(r.hidden[u],M.dense[1][0][u][c],o.parts[u])
-  if($('ledger').open)drawLedger()
+  if($('ledger').open)drawLedger();else $('allProducts').replaceChildren()
  }
+ if($('filmGuide'))$('filmGuide').dataset.month=i
  $('drawing').classList.remove('paused')
  $('drawing').innerHTML=networkPicture(reel)
  $('drawing').onclick=e=>{
@@ -103,6 +114,7 @@ function paintStory(){
  }
  helpTerms($('dialogue'))
  if(s===2)showOriginPart(0)
+ else if(s>=3)showCalc(reel.part)
  else helpTerms($('storyMath'))
 }
 
@@ -151,7 +163,8 @@ function drawLedger(){
  const {scene:s,r,x,u,c,q}=reel
  if(s!==4&&s!==5)return
  const values=s===4?x:r.hidden,[W]=M.dense[s===4?0:1],j=s===4?u:c,n=s===4?q:u
- $('allProducts').innerHTML=`<table><thead><tr><th>#</th><th>${L('Valor','Value')}</th><th>${L('Peso','Weight')}</th><th>${L('Produto','Product')}</th></tr></thead><tbody>${values.map((v,i)=>`<tr class="${i===n?'picked':''}"><td>${i+1}</td><td>${fmt(v,4)}</td><td>${fmt(W[i][j],4)}</td><td>${fmt(v*W[i][j],4)}</td></tr>`).join('')}</tbody></table>`
+ const rows=ledgerRows(values,W,j)
+ $('allProducts').innerHTML=`<table><thead><tr><th>#</th><th>${L('Valor','Value')}</th><th>${L('Peso','Weight')}</th><th>${L('Produto','Product')}</th><th id="runningSum">${L('Acumulado','Running sum')}</th></tr></thead><tbody>${rows.map(({v,w,product,running},i)=>`<tr class="${i===n?'picked':''}"><td>${i+1}</td><td>${f4(v)}</td><td>${f4(w)}</td><td>${f4(product)}</td><td>${f4(running)}</td></tr>`).join('')}</tbody></table>`
  const tr=$('allProducts').querySelector('.picked')
  $('allProducts').scrollTop=tr.offsetTop-$('allProducts').querySelector('table').offsetTop-90
 }

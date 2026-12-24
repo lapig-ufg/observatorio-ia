@@ -2,7 +2,7 @@ const terms=[
 ['canal','channel','Uma coluna de valores. A entrada tem um canal de EVI2. Depois de uma camada com 16 filtros, há 16 canais de resposta.','One column of values. The input is one EVI2 channel. A layer with 16 filters produces 16 response channels.'],
 ['erro quadrático médio','mean squared error','A média das diferenças elevadas ao quadrado. Erros grandes pesam mais, e erros positivos e negativos não se anulam.','Average squared differences. Large errors count more, and positive and negative errors do not cancel.'],
 ['classificador','classifier','Parte da rede que recebe as características e atribui uma nota a cada classe possível.','The part that takes features and assigns a score to each possible class.'],
-['treino','training','Etapa em que os erros em muitos exemplos orientam pequenas mudanças nos pesos da rede.','A stage where errors on many examples guide small changes in network weights.'],
+['treino','training','Processo de aprender com exemplos, usando o erro para ajustar os pesos. Neste projeto, o treino inclui o pré-treino e o ajuste fino.','Learning from examples by using error to update weights. Here training includes pretraining and fine-tuning.'],
 ['referência','reference','Classe atribuída a cada amostra para comparar com a previsão. A referência também pode conter erros.','Label used to assess a prediction. A reference label can itself be wrong.'],
 ['teste','test','Exemplos separados para avaliar um modelo depois de treinado. Aqui, foram 846 amostras.','Examples reserved for evaluation after training. Here there were 846 test samples.'],
 ['TempCNN','TempCNN','Rede neural convolucional temporal. Ela procura padrões em uma sequência ordenada de valores. Aqui cada passo corresponde a um mês.','A temporal convolutional neural network looks for patterns in ordered data. Each step here is one month.'],
@@ -33,7 +33,7 @@ const terms=[
 ['softmax','softmax','Transforma as notas em proporções positivas que somam 1. Notas iguais recebem proporções iguais. A saída não garante a frequência de acerto no campo.','Converts scores into positive shares summing to 1. Equal scores have equal shares. This does not guarantee field accuracy.'],
 ['exponencial','exponential','Elevar e, aproximadamente 2,718, à potência indicada pela nota. O resultado é sempre positivo. Uma nota 0 vira 1.','Raise e, about 2.718, to the power of the score. The result is always positive. A score of 0 gives 1.'],
 ['perda','loss','Número que mede o erro a reduzir. Na reconstrução usamos o erro quadrático médio. Na classificação usamos a entropia cruzada.','A measure of the error to minimize. Reconstruction uses mean squared error. Classification uses cross-entropy.'],
-['ajuste fino','fine-tuning','Treino com classes conhecidas que adapta a rede à tarefa final. O encoder também recebe ajustes.','Training with known classes to adapt the network to the final task. The encoder is updated too.'],
+['ajuste fino','fine-tuning','Também chamado de fine-tuning. Usa exemplos com classe conhecida para ensinar o classificador e adaptar os pesos do encoder pré-treinado.','Training with known classes to adapt the network to the final task. The encoder is updated too.'],
 ['Adam','Adam','Método que atualiza os pesos usando a direção e a magnitude dos ajustes sugeridos pelo erro ao longo do treino.','A method that updates weights using the direction and size of error gradients over training.'],
 ['validação','validation','Amostras usadas para escolher o modelo durante o desenvolvimento. O teste fica reservado para avaliar o resultado.','Samples used to select a model during development. The test set is reserved for evaluation.'],
 ['precisão','precision','Entre as previsões de ILP, qual fração está correta? Leia a coluna da ILP.','What fraction of ICL predictions is correct? Read down the ICL column.'],
@@ -71,7 +71,7 @@ function helpTerms(root){
  for(const node of nodes){
  const hits=[]
  terms.forEach((t,j)=>{
-  if(seen.has(j)||node.data.includes('pré-treino')&&j===3)return
+  if(seen.has(j)||j===3&&/pré-treino/i.test(node.data))return
   let match=new RegExp('(?<![a-zÀ-ÿ])'+t[+en]+'s?(?![a-zÀ-ÿ])','i').exec(node.data)
   if(!match)return
   seen.add(j);hits.push([match.index+match[0].length,j])
@@ -102,6 +102,7 @@ document.addEventListener('keydown',e=>{
 let delay
 window.addEventListener('resize',()=>{clearTimeout(delay);delay=setTimeout(update,150)})
 function openStep(){
+ if(location.hash==='#treino'){go(5,false,0);$('trainingGuide').open=true;return}
  if(location.hash==='#gradiente'){go(3,false,1);openDescent();return}
  if(location.hash==='#filme'){go(0,false);openStory();return}
  if(location.hash==='#filtros'){go(3,false);openFilters();return}

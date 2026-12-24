@@ -66,7 +66,7 @@ function comparison(a,b,c){
 }
 function errorPage(s){
  return intro(L('Sem rótulo, como a rede sabe que errou?','Without labels, how does the network know it was wrong?'),L('A própria curva é o gabarito. O encoder extrai as características do pixel. O decodificador tenta refazer os 13 valores. Escolha um mês para comparar a tentativa com o valor original.','The curve itself is the answer key. The encoder extracts features from one pixel. The decoder tries to reproduce its 13 values. Pick a month to compare the attempt with the original.'))+
- grid(`<div class="row">${point()}${legend('Original',L('Reconstrução','Reconstruction'))}</div><div id="plot"></div><div id="bpMonth"></div>${auto('epoch',S.fotos.length-1)}
+ learningGuide('trainingGuide',bp().month)+grid(`<div class="row">${point()}${legend('Original',L('Reconstrução','Reconstruction'))}</div><div id="plot"></div><div id="bpMonth"></div>${auto('epoch',S.fotos.length-1)}
  <p class="sub space">${L('A animação percorre seis registros do pré-treino demonstrativo. A época selecionada será o ponto de partida das próximas experiências.','Play through six snapshots of the pretraining demo. Your selected epoch is the starting point for the following experiments.')}</p>`,
  `<div id="bpA"></div>`+more(L('Conferir os 13 meses','Inspect all 13 months'),'<div id="bpTable"></div>'))
 }

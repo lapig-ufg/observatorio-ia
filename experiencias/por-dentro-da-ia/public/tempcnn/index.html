@@ -71,7 +71,7 @@ small,.sub{font-size:14px;color:var(--muted);line-height:1.5}
 .space{margin-top:16px}
 .seg{border-radius:10px;padding:4px;background:#edf1ec;gap:2px;width:fit-content}
 .seg button{border:0;background:transparent;font-size:14px;padding:7px 14px;border-radius:7px}
-.seg button:hover{background:#fff}
+.seg button:not([aria-pressed=true]):hover{background:#fff}
 input[type=range]{width:100%;min-height:30px;margin:3px 0;display:block}
 details{margin-top:14px;font-size:15px}
 summary{font-weight:620;color:#00675b;cursor:pointer}
@@ -412,6 +412,68 @@ h1,h2{color:#113e34;font-weight:700;letter-spacing:-.035em}h1{font-size:clamp(34
 .originStrip span:nth-child(15){font-weight:bold;color:#973510}
 .originStrip span:nth-child(15):after{background:#ba481c}
 @media(max-width:480px){.originStrip span{font-size:11px}.originStrip{gap:2px}}
+
+/* Contas do filme e comparação dos objetivos do treino */
+.calcTable tbody tr:nth-child(2):not(.picked)>*{background:#eef4ef}
+.calcTable tbody tr.picked>*,.flatBands .on,.calcWindow .on{background:#fff0d5}
+.calcTable th:first-child{width:25%}
+.flatBands,.calcWindow{display:flex;gap:7px;margin:10px 0;text-align:center}
+.flatBands div,.calcWindow div{flex:1;min-width:0;border-radius:7px;background:#eef4ef;padding:8px}
+.flatBands b,.flatBands span{display:block}
+.calcWindow span{margin-top:6px;display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+.calcWindow i{background:#087962;height:11px;border-radius:2px}
+.calcWindow i.on{background:#b74819;opacity:1!important}
+.detailLedger{max-height:235px;overflow:auto}
+.detailLedger th:first-child{width:16%}
+.detailLedger thead th{position:sticky;top:0;background:white}
+.unitValues{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:10px 0}
+#cinema .unitValues button{display:grid;gap:0;padding:4px;font-size:14px}
+.unitValues small{color:inherit;font-weight:400}
+#allProducts table{border-spacing:3px}
+#allProducts th:first-child{width:11%}
+#allProducts th:last-child{width:24%}
+.calcTable th:first-child{overflow-wrap:normal}
+.guideCompare .seg button{transition:none}
+.learningGuide .math{margin:8px 0}
+#allProducts #runningSum{width:23%}
+#allProducts th{text-align:center;top:0}
+#allProducts td{padding:4px 0}
+#allProducts td:last-child{font-weight:700}
+#ledger{border-top:1px solid var(--line);padding-top:10px}
+.learningGuide{background:#eef5ef;border:1px solid #cfded7;border-radius:12px;padding:13px 17px;margin:14px 0;font-size:16px}
+.learningGuide summary{font-size:16px}
+.learningGuide p,.learningGuide .originFlow{margin:10px 0}
+.learningGuide .originFlow>div{background:white;align-self:stretch}
+.guideSteps,.guideSteps>div{display:grid;gap:6px;text-align:center}
+.guideSteps{grid-template-columns:2fr 1fr}
+.guideSteps>div{grid-template-rows:auto 1fr}
+.guideSteps>div:first-child{grid-template-columns:1fr 1fr}
+.guideSteps span{grid-column:1/-1;font-size:12px;color:#0a645a;font-weight:700;border-bottom:2px solid #71a99d;padding:3px 0}
+.guideSteps>div+div span{border-color:#cc9869;color:#7d471c}
+.guideCompare{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:16px}
+.guideCompare svg{display:block;width:100%;max-height:134px}
+.labelDemo,.guideCompare{background:white;padding:12px 14px;border-radius:9px}
+.labelDemo .group{margin:9px 0;gap:4px;flex-wrap:wrap}
+.labelDemo p{margin-bottom:0}
+#cinema .guideSteps button,.guideSteps button,.labelDemo button{padding:9px 6px}
+@media(max-width:650px){
+ .calcTable th,.calcTable td,#allProducts th,#allProducts td{font-size:clamp(10px,3vw,14px);overflow-wrap:anywhere}
+ .calcTable th:first-child{width:24%}
+ .detailLedger th:first-child{width:16%}
+ .unitValues{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .flatBands,.calcWindow{gap:3px}
+ .flatBands div,.calcWindow div{padding:4px 2px;font-size:12px}
+ .calcWindow span{grid-template-columns:repeat(4,1fr)}
+ .learningGuide{padding:9px;font-size:15px}
+ .guideSteps span{font-size:10px}
+ .guideSteps button,.labelDemo button,#cinema .guideSteps button{padding:5px 2px;font-size:12px}
+ .guideCompare{grid-template-columns:1fr}
+ .learningGuide .originFlow{grid-template-columns:1fr}
+ .learningGuide .originFlow>div{grid-template-columns:1fr 1.7fr;font-size:13px}
+ .learningGuide .originFlow small{font-size:12px}
+ .labelDemo,.guideCompare{padding:10px}
+ #cinema .calcTabs button{font-size:12px;overflow-wrap:anywhere}
+}
 </style>
 <header><div class="line">
 <a class="brand" href="/observatorio-ia/#experiencias-interativas" id="home"><img src="../brand/observatorio-coruja.svg" alt=""><div><b>Observatório</b><span>UFG · INTELIGÊNCIA ARTIFICIAL</span></div></a>
@@ -437,6 +499,8 @@ h1,h2{color:#113e34;font-weight:700;letter-spacing:-.035em}h1{font-size:clamp(34
 <script src="conceitos.js"></script>
 <script src="descida.js"></script>
 <script src="origens.js"></script>
+<script src="contas.js"></script>
+<script src="ensino.js"></script>
 <script src="rede.js"></script>
 <script src="aula.js"></script>
 <script src="gloss.js"></script>

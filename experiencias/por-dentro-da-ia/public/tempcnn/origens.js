@@ -4,7 +4,7 @@ function originTitle(scene,i){
  if(scene===0)return L('De onde vem o EVI2 de ','Where does the EVI2 value come from in ')+when+'?'
  if(scene===1)return L('Como o valor de '+when+' mudou de escala?','How was the '+when+' value standardized?')
  if(scene===2)return L('Como o filtro 15 preenche a célula de '+when+'?','How does filter 15 fill the cell for '+when+'?')
- return L('De onde vêm esses números?','Where do the numbers come from?')
+ return calcTitle(reel)
 }
 function storyMonths(r,i){
  return `<div class="monthCells" role="group" aria-label="${L('Escolher o mês do pixel','Select the pixel month')}">${r.series.map((v,j)=>`<button aria-label="${month(j)} · EVI2 ${fmt(v)}" aria-pressed="${i===j}" onclick="storyMonth(${j})"><span>${monthTag(j)}</span>${fmt(v)}</button>`).join('')}</div>`
@@ -12,6 +12,7 @@ function storyMonths(r,i){
 function storyMonth(i){
  freeze()
  reel.month=i
+ reel.q=i*48+14
  paintStory()
  document.querySelectorAll('#origin .monthCells button')[i].focus({preventScroll:true})
 }

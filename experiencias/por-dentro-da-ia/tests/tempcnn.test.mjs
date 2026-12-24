@@ -237,3 +237,43 @@ test("film follows one monthly value from the pixel to the first-layer cell",()=
   }
  }
 });
+
+const steps=vm.runInNewContext(["parametros.js","motor.js","conceitos.js","contas.js"].map(read).join("\n")+
+ "\n;({traceListCell,scoresToShares,ledgerRows})");
+test("each list position uses the full temporal window and all 16 input channels",()=>{
+ for(const y of model.examples){
+  const r=model.run(y);
+  for(const [q,v] of r.latent.flat().entries()){
+   const d=steps.traceListCell(r,q);
+   assert.equal(d.terms.length,(3+2*d.h)*16);
+   assert.equal(d.row*48+d.col,q);
+   assert.equal(d.terms[(d.k-1)*8+14].v,r.first[d.h][d.row][14]);
+   assert.ok(Math.abs(d.value-v)<1e-12);
+   assert.ok(Math.abs(d.total+d.bias-d.raw)<1e-12);
+  }
+ }
+});
+test("running sums reproduce hidden activations and scores, including negative logits",()=>{
+ for(const y of model.examples){
+  const r=model.run(y);
+  for(const first of [true,false]){
+   const a=first?r.latent.flat():r.hidden;
+   const [W,b]=model.M.dense[first?0:1];
+   for(let j=0;j<b.length;j++){
+    const rows=steps.ledgerRows(a,W,j);
+    assert.equal(rows.length,a.length);
+    const raw=rows.at(-1).running+b[j];
+    const diff=first?Math.max(0,raw)-r.hidden[j]:raw-r.logits[j];
+    assert.ok(Math.abs(diff)<1e-12);
+   }
+  }
+ }
+});
+test("displayed softmax arithmetic matches the stable model calculation on both pixels",()=>{
+ for(const y of model.examples){
+  const r=model.run(y),d=steps.scoresToShares(r.logits);
+  assert.ok(d.exp.every(v=>v>0));
+  assert.ok(d.shares.every((v,j)=>Math.abs(v-r.prob[j])<1e-12));
+  assert.ok(Math.abs(d.shares.reduce((a,b)=>a+b)-1)<1e-12);
+ }
+});
