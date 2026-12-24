@@ -22,11 +22,11 @@ function prepNav(){
 }
 function columnPage(){
  const rows=state.practice
- return intro(L('Qual é a média de um mês?','What is the mean for a month?'),L('Leia de cima para baixo. Cada linha é um pixel em uma safra. Para padronizar março, por exemplo, comparamos os valores de março de todos os pixels do pré-treino. Cada uma das 13 colunas tem sua própria média e seu próprio desvio padrão.','Read down the column. Each row is a pixel in one growing season. To standardize March, for instance, we compare March values across all pretraining pixels. Each of the 13 columns has its own mean and standard deviation.'))+
- `<section class="panel study">
+ return intro(L('Por que padronizar mês a mês?','Why standardize month by month?'),L('Uma diferença de 0,05 no EVI2 se destaca mais num mês em que os valores variam pouco. A padronização expressa a distância da média em desvios padrão do próprio mês. São 13 médias e 13 desvios, um par por coluna.','An EVI2 difference of 0.05 stands out more in a month with little variation. Standardization expresses the distance from each monthly mean in standard deviation units. There are 13 means and 13 standard deviations, one pair per column.'))+
+ trainingSamples()+`<section class="panel study">
  <div class="row">${tag(L('Exemplo ilustrativo · 5 pixels × 13 meses','Illustration · 5 pixels × 13 months'))}
  <select id="monthChoice" aria-label="${L('Mês','Month')}" onchange="selectEntry(state.sample,+this.value)">${months.map((_,j)=>`<option value="${j}">${month(j)}</option>`).join('')}</select></div>
- <p class="sub">${L('Toque em um valor de EVI2. Os dois outubros pertencem a anos consecutivos e ocupam colunas separadas.','Select an EVI2 value. The two Octobers belong to consecutive years and occupy separate columns.')}</p>
+ <p class="sub">${L('Agora usamos só cinco séries fictícias. Toque em um valor e leia a coluna de cima para baixo. Os dois outubros pertencem a anos consecutivos e ocupam colunas separadas.','Now use five synthetic series. Select a value and read down the column. The two Octobers belong to consecutive years and occupy separate columns.')}</p>
  <div id="sheet"><table aria-label="${L('EVI2 mensal de cinco pixels fictícios','Monthly EVI2 for five illustrative pixels')}"><thead><tr><th>Pixel ↓</th>${months.map((_,i)=>`<th scope="col">${monthTag(i)}</th>`).join('')}</tr></thead><tbody>
  ${rows.map((r,n)=>`<tr><th scope="row">P${n+1}</th>${r.map((v,i)=>`<td><button onclick="selectEntry(${n},${i})"></button></td>`).join('')}</tr>`).join('')}</tbody>
  <tfoot>${L(['Média','Desvio padrão'],['Mean','Std. deviation']).map(a=>`<tr><th scope="row">${a}</th>${'<td></td>'.repeat(13)}</tr>`).join('')}</tfoot></table></div>

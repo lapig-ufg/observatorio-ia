@@ -47,6 +47,7 @@ function openFilters(){
  <div id="zStrip">${r.z.map((v,i)=>`<button onclick="pickCell(${i},reel.f)" aria-label="${month(i)} · ${fmt(v,3)}"><small>${monthTag(i)}</small><i style="background:hsl(${38+110*r.series[i]} 39% ${79-54*r.series[i]}%)"></i>${fmt(v)}</button>`).join('')}</div>
  <div class="projection"><div class="panel">
  <h3 id="focusCell"></h3><div id="products"></div><div id="whyCell" aria-live="polite"></div>
+ <details id="bnHelp" ontoggle="if(this.open){freeze();showBatch()}"><summary>${L('O que é BatchNorm? Ver a conta','What is BatchNorm? See the math')}</summary><div id="bnDetail"></div></details>
  <details ontoggle="if(this.open)freeze()"><summary>${L('De onde vêm os valores?','Where do these values come from?')}</summary><div class="sub" id="numbers"></div></details>
  </div><div><div class="row"><b>${L('Meses ↓  Filtros →','Months ↓  Filters →')}</b><b id="counterFilm"></b></div>
  <div id="outputs"><span></span>${Array.from({length:16},(_,f)=>`<span>${f+1}</span>`).join('')}${months.map((_,i)=>`<span>${monthTag(i)}</span>`+r.first[h][i].map((v,f)=>`<button id="resp${i*16+f}" onclick="pickCell(${i},${f})"></button>`).join('')).join('')}</div>
@@ -101,7 +102,13 @@ function sweep(){
  }
  next()
 }
+function showBatch(){
+ const {i,f,h,r}=reel,B=M.heads[h][0]
+ $('bnDetail').innerHTML=batchPanel(convTrace(r.z,B,i,f).raw,B,f)
+ helpTerms($('bnDetail'))
+}
 function drawCell(){
+ if($('bnHelp').open)showBatch()
  const {i,f,h,r,t,filled,peak}=reel,k=windowSize(),B=M.heads[h][0]
  const {terms,total,bias,raw,norm,value}=convTrace(r.z,B,i,f)
  const id=i*16+f,done=t===k+3

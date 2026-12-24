@@ -18,7 +18,7 @@ const terms=[
 ['pesos','weights','Números ajustados durante o treino. Podem reforçar ou reduzir a contribuição de cada entrada. O mesmo filtro reutiliza seus pesos em todos os meses.','Numbers adjusted by training. They can strengthen or reduce the contribution of each input. A filter reuses its weights across months.'],
 ['convolução temporal','temporal convolution','Aplicação do mesmo filtro em sucessivos trechos da série. Os vizinhos são meses anteriores e seguintes do mesmo pixel.','Applying the same filter to successive parts of a series. Neighbors are earlier and later months at the same pixel.'],
 ['camada','layer','Um passo de cálculo. A saída de uma camada vira a entrada da seguinte.','One computational step. The output of one layer becomes the input of the next.'],
-['BatchNorm','BatchNorm','Ajusta a escala das respostas por canal. Na previsão, usa a média e a variância guardadas no treino, além de dois parâmetros aprendidos.','Rescales each channel. At inference it uses the stored training mean and variance and two learned parameters.'],
+['BatchNorm','BatchNorm','Normalização em lote. No treino, ajusta as respostas de cada canal com a média e a variância do lote. Na previsão, usa estatísticas salvas. Aprende também um multiplicador e um deslocamento por canal. Veja a conta no passo 4D.','Batch normalization rescales each channel using batch statistics during training and stored statistics during inference. It also learns a multiplier and shift per channel. See step 4D.'],
 ['ReLU','ReLU','Substitui números negativos por zero e mantém os positivos. Por exemplo, −2 vira 0 e 3 continua 3.','Keeps positive values and replaces negative ones with zero. For example, −2 becomes 0 and 3 stays 3.'],
 ['encoder','encoder','Também chamado de codificador. Recebe 13 medidas e cria 48 descrições numéricas em cada mês. Ele ainda não escolhe uma classe.','Takes 13 measurements and creates 48 numerical features per month. It has not selected a class yet.'],
 ['ramo','branch','Um caminho de cálculo. Os três caminhos recebem a mesma curva, mas usam janelas de tamanhos diferentes.','One computational path. All three receive the same curve but use windows of different sizes.'],
@@ -32,7 +32,7 @@ const terms=[
 ['viés','bias','Parcela aprendida somada aos produtos. Mesmo que todas as entradas sejam zero, o viés pode deslocar a nota.','A learned term added to the products. Even if all inputs are zero, the bias can shift the score.'],
 ['softmax','softmax','Transforma as notas em proporções positivas que somam 1. Notas iguais recebem proporções iguais. A saída não garante a frequência de acerto no campo.','Converts scores into positive shares summing to 1. Equal scores have equal shares. This does not guarantee field accuracy.'],
 ['exponencial','exponential','Elevar e, aproximadamente 2,718, à potência indicada pela nota. O resultado é sempre positivo. Uma nota 0 vira 1.','Raise e, about 2.718, to the power of the score. The result is always positive. A score of 0 gives 1.'],
-['perda','loss','Penalidade usada para orientar o treino. Neste exercício usamos a entropia cruzada, o negativo do logaritmo natural da proporção atribuída à classe correta.','A training penalty. This exercise uses cross-entropy, the negative natural logarithm of the share assigned to the correct class.'],
+['perda','loss','Número que mede o erro a reduzir. Na reconstrução usamos o erro quadrático médio. Na classificação usamos a entropia cruzada.','A measure of the error to minimize. Reconstruction uses mean squared error. Classification uses cross-entropy.'],
 ['ajuste fino','fine-tuning','Treino com classes conhecidas que adapta a rede à tarefa final. O encoder também recebe ajustes.','Training with known classes to adapt the network to the final task. The encoder is updated too.'],
 ['Adam','Adam','Método que atualiza os pesos usando a direção e a magnitude dos ajustes sugeridos pelo erro ao longo do treino.','A method that updates weights using the direction and size of error gradients over training.'],
 ['validação','validation','Amostras usadas para escolher o modelo durante o desenvolvimento. O teste fica reservado para avaliar o resultado.','Samples used to select a model during development. The test set is reserved for evaluation.'],
@@ -51,6 +51,8 @@ const terms=[
 ['variância','variance','Neste exemplo, é a média dos quadrados das diferenças entre cada valor e a média do mês. Sua raiz quadrada dá o desvio padrão.','Here it is the mean of the squared deviations from the monthly mean. Its square root gives the standard deviation.'],
 ['MLP','MLP','Perceptron multicamadas. Parte da rede que combina as 624 entradas em 32 respostas e depois em quatro notas.','Multilayer perceptron. The part of this network that combines 624 inputs into 32 responses and then four scores.'],
 ['neurônio','neuron','Uma unidade de cálculo. Multiplica as entradas por seus pesos, soma os produtos e o viés e pode aplicar uma função como a ReLU.','A computing unit. It weights its inputs, adds the products and bias and can apply a function such as ReLU.'],
+['taxa de aprendizado','learning rate','Controla o tamanho do passo de atualização. Na descida simples, multiplicamos essa taxa pelo gradiente e subtraímos o resultado do peso.','Controls the update size. In plain gradient descent, subtract the learning rate times the gradient from the weight.'],
+['busca em grade','grid search','Compara combinações de hiperparâmetros definidas previamente. Cada combinação é treinada e avaliada segundo o critério escolhido.','Trains and evaluates predefined combinations of hyperparameters using a chosen criterion.'],
 ['interpolados','interpolated','Valores estimados entre meses observados, seguindo a reta entre as duas medições. Uma estimativa pode ocultar uma mudança rápida.','Values estimated on a line between observed months. An estimate can hide a rapid change.']
 ]
 function explain(j){stop();
@@ -100,6 +102,7 @@ document.addEventListener('keydown',e=>{
 let delay
 window.addEventListener('resize',()=>{clearTimeout(delay);delay=setTimeout(update,150)})
 function openStep(){
+ if(location.hash==='#gradiente'){go(3,false,1);openDescent();return}
  if(location.hash==='#filme'){go(0,false);openStory();return}
  if(location.hash==='#filtros'){go(3,false);openFilters();return}
 const filterLink=location.hash.match(/^#([346])([a-d])?$/)

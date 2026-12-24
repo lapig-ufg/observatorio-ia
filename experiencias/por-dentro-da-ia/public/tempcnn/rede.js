@@ -17,7 +17,7 @@ function openStory(scene=0){
  <div id="chapters">${L(['Pixel','Escala','Filtros','Lista','Neurônios','Notas','Decisão'],['Pixel','Scale','Filters','List','Neurons','Scores','Decision']).map((v,i)=>`<button onclick="jumpStory(${i})"><span>${i+1}</span> ${v}</button>`).join('')}</div>
  <div id="storyTitle"></div><div id="drawing"></div><button id="zoom" onclick="freeze();this.setAttribute('aria-pressed',$('drawing').classList.toggle('zoom'))">${L('Ampliar desenho ↔','Zoom drawing ↔')}</button><div id="dialogue" aria-live="polite"></div>
  <div id="selectPath" class="commands group">${select('q',L('Entrada','Input'),x.map((_,j)=>j+1))}${select('u',L('Neurônio','Neuron'),r.hidden.map((_,j)=>j+1))}${select('c',L('Classe','Class'),classes)}</div>
- <div id="pathSummary"></div><details id="origin" ontoggle="if(this.open)freeze()"><summary>${L('De onde vêm esses números?','Where do the numbers come from?')}</summary><div id="storyMath"></div><details id="ledger" ontoggle="if(this.open)drawLedger()"><summary id="ledgerName"></summary><div id="allProducts"></div></details></details>`)
+ <div id="pathSummary"></div><div id="storyWhy"></div><details id="origin" ontoggle="if(this.open)freeze()"><summary>${L('De onde vêm esses números?','Where do the numbers come from?')}</summary><div id="storyMath"></div><details id="ledger" ontoggle="if(this.open)drawLedger()"><summary id="ledgerName"></summary><div id="allProducts"></div></details></details>`)
  paintStory()
  if(!scene&&!matchMedia('(prefers-reduced-motion: reduce)').matches)playStory()
 }
@@ -42,20 +42,20 @@ function paintStory(){
  const {scene:s,r,x,c,u,q}=reel,i=state.prep,a=Math.floor(q/48),b=q%48
  const d=denseTrace(x,M.dense[0],u),o=denseTrace(r.hidden,M.dense[1],c)
  const z=convTrace(r.z,M.heads[0][0],i,14),t=v=>fmt(v,3)
- const titles=L(['Como reconhecer uma área de integração lavoura-pecuária?','Este mês foi mais verde que o habitual?','O que muda ao longo da safra?','Como guardar todas essas respostas?','Como um neurônio combina as pistas?','Como a rede dá uma nota a cada classe?','Qual foi a escolha da rede?'],['How do we recognize a crop–livestock system?','Was this month greener than usual?','What changed during the season?','How do we keep all those responses?','How does one neuron combine the clues?','How does the network score each class?','What did the network choose?'])
+ const titles=L(['Como reconhecer uma área de integração lavoura-pecuária?','Este mês foi mais verde que o habitual?','Por que usar filtros?','Como guardar todas essas respostas?','Como um neurônio combina as pistas?','Como a rede dá uma nota a cada classe?','Qual foi a escolha da rede?'],['How do we recognize a crop–livestock system?','Was this month greener than usual?','Why use filters?','How do we keep all those responses?','How does one neuron combine the clues?','How does the network score each class?','What did the network choose?'])
  const captions=L([
  'Olhe para o quadradinho marcado. O satélite volta ao mesmo lugar. Juntamos uma medida de vegetação por mês e obtemos uma curva. É essa curva que a rede recebe depois da padronização.',
- 'Cada ponto da curva ganha uma nova escala. Zero representa a média daquele mês entre os pixels do pré-treino. Acima de zero, o EVI2 supera essa média.',
- 'Um filtro compara meses próximos. Outros filtros procuram padrões diferentes. Três grupos usam janelas de 3, 5 e 7 meses. Essa parte da rede, o encoder, transforma a curva em respostas.',
- 'Cada grupo entrega 16 respostas por mês. Juntamos os três grupos e lemos uma linha de cada vez. A lista preserva a ordem da tabela. Em laranja, acompanhe um dos 624 valores até a próxima cena.',
+ 'Cada mês tem sua própria variação. Comparamos o EVI2 com a média do mês no pré-treino e dividimos pelo desvio padrão. Assim, um valor de +1 significa um desvio acima da média, em qualquer mês.',
+ 'Um valor isolado pode fazer parte de uma subida ou de uma queda. Os filtros comparam meses vizinhos para reconhecer padrões. O encoder usa três ramos, com janelas de 3, 5 e 7 meses. Cada ramo tem duas camadas de 16 filtros.',
+ 'Em cada ramo, os 16 filtros da segunda camada combinam as 16 respostas da primeira e produzem 16 novas respostas por mês. Juntamos os três grupos e lemos uma linha de cada vez. A lista preserva a ordem da tabela. Em laranja, acompanhe um dos 624 valores até a próxima cena.',
  'Aqui começa o perceptron multicamadas (MLP). Clique num círculo para escolher um neurônio. Cada um recebe os 624 valores, dá um peso a cada um e soma os produtos com um viés. A ReLU troca resultados negativos por zero. O desenho mostra apenas algumas conexões.',
  'Cada classe recebe os 32 resultados da camada anterior. Muda o conjunto de pesos e o viés. A soma ponderada com o viés é a nota da classe, chamada logit. Em laranja, um dos caminhos.',
  'O softmax transforma as quatro notas em proporções. A maior aponta a classe escolhida. Para saber se a rede acertou neste ponto, precisaríamos de uma referência de campo.'
  ],[
  'Look at the marked square. The satellite returns to the same place. One vegetation measure a month makes a curve. This curve enters the network after standardization.',
- 'Each point on the curve gets a new scale. Zero is the pretraining mean for that month. A positive value means EVI2 is above that mean.',
- 'One filter compares neighboring months. Other filters look for different patterns. Three groups use windows of 3, 5 and 7 months. This part of the network, the encoder, turns the curve into responses.',
- 'Each group delivers 16 responses per month. We join the three groups and read one row at a time. The list keeps the table order. Follow the orange value into the next scene.',
+ 'Each month has its own spread. Subtract its pretraining mean and divide by its standard deviation. Now +1 means one standard deviation above the mean in any month.',
+ 'A single value can belong to a rise or a fall. Filters compare nearby months to recognize patterns. The encoder uses three branches with 3, 5 and 7 month windows. Each branch has two layers of 16 filters.',
+ 'In each branch, the 16 filters of the second layer combine the first 16 responses and deliver 16 new responses per month. We join the three groups and read one row at a time. The list keeps the table order. Follow the orange value into the next scene.',
  'Here the multilayer perceptron (MLP) starts. Select a central circle to choose a neuron. Each takes all 624 inputs, weights each one and adds the products and a bias. ReLU sets negative results to zero. Only some connections are drawn.',
  'Each class receives all 32 results. The weights and bias change. The weighted sum plus bias is the class score, called a logit. Orange traces one path.',
  'Softmax turns four scores into proportions. The largest indicates the chosen class. Checking the prediction for this point requires a field reference.'
@@ -63,7 +63,7 @@ function paintStory(){
  const dot=(a,w,p)=>`${t(a)} × (${t(w)}) ≈ ${t(p)}`
  const detail=(v,j)=>`${L('Soma dos','Sum of')} ${v.parts.length} ${L('produtos + viés','products + bias')} ≈ ${t(v.total)} + (${t(v.bias)}) ≈ ${t(v.raw)}${j?' → ReLU → '+t(r.hidden[u]):''}`
  const notes=[
- L('Ponto A usa a série B1 do kit. B combina o início de A com os nove últimos valores de A2. O desenho é ilustrativo. Os 13 valores mensais de EVI2 são','Point A uses kit series B1. B combines the start of A with the last nine values from A2. The image is illustrative. The 13 monthly EVI2 values are')+' '+r.series.map(v=>fmt(v)).join(' · '),
+ L('O ponto A usa a série B1 da grade do passo 11. B combina o início de A com os nove últimos valores de A2. O desenho é ilustrativo. Os 13 valores mensais de EVI2 são','Point A uses series B1 in the grid from step 11. B combines the start of A with the last nine values from A2. The image is illustrative. The 13 monthly EVI2 values are')+' '+r.series.map(v=>fmt(v)).join(' · '),
  month(i)+' · ('+t(r.series[i])+' − '+t(M.mean[i])+') ÷ '+t(M.scale[i])+' ≈ '+t(r.z[i])+' · '+L('Média e escala salvas no pré-treino.','Mean and scale saved in pretraining.'),
  L('Primeira camada, filtro 15 de três meses. ','First layer, three-month filter 15. ')+z.terms.map(v=>dot(v.x,v.w,v.product)).join(' / ')+`. ${L('Com o viés','With bias')} ≈ ${t(z.raw)} → BatchNorm → ${t(z.norm)} → ReLU → ${t(z.value)}. `+L('A segunda camada combina os 16 canais de cada ramo. No passo 4A, abra a animação para explorar cada produto.','Layer two combines the 16 channels in each branch. Open the animation in step 4A to inspect each product.'),
  `13 × (16 + 16 + 16) = 624. ${month(a)} · ${L('coluna','column')} ${b+1} → ${a} × 48 + ${b+1} = ${q+1} → ${t(x[q])}.`,
@@ -76,6 +76,11 @@ function paintStory(){
  Array.from($('chapters').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===s))
  $('storyTitle').innerHTML='<h3>'+titles[s]+'</h3>'
  $('dialogue').textContent=captions[s]
+ const why=$('storyWhy')
+ if(why.dataset.scene!==String(s)){
+  why.dataset.scene=s
+  why.innerHTML=s===2?whyFilters():s===4?sizePanel():''
+ }
  $('storyMath').innerHTML=notes[s]+(s===4||s===5?'. '+L('Pesos e vieses vêm do classificador treinado. Os valores exibidos são arredondados.','Weights and biases come from the trained classifier. Numbers are rounded for display.'):'')
  $('selectPath').style.display=s===4||s===5?'flex':'none'
  for(const key of ['q','u','c'])$('pick'+key).value=reel[key]
@@ -96,6 +101,7 @@ function paintStory(){
   freeze();reel.u=+node.dataset.unit;paintStory()
  }
  helpTerms($('dialogue'))
+ helpTerms($('storyMath'))
 }
 
 function networkPicture({scene:s,r,x,u,c,q}){
@@ -119,7 +125,7 @@ function networkPicture({scene:s,r,x,u,c,q}){
   `<polyline class="unroll" points="${series.map((v,j)=>pos(j)+','+y(v)).join(' ')}" stroke="${green}" stroke-width="4" fill="none"/>`+
   repeat(13,j=>circle(pos(j),y(series[j]),i===j?8:5,j===i?rust:green)+txt(pos(j),235,monthTag(j),15))+txt(pos(i),y(series[i])-15,fmt(series[i]),17,rust))
  }
- if(s===2)return svg(txt(121,26,L('Meses','Months'))+txt(418,26,L('1ª camada','Layer 1'))+txt(688,26,L('2ª camada','Layer 2'))+
+ if(s===2)return svg(txt(121,26,L('Meses','Months'))+txt(418,26,L('1ª camada · 16 filtros','Layer 1 · 16 filters'))+txt(688,26,L('2ª camada · 16 filtros','Layer 2 · 16 filters'))+
  repeat(3,h=>{
   const y=66+77*h,k=3+2*h
   return txt(22,y+7,k,20,rust)+repeat(13,j=>box(45+13*j,y-9,12,18,Math.abs(i-j)<=h+1?rust:'#c8ddd3'))+

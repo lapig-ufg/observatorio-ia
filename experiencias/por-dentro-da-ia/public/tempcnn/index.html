@@ -297,6 +297,72 @@ h1,h2{color:#113e34;font-weight:700;letter-spacing:-.035em}h1{font-size:clamp(34
  #outputs{grid-template-columns:27px repeat(16,minmax(0,1fr));gap:1px;font-size:10px}
  #outputs button{height:22px}
 }
+
+/* Escalas, arquitetura e descida do gradiente */
+.sampleData{margin:0 0 15px;background:#f0f6f1}
+.splitSample,.splitSample>div,.sizeDemo,.sizeOut,.spreadRow,.weightFlow,.bnLine,.slopeLayout{display:flex;align-items:center;gap:14px}
+.splitSample{margin:14px 0}.splitSample>div{flex:1;gap:3px}
+.splitSample b{padding:9px 4px;text-align:center;border-radius:6px;font-size:14px}
+.splitSample b:first-child{flex:1971;background:#116b5c;color:white}
+.splitSample b+b{flex:846;background:#f3d89c;color:#5b390c}
+.sampleData details p,.whySize p{margin:10px 0}
+.spreadRow{margin:7px 0;font-size:15px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.spreadRow>b{width:100px}.spreadRow>span{width:180px}
+.spreadRow div{flex:1;background:#d9e7de;border-radius:5px}
+.spreadRow i{display:block;height:17px;background:var(--teal);border-radius:5px}
+.spreadRow+.spreadRow i{background:#ae4d27}
+.whySize{padding:12px 17px;margin:10px 0 16px}
+.whySize summary{font-size:16px}
+.sizeDots{display:grid;grid-template-columns:repeat(8,9px);gap:3px}
+.sizeDots i{height:9px;border-radius:50%;background:#177565}
+.sizeDemo,.sizeOut{flex-wrap:wrap;gap:24px}
+.sizeOut{padding:10px 14px;border-radius:10px;background:#e9f4ee}
+.bnLine,.weightFlow{align-items:stretch;margin:12px 0;gap:7px;font-variant-numeric:tabular-nums}
+.bnLine{display:grid;grid-template-columns:1fr 1fr}
+.bnLine>div,.weightFlow>div{display:flex;flex-direction:column;gap:6px;background:#e5f2ec;padding:10px;border-radius:9px}
+.bnLine b{color:var(--teal);font-size:18px}
+.bnLine small{font-size:13px}
+.bnLine div:last-child{background:#fbe7c4}
+.bnLine div:last-child b{color:#913807}
+#batchCalc,#bnDetail{font-size:15px}
+#slopeChart{width:57%;min-width:0}
+#slopeChart svg{width:100%;display:block}
+.slopeRead{flex:1;min-width:0;background:#e8f3ef;padding:18px;border-radius:12px}
+#slopeMath{margin:12px 0 0;font-size:16px}
+#slopeTable table{text-align:center;font-variant-numeric:tabular-nums}
+#slopeTable th{text-align:center}
+.weightFlow{margin:46px 0}
+.weightFlow>div{flex:1;text-align:center;font-size:19px;gap:15px;background:white;border:1px solid var(--line)}
+.weightFlow span{font-size:16px;color:var(--b)}
+.weightFlow b:last-child{color:var(--teal);background:var(--soft);border-radius:6px}
+.filmFilter{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.filmFilter>div{display:flex;gap:10px;align-items:center;background:#e7f1eb;padding:8px 13px;border-radius:10px;flex-wrap:wrap}
+.filmFilter svg{width:97px}
+#storyWhy details{margin:8px 0}
+#storyWhy p{font-size:16px}
+@media(max-width:760px){
+ .splitSample,.slopeLayout{display:block}
+ .splitSample>div{margin-top:6px}
+ .splitSample b{font-size:12px}
+ #slopeChart{width:100%}.slopeRead{font-size:15px;padding:10px}
+ #slopeMath{font-size:14px}
+ .spreadRow{gap:4px}.spreadRow div{flex:1 0 100%}
+ .spreadRow>b,.spreadRow>span{width:auto;font-size:13px}
+ .sizeDemo,.sizeOut{gap:9px}
+ .filmFilter{grid-template-columns:1fr}
+ .weightFlow>div{padding:5px 1px;font-size:14px}
+ .weightFlow span,#slopeTable table{font-size:12px}
+ .weightFlow{margin:12px 0}
+ .bnLine>div{padding:8px}
+}
+
+#cinema:has(#slopeTag) #chapters{grid-template-columns:repeat(5,minmax(0,1fr))}
+#cinema:has(#slopeTag) #chapters button{line-height:1.25}
+@media(max-width:540px){
+ #cinema:has(#slopeTag) #chapters{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #cinema:has(#slopeTag) #filmTitle{max-width:71%;font-size:20px}
+ #cinema:has(#slopeTag) .slopeLayout svg text{font-size:19px}
+}
 </style>
 <header><div class="line">
 <a class="brand" href="/observatorio-ia/#experiencias-interativas" id="home"><img src="../brand/observatorio-coruja.svg" alt=""><div><b>Observatório</b><span>UFG · INTELIGÊNCIA ARTIFICIAL</span></div></a>
@@ -306,7 +372,7 @@ h1,h2{color:#113e34;font-weight:700;letter-spacing:-.035em}h1{font-size:clamp(34
 <main id="main"></main>
 <dialog id="about"><div class="row"><h2>Tempo de campo</h2><button onclick="$('about').close()">Fechar</button></div>
 <p>Uma aula do Observatório UFG-IA sobre a classificação de integração lavoura-pecuária (ILP) com a rede neural convolucional temporal, ou TempCNN. Use as setas ← e → para mudar de etapa fora dos controles.</p>
-<h3>O que é ilustrativo?</h3><p>A paisagem e os pontos não representam imóveis rurais. A curva A é o exemplo B1 da grade do kit. B combina os quatro primeiros valores de A com o restante de A2. Não há rótulo de campo para esses pontos. A mudança em maio é um teste de sensibilidade.</p>
+<h3>O que é ilustrativo?</h3><p>A paisagem e os pontos não representam imóveis rurais. A curva A é o exemplo B1 da grade do passo 11. B combina os quatro primeiros valores de A com o restante de A2. Não há rótulo de campo para esses pontos. A mudança em maio é um teste de sensibilidade.</p>
 <h3>O que é calculado?</h3><p>O navegador aplica os pesos e a padronização do classificador disponíveis no <a target="_blank" rel="noopener" href="https://boliveirageo.github.io/dltempcnn/slides_models/tempcnn-example.html">aplicativo de referência do SIGEO-PD</a>. A reconstrução usa os parâmetros de outro modelo de demonstração do mesmo aplicativo. Nenhum dado é enviado para processamento.</p>
 <h3>De onde vêm os resultados?</h3><p>O material <i>Aula_TempCNN.pptx</i> do LAPIG/UFG, slides 11 a 22, descreve o experimento. Recalculamos os indicadores a partir da matriz do slide 20. Não verificamos se esses pesos específicos foram os que produziram a matriz.</p>
 <h3>Para aprofundar</h3><p><a href="https://doi.org/10.3390/rs11050523" target="_blank" rel="noopener">Pelletier, Webb e Petitjean (2019)</a> descrevem a convolução temporal. Os três ramos paralelos são da implementação estudada nesta aula. Para o EVI2, veja <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.rse.2008.06.006">Jiang e colaboradores (2008)</a>.</p>
@@ -319,6 +385,8 @@ h1,h2{color:#113e34;font-weight:700;letter-spacing:-.035em}h1{font-size:clamp(34
 <script src="retorno.js"></script>
 <script src="colunas.js"></script>
 <script src="cinema.js"></script>
+<script src="conceitos.js"></script>
+<script src="descida.js"></script>
 <script src="rede.js"></script>
 <script src="aula.js"></script>
 <script src="gloss.js"></script>

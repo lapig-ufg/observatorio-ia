@@ -181,3 +181,40 @@ test("the MLP film traces every hidden unit and logit in both examples",()=>{
   });
  }
 });
+
+const teaching=vm.runInNewContext(["parametros.js","motor.js","filtros.js","cinema.js","conceitos.js","descida.js"].map(read).join("\n")+
+ "\n;({descentExample,trainingStep,denseSize,convTrace,batchValues})");
+
+test("the descent film shows the real five-window loss and distinguishes joint updates",()=>{
+ const d=teaching.descentExample(.4);
+ const central=(d.axis(d.central+1e-6)-d.axis(d.central-1e-6))/2e-6;
+ assert.ok(Math.abs(central-d.slope)<1e-9);
+ assert.ok(Math.abs(d.terms.reduce((a,b)=>a+b)-d.slope)<1e-12);
+ assert.ok(Math.abs(d.slope+.392)<1e-12);
+ assert.ok(d.after<d.loss);
+ assert.deepEqual(d.all,teaching.trainingStep(d.w).next);
+ assert.ok(d.joint<d.after);
+ const high=teaching.descentExample(3);
+ assert.ok(high.after>high.loss);
+ const best=teaching.descentExample(1.25);
+ assert.ok(best.after<d.after);
+});
+
+test("each BatchNorm illustration uses the matching classifier channel",()=>{
+ for(const example of model.examples){
+  const r=model.run(example);
+  r.first.forEach((rows,h)=>rows.forEach((row,i)=>row.forEach((v,f)=>{
+   const B=model.M.heads[h][0];
+   const {raw,norm}=teaching.convTrace(r.z,B,i,f);
+   const calc=teaching.batchValues(raw,B,f);
+   assert.ok(Math.abs(calc.out-norm)<1e-12);
+   assert.ok(Math.abs(Math.max(0,calc.out)-v)<1e-12);
+  })));
+ }
+});
+
+test("dense parameter counts include biases and exclude the convolution layers",()=>{
+ const actual=model.M.dense.reduce((n,[w,b])=>n+w.flat().length+b.length,0);
+ assert.equal(teaching.denseSize(32),actual);
+ assert.deepEqual([16,32,64].map(teaching.denseSize),[10068,20132,40260]);
+});
