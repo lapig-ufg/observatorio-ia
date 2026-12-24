@@ -11,14 +11,15 @@ async function page(path) {
 
 const plain = (html) => html.replace(/<!--.*?-->/g, "").replace(/<[^>]+>/g, "");
 
-test("serves the hub with two classes, the Earth observation exam, and the attributed external field guide", async () => {
+test("serves the hub with three classes, the Earth observation exam, and the attributed external field guide", async () => {
   const response = await page("../dist/index.html");
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /^text\/html/);
   const html = await response.text();
   const text = plain(html);
   assert.match(html, /<html lang="pt-BR">/);
-  assert.equal((html.match(/class="class-card /g) || []).length, 4);
+  assert.equal((html.match(/class="class-card /g) || []).length, 5);
+  assert.ok(html.includes('href="tempcnn/"'));
   assert.ok(html.includes('href="redes-neurais/"'));
   assert.ok(html.includes('href="transformers/"'));
   assert.ok(html.includes('href="prova-observacao-da-terra/"'));

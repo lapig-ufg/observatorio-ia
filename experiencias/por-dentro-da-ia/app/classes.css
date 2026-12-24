@@ -563,3 +563,18 @@
 }
 
 
+
+.class-card.is-tempcnn .class-guide-access {
+  width: min(31vw, 350px);
+  gap: 10px;
+}
+.class-card.is-tempcnn img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.class-card.is-tempcnn .class-cta { margin-top: 16px; }
+@media (max-width: 760px) {
+  .class-card.is-tempcnn .class-guide-access { width: 100%; }
+}

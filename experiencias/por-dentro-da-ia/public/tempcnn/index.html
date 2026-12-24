@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempo de campo · TempCNN | Observatório UFG-IA</title>
+<style>
+:root{--ink:#102f31;--muted:#486361;--line:#d4dfd9;--teal:#006d60;--a:#006c68;--b:#b74819;--soft:#e4f1ec;--paper:#f9f9f3}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header,.line,.row,nav,footer,.group,.brand,.seg,button,.choice,.key,.stats,.legend{display:flex;align-items:center;gap:12px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.line,main{width:min(1160px,91%);margin:auto}
+.line,footer,.row{justify-content:space-between}
+.brand{line-height:1.18;font-size:16px;letter-spacing:-.4px}
+.brand span{display:block;font-size:12px;color:var(--muted);letter-spacing:.1px;margin-top:3px}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--teal)}
+button,select{border:1px solid var(--line);border-radius:10px;background:white;font-weight:600;font-size:15px;justify-content:center;padding:11px 17px;transition:background .16s,border-color .16s}
+button:hover,select:hover{border-color:var(--teal);background:#edf5f0}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #238acf;outline-offset:3px}
+nav{gap:20px}
+nav button,.bare{padding:9px 1px;background:transparent;color:var(--muted);border:0;gap:7px;font-size:14px;font-weight:550}
+nav button{height:76px;position:relative;white-space:nowrap;border-radius:0}
+nav button:hover,.bare:hover{color:var(--teal);background:transparent}
+nav i{font-size:12px;background:#f1f3ee;border-radius:100%;width:23px;height:23px;line-height:23px;font-style:normal}
+nav [aria-current]{color:var(--teal);font-weight:700}
+nav [aria-current] i,.primary,button[aria-pressed=true]:not(.cell,.tile,.bare){color:white;background:var(--teal);border-color:var(--teal)}
+nav [aria-current]:after{content:"";height:3px;background:var(--teal);position:absolute;left:0;bottom:0;right:0}
+.primary{min-height:48px;padding-inline:21px;font-size:16px}
+.primary:hover{background:#095149;color:white}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,.big{font-family:Georgia,'Times New Roman',serif;line-height:1.1;font-weight:normal;letter-spacing:-.043em}
+h1{font-size:clamp(35px,3.95vw,57px);text-wrap:balance}
+h2{font-size:32px;margin:8px 0 14px}
+h3{font-size:19px;letter-spacing:-.4px;line-height:1.32;margin:0 0 9px}
+.eyebrow{font-size:12px;line-height:1.35;font-weight:730;color:var(--teal);letter-spacing:1.7px;text-transform:uppercase}
+.intro{margin:clamp(25px,4.5vh,55px) auto 25px}
+.intro .eyebrow{margin-bottom:11px}
+.lead{margin-top:12px;color:#365552;font-size:clamp(17px,1.35vw,21px);max-width:1010px;line-height:1.5;text-wrap:pretty}
+.scene{position:relative;overflow:hidden;border-radius:18px;background:#d4e6cf}
+canvas{width:100%;display:block;max-height:39vh;min-height:230px}
+.scene.small canvas{height:185px;min-height:0;object-fit:cover;object-position:center 60%}
+.pin{display:flex;align-items:center;gap:8px;padding:6px 13px 6px 6px;border-radius:30px;background:white;box-shadow:0 3px 14px #0b211e38;position:absolute;left:26%;top:59%;transform:translate(-50%,-50%);font-weight:680;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pin.second{left:74%}
+.pin:after,.pin:before{content:"";position:absolute;top:100%;height:25px;width:2px;left:50%;background:white}
+.pin:before{margin-top:21px;border-radius:50%;width:11px;height:11px;transform:translateX(-43%);box-shadow:0 0 0 6px #ffffff5c}
+.badge{font-weight:bold;font-size:15px;border-radius:50%;background:var(--a);color:white;width:30px;display:inline-grid;place-items:center;height:30px}
+.second .badge{background:var(--b)}
+.date{position:absolute;left:18px;top:17px;background:#123935e8;color:white;font-size:14px;font-weight:600;border-radius:8px;padding:7px 14px}
+.caption{font-size:13px;color:var(--muted);margin-top:7px}
+.choice{margin-top:22px;gap:10px;flex-wrap:wrap}
+.choice strong{margin-right:8px}
+.choice button{border-radius:30px;padding:9px 21px;font-size:16px}
+.feedback{margin-top:13px;font-size:16px}
+footer{margin:23px 0 20px;padding-top:17px;border-top:1px solid var(--line)}
+footer span{font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:20px;align-items:stretch}
+.panel{border:1px solid var(--line);background:white;padding:23px 26px;border-radius:17px;min-width:0}
+aside{border-radius:17px;background:var(--soft);padding:25px;min-width:0}
+aside p+p,dialog p+p{margin-top:12px}
+p{line-height:1.53}
+.legend{font-size:14px;font-weight:600;color:var(--muted);flex-wrap:wrap}
+.key{gap:6px}
+.dot{height:11px;width:11px;background:var(--a);border-radius:50%;display:inline-block;flex:none}
+.dot.orange{background:var(--b);border-radius:2px}
+small,.sub{font-size:14px;color:var(--muted);line-height:1.5}
+.chart{display:block;width:100%;overflow:visible;touch-action:pan-y}
+.chart text{font-size:14px;fill:#456360;font-variant-numeric:tabular-nums}
+.chart .em{font-weight:700;fill:var(--ink)}
+.clickable{cursor:pointer}
+.group{flex-wrap:wrap}
+.row{flex-wrap:wrap}
+.space{margin-top:16px}
+.seg{border-radius:10px;padding:4px;background:#edf1ec;gap:2px;width:fit-content}
+.seg button{border:0;background:transparent;font-size:14px;padding:7px 14px;border-radius:7px}
+.seg button:hover{background:#fff}
+input[type=range]{width:100%;min-height:30px;margin:3px 0;display:block}
+details{margin-top:14px;font-size:15px}
+summary{font-weight:620;color:#00675b;cursor:pointer}
+details p,details table{margin-top:8px}
+.call{border-left:3px solid var(--teal);padding:4px 0 4px 14px;margin:18px 0 0}
+.math{font:14px/1.55 ui-monospace,monospace;background:#fff9;padding:12px;border-radius:8px;overflow-wrap:anywhere}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px}
+.controls b{font-size:15px;min-width:84px;text-align:right}
+.bar{background:#ffffffaf;border-radius:4px;height:11px;overflow:hidden;margin-top:4px}
+.bar div{height:100%;transition:width .2s}
+.prob{margin-top:15px;font-variant-numeric:tabular-nums}
+.prob .row{font-size:16px}
+.big{font-size:48px;margin:8px 0}
+.tile{aspect-ratio:1;border-radius:6px;color:white;display:grid;gap:1px;font-size:13px;line-height:1.15;padding:5px;white-space:nowrap}
+.tile:hover,.tile[aria-pressed=true],.cell[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:360px;margin:auto}
+table{border-collapse:separate;border-spacing:5px;width:100%;font-size:15px;table-layout:fixed}
+th{font-weight:550;font-size:14px;color:var(--muted)}
+th:first-child{text-align:left;width:23%}
+td{padding:0}
+.cell{width:100%;border:0;border-radius:7px;font-weight:550;padding:13px 2px;font-size:18px;background:#f0f3ef}
+.cell.hit{background:#bce4cc}.cell.err{background:#ffd4b7}
+.cell:hover{filter:brightness(.92)}
+dialog{border:none;color:var(--ink);background:var(--paper);width:min(92%,710px);border-radius:18px;padding:28px;max-height:86dvh}
+dialog::backdrop{background:#092e30a8}
+dialog h3{margin-top:20px}
+a{color:var(--teal);text-underline-offset:3px}
+#screen{animation:enter .32s ease-out}
+@keyframes enter{from{opacity:.25;transform:translateY(5px)}}
+@media(max-width:1070px){nav{gap:12px}nav button{font-size:13px} .grid{grid-template-columns:1.5fr 1fr}.line,main{width:94%}.panel,aside{padding:19px}}
+@media(max-width:930px){
+.line{flex-wrap:wrap;gap:6px;padding-top:12px}nav{order:3;flex-basis:100%;justify-content:space-between;gap:5px}nav button{height:46px;font-size:14px}
+.grid{grid-template-columns:1fr}.scene.small canvas{height:auto;min-height:165px}
+canvas{min-height:210px;object-fit:cover}.intro{margin:23px auto 18px}
+}
+@media(max-width:650px){
+body{font-size:16px}.line,main{width:92%}
+nav button{font-size:11px;flex-direction:column;gap:3px;height:57px;padding:5px 0;letter-spacing:-.15px}
+nav i{height:20px;width:20px;line-height:20px;font-size:11px}
+h1{font-size:35px}h2{font-size:28px}.lead{font-size:16px}
+.panel,aside{padding:15px}.choice{gap:6px;margin-top:16px}.choice strong{width:100%;font-size:16px}
+.choice button{font-size:14px;padding:9px 11px}
+.pin{font-size:14px}.date{top:11px;left:10px;font-size:12px}
+footer{gap:6px;margin-top:16px;flex-wrap:wrap}footer span{display:none}.primary{font-size:14px;padding:11px 13px}
+.seg button{padding:7px 9px;font-size:13px}.controls{gap:8px}.controls button{font-size:14px;padding:8px 10px}
+th{font-size:11px}table{border-spacing:4px}.cell{font-size:16px}
+.row{gap:8px}.grid{gap:12px}.brand{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.brand img{width:40px}.brand b{font:700 20px Georgia;color:#084d3b}.brand span{font-size:10px;letter-spacing:.45px;font-weight:720}.brand{text-decoration:none;gap:8px}
+h1,h2{color:#113e34;font-weight:700;letter-spacing:-.035em}h1{font-size:clamp(34px,3.55vw,50px)}
+.tip{display:inline-grid;place-items:center;vertical-align:super;padding:0;width:17px;height:17px;border-radius:100%;margin:0 2px;font:italic bold 13px/1 Georgia;color:#00685a;border-color:#73a199;background:#f5fffb}
+.tip:hover{background:var(--teal);color:white}
+.intro p.lead{max-width:1060px}
+.heatrow,.heathead{display:grid;grid-template-columns:32px 48px 17px repeat(48,minmax(0,1fr));font-size:13px;align-items:center;text-align:center;font-variant-numeric:tabular-nums}
+.heathead{grid-template-columns:97px repeat(3,minmax(0,1fr));font-weight:650;background:#edf3ef;border-radius:5px;padding:3px 0}
+.heatrow{height:21px;gap:0}.heatrow i{height:19px;margin:0 .5px;cursor:pointer;border-radius:1px}
+.heatrow .chosen,.heatrow i:hover{outline:2px solid #0e332d;outline-offset:0;z-index:1}.heatrow.sel span{background:#ffe6a5}
+.strip{display:flex;margin:10px 0;gap:2px}.strip span{flex:1;background:#fff9;text-align:center;font-size:13px;padding:5px 0;border-radius:4px}.strip .current{background:#ffd690}
+.score{display:grid;width:100%;grid-template-columns:95px 1fr 65px;margin:7px 0;text-align:left;font-variant-numeric:tabular-nums}
+.axis{display:block;position:relative;height:22px;background:linear-gradient(to right,transparent 49.5%,#95a8a7 49.5%,#95a8a7 50.5%,transparent 50.5%)}
+.axis i{height:14px;top:4px;position:absolute;border-radius:2px;background:#c65426}.score[aria-pressed=true] i{background:#ffe097}
+.soft{text-align:right;font-variant-numeric:tabular-nums}.soft td:first-child{text-align:left}.soft th{text-align:right}.soft td{padding:9px 1px}.soft .top{background:#dcf0e8;font-weight:700}
+#title:focus{outline:0}.date:first-letter,#when:first-letter{ text-transform:uppercase}
+#definition h2:first-letter{text-transform:uppercase}#definition{padding-top:12px}
+#tools{gap:15px}
+#back{text-decoration:none}
+#terms table{text-align:center}
+#glossary{width:min(540px,95vw)}
+@media(max-width:1120px){nav{gap:11px}nav button{font-size:13px}#tools{gap:9px}#tools button{font-size:13px}.brand b{font-size:17px}.brand span{font-size:9px}}
+@media(max-width:985px){.line{flex-wrap:wrap;gap:6px;padding-top:12px}nav{order:3;flex-basis:100%;justify-content:space-between;gap:5px}nav button{height:48px}}
+@media(max-width:650px){nav button{font-size:11px;height:54px}.brand span{font-size:8px}.brand img{width:30px}#tools{gap:8px}#tools button{font-size:12px}.heatrow{grid-template-columns:24px 36px 12px repeat(48,minmax(0,1fr));font-size:11px}.heathead{grid-template-columns:72px repeat(3,1fr);font-size:11px}.soft{font-size:12px}.score{grid-template-columns:82px 1fr 49px;padding:12px 8px;font-size:14px}#terms table{font-size:13px}.tile{padding:2px}.soft th{font-size:11px}.tile{font-size:12px}.intro p.lead{line-height:1.55}.choice button{padding:9px}.tip{height:18px;width:18px}.intro .eyebrow{font-size:11px}}
+@media(max-width:380px){.brand img{display:none}.brand b{font-size:15px}.brand span{letter-spacing:0}.seg button{padding:6px}.soft td{font-size:11px}}
+
+.window{display:flex;gap:3px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}.window span{flex:1;font-size:13px;line-height:1.45;text-align:center;background:#fdf1d6;padding:3px 0;border-radius:4px;font-variant-numeric:tabular-nums}.window b{display:block;color:#6d4b12}.window small{font-size:12px;flex-basis:100%;text-align:center}
+.neurons{display:grid;gap:4px;grid-template-columns:repeat(16,1fr);margin:10px 0}.neurons button{font-size:12px;padding:6px 0;border-radius:4px}
+@media(max-width:650px){.window span{font-size:11px;min-width:36px}.neurons{grid-template-columns:repeat(8,1fr)}}
+.assembly{margin:14px 0}.assembly .group{gap:5px}.assembly button{font-size:14px;padding:7px 11px}.assembly .primary{min-height:38px}
+.stagekeys{display:flex;gap:4px}.stagekeys button{padding:5px 1px;font-size:13px;flex:1}
+#stageTitle{font-size:15px;margin-top:9px;min-height:46px}.check{padding:16px 0 0;border-top:1px solid var(--line);font-size:16px}.check button{font-size:14px;padding:7px 13px}#reply{flex-basis:100%}
+@media(max-width:650px){.stagekeys button{font-size:11px;line-height:1.2}.assembly button{padding:7px;font-size:12px}.stagekeys button{padding:5px 1px;font-size:11px}}
+
+</style>
+<header><div class="line">
+<a class="brand" href="/observatorio-ia/#experiencias-interativas" id="home"><img src="../brand/observatorio-coruja.svg" alt=""><div><b>Observatório</b><span>UFG · INTELIGÊNCIA ARTIFICIAL</span></div></a>
+<nav id="nav" aria-label="Etapas da aula"></nav><div class="group" id="tools"><button id="book" class="bare" onclick="dictionary()"></button><button id="aboutBtn" class="bare" onclick="$('about').showModal()">Sobre</button><button id="language" class="bare"></button></div></div></header>
+<dialog id="glossary"><div class="row"><button class="bare" onclick="dictionary()">ⓘ &nbsp; A–Z</button><button id="close" onclick="$('glossary').close()"></button></div><div id="definition"></div></dialog>
+<main id="main"></main>
+<dialog id="about"><div class="row"><h2>Tempo de campo</h2><button onclick="$('about').close()">Fechar</button></div>
+<p>Uma aula do Observatório UFG-IA sobre a classificação de integração lavoura-pecuária (ILP) com a rede neural convolucional temporal, ou TempCNN. Use as setas ← e → para mudar de etapa fora dos controles.</p>
+<h3>O que é ilustrativo?</h3><p>A paisagem e os pontos não representam imóveis rurais. A curva A é o exemplo B1 da grade do kit. B combina os quatro primeiros valores de A com o restante de A2. Não há rótulo de campo para esses pontos. A mudança em maio é um teste de sensibilidade.</p>
+<h3>O que é calculado?</h3><p>O navegador aplica os pesos e a padronização do classificador disponíveis no <a target="_blank" rel="noopener" href="https://boliveirageo.github.io/dltempcnn/slides_models/tempcnn-example.html">aplicativo de referência do SIGEO-PD</a>. A reconstrução usa os parâmetros de outro modelo de demonstração do mesmo aplicativo. Nenhum dado é enviado para processamento.</p>
+<h3>De onde vêm os resultados?</h3><p>O material <i>Aula_TempCNN.pptx</i> do LAPIG/UFG, slides 11 a 22, descreve o experimento. Recalculamos os indicadores a partir da matriz do slide 20. Não verificamos se esses pesos específicos foram os que produziram a matriz.</p>
+<h3>Para aprofundar</h3><p><a href="https://doi.org/10.3390/rs11050523" target="_blank" rel="noopener">Pelletier, Webb e Petitjean (2019)</a> descrevem a convolução temporal. Os três ramos paralelos são da implementação estudada nesta aula. Para o EVI2, veja <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.rse.2008.06.006">Jiang e colaboradores (2008)</a>.</p>
+</dialog>
+<div style="width:fit-content;margin:0 auto 18px"><a id="back" class="bare" href="../"></a></div><script src="parametros.js"></script>
+<script src="motor.js"></script>
+<script src="paisagem.js"></script>
+<script src="aula.js"></script>
+<script src="gloss.js"></script>
+</html>

@@ -19,7 +19,7 @@ export function ClassesHome() {
               <em>Aulas interativas e prática guiada.</em>
             </h1>
             <p className="lead">
-              Explore duas aulas interativas, uma prática de Observação da Terra e um guia para usar modelos de
+              Explore três aulas interativas, uma prática de Observação da Terra e um guia para usar modelos de
               linguagem em conservação e análise espacial.
             </p>
           </div>
@@ -119,6 +119,23 @@ export function ClassesHome() {
               <span className="class-cta">Abrir prova prática <i>→</i></span>
             </a>
 
+            <a className="class-card is-guide is-tempcnn" href="tempcnn/">
+              <div>
+                <span className="class-badge">Aula interativa · LAPIG/UFG</span>
+                <h3>TempCNN</h3>
+                <p className="class-subtitle">Como distinguir lavoura e integração lavoura-pecuária?</p>
+                <p className="class-description">
+                  Acompanhe um pixel por 13 meses. Construa as matrizes da rede, mude a curva de vegetação
+                  e descubra quando a previsão muda.
+                </p>
+                <span className="class-cta">Abrir aula de TempCNN <i>→</i></span>
+              </div>
+              <div className="class-guide-access">
+                <img src="tempcnn/campo.webp" alt="" width="2400" height="680" loading="lazy" />
+                <span>12 passos · Português e inglês</span>
+              </div>
+            </a>
+
             <a
               className="class-card is-guide"
               href={CONSERVATION_GUIDE_URL}
@@ -162,7 +179,7 @@ export function ClassesHome() {
         <footer className="classes-footer">
           <span>Ensino · Por dentro da IA · LAPIG / UFG</span>
           <p>
-            Material didático. As aulas de Redes Neurais e Transformers usam números didáticos locais; a prova prática
+            A aula de TempCNN aplica pesos treinados a curvas ilustrativas. Redes Neurais e Transformers usam exemplos didáticos. A prova prática
             usa recortes reais de 2024 (Sentinel-2, MapBiomas e AlphaEarth) e modelo público de embeddings no navegador.
           </p>
           <a href={OBSERVATORY_URL}>Observatório UFG-IA →</a>
