@@ -4,8 +4,8 @@ function filterNav() {
  return `<div class="filter-tabs">${labels.map((name,i)=>`<button aria-pressed="${i===state.part}" onclick="go(3,true,${i})">${'ABCD'[i]} · ${name}</button>`).join('')}</div>`
 }
 function advance(direction){
- if(step===3&&state.part+direction>=0&&state.part+direction<=3)go(3,true,state.part+direction)
- else go(step+direction,true,step===4&&direction===-1?3:0)
+ if((step===3||step===5)&&state.part+direction>=0&&state.part+direction<=3)go(step,true,state.part+direction)
+ else go(step+direction,true,(step===4||step===6)&&direction===-1?3:0)
 }
 function filterNext(){
  return L(['Treinar um filtro','Ver pesos salvos','Aplicar o filtro','Montar o encoder'],['Train a filter','See saved weights','Apply the filter','Build the encoder'])[state.part]

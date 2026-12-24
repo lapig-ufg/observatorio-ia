@@ -17,14 +17,14 @@ const legend=(a,b)=>`<div class="legend"><span class="key"><i class="dot"></i>${
 const range=(id,min,max,n,label,inc=1)=>`<input type="range" id="${id}" aria-label="${label}" min="${min}" max="${max}" step="${inc}" value="${n}" oninput="setValue('${id}',+this.value)">`
 const auto=(v,end)=>`<div class="controls space"><button id="play" onclick="play('${v}',${end})">▶ ${L('Animar','Play')}</button>${range(v,0,end,state[v],(v==='epoch'||v==='snap')?L('Etapa do treino','Training stage'):L('Mês','Month'))}<b id="when"></b></div>`
 let step=0,timer
-function initial(){return {part:0,snap:0,toy:toyStart(),pick:0,time:6,prep:5,gap:false,win:5,branch:0,filter:14,chan:0,epoch:0,frame:53,unit:0,cls:2,boost:0,train:[0,0,0,0],updates:0,edit:7,y:examples[0].slice(),tile:4,layer:0,mode:0,row:2,col:0}}
+function initial(){return {bp:backStart(),part:0,snap:0,toy:toyStart(),pick:0,time:6,prep:5,gap:false,win:5,branch:0,filter:14,chan:0,epoch:0,frame:53,unit:0,cls:2,boost:0,train:[0,0,0,0],updates:0,edit:7,y:examples[0].slice(),tile:4,layer:0,mode:0,row:2,col:0}}
 let state=initial()
 const point=()=>seg([L('Ponto A','Point A'),L('Ponto B','Point B')],state.pick,'choose')
 const letter=()=>state.pick?'B':'A'
 const results=examples.map(run)
 const active=()=>results[state.pick]
 const tag=(v)=>`<div class="eyebrow">${v}</div>`
-function choose(i){state.pick=i;state.boost=0;state.y=examples[i].slice();refresh()}
+function choose(i){stop();if(i!==state.pick){state.bp.run=null;state.bp.shift=0}state.pick=i;state.boost=0;state.y=examples[i].slice();refresh()}
 function setValue(key,v){stop();state[key]=v;if(step===4&&key==='row')state.win=v;update()}
 function stop(){stopBuild();clearInterval(timer);timer=null;if($('play'))$('play').textContent='▶ '+L('Animar','Play')}
 function play(key,end){
@@ -67,16 +67,16 @@ function go(n,focus=true,part=0){
  if(n===4&&step===3){state.chan=state.branch*16+state.filter;state.frame=0;state.win=0}
  if(n===12){state=initial();n=0}
  step=Math.max(0,n)
- history.replaceState(null,'','#'+(step+1)+(step===3?'abcd'[part]:''))
+ history.replaceState(null,'','#'+(step+1)+(step===3||step===5?'abcd'[part]:''))
  $('nav').innerHTML=chapters.map((v,i)=>`<button ${step>=starts[i]&&step<(starts[i+1]??12)?'aria-current="step"':''} onclick="go(${starts[i]})"><i>${i+1}</i>${v}</button>`).join('')
- $('main').innerHTML=`<div id="screen"></div><footer>${step?`<button class="bare" onclick="advance(-1)">← ${L('Voltar','Back')}</button>`:`<a class="bare" href="${location.protocol==='file:'?'https://lapig-ufg.github.io/observatorio-ia/por-dentro-da-ia/':'../'}">← ${L('Todas as aulas','All lessons (PT)')}</a>`}<span>${step+1} / 12</span><button id="next" class="primary" onclick="advance(1)">${step===3?filterNext():nexts[step]} &nbsp;${step===11?'↻':'→'}</button></footer>`
+ $('main').innerHTML=`<div id="screen"></div><footer>${step?`<button class="bare" onclick="advance(-1)">← ${L('Voltar','Back')}</button>`:`<a class="bare" href="${location.protocol==='file:'?'https://lapig-ufg.github.io/observatorio-ia/por-dentro-da-ia/':'../'}">← ${L('Todas as aulas','All lessons (PT)')}</a>`}<span>${step+1} / 12</span><button id="next" class="primary" onclick="advance(1)">${step===3?filterNext():step===5?backNext():nexts[step]} &nbsp;${step===11?'↻':'→'}</button></footer>`
  refresh()
  if(focus)$('title').focus({preventScroll:true})
  scrollTo(0,0)
 }
 function refresh(){stopBuild();
  const s=state
- $('screen').innerHTML=step===3?filterNav()+[bankPage,trainPage,historyPage,pages[3]][s.part](s):pages[step](s)+question(step)
+ $('screen').innerHTML=step===3?filterNav()+[bankPage,trainPage,historyPage,pages[3]][s.part](s):step===5?backNav()+[errorPage,signalPage,onePage,updatePage][s.part](s):pages[step](s)+question(step)
  update()
 }
 const pages=[
@@ -91,9 +91,7 @@ s=>intro(L('O que um filtro procura?','What does a filter look for?'),L('Agora u
  `<div class="row">${tag(L('Primeira camada','First layer'))}<select aria-label="${L('Filtro','Filter')}" onchange="state.filter=+this.value;update()">${Array.from({length:16},(_,i)=>`<option value="${i}" ${i===s.filter?'selected':''}>${L('Filtro','Filter')} ${i+1}</option>`).join('')}</select></div><div id="read"></div>`+more(L('Fazer a conta','Show the math'),'<div class="math" id="calc"></div>')),
 s=>intro(L('O encoder reúne as pistas','The encoder combines the clues'),L('O encoder é a parte da rede que transforma a curva em uma matriz de características. Três ramos leem a mesma série em paralelo. Cada um aplica duas camadas de 16 filtros.','The encoder is the part of the network that turns a curve into a matrix of features. Three branches read the same series in parallel. Each applies two layers of 16 filters.'))+
  grid(`<div class="row">${point()}<b>${L("Um único pixel","A single pixel")}</b></div>${buildButtons()}<div id="heat" class="space"></div><label class="sub">${L('Mês','Month')}${range('row',0,12,s.win,L('Mês','Month'))}</label><label class="sub">${L('Coluna','Column')}${range('chan',0,47,s.chan,L('Coluna','Column'))}</label><p class="sub" id="read"></p>`,info(L('Por que 48 colunas?','Why 48 columns?'),L('Cada ramo entrega 16 respostas por mês. Juntando os três, cada mês ganha 48 números. Quanto mais escura a célula, maior a resposta.','Each branch outputs 16 responses per month. Together they give us 48 numbers for each month. Darker cells indicate a larger response.'))+`<p class="call" id="side"></p>`+more(L('Por que duas camadas?','Why two layers?'),`<p>${L('A segunda combina os 16 canais da primeira. Com passo 1, duas janelas de tamanho k alcançam até 2k − 1 meses. Assim, 3, 5 e 7 viram 5, 9 e 13. Nas bordas há preenchimento com zeros.','The second layer combines the 16 channels from the first. At stride 1 two windows of size k span up to 2k − 1 months. Thus 3, 5 and 7 become 5, 9 and 13. The edges use zero padding.')}</p>`)),
-s=>intro(L('Primeiro, a rede aprende a refazer a curva','First, the network learns to rebuild the curve'),L('No pré-treino, o encoder produz as características e um decodificador tenta recuperar os 13 valores. A diferença orienta o ajuste dos pesos, mesmo sem conhecer a classe.','In pretraining, the encoder produces features and a decoder tries to recover the 13 values. The difference guides weight updates even without a class label.'))+
- grid(`<div class="row">${point()}${legend(L('Original','Original'),L('Reconstrução','Reconstruction'))}</div><div id="plot"></div>${auto('epoch',S.fotos.length-1)}<p class="sub space">${L('A animação usa pesos salvos em diferentes momentos de outro treino demonstrativo do kit, com sua própria padronização.','The replay uses saved weights from a separate demonstration run in the kit with its own standardization.')}</p>`,
- `<div id="read"></div><p class="call">${L('Depois, descartamos o decodificador. O encoder passa a alimentar um classificador, que aprende com exemplos de uso conhecido. Ambos são ajustados juntos.','Next we discard the decoder. The encoder moves on to classification and continues learning from labeled examples.')}</p>`),
+errorPage,
 s=>intro(L('Como 624 valores viram quatro notas?','How do 624 values become four scores?'),L('A rede lê a tabela linha por linha. Uma camada combina a lista em 32 valores. A camada seguinte os combina de quatro maneiras, uma para cada classe. Cada nota bruta se chama logit.','The network reads the table row by row. One layer combines the list into 32 values. The next combines them in four ways, one per class. Each raw score is a logit.'))+
  grid(`<div class="row">${point()}<b>624 → 32 → 4</b></div><div id="scores" class="space"></div><p class="sub space">${L('Selecione uma classe para ver como a rede calculou a nota. Uma nota pode ser negativa e não tem unidade.','Choose a class to see how the network computed its score. A score can be negative and has no unit.')}</p>`+more(L('Como a lista vira 32 valores?','How does the list become 32 values?'),'<div id="denseLab"></div>')+more(L('Ver os 32 valores e pesos','Inspect all 32 values and weights'),'<div id="terms"></div>'),'<div id="read"></div>'),
 s=>intro(L('Quanto vale cada nota no conjunto?','How much does each score count?'),L('O softmax transforma as quatro notas em proporções que somam 100%. A maior nota continua em primeiro lugar. O tamanho da vantagem depende das diferenças entre as notas.','Softmax turns four scores into shares that sum to 100%. The top score stays on top. Its lead depends on the gaps between the scores.'))+
@@ -155,12 +153,7 @@ function update(){
  $('calc').innerHTML=z.map((v,j)=>`${fmt(v)} × (${fmt(weights[j],3)})`).join(' +<br>')+`<br>+ (${fmt(B.bias[f],3)}) ≈ ${fmt(raw,3)}<br>BatchNorm → ReLU → ${fmt(a[i])}<br>${L('Valores arredondados. Fora da série usamos zero.','Rounded values. We pad with zeros outside the series.')}`
  }
  if(step===4)heat(r,s)
- if(step===5){
- const out=reconstruct(y,s.epoch)
- chart('plot',[y,out.curve],null,0,'',230)
- $('when').textContent=L('Época ','Epoch ')+S.fotos[s.epoch].epoca
- $('read').innerHTML=tag(L('Erro quadrático médio','Mean squared error'))+`<div class="big">${fmt(out.mse,4)}</div><p>${L('Para cada mês, elevamos a diferença ao quadrado e fazemos a média dos 13 resultados na escala padronizada. Quanto menor, mais fiel a cópia.','Square the difference for each month and average all 13 results on the standardized scale. A smaller number means a closer match.')}</p>`
- }
+ if(step===5)renderBP()
  if(step>=6)finish(s,r)
  helpTerms($('screen'))
 }

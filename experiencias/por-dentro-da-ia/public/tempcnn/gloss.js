@@ -43,6 +43,10 @@ const terms=[
 ['gradiente','gradient','Um número por peso. Indica quanto o erro mudaria para uma pequena variação daquele peso. Na descida do gradiente damos um pequeno passo no sentido contrário.','One number per weight. It tells us how sensitive the loss is to small changes in that weight. Gradient descent takes a small step in the opposite direction.'],
 ['retropropagação','backpropagation','Cálculo que parte da perda e percorre a rede de trás para a frente, obtendo os gradientes dos pesos. O otimizador usa esses valores para ajustar os pesos.','A calculation that begins at the loss and works backward through the network to find the weight gradients. An optimizer uses them to update the weights.'],
 ['lote','batch','Conjunto de exemplos que a rede usa para calcular uma atualização dos pesos. Uma época costuma conter muitos lotes.','A group of examples used to compute a single update. An epoch usually contains many batches.'],
+['regra da cadeia','chain rule','Para medir como uma mudança no início afeta o fim, multiplicamos as sensibilidades de cada etapa do caminho. Quando há vários caminhos, somamos as contribuições.','Multiply local sensitivities along a path to find how a change at the start affects the end. Add contributions from different paths.'],
+['sensibilidade','sensitivity','Mede quanto a perda mudaria para uma variação muito pequena em uma quantidade interna da rede.','How much the loss would change for a tiny change to a value inside the network.'],
+['dropout','dropout','No treino, algumas respostas são zeradas ao acaso para reduzir a dependência de poucas unidades. Aqui deixamos todas disponíveis para repetir o experimento.','Randomly sets some activations to zero during training to reduce dependence on particular units. Here it is off so the experiment is repeatable.'],
+['regularização','regularization','Termo que altera o objetivo de treino para desencorajar, por exemplo, pesos muito grandes. A penalidade L2 usa uma soma de quadrados dos pesos.','An addition to the training objective that can discourage very large weights. L2 uses a sum of squared weights.'],
 ['interpolados','interpolated','Valores estimados entre meses observados, seguindo a reta entre as duas medições. Uma estimativa pode ocultar uma mudança rápida.','Values estimated on a line between observed months. An estimate can hide a rapid change.']
 ]
 function explain(j){stop();
@@ -92,8 +96,8 @@ document.addEventListener('keydown',e=>{
 let delay
 window.addEventListener('resize',()=>{clearTimeout(delay);delay=setTimeout(update,150)})
 function openStep(){
-const filterLink=location.hash.match(/^#4([a-d])?$/)
-if(filterLink)go(3,false,'abcd'.indexOf(filterLink[1]||'a'))
+const filterLink=location.hash.match(/^#([46])([a-d])?$/)
+if(filterLink)go(+filterLink[1]-1,false,'abcd'.indexOf(filterLink[2]||'a'))
 else go(/^#([1-9]|1[0-2])$/.test(location.hash)?+location.hash.slice(1)-1:0,false)
 }
 window.addEventListener('hashchange',openStep)

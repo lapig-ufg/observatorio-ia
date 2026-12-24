@@ -76,3 +76,59 @@ test("TempCNN demonstrates per-channel weights, MSE updates and saved snapshots"
   assert.equal(demo.savedKernel(0,0,14)[1],-0.19915);
   assert.equal(demo.savedKernel(5,0,14)[1],-0.08428);
 });
+
+const backprop = vm.runInNewContext(["parametros.js","motor.js","gradiente.js"].map(read).join("\n")+
+ "\n;({S,examples,forwardPixel,reversePixel,tracePaths,weightTerms,reconstruct,newRun,adamStep})");
+test("pretraining trace preserves all saved reconstructions and gradients sum across 13 outputs",()=>{
+ const {S,examples,forwardPixel,reversePixel,reconstruct}=backprop;
+ for(const y of examples)for(const [e,photo] of S.fotos.entries()){
+  const t=forwardPixel(y,photo.blocos);
+  const original=reconstruct(y,e);
+  assert.ok(Math.abs(t.mse-original.mse)<1e-12);
+  assert.ok(t.curve.every((v,j)=>Math.abs(v-original.curve[j])<1e-12));
+  const g=reversePixel(t),parts=y.map((_,j)=>reversePixel(t,j));
+  for(let j=0;j<13;j++){
+    const path=backprop.tracePaths(t,j);
+    assert.ok(Math.abs(path.total-parts[j][0].grad[30])<1e-10);
+  }
+  for(const [i,a] of g.entries())for(const [q,v] of a.grad.entries()){
+   const total=parts.reduce((s,p)=>s+p[i].grad[q],0);
+   assert.ok(Math.abs(v-total)<1e-11);
+  }
+ }
+});
+test("central differences check all eight convolution layers and every output filter",()=>{
+ const {examples,forwardPixel,reversePixel,newRun,weightTerms}=backprop;
+ for (const e of [0,5]){
+  const {trace,blocks,y}=newRun(examples[0],e);
+  const g=reversePixel(trace),eps=1e-6;
+  for(const [i,b] of blocks.entries()){
+   const [k,c,n]=b.forma;
+   for(let f=0;f<n;f++){
+    let q=f;
+    for(let a=f;a<k*c*n;a+=n)if(Math.abs(g[i].grad[a])>Math.abs(g[i].grad[q]))q=a;
+    const original=b.w[q];
+    b.w[q]=original+eps;
+    const plus=forwardPixel(y,blocks).mse;
+    b.w[q]=original-eps;
+    const minus=forwardPixel(y,blocks).mse;
+    b.w[q]=original;
+    const approx=(plus-minus)/(2*eps);
+    assert.ok(Math.abs(g[i].grad[q]-approx)<1e-7,JSON.stringify({i,f,q,approx,analytic:g[i].grad[q]}));
+    assert.ok(Math.abs(weightTerms(trace,g,i,q).reduce((s,v)=>s+v,0)-approx)<1e-7);
+   }
+  }
+ }
+});
+test("one-pixel Adam starts fresh, leaves snapshots intact and uses the full loss",()=>{
+ const {S,examples,newRun,reversePixel,adamStep}=backprop;
+ const run=newRun(examples[0],0);
+ assert.ok(reversePixel(run.trace,4)[0].grad[30]>0);
+ assert.ok(reversePixel(run.trace)[0].grad[30]<0);
+ adamStep(run);
+ assert.ok(Math.abs(run.trace.mse-.7470184878141526)<1e-12);
+ assert.equal(run.blocks.reduce((a,b)=>a+b.w.length,0),6432);
+ assert.equal(run.blocks.reduce((s,b,i)=>s+b.w.filter((v,q)=>v!==S.fotos[0].blocos[i].w[q]).length,0),5416);
+ assert.equal(S.fotos[0].blocos[0].w[30],-.19915);
+ assert.equal(newRun(examples[0],0).t,0);
+});

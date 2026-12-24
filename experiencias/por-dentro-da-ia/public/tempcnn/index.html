@@ -178,6 +178,38 @@ h1,h2{color:#113e34;font-weight:700;letter-spacing:-.035em}h1{font-size:clamp(34
  #bank{grid-template-columns:repeat(2,1fr);gap:4px}#bank button span{height:28px}#bank button{padding:6px}
  .weightblocks b{font-size:18px}.sampleline{padding:6px 3px;font-size:13px}.sampleline span:first-child{gap:5px}.sampleline svg{width:32px}
 }
+.bpTop{border-bottom:1px solid var(--line);padding-bottom:10px}
+.bpControls,.bpNumbers,.bpLoss,.rung>span,.signalStrip,.bpTiles{display:flex;align-items:center;gap:7px}
+.bpControls{flex-wrap:wrap;margin:9px 0}
+.bpTop label,.bpControls label{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--muted)}
+.bpControls label{flex-direction:column;align-items:flex-start;gap:2px;flex:auto}
+.bpControls select,.bpTop select{font-size:14px;padding:7px;color:var(--ink)}
+.bpControls select{width:100%}
+.bpNumbers{margin:14px 0;flex-wrap:wrap}
+.bpNumbers div{flex:1;min-width:90px;padding:9px;background:#eff4ee;text-align:center;border-radius:9px}
+.bpNumbers strong{display:block;font-size:21px;font-variant-numeric:tabular-nums}
+.bpNumbers div:last-child{background:#fff0ce}
+.bpLoss,.rung>span{justify-content:space-between}
+.bpLoss{font-size:15px;padding:8px 0;border-bottom:1px solid #b3cfc5;font-variant-numeric:tabular-nums}
+.bpTable td{text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.rung{width:100%;display:block;padding:6px 12px;font-size:14px}
+.rung.here{border-color:var(--teal);background:#e7f4ef}
+.rung.waiting{color:#5b7069;background:#f6f7f3}
+.signalStrip{margin-top:5px;gap:3px}
+.signalStrip i{height:13px;flex:1;border-radius:3px}
+.activeMonth{outline:2px solid #cf8e2c}
+.down{text-align:center;height:21px;font-weight:600;line-height:21px;color:var(--teal)}
+#contributions button{display:grid;width:100%;padding:2px 7px;grid-template-columns:37px 1fr 104px;gap:4px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px;border:none}
+#contributions .axis{height:17px}
+#contributions .axis i{height:10px}
+.bpTable .marked,#contributions .marked{background:#ffe7ab}
+.bpTiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin:14px 0 9px}
+.bpTiles button{padding:7px 0;font-size:13px;border:0;border-radius:5px}
+.bpTiles button[aria-pressed=true]{color:var(--ink)!important;outline:2px solid var(--ink)}
+@media(max-width:650px){.bpNumbers{gap:4px}.bpNumbers div{min-width:76px;padding:8px 2px}.bpNumbers small{font-size:11px}.bpNumbers strong{font-size:15px}.bpControls label,.bpTop label,.bpTop select,.bpControls select{font-size:12px}.rung{font-size:13px}.bpLoss{font-size:14px}.bpTiles{gap:4px}#traceNext{font-size:13px}.bpTop .seg button{padding:7px}.bpTop{gap:4px}.bpControls select{padding:6px}}
+.monthRow{padding:0 12px}.monthRow i{flex:1;text-align:center;font-size:12px;font-style:normal;color:var(--muted)}
+.bpScroll{max-height:240px;overflow:auto}.bpScroll table{min-width:315px;font-variant-numeric:tabular-nums}.bpScroll th{font-size:12px}.bpScroll td{font-size:11px}
+@media(max-width:650px){.monthRow i{font-size:9px}.monthRow{gap:1px}}
 </style>
 <header><div class="line">
 <a class="brand" href="/observatorio-ia/#experiencias-interativas" id="home"><img src="../brand/observatorio-coruja.svg" alt=""><div><b>Observatório</b><span>UFG · INTELIGÊNCIA ARTIFICIAL</span></div></a>
@@ -195,6 +227,8 @@ h1,h2{color:#113e34;font-weight:700;letter-spacing:-.035em}h1{font-size:clamp(34
 <script src="motor.js"></script>
 <script src="paisagem.js"></script>
 <script src="filtros.js"></script>
+<script src="gradiente.js"></script>
+<script src="retorno.js"></script>
 <script src="aula.js"></script>
 <script src="gloss.js"></script>
 </html>
