@@ -363,6 +363,55 @@ h1,h2{color:#113e34;font-weight:700;letter-spacing:-.035em}h1{font-size:clamp(34
  #cinema:has(#slopeTag) #filmTitle{max-width:71%;font-size:20px}
  #cinema:has(#slopeTag) .slopeLayout svg text{font-size:19px}
 }
+
+/* Leitura dos valores do filme, mês a mês */
+#storyMath{font-variant-numeric:tabular-nums}
+#storyMath p+p{margin-top:7px}
+#storyMath .sourceHit{background:#fff1d6;color:#633e19;border-left:4px solid #bd592a;padding:8px 12px;border-radius:6px;margin:8px 0}
+#cinema .monthCells{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin:9px 0}
+#cinema .monthCells button{display:grid;gap:1px;justify-items:center;padding:5px 1px;font-size:15px;border-radius:6px}
+#cinema .monthCells span{font-size:13px;font-weight:500}
+#cinema .monthCells button[aria-pressed=true]{background:#a0431e;border-color:#a0431e}
+.originHead,.originNav,.originTabs,.originFlow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.originHead{font-size:15px}
+.originHead span{color:#923d17;font-weight:650}
+.originTabs,.originFlow,.originNav{margin:10px 0}
+.originTabs button,.originFlow>div{flex:1}
+.originFlow>div{display:grid;gap:2px;background:#e8f2ec;border-radius:8px;padding:8px 12px}
+.originFlow>div:last-child{background:#fff1d6}
+.originTable{border-spacing:3px;font-size:16px}
+.originTable td,.originTable th{padding:5px;text-align:center;border-radius:5px}
+.originTable th:first-child{width:15%}
+.originTable tbody th,.originTable tbody td{background:#eef4ef}
+.originTable tbody tr:nth-child(2)>*{background:#fff0d5}
+.originTable tbody td:last-child{font-weight:700;color:var(--teal)}
+.originResult{padding:0;list-style:none}
+.originResult li{display:grid;grid-template-columns:160px 1fr minmax(215px,auto);gap:10px;align-items:center;border-top:1px solid #cbded5;padding:10px 4px}
+.originResult span{font-size:15px}
+.originResult strong{color:var(--teal);text-align:right}
+#origin summary,#storyWhy summary{scroll-margin-top:12px}
+@media(max-width:820px){
+ #cinema .monthCells{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .originResult li{display:block}.originResult span,.originResult strong{display:block;margin-top:5px}
+ .originResult strong{text-align:left}
+ .originFlow{display:grid;grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:540px){
+ .originTable th,.originTable td{padding:6px 0;font-size:clamp(10px,3.2vw,14px)}
+ .originTable th:first-child{width:14%}
+ .originTable{border-spacing:2px}
+ .originTabs{align-items:stretch}
+ #cinema .originTabs button{font-size:12px;padding:6px 2px}
+ #cinema .monthCells button,#cinema .monthCells span{font-size:12px}
+ .originFlow>div{padding:7px}
+ .originNav{justify-content:flex-start}
+}
+.originStrip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin:5px 0 10px}
+.originStrip span{text-align:center;font-size:13px;font-weight:600;color:#44635a}
+.originStrip span:after{display:block;content:'';height:14px;background:var(--tone);border-radius:3px}
+.originStrip span:nth-child(15){font-weight:bold;color:#973510}
+.originStrip span:nth-child(15):after{background:#ba481c}
+@media(max-width:480px){.originStrip span{font-size:11px}.originStrip{gap:2px}}
 </style>
 <header><div class="line">
 <a class="brand" href="/observatorio-ia/#experiencias-interativas" id="home"><img src="../brand/observatorio-coruja.svg" alt=""><div><b>Observatório</b><span>UFG · INTELIGÊNCIA ARTIFICIAL</span></div></a>
@@ -372,7 +421,7 @@ h1,h2{color:#113e34;font-weight:700;letter-spacing:-.035em}h1{font-size:clamp(34
 <main id="main"></main>
 <dialog id="about"><div class="row"><h2>Tempo de campo</h2><button onclick="$('about').close()">Fechar</button></div>
 <p>Uma aula do Observatório UFG-IA sobre a classificação de integração lavoura-pecuária (ILP) com a rede neural convolucional temporal, ou TempCNN. Use as setas ← e → para mudar de etapa fora dos controles.</p>
-<h3>O que é ilustrativo?</h3><p>A paisagem e os pontos não representam imóveis rurais. A curva A é o exemplo B1 da grade do passo 11. B combina os quatro primeiros valores de A com o restante de A2. Não há rótulo de campo para esses pontos. A mudança em maio é um teste de sensibilidade.</p>
+<h3>O que é ilustrativo?</h3><p>A paisagem e os pontos não representam imóveis rurais. A curva A reproduz uma série de exemplo do material didático do LAPIG. A curva B combina os quatro primeiros valores de A com os nove últimos de uma segunda série. Não há rótulo de campo para esses pontos. A mudança em maio é um teste de sensibilidade.</p>
 <h3>O que é calculado?</h3><p>O navegador aplica os pesos e a padronização do classificador disponíveis no <a target="_blank" rel="noopener" href="https://boliveirageo.github.io/dltempcnn/slides_models/tempcnn-example.html">aplicativo de referência do SIGEO-PD</a>. A reconstrução usa os parâmetros de outro modelo de demonstração do mesmo aplicativo. Nenhum dado é enviado para processamento.</p>
 <h3>De onde vêm os resultados?</h3><p>O material <i>Aula_TempCNN.pptx</i> do LAPIG/UFG, slides 11 a 22, descreve o experimento. Recalculamos os indicadores a partir da matriz do slide 20. Não verificamos se esses pesos específicos foram os que produziram a matriz.</p>
 <h3>Para aprofundar</h3><p><a href="https://doi.org/10.3390/rs11050523" target="_blank" rel="noopener">Pelletier, Webb e Petitjean (2019)</a> descrevem a convolução temporal. Os três ramos paralelos são da implementação estudada nesta aula. Para o EVI2, veja <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.rse.2008.06.006">Jiang e colaboradores (2008)</a>.</p>
@@ -387,6 +436,7 @@ h1,h2{color:#113e34;font-weight:700;letter-spacing:-.035em}h1{font-size:clamp(34
 <script src="cinema.js"></script>
 <script src="conceitos.js"></script>
 <script src="descida.js"></script>
+<script src="origens.js"></script>
 <script src="rede.js"></script>
 <script src="aula.js"></script>
 <script src="gloss.js"></script>

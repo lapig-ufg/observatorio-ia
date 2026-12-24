@@ -10,14 +10,14 @@ function openStory(scene=0){
  const r=active(),x=r.latent.flat(),c=r.best
  const u=maxIndex(denseTrace(r.hidden,M.dense[1],c).parts.map(Math.abs))
  const q=maxIndex(denseTrace(x,M.dense[0],u).parts.map(Math.abs))
- reel={scene,r,x,c,u,q}
+ reel={scene,r,x,c,u,q,month:state.prep}
  const select=(id,name,items)=>`<label>${name} <select id="pick${id}" onchange="freeze();reel.${id}=+this.value;paintStory()">${items.map((a,i)=>`<option value="${i}">${a}</option>`).join('')}</select></label>`
  theater(L('Do pixel à decisão','From pixel to decision'),`
  <div class="row"><div id="sceneTag" class="eyebrow"></div><div class="group commands"><button class="primary" id="motion" onclick="playStory()">▶ ${L('Reproduzir','Play')}</button><button onclick="jumpStory(reel.scene-1)">← ${L('Voltar','Back')}</button><button id="forwardMovie" onclick="jumpStory(reel.scene+1)"></button></div></div>
  <div id="chapters">${L(['Pixel','Escala','Filtros','Lista','Neurônios','Notas','Decisão'],['Pixel','Scale','Filters','List','Neurons','Scores','Decision']).map((v,i)=>`<button onclick="jumpStory(${i})"><span>${i+1}</span> ${v}</button>`).join('')}</div>
  <div id="storyTitle"></div><div id="drawing"></div><button id="zoom" onclick="freeze();this.setAttribute('aria-pressed',$('drawing').classList.toggle('zoom'))">${L('Ampliar desenho ↔','Zoom drawing ↔')}</button><div id="dialogue" aria-live="polite"></div>
  <div id="selectPath" class="commands group">${select('q',L('Entrada','Input'),x.map((_,j)=>j+1))}${select('u',L('Neurônio','Neuron'),r.hidden.map((_,j)=>j+1))}${select('c',L('Classe','Class'),classes)}</div>
- <div id="pathSummary"></div><div id="storyWhy"></div><details id="origin" ontoggle="if(this.open)freeze()"><summary>${L('De onde vêm esses números?','Where do the numbers come from?')}</summary><div id="storyMath"></div><details id="ledger" ontoggle="if(this.open)drawLedger()"><summary id="ledgerName"></summary><div id="allProducts"></div></details></details>`)
+ <div id="pathSummary"></div><div id="storyWhy"></div><details id="origin" ontoggle="if(this.open){freeze();if($('contrast'))$('contrast').open=false;this.scrollIntoView({block:'nearest'})}"><summary id="originTitle"></summary><div id="storyMath"></div><details id="ledger" ontoggle="if(this.open)drawLedger()"><summary id="ledgerName"></summary><div id="allProducts"></div></details></details>`)
  paintStory()
  if(!scene&&!matchMedia('(prefers-reduced-motion: reduce)').matches)playStory()
 }
@@ -39,12 +39,12 @@ function playStory(){
  schedule(next,10500)
 }
 function paintStory(){
- const {scene:s,r,x,c,u,q}=reel,i=state.prep,a=Math.floor(q/48),b=q%48
+ const {scene:s,r,x,c,u,q}=reel,i=reel.month,a=Math.floor(q/48),b=q%48
  const d=denseTrace(x,M.dense[0],u),o=denseTrace(r.hidden,M.dense[1],c)
- const z=convTrace(r.z,M.heads[0][0],i,14),t=v=>fmt(v,3)
+ const t=v=>fmt(v,3)
  const titles=L(['Como reconhecer uma área de integração lavoura-pecuária?','Este mês foi mais verde que o habitual?','Por que usar filtros?','Como guardar todas essas respostas?','Como um neurônio combina as pistas?','Como a rede dá uma nota a cada classe?','Qual foi a escolha da rede?'],['How do we recognize a crop–livestock system?','Was this month greener than usual?','Why use filters?','How do we keep all those responses?','How does one neuron combine the clues?','How does the network score each class?','What did the network choose?'])
  const captions=L([
- 'Olhe para o quadradinho marcado. O satélite volta ao mesmo lugar. Juntamos uma medida de vegetação por mês e obtemos uma curva. É essa curva que a rede recebe depois da padronização.',
+ 'O quadrado amarelo representa um pedaço de terreno. Cada ponto da curva mostra o índice de vegetação EVI2 desse mesmo local em um mês. Quanto mais alto o ponto, maior o índice.',
  'Cada mês tem sua própria variação. Comparamos o EVI2 com a média do mês no pré-treino e dividimos pelo desvio padrão. Assim, um valor de +1 significa um desvio acima da média, em qualquer mês.',
  'Um valor isolado pode fazer parte de uma subida ou de uma queda. Os filtros comparam meses vizinhos para reconhecer padrões. O encoder usa três ramos, com janelas de 3, 5 e 7 meses. Cada ramo tem duas camadas de 16 filtros.',
  'Em cada ramo, os 16 filtros da segunda camada combinam as 16 respostas da primeira e produzem 16 novas respostas por mês. Juntamos os três grupos e lemos uma linha de cada vez. A lista preserva a ordem da tabela. Em laranja, acompanhe um dos 624 valores até a próxima cena.',
@@ -52,7 +52,7 @@ function paintStory(){
  'Cada classe recebe os 32 resultados da camada anterior. Muda o conjunto de pesos e o viés. A soma ponderada com o viés é a nota da classe, chamada logit. Em laranja, um dos caminhos.',
  'O softmax transforma as quatro notas em proporções. A maior aponta a classe escolhida. Para saber se a rede acertou neste ponto, precisaríamos de uma referência de campo.'
  ],[
- 'Look at the marked square. The satellite returns to the same place. One vegetation measure a month makes a curve. This curve enters the network after standardization.',
+ 'The yellow square represents a patch of land. Each dot on the curve shows the EVI2 vegetation index for the same place in one month. Higher dots indicate higher values.',
  'Each month has its own spread. Subtract its pretraining mean and divide by its standard deviation. Now +1 means one standard deviation above the mean in any month.',
  'A single value can belong to a rise or a fall. Filters compare nearby months to recognize patterns. The encoder uses three branches with 3, 5 and 7 month windows. Each branch has two layers of 16 filters.',
  'In each branch, the 16 filters of the second layer combine the first 16 responses and deliver 16 new responses per month. We join the three groups and read one row at a time. The list keeps the table order. Follow the orange value into the next scene.',
@@ -63,9 +63,9 @@ function paintStory(){
  const dot=(a,w,p)=>`${t(a)} × (${t(w)}) ≈ ${t(p)}`
  const detail=(v,j)=>`${L('Soma dos','Sum of')} ${v.parts.length} ${L('produtos + viés','products + bias')} ≈ ${t(v.total)} + (${t(v.bias)}) ≈ ${t(v.raw)}${j?' → ReLU → '+t(r.hidden[u]):''}`
  const notes=[
- L('O ponto A usa a série B1 da grade do passo 11. B combina o início de A com os nove últimos valores de A2. O desenho é ilustrativo. Os 13 valores mensais de EVI2 são','Point A uses series B1 in the grid from step 11. B combines the start of A with the last nine values from A2. The image is illustrative. The 13 monthly EVI2 values are')+' '+r.series.map(v=>fmt(v)).join(' · '),
- month(i)+' · ('+t(r.series[i])+' − '+t(M.mean[i])+') ÷ '+t(M.scale[i])+' ≈ '+t(r.z[i])+' · '+L('Média e escala salvas no pré-treino.','Mean and scale saved in pretraining.'),
- L('Primeira camada, filtro 15 de três meses. ','First layer, three-month filter 15. ')+z.terms.map(v=>dot(v.x,v.w,v.product)).join(' / ')+`. ${L('Com o viés','With bias')} ≈ ${t(z.raw)} → BatchNorm → ${t(z.norm)} → ReLU → ${t(z.value)}. `+L('A segunda camada combina os 16 canais de cada ramo. No passo 4A, abra a animação para explorar cada produto.','Layer two combines the 16 channels in each branch. Open the animation in step 4A to inspect each product.'),
+ s===0?pixelOrigin(r,i):'',
+ s===1?scaleOrigin(r,i):'',
+ s===2?filterOrigin(r,i):'',
  `13 × (16 + 16 + 16) = 624. ${month(a)} · ${L('coluna','column')} ${b+1} → ${a} × 48 + ${b+1} = ${q+1} → ${t(x[q])}.`,
  `${month(a)} · ${L('coluna','column')} ${b+1} → ${L('entrada','input')} ${q+1}. ${dot(x[q],M.dense[0][0][q][u],d.parts[q])}. ${detail(d,true)}`,
  `${L('Neurônio','Neuron')} ${u+1} → ${classes[c]} · ${dot(r.hidden[u],M.dense[1][0][u][c],o.parts[u])}. ${detail(o,false)}`,
@@ -81,6 +81,7 @@ function paintStory(){
   why.dataset.scene=s
   why.innerHTML=s===2?whyFilters():s===4?sizePanel():''
  }
+ $('originTitle').textContent=originTitle(s,i)
  $('storyMath').innerHTML=notes[s]+(s===4||s===5?'. '+L('Pesos e vieses vêm do classificador treinado. Os valores exibidos são arredondados.','Weights and biases come from the trained classifier. Numbers are rounded for display.'):'')
  $('selectPath').style.display=s===4||s===5?'flex':'none'
  for(const key of ['q','u','c'])$('pick'+key).value=reel[key]
@@ -101,11 +102,12 @@ function paintStory(){
   freeze();reel.u=+node.dataset.unit;paintStory()
  }
  helpTerms($('dialogue'))
- helpTerms($('storyMath'))
+ if(s===2)showOriginPart(0)
+ else helpTerms($('storyMath'))
 }
 
 function networkPicture({scene:s,r,x,u,c,q}){
- const i=state.prep,green='#00695d',rust='#ba481c',black='#163e38'
+ const i=reel.month,green='#00695d',rust='#ba481c',black='#163e38'
  const svg=body=>`<svg viewBox="0 0 840 268" role="img" aria-label="${$('storyTitle').textContent}">${body}</svg>`
  const txt=(x,y,v,n=17,color=black)=>`<text x="${x}" y="${y}" font-size="${n}" fill="${color}" font-weight="600" text-anchor="middle">${v}</text>`
  const box=(x,y,w,h,color,extra='')=>`<rect rx="2" x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}" ${extra}/>`
@@ -129,7 +131,7 @@ function networkPicture({scene:s,r,x,u,c,q}){
  repeat(3,h=>{
   const y=66+77*h,k=3+2*h
   return txt(22,y+7,k,20,rust)+repeat(13,j=>box(45+13*j,y-9,12,18,Math.abs(i-j)<=h+1?rust:'#c8ddd3'))+
-  line(224,y,302,y,true)+chips(r.first[h].flat(),314,y-31,13,4.8,16)+line(536,y,574,y,true)+chips(r.latent.flatMap(row=>row.slice(h*16,h*16+16)),585,y-31,13,4.8,16)
+  line(224,y,302,y,true)+chips(r.first[h].flat(),314,y-31,13,4.8,16,h===0?i*16+14:-1)+(h===0?box(314+14*13-1,y-31+i*4.8-1,14,6,rust,'stroke="#9b3e1f" stroke-width="2" data-origin-cell="'+i+'"'):'')+line(536,y,574,y,true)+chips(r.latent.flatMap(row=>row.slice(h*16,h*16+16)),585,y-31,13,4.8,16)
  }))
  if(s===3)return svg(txt(243,37,L('13 meses × 48 canais','13 months × 48 channels'),21)+chips(x,28,58,9,13,48,q)+line(477,139,555,139,true)+txt(680,78,L('Uma lista','One list'),22)+txt(680,136,'624',53,green)+txt(680,178,L('Posição ','Position ')+(q+1),20)+txt(680,210,fmt(x[q],3),21,rust))
  if(s===6)return svg(txt(286,30,L('Nota','Score'))+txt(540,30,'Softmax')+repeat(4,j=>{

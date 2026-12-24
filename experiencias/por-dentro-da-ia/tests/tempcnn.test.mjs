@@ -218,3 +218,22 @@ test("dense parameter counts include biases and exclude the convolution layers",
  assert.equal(teaching.denseSize(32),actual);
  assert.deepEqual([16,32,64].map(teaching.denseSize),[10068,20132,40260]);
 });
+
+test("film follows one monthly value from the pixel to the first-layer cell",()=>{
+ const origin=vm.runInNewContext(["parametros.js","motor.js","cinema.js","origens.js"].map(read).join("\n")+ `
+  const state={pick:0}, L=pt=>pt, fmt=(v,n=2)=>v.toFixed(n),month=j=>'mes'+j,monthTag=month,letter=()=>'A';
+  ({pixelOrigin,scaleOrigin,filterOrigin,originTitle,convTrace})
+ `);
+ for(const y of model.examples){
+  const r=model.run(y);
+  for(let i=0;i<13;i++){
+   const z=origin.convTrace(r.z,model.M.heads[0][0],i,14);
+   assert.ok(origin.pixelOrigin(r,i).includes('EVI2 '+r.series[i].toFixed(2)));
+   assert.ok(origin.scaleOrigin(r,i).includes(r.z[i].toFixed(3)));
+   assert.ok(origin.filterOrigin(r,i).includes('mes'+i));
+   assert.equal(z.terms[1].x,r.z[i]);
+   assert.equal(z.value,r.first[0][i][14]);
+   for(let s=0;s<3;s++)assert.ok(origin.originTitle(s,i).includes('mes'+i));
+  }
+ }
+});
