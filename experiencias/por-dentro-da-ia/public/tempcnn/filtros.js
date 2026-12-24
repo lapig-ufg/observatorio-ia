@@ -4,8 +4,10 @@ function filterNav() {
  return `<div class="filter-tabs">${labels.map((name,i)=>`<button aria-pressed="${i===state.part}" onclick="go(3,true,${i})">${'ABCD'[i]} · ${name}</button>`).join('')}</div>`
 }
 function advance(direction){
- if((step===3||step===5)&&state.part+direction>=0&&state.part+direction<=3)go(step,true,state.part+direction)
- else go(step+direction,true,(step===4||step===6)&&direction===-1?3:0)
+ const lastPage=n=>n===2?1:n===3||n===5?3:0
+ const part=state.part+direction
+ if(part>=0&&part<=lastPage(step))go(step,true,part)
+ else go(step+direction,true,direction===-1?lastPage(step-1):0)
 }
 function filterNext(){
  return L(['Treinar um filtro','Ver pesos salvos','Aplicar o filtro','Montar o encoder'],['Train a filter','See saved weights','Apply the filter','Build the encoder'])[state.part]
@@ -19,7 +21,7 @@ const windowSize=()=>2*state.branch+3
 const branches=()=>seg([3,5,7].map(k=>k+L(' meses',' months')),state.branch,'branch')
 function bankPage(){
  return intro(L('De onde vêm os 16 filtros?','Where do the 16 filters come from?'),L('A equipe escolheu 16 filtros por camada em cada ramo. Todos leem a mesma curva, mas cada um aprende seus próprios pesos. Alterne entre os filtros para comparar suas respostas.','The team chose 16 filters per layer in each branch. They read the same curve, but each learns its own weights. Select two filters in turn and compare their responses.'))+
- grid(`<div class="row">${point()}${branches()}</div><div class="sub space">${L('Um pixel · primeira camada · cada gráfico mostra 13 meses','One pixel · first layer · each plot shows 13 months')}</div><div id="bank"></div><p class="sub">${L('Uma barra por mês, de outubro a outubro, na mesma escala. Os 16 filtros geram as 16 colunas desse ramo.','One bar per month from October to October, on the same scale. The 16 filters produce this branch’s 16 columns.')}</p>`,
+ filterLaunch()+grid(`<div class="row">${point()}${branches()}</div><div class="sub space">${L('Um pixel · primeira camada · cada gráfico mostra 13 meses','One pixel · first layer · each plot shows 13 months')}</div><div id="bank"></div><p class="sub">${L('Uma barra por mês, de outubro a outubro, na mesma escala. Os 16 filtros geram as 16 colunas desse ramo.','One bar per month from October to October, on the same scale. The 16 filters produce this branch’s 16 columns.')}</p>`,
  `<div id="inspect"></div>`+more(L('Por que 16 e não 8 ou 32?','Why 16 rather than 8 or 32?'),`<p>${L('Esse número é um hiperparâmetro. Com 8, 16 ou 32 filtros por ramo, a junção dos três ramos teria 24, 48 ou 96 colunas. Mais filtros permitem mais combinações e aumentam o custo. Para saber qual opção funciona melhor seria preciso compará-las na validação.','This number is a hyperparameter. With 8, 16 or 32 filters per branch, joining all three would give 24, 48 or 96 columns. More filters allow more combinations at greater cost. Finding the best choice requires a validation comparison.')}</p>`))
 }
 function showBank(){
@@ -56,12 +58,13 @@ function trainFilter(n){
 }
 function trainPage(){
  return intro(L('Como o erro muda os pesos?','How does error change the weights?'),L('Treine um filtro de três meses para destacar picos. Neste exercício, queremos uma resposta positiva no pico, negativa no vale e zero numa linha plana. Clique em “Ajustar uma vez”.','Train a three-month filter to highlight peaks. In this exercise, we want a positive response at a peak, a negative one in a dip and zero on a flat line. Click “Take one step”.'))+
- grid(`${tag(L('Exercício · cinco exemplos inventados','Exercise · five artificial examples'))}<div class="row space"><b>${L('Três pesos do filtro','Three filter weights')}</b><span id="counter" class="sub"></span></div>
+ `<button class="watch" onclick="openFilters()">▶ ${L('Rever os 16 filtros do classificador','Replay the 16 classifier filters')}</button>`+grid(`${tag(L('Exercício · cinco exemplos inventados','Exercise · five artificial examples'))}<div class="row space"><b>${L('Três pesos do filtro','Three filter weights')}</b><span id="counter" class="sub"></span></div>
  <div id="weightView"></div><div class="group space"><button class="primary" id="adjust" onclick="trainFilter(1)">${L('Ajustar uma vez','Take one step')}</button><button id="repeat" onclick="trainFilter(10)">${L('+ 10 ajustes','+ 10 steps')}</button><button onclick="trainFilter(0)">${L('Reiniciar','Reset')}</button></div>
- <p class="sub space">${L('Nos desenhos, baixo vale 0 e alto vale 1. O alvo é o centro menos a média dos dois vizinhos. Selecione uma linha para ver a conta.','In the plots low is 0 and high is 1. The target is the center minus the average of its neighbors. Select a row to see the math.')}</p><div id="samples" class="space"></div><div class="sub space" id="exampleCalc"></div>`,
+ <p class="sub space">${L('Nos desenhos, baixo vale 0 e alto vale 1. O alvo é o centro menos a média dos dois vizinhos. Selecione uma linha para ver a conta.','In the plots low is 0 and high is 1. The target is the center minus the average of its neighbors. Select a row to see the math.')}</p><div id="samples" class="space"></div><div class="sub space" id="exampleCalc"></div><button class="space" onclick="animateToy()">▶ ${L('Ver as três multiplicações','Watch the three products')}</button>`,
  `<div id="learning" aria-live="polite"></div>`+more(L('Ver o próximo ajuste','Inspect the next update'),'<div id="mathNext"></div>')+more(L('A TempCNN procura picos assim?','Does TempCNN look for peaks this way?'),`<p>${L('Só neste exercício escolhemos os picos como alvo. No projeto, o erro vem da reconstrução da curva e, depois, da classificação. A retropropagação calcula como cada peso contribui para o erro. O otimizador Adam usa essa informação para ajustar os pesos de todos os filtros.','Only this exercise assigns a peak target. The project uses reconstruction and then classification error. Backpropagation computes the sensitivity of the loss to each weight. The Adam optimizer uses that information to update all filters.')}</p>`))
 }
 function showTraining(){
+ freeze()
  const t=state.toy,{loss,gradient,next}=trainingStep(t.w)
  const x=trainingX[t.example]
  $('counter').textContent=L('Ajustes','Updates')+' · '+t.n

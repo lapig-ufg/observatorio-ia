@@ -210,11 +210,99 @@ h1,h2{color:#113e34;font-weight:700;letter-spacing:-.035em}h1{font-size:clamp(34
 .monthRow{padding:0 12px}.monthRow i{flex:1;text-align:center;font-size:12px;font-style:normal;color:var(--muted)}
 .bpScroll{max-height:240px;overflow:auto}.bpScroll table{min-width:315px;font-variant-numeric:tabular-nums}.bpScroll th{font-size:12px}.bpScroll td{font-size:11px}
 @media(max-width:650px){.monthRow i{font-size:9px}.monthRow{gap:1px}}
+
+/* Passos 3 e 4 e filme da rede */
+#sheet{position:relative;overflow:auto;margin:10px 0;font-variant-numeric:tabular-nums}
+#sheet table{min-width:875px;border-spacing:3px;text-align:center}
+#sheet th:first-child{width:94px;background:white;position:sticky;left:0;z-index:1}
+#sheet th{line-height:1.2}
+#sheet button{width:100%;border:none;padding:7px 0;font-weight:500;background:#eff5f1;border-radius:5px}
+#sheet .selectedCol,#sheet .selectedCol button{background:#ffe5b4;color:#58390d}
+#sheet button:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+#sheet button[aria-pressed=true]{background:var(--teal);color:white;font-weight:bold}
+#sheet tfoot td{font-weight:bold;color:var(--teal);padding:5px 0;border-radius:5px;background:#dff1ea}
+#sheet tfoot tr+tr td:not(.selectedCol){background:#e9e7f6;color:#4b4471}
+.labEdit,.columnSteps{display:grid;align-items:center;gap:12px;grid-template-columns:auto 1fr auto}
+.labEdit label{font-weight:650}
+.columnSteps{grid-template-columns:repeat(3,1fr);align-items:stretch}
+.columnSteps .panel{padding:17px}.eq{font-variant-numeric:tabular-nums;margin-bottom:7px}.eq b{color:var(--teal)}
+.watch{background:#164940;border-color:#164940;color:#fff;gap:9px;min-height:43px;margin:0 0 15px;padding:9px 16px}
+.watch:hover{background:var(--teal)}
+#cinema{width:min(96vw,1080px);max-height:96dvh;background:#fcfcf8;padding:17px 23px;font-variant-numeric:tabular-nums;overscroll-behavior:contain}
+#cinema #outputs button{min-height:0;padding:0}
+#cinema h2{font-size:clamp(22px,3vw,32px);margin:0}
+#cinema>.row{margin-bottom:10px}
+#cinema .commands{gap:6px;margin:7px 0}
+#cinema button,#cinema select{font-size:14px;padding:7px 12px;min-height:35px}
+#cinema .tip{font-size:12px;min-height:0;padding:0}
+#cinema .commands label{font-size:14px;font-weight:600}
+#zStrip{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:9px 0 15px}
+#zStrip button{display:grid;min-width:0;gap:4px;padding:4px 0;font-size:14px;justify-items:center}
+#zStrip small{font-size:13px;color:inherit}
+#zStrip i{width:22px;height:22px;border:2px solid #fff9;border-radius:3px}
+#zStrip .inRange{background:#ffedc8;color:#663604}
+#zStrip .lit,#products .lit{background:#fbd28a;color:#422503;box-shadow:inset 0 -3px #b74819}
+.projection{display:grid;grid-template-columns:1fr 1.23fr;gap:20px;align-items:start}
+.projection .panel{padding:16px}
+#products{display:grid;grid-template-columns:.83fr 1fr 1.17fr 1fr;gap:3px;font-size:14px;text-align:center}
+#products div{color:var(--muted)}
+#products b{background:#eef4f1;padding:6px 0;font-weight:550;border-radius:4px}
+#whyCell .math{margin:11px 0;font-size:14px}
+#outputs{display:grid;grid-template-columns:36px repeat(16,minmax(0,1fr));gap:2px;font-size:12px;text-align:center;margin:4px 0 10px;align-items:center}
+#outputs button{height:clamp(17px,2.95vh,26px);min-height:0;padding:0;border-radius:3px;line-height:1}
+#outputs .guide{border-color:#c18859}
+#outputs .marked{outline:3px solid var(--b);z-index:1;outline-offset:0}
+#outputs button:focus-visible{outline-color:#287fc3;z-index:2}
+#chapters{display:flex;gap:4px}
+#chapters button{flex:1;gap:6px;padding:6px 4px}
+#zoom{display:none}
+#drawing [data-unit]{cursor:pointer}
+#drawing [data-unit]:hover circle{stroke:#ed912e;stroke-width:3}
+#pathSummary{font-size:14px;color:#71411f;background:#fff2d7;padding:7px 12px;border-radius:8px}
+#allProducts{max-height:230px;overflow:auto;background:white}
+#allProducts table{text-align:center;font-size:14px}
+#allProducts th{position:sticky;top:0;background:var(--soft);text-align:center}
+#allProducts .picked{background:#fce7bc}
+#cinema .paused *{animation-play-state:paused}
+#storyTitle h3{margin:17px 0 10px;font-size:clamp(18px,2vw,23px)}
+#drawing{border:1px solid var(--line);border-radius:14px;background:white;overflow:auto}
+#drawing svg{display:block;width:min(100%,910px);margin:auto}
+#dialogue{margin:12px 0;font-size:17px;line-height:1.48}
+#storyMath{font-size:16px;padding:8px 0}
+.trace{stroke-dasharray:8 5;animation:route 1.4s linear 3}
+.unroll{stroke-dasharray:1100;animation:curve 3s ease-out}
+.growBar{transform-origin:left;transform-box:fill-box;animation:expand 1.2s ease-out}
+@keyframes route{to{stroke-dashoffset:-78}}
+@keyframes curve{from{stroke-dashoffset:1100}to{stroke-dashoffset:0}}
+@keyframes expand{from{transform:scaleX(0)}}
+@media(max-width:915px){
+ .projection,.columnSteps{grid-template-columns:1fr}
+ #cinema{padding:14px}
+ #chapters{display:grid;grid-template-columns:repeat(4,1fr)}
+ #chapters button{font-size:12px}
+ #zStrip{grid-template-columns:repeat(7,1fr)}
+}
+@media(max-width:650px){
+ #sheet th:first-child{width:72px}#sheet table{min-width:810px}
+ .labEdit{grid-template-columns:1fr auto;gap:4px}.labEdit input{grid-row:2;grid-column:1/3}
+ .labEdit label{font-size:14px}.labEdit button{padding:6px 8px}
+ #cinema{padding:10px}
+ #cinema button,#cinema select{font-size:12px;padding:6px}#cinema #outputs button{min-height:0;padding:0}
+ #chapters button{font-size:11px;padding:3px 1px;gap:2px}
+ #chapters span{display:none}
+ #drawing.zoom svg{min-width:630px}#cinema #zoom{display:block;margin:5px auto 0;padding:3px 8px;min-height:26px}
+ #dialogue{font-size:15px}
+ #cinema #zStrip button{font-size:11px;padding:3px 0;gap:1px}#zStrip small{font-size:11px}
+ #products{font-size:12px}.projection .panel{padding:9px}
+ #outputs{grid-template-columns:27px repeat(16,minmax(0,1fr));gap:1px;font-size:10px}
+ #outputs button{height:22px}
+}
 </style>
 <header><div class="line">
 <a class="brand" href="/observatorio-ia/#experiencias-interativas" id="home"><img src="../brand/observatorio-coruja.svg" alt=""><div><b>Observatório</b><span>UFG · INTELIGÊNCIA ARTIFICIAL</span></div></a>
 <nav id="nav" aria-label="Etapas da aula"></nav><div class="group" id="tools"><button id="book" class="bare" onclick="dictionary()"></button><button id="aboutBtn" class="bare" onclick="$('about').showModal()">Sobre</button><button id="language" class="bare"></button></div></div></header>
 <dialog id="glossary"><div class="row"><button class="bare" onclick="dictionary()">ⓘ &nbsp; A–Z</button><button id="close" onclick="$('glossary').close()"></button></div><div id="definition"></div></dialog>
+<dialog id="cinema" aria-labelledby="filmTitle"></dialog>
 <main id="main"></main>
 <dialog id="about"><div class="row"><h2>Tempo de campo</h2><button onclick="$('about').close()">Fechar</button></div>
 <p>Uma aula do Observatório UFG-IA sobre a classificação de integração lavoura-pecuária (ILP) com a rede neural convolucional temporal, ou TempCNN. Use as setas ← e → para mudar de etapa fora dos controles.</p>
@@ -229,6 +317,9 @@ h1,h2{color:#113e34;font-weight:700;letter-spacing:-.035em}h1{font-size:clamp(34
 <script src="filtros.js"></script>
 <script src="gradiente.js"></script>
 <script src="retorno.js"></script>
+<script src="colunas.js"></script>
+<script src="cinema.js"></script>
+<script src="rede.js"></script>
 <script src="aula.js"></script>
 <script src="gloss.js"></script>
 </html>

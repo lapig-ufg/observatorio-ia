@@ -132,3 +132,52 @@ test("one-pixel Adam starts fresh, leaves snapshots intact and uses the full los
  assert.equal(S.fotos[0].blocos[0].w[30],-.19915);
  assert.equal(newRun(examples[0],0).t,0);
 });
+
+const film=vm.runInNewContext(["parametros.js","motor.js","colunas.js","cinema.js","rede.js"].map(read).join("\n")+
+  "\n;({monthlyStats,practiceRows,convTrace,denseTrace})");
+
+test("standardization uses each month across pixels, with population variance",()=>{
+ const {monthlyStats,practiceRows}=film;
+ const a=monthlyStats(practiceRows);
+ assert.equal(a.length,13);
+ assert.ok(Math.abs(a[5].mean-.5)<1e-12);
+ assert.ok(Math.abs(a[5].sd-Math.sqrt(.02))<1e-12);
+ for(const {z} of a){
+  assert.ok(Math.abs(z.reduce((s,v)=>s+v,0))<1e-10);
+  assert.ok(Math.abs(z.reduce((s,v)=>s+v*v,0)/z.length-1)<1e-10);
+ }
+ const b=monthlyStats(practiceRows.map((row,n)=>row.map((v,i)=>n===4&&i===5?.8:v)));
+ assert.ok(Math.abs(b[5].mean-.52)<1e-12);
+ assert.ok(b.every((v,j)=>j===5||v.mean===a[j].mean&&v.sd===a[j].sd));
+ assert.ok(monthlyStats([[.5],[.5]])[0].z.every(v=>v===0));
+});
+
+test("every projected cell reproduces its branch, including edge padding",()=>{
+ const {run,M,examples}=model;
+ for(const y of examples){
+  const r=run(y);
+  r.first.forEach((rows,h)=>rows.forEach((row,i)=>row.forEach((value,f)=>{
+   const calc=film.convTrace(r.z,M.heads[h][0],i,f);
+   assert.equal(calc.terms.length,2*h+3);
+   assert.ok(Math.abs(calc.value-value)<1e-12);
+   assert.ok(calc.terms.every(t=>t.x===(r.z[t.m]??0)));
+  })));
+ }
+});
+
+test("the MLP film traces every hidden unit and logit in both examples",()=>{
+ const {run,M,examples}=model;
+ for(const y of examples){
+  const r=run(y);
+  r.hidden.forEach((v,u)=>{
+   const d=film.denseTrace(r.latent.flat(),M.dense[0],u);
+   assert.equal(d.parts.length,624);
+   assert.equal(Math.max(0,d.raw),v);
+  });
+  r.logits.forEach((v,c)=>{
+   const d=film.denseTrace(r.hidden,M.dense[1],c);
+   assert.equal(d.parts.length,32);
+   assert.equal(d.raw,v);
+  });
+ }
+});

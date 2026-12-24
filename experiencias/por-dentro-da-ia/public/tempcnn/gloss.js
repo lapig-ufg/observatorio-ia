@@ -47,6 +47,10 @@ const terms=[
 ['sensibilidade','sensitivity','Mede quanto a perda mudaria para uma variação muito pequena em uma quantidade interna da rede.','How much the loss would change for a tiny change to a value inside the network.'],
 ['dropout','dropout','No treino, algumas respostas são zeradas ao acaso para reduzir a dependência de poucas unidades. Aqui deixamos todas disponíveis para repetir o experimento.','Randomly sets some activations to zero during training to reduce dependence on particular units. Here it is off so the experiment is repeatable.'],
 ['regularização','regularization','Termo que altera o objetivo de treino para desencorajar, por exemplo, pesos muito grandes. A penalidade L2 usa uma soma de quadrados dos pesos.','An addition to the training objective that can discourage very large weights. L2 uses a sum of squared weights.'],
+['média','mean','A soma dos valores dividida pela quantidade de valores. No passo 3, a conta é feita em cada coluna, que representa um mês.','The sum of the values divided by their count. Step 3 computes it separately in each month column.'],
+['variância','variance','Neste exemplo, é a média dos quadrados das diferenças entre cada valor e a média do mês. Sua raiz quadrada dá o desvio padrão.','Here it is the mean of the squared deviations from the monthly mean. Its square root gives the standard deviation.'],
+['MLP','MLP','Perceptron multicamadas. Parte da rede que combina as 624 entradas em 32 respostas e depois em quatro notas.','Multilayer perceptron. The part of this network that combines 624 inputs into 32 responses and then four scores.'],
+['neurônio','neuron','Uma unidade de cálculo. Multiplica as entradas por seus pesos, soma os produtos e o viés e pode aplicar uma função como a ReLU.','A computing unit. It weights its inputs, adds the products and bias and can apply a function such as ReLU.'],
 ['interpolados','interpolated','Valores estimados entre meses observados, seguindo a reta entre as duas medições. Uma estimativa pode ocultar uma mudança rápida.','Values estimated on a line between observed months. An estimate can hide a rapid change.']
 ]
 function explain(j){stop();
@@ -96,8 +100,10 @@ document.addEventListener('keydown',e=>{
 let delay
 window.addEventListener('resize',()=>{clearTimeout(delay);delay=setTimeout(update,150)})
 function openStep(){
-const filterLink=location.hash.match(/^#([46])([a-d])?$/)
-if(filterLink)go(+filterLink[1]-1,false,'abcd'.indexOf(filterLink[2]||'a'))
+ if(location.hash==='#filme'){go(0,false);openStory();return}
+ if(location.hash==='#filtros'){go(3,false);openFilters();return}
+const filterLink=location.hash.match(/^#([346])([a-d])?$/)
+if(filterLink&&!(filterLink[1]==="3"&&/[cd]/.test(filterLink[2])))go(+filterLink[1]-1,false,'abcd'.indexOf(filterLink[2]||'a'))
 else go(/^#([1-9]|1[0-2])$/.test(location.hash)?+location.hash.slice(1)-1:0,false)
 }
 window.addEventListener('hashchange',openStep)
