@@ -3,7 +3,7 @@
   "cycle": "2026-12-19",
   "baseCommit": "ac7b62fd8af8dfd5e1b6cfe49e76d3b0421cd203",
   "startedAt": "2026-12-19T13:00:23.012Z",
-  "finishedAt": "2026-12-24T13:24:24.923606+00:00",
+  "finishedAt": "2026-12-25T13:15:13.283142+00:00",
   "scope": "Revisão parcial do ciclo de 19/12/2026, com os instantes reais das consultas de recuperação registradas no histórico.",
   "discovery": {
     "version": 1,
@@ -927,8 +927,8 @@
     {
       "key": "[\"Organismo transversal\",\"ISTIC + editoras globais (China)\",\"MUL\",\"China\"]",
       "outcome": "unresolved",
-      "reason": "A consulta inicial não retornou texto normativo legível. É preciso seguir a documentação oficial complementar para resolver a ficha. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:04.135Z",
+      "reason": "O ISTIC confirma o lançamento da versão 3.0. A íntegra recuperada em outro servidor não teve versão e autoridade reconfirmadas junto aos signatários.",
+      "checkedAt": "2026-12-25T13:08:21Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
       "sources": [
@@ -989,6 +989,26 @@
           "url": "https://cmc.szu.edu.cn/en/info/1116/1315.htm",
           "checkedAt": "2026-12-24T13:03:05Z",
           "access": "unavailable",
+          "request": "8x2"
+        },
+        {
+          "url": "https://journals.istic.ac.cn/zgkjzydk/ch/reader/view_news.aspx?id=20260130090933001",
+          "checkedAt": "2026-12-25T13:04:54Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "8x1"
+        },
+        {
+          "url": "https://rdswxb.hainanu.edu.cn/fileRDSWXB/cms/news/info/2026/01/c391fa83b285429f863b5dfc867936e0/%E5%AD%A6%E6%9C%AF%E5%87%BA%E7%89%88%E4%B8%ADAIGC%E4%BD%BF%E7%94%A8%E8%BE%B9%E7%95%8C%E6%8C%87%E5%8D%973.0%EF%BC%88%E4%B8%AD%E6%96%87%E7%89%88%EF%BC%89.pdf",
+          "checkedAt": "2026-12-25T13:04:54Z",
+          "access": "extraction-unavailable",
+          "request": "8x0"
+        },
+        {
+          "url": "https://files.sciengine.com/gridfs/2001556325267406848/%E9%99%84%E4%BB%B61-%E5%AD%A6%E6%9C%AF%E5%87%BA%E7%89%88%E4%B8%ADAIGC%E4%BD%BF%E7%94%A8%E8%BE%B9.pdf",
+          "checkedAt": "2026-12-25T13:04:54Z",
+          "access": "content-returned",
+          "crawl": "last month",
           "request": "8x2"
         }
       ]
@@ -2400,8 +2420,8 @@
     {
       "key": "[\"Periódico\",\"IEEE TGRS / JSTARS / GRSL\",\"EXA\",\"Internacional\"]",
       "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:05.257Z",
+      "reason": "A regra comum de declaração e sigilo foi localizada no IEEE Author Center. A consulta aos três títulos não comprova o ano normativo de 2026. O manual vinculado não foi recuperado.",
+      "checkedAt": "2026-12-25T13:09:15Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
       "sources": [
@@ -2469,6 +2489,68 @@
           "checkedAt": "2026-12-24T13:03:06Z",
           "access": "content-returned",
           "request": "32x3"
+        },
+        {
+          "url": "https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/",
+          "checkedAt": "2026-12-25T13:04:56Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "32x0"
+        },
+        {
+          "url": "https://www.grss-ieee.org/publications/geoscience-and-remote-sensing-letters/",
+          "checkedAt": "2026-12-25T13:04:56Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "32x1"
+        },
+        {
+          "url": "https://www.grss-ieee.org/publications/author-resources/tgrs-information-for-authors/",
+          "checkedAt": "2026-12-25T13:04:56Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "32x2"
+        },
+        {
+          "url": "https://www.grss-ieee.org/publications/jstars-information-for-authors/",
+          "checkedAt": "2026-12-25T13:04:56Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "32x3"
+        },
+        {
+          "url": "https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/",
+          "checkedAt": "2026-12-25T13:08:02Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "ieee"
+        },
+        {
+          "url": "https://www.grss-ieee.org/publications/geoscience-and-remote-sensing-letters/",
+          "checkedAt": "2026-12-25T13:08:49Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "grsl"
+        },
+        {
+          "url": "https://www.grss-ieee.org/publications/author-resources/tgrs-information-for-authors/",
+          "checkedAt": "2026-12-25T13:08:50Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "tgrs"
+        },
+        {
+          "url": "https://www.grss-ieee.org/publications/jstars-information-for-authors/",
+          "checkedAt": "2026-12-25T13:08:51Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "jstars"
+        },
+        {
+          "url": "https://pspb.ieee.org/images/files/PSPB/opsmanual.pdf",
+          "checkedAt": "2026-12-25T13:08:55Z",
+          "access": "extraction-unavailable",
+          "request": "pspb"
         }
       ],
       "followUpNote": "Diretrizes IEEE e escopo dos três títulos cotejados. A matéria normativa coincide, mas o ano 2026 ainda carece de data normativa comprovada. Não usar copyright, custo de publicação ou ano de consulta como prova."
@@ -2531,22 +2613,137 @@
     },
     {
       "key": "[\"Periódico\",\"IJRS / GIScience & RS / Remote Sensing Letters\",\"EXA\",\"Internacional\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:05.257Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "changed",
+      "reason": "IJRS, GIScience & Remote Sensing e Remote Sensing Letters exigem individualmente declaração inclusive de não uso e vinculam o mesmo guia de autores. O guia operacional da editora distingue a proibição de gerar o primeiro rascunho do manuscrito da autorização específica para gerar resumos em linguagem simples sob validação. Conserva-se Permitida pela possibilidade expressa de geração nesse gênero e de tradução verificada, sem extrapolar ao corpo do artigo. Há exigências adicionais de declaração conforme o uso.",
+      "checkedAt": "2026-12-25T13:12:13Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
+          "owner": "Taylor & Francis",
           "url": "https://taylorandfrancis.com/our-policies/ai-policy/",
-          "owner": "IJRS / GIScience & RS / Remote Sensing Letters",
+          "queriedAt": "2026-12-25T13:04:58Z",
+          "section": "AI Policy. Autores, editores e pareceristas",
+          "lineRanges": [
+            [
+              177,
+              238
+            ]
+          ],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "sha256": "47c38bd5e6853a64c61ce63eb2d8205a4450a33c20e7a70aa7a057c0a881ff3c",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:05.257Z"
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
+        },
+        {
+          "owner": "Taylor & Francis Author Services",
+          "url": "https://authorservices.taylorandfrancis.com/editorial-policies/using-ai-in-your-research-and-manuscript-preparations/",
+          "queriedAt": "2026-12-25T13:12:13Z",
+          "section": "Guia de autores. Declaração, tabela de usos, figuras e método",
+          "lineRanges": [
+            [
+              117,
+              167
+            ]
+          ],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "sha256": "b6e3591df748ba73250a1520306c6f11a91370529b0df5b2b007738b1f0e06ef",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
+        },
+        {
+          "owner": "International Journal of Remote Sensing / Taylor & Francis",
+          "url": "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=tres20",
+          "queriedAt": "2026-12-25T13:10:32.928Z",
+          "lineRanges": [
+            [
+              135,
+              135
+            ],
+            [
+              197,
+              197
+            ],
+            [
+              214,
+              222
+            ],
+            [
+              257,
+              257
+            ]
+          ],
+          "section": "Instruções de 29/09/2025, declaração e revisão",
+          "sha256": "2ed0f24f8c346710525d1fa40677edc4cd100753dfa6bdc5c9c5222295fb79a1",
+          "sourceTool": "Chrome, texto visível, linhas desde zero",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
+        },
+        {
+          "owner": "GIScience & Remote Sensing / Taylor & Francis",
+          "url": "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=tgrs20",
+          "queriedAt": "2026-12-25T13:10:43.328Z",
+          "lineRanges": [
+            [
+              88,
+              90
+            ],
+            [
+              147,
+              148
+            ],
+            [
+              208,
+              208
+            ]
+          ],
+          "section": "Instruções de 26/11/2026, declaração e revisão",
+          "sha256": "8b80d36c9c5e04babf8674f0f8fcd738be4120e884277d3a1bd9a5bd4a3761f9",
+          "sourceTool": "Chrome, texto visível, linhas desde zero",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
+        },
+        {
+          "owner": "Remote Sensing Letters / Taylor & Francis",
+          "url": "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=trsl20",
+          "queriedAt": "2026-12-25T13:10:43.388Z",
+          "lineRanges": [
+            [
+              87,
+              89
+            ],
+            [
+              230,
+              231
+            ],
+            [
+              289,
+              289
+            ]
+          ],
+          "section": "Instruções de 16/11/2026, declaração e revisão",
+          "sha256": "053e84114cfd3780b9cc68443a3b2928fe6ba3d1c084dee71a52d28ff420177c",
+          "sourceTool": "Chrome, texto visível, linhas desde zero",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
         }
       ],
-      "changedFields": [],
+      "changedFields": [
+        "loc",
+        "nota"
+      ],
       "followUpAttempts": [
         {
           "url": "https://taylorandfrancis.com/our-policies/ai-policy/",
@@ -2622,9 +2819,95 @@
           "checkedAt": "2026-12-24T13:03:08Z",
           "access": "unavailable",
           "request": "34x3"
+        },
+        {
+          "url": "https://taylorandfrancis.com/our-policies/ai-policy/",
+          "checkedAt": "2026-12-25T13:04:58Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "34x0"
+        },
+        {
+          "url": "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=tres20",
+          "checkedAt": "2026-12-25T13:04:58Z",
+          "access": "extraction-unavailable",
+          "request": "34x1"
+        },
+        {
+          "url": "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=tgrs20",
+          "checkedAt": "2026-12-25T13:04:58Z",
+          "access": "extraction-unavailable",
+          "request": "34x2"
+        },
+        {
+          "url": "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=trsl20",
+          "checkedAt": "2026-12-25T13:04:58Z",
+          "access": "extraction-unavailable",
+          "request": "34x3"
+        },
+        {
+          "url": "https://authorservices.taylorandfrancis.com/editorial-policies/using-ai-in-your-research-and-manuscript-preparations/",
+          "checkedAt": "2026-12-25T13:12:13Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "tfcheck"
         }
       ],
-      "followUpNote": "O texto geral da Taylor & Francis não comprova individualmente as instruções dos três títulos. O navegador exibiu checagem de segurança. Nenhum contorno."
+      "followUpNote": "O texto geral da Taylor & Francis não comprova individualmente as instruções dos três títulos. O navegador exibiu checagem de segurança. Nenhum contorno.",
+      "before": {
+        "nome": "IJRS / GIScience & RS / Remote Sensing Letters",
+        "tipo": "Periódico",
+        "area": "EXA",
+        "sub": "Sensoriamento remoto",
+        "geo": "Internacional",
+        "ano": null,
+        "gen": "Permitida",
+        "loc": "Não especifica",
+        "rev": "Condicionado",
+        "img": "Permitidas c/ declaração",
+        "verif": "H",
+        "url": "https://taylorandfrancis.com/our-policies/ai-policy/",
+        "nota": "IJRS (guia atualizado em 29/09/2025), GIScience & Remote Sensing (26/11/2026) e Remote Sensing Letters (16/11/2026) exigem declaração de uso ou não uso de IA na pesquisa e preparação do manuscrito e remetem às regras T&F. Informar ferramenta, versão, finalidade e modo de uso; os guias não fixam seção única. A política geral exige revisão humana rigorosa e veda substituir responsabilidades intelectuais. Admite visualizações e ilustrações conceituais declaradas, não fabricação/manipulação de resultados, amostras ou imagens diagnósticas. Pareceristas só podem melhorar a linguagem do próprio parecer, sem upload de manuscritos, análise/resumo automatizado ou geração de avaliação. Aplicabilidade conferida separadamente nos três guias."
+      },
+      "after": {
+        "nome": "IJRS / GIScience & RS / Remote Sensing Letters",
+        "tipo": "Periódico",
+        "area": "EXA",
+        "sub": "Sensoriamento remoto",
+        "geo": "Internacional",
+        "ano": null,
+        "gen": "Permitida",
+        "loc": "Múltiplos",
+        "rev": "Condicionado",
+        "img": "Permitidas c/ declaração",
+        "verif": "H",
+        "url": "https://taylorandfrancis.com/our-policies/ai-policy/",
+        "nota": "IJRS (29/09/2025), GIScience & Remote Sensing (26/11/2026) e Remote Sensing Letters (16/11/2026) remetem ao guia da Taylor & Francis. A IA não pode redigir a primeira versão do manuscrito ou de suas seções. Admite-se revisão de linguagem, tradução verificada e rascunho de resumo em linguagem simples validado pelo autor. Declare uso ou não uso. Se houver uso, informe ferramenta, versão, finalidade e modo de uso. Detalhe também em Métodos o uso na pesquisa e na legenda o uso em visualizações ou ilustrações conceituais. Não fabrique nem manipule resultados ou imagens experimentais. Pareceristas podem aprimorar a linguagem do próprio parecer, sem enviar material inédito à IA nem delegar análise, síntese ou redação do parecer."
+      },
+      "decisions": [
+        {
+          "field": "nota",
+          "reason": "IJRS, GIScience & Remote Sensing e Remote Sensing Letters exigem individualmente declaração inclusive de não uso e vinculam o mesmo guia de autores. O guia operacional da editora distingue a proibição de gerar o primeiro rascunho do manuscrito da autorização específica para gerar resumos em linguagem simples sob validação. Conserva-se Permitida pela possibilidade expressa de geração nesse gênero e de tradução verificada, sem extrapolar ao corpo do artigo. Há exigências adicionais de declaração conforme o uso.",
+          "sourceUrls": [
+            "https://taylorandfrancis.com/our-policies/ai-policy/",
+            "https://authorservices.taylorandfrancis.com/editorial-policies/using-ai-in-your-research-and-manuscript-preparations/",
+            "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=tres20",
+            "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=tgrs20",
+            "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=trsl20"
+          ]
+        },
+        {
+          "field": "loc",
+          "reason": "O guia requer declaração geral e, conforme o uso, informação adicional em Métodos ou na legenda. Os locais são cumulativos. A orientação se aplica aos artigos.",
+          "sourceUrls": [
+            "https://taylorandfrancis.com/our-policies/ai-policy/",
+            "https://authorservices.taylorandfrancis.com/editorial-policies/using-ai-in-your-research-and-manuscript-preparations/",
+            "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=tres20",
+            "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=tgrs20",
+            "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=trsl20"
+          ]
+        }
+      ]
     },
     {
       "key": "[\"Periódico\",\"Rev. Brasileira de Cartografia (SBC-Cartografia)\",\"EXA\",\"Brasil\"]",
@@ -4493,8 +4776,8 @@
     {
       "key": "[\"Periódico\",\"The Lancet\",\"SAU\",\"Reino Unido\"]",
       "outcome": "unresolved",
-      "reason": "A consulta inicial não retornou texto normativo legível. É preciso seguir a documentação oficial complementar para resolver a ficha. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:07.262Z",
+      "reason": "O grupo confirma supervisão e declaração e remete às regras de cada gênero. O índice mantém o PDF específico, mas a íntegra deste não pôde ser reconfirmada.",
+      "checkedAt": "2026-12-25T13:12:17Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
       "sources": [
@@ -4505,6 +4788,23 @@
           "access": "unavailable",
           "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
           "queriedAt": "2026-12-19T13:03:07.262Z"
+        },
+        {
+          "owner": "The Lancet Group",
+          "url": "https://www.thelancet.com/editorial-policies",
+          "queriedAt": "2026-12-25T13:10:47.871Z",
+          "lineRanges": [
+            [
+              157,
+              162
+            ]
+          ],
+          "section": "Política geral, uso responsável",
+          "sha256": "768405cce178abec1be4f7ce1bb870402c87e284bda9f2221408742c45ec5e0e",
+          "sourceTool": "Chrome, texto visível, linhas desde zero",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
         }
       ],
       "changedFields": [],
@@ -4561,6 +4861,36 @@
           ],
           "queriedAt": "2026-12-24T13:18:05.711Z",
           "sha256": "f072fbc66031c8fa8ea459647b6a74eb770cf8d6758a52ab542dea8b7920b22d"
+        },
+        {
+          "url": "https://www.thelancet.com/editorial-policies",
+          "checkedAt": "2026-12-25T13:04:59Z",
+          "access": "extraction-unavailable",
+          "request": "64x0"
+        },
+        {
+          "url": "https://www.thelancet.com/peer-review",
+          "checkedAt": "2026-12-25T13:04:59Z",
+          "access": "extraction-unavailable",
+          "request": "64x1"
+        },
+        {
+          "url": "https://www.thelancet.com/pb-assets/Lancet/authors/tl-info-for-authors-1787150940677.pdf",
+          "checkedAt": "2026-12-25T13:04:59Z",
+          "access": "extraction-unavailable",
+          "request": "64x2"
+        },
+        {
+          "url": "https://www.thelancet.com/submission-guidelines",
+          "checkedAt": "2026-12-25T13:12:17Z",
+          "access": "extraction-unavailable",
+          "request": "lancet"
+        },
+        {
+          "url": "https://www.thelancet.com/submission-guidelines",
+          "checkedAt": "2026-12-25T13:11:02.243Z",
+          "access": "índice aponta para PDF 1787150940677",
+          "request": "Chrome"
         }
       ]
     },
@@ -5381,7 +5711,7 @@
       "key": "[\"Periódico\",\"Rev. Soc. Bras. Medicina Tropical\",\"SAU\",\"Brasil\"]",
       "outcome": "unresolved",
       "reason": "Nas instruções, redação assistida deve ser declarada. A cláusula de autoria também prevê que os manuscritos nela mencionados não sejam publicados. A fronteira dessa vedação permanece sem delimitação inequívoca.",
-      "checkedAt": "2026-12-19T13:03:09.302Z",
+      "checkedAt": "2026-12-25T13:05:01Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
       "sources": [
@@ -5392,6 +5722,42 @@
           "access": "unavailable",
           "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
           "queriedAt": "2026-12-19T13:03:09.302Z"
+        },
+        {
+          "owner": "RSBMT / SciELO",
+          "url": "https://www.scielo.br/journal/rsbmt/about/?ilang=en",
+          "queriedAt": "2026-12-25T13:05:01Z",
+          "section": "Uso de chatbots, versão inglesa",
+          "lineRanges": [
+            [
+              61,
+              66
+            ]
+          ],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "sha256": "de8d011ae077718cd6ba03da694b79cd497c767d3bdf51ef028044c682d47d85",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
+        },
+        {
+          "owner": "RSBMT / SciELO",
+          "url": "https://www.scielo.br/journal/rsbmt/about/?ilang=pt_BR",
+          "queriedAt": "2026-12-25T13:05:01Z",
+          "section": "Uso de chatbots, versão portuguesa",
+          "lineRanges": [
+            [
+              64,
+              69
+            ]
+          ],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "sha256": "a9598cb836837c9db713c1c3ea91ebf45a8a7b9cbcf4dd09f15076cbc644bf79",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
         }
       ],
       "changedFields": [],
@@ -5472,6 +5838,20 @@
           ],
           "queriedAt": "2026-12-24T13:22:01.845Z",
           "sha256": "e3f36ea13fad1fcfca14f30c98180b715e156dfa17bed8c36eb0e5921b999f93"
+        },
+        {
+          "url": "https://www.scielo.br/journal/rsbmt/about/?ilang=en",
+          "checkedAt": "2026-12-25T13:05:01Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "77x1"
+        },
+        {
+          "url": "https://www.scielo.br/journal/rsbmt/about/?ilang=pt_BR",
+          "checkedAt": "2026-12-25T13:05:01Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "77x2"
         }
       ],
       "followUpNote": "A seção de IA indica preferência pela posição antes das referências. Resta delimitar a vedação na cláusula de autoria antes de recodificar ou confirmar a ficha."
@@ -5707,19 +6087,118 @@
     },
     {
       "key": "[\"Periódico\",\"Rev. Brasileira de Zootecnia (SBZ)\",\"AGR\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:09.438Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "A versão portuguesa encaminha à norma inglesa. Texto vigente em HTML confirma apoio linguístico e organizacional supervisionado, autoria humana, carta e declaração após apoio financeiro. Conferidas as regras de dados, figuras, sigilo e avaliação, sem cláusula própria de IA para imagens ou pareceristas nesses trechos. O PDF vinculado confirma a data histórica.",
+      "checkedAt": "2026-12-25T13:10:12.347Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
+          "owner": "Revista Brasileira de Zootecnia",
           "url": "https://rbz.org.br/wp-content/uploads/2024/06/Instructions-to-authors-RBZ-2024.pdf",
-          "owner": "Rev. Brasileira de Zootecnia (SBZ)",
+          "queriedAt": "2026-12-25T13:05:02Z",
+          "section": "Identificação histórica da revisão de maio de 2024. A norma vigente foi lida em HTML.",
+          "lineRanges": [
+            [
+              0,
+              9
+            ]
+          ],
+          "crawl": "last month",
+          "sourceTool": "web oficial",
+          "sha256": "40c70c9f6ad804dfdb777bd29e86c78299ce65de6484fe1644a2d2769eaa3b83",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:09.438Z"
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
+        },
+        {
+          "owner": "RBZ / SBZ",
+          "url": "https://rbz.org.br/instructions-authors/",
+          "queriedAt": "2026-12-25T13:09:31.056Z",
+          "lineRanges": [
+            [
+              53,
+              53
+            ],
+            [
+              67,
+              67
+            ],
+            [
+              189,
+              197
+            ],
+            [
+              209,
+              217
+            ],
+            [
+              356,
+              368
+            ]
+          ],
+          "section": "Preparação, dados, declaração de IA e figuras",
+          "sha256": "2d940aa4fab4c61e80ad3b092a5f0870a55d61eb9575f31e278ee7aee460b4cf",
+          "sourceTool": "Chrome, texto visível, linhas desde zero",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
+        },
+        {
+          "owner": "RBZ / SBZ",
+          "url": "https://rbz.org.br/editorial-policies/",
+          "queriedAt": "2026-12-25T13:09:53.640Z",
+          "lineRanges": [
+            [
+              30,
+              44
+            ]
+          ],
+          "section": "Peer review process, sigilo",
+          "sha256": "6af125bc6624038965bdfed8e76d0a59a0d1defd05c458b0a79463dda157242f",
+          "sourceTool": "Chrome, texto visível, linhas desde zero",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
+        },
+        {
+          "owner": "RBZ / SBZ",
+          "url": "https://rbz.org.br/instructions-reviewers/",
+          "queriedAt": "2026-12-25T13:09:54.171Z",
+          "lineRanges": [
+            [
+              20,
+              35
+            ]
+          ],
+          "section": "Instruções para pareceristas",
+          "sha256": "f6b603596e6d030fa1624b156b68b90f8dc6281a923a3f8594b48365e5f09fb3",
+          "sourceTool": "Chrome, texto visível, linhas desde zero",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
+        },
+        {
+          "owner": "RBZ / SBZ",
+          "url": "https://rbz.org.br/pt-br/instrucoes_autores/",
+          "queriedAt": "2026-12-25T13:10:12.347Z",
+          "lineRanges": [
+            [
+              20,
+              25
+            ]
+          ],
+          "section": "Remissão da página portuguesa às instruções em inglês",
+          "sha256": "3a8569b6fdc38911ae5e1610ba3f1d5dfde9637de9533a30a4456c9756933d0f",
+          "sourceTool": "Chrome, texto visível, linhas desde zero",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
         }
       ],
       "changedFields": [],
@@ -5747,6 +6226,33 @@
           "checkedAt": "2026-12-24T13:03:12Z",
           "access": "unavailable",
           "request": "81x0"
+        },
+        {
+          "url": "https://rbz.org.br/instructions-authors/",
+          "checkedAt": "2026-12-25T13:05:02Z",
+          "access": "extraction-unavailable",
+          "request": "81x1"
+        },
+        {
+          "url": "https://rbz.org.br/wp-content/uploads/2024/06/Instructions-to-authors-RBZ-2024.pdf",
+          "checkedAt": "2026-12-25T13:05:02Z",
+          "access": "content-returned",
+          "crawl": "last month",
+          "request": "81x0"
+        },
+        {
+          "url": "https://rbz.org.br/wp-content/uploads/2024/06/Instructions-to-authors-RBZ-2024.pdf#page=1",
+          "checkedAt": "2026-12-25T13:08:44Z",
+          "access": "content-returned",
+          "crawl": "last month",
+          "request": "rbz"
+        },
+        {
+          "url": "https://rbz.org.br/wp-content/uploads/2024/06/Instructions-to-authors-RBZ-2024.pdf",
+          "checkedAt": "2026-12-25T13:12:10Z",
+          "access": "content-returned",
+          "crawl": "last month",
+          "request": "rbzend"
         }
       ]
     },
@@ -6859,19 +7365,69 @@
     },
     {
       "key": "[\"Sociedade/associação\",\"National Communication Association\",\"SOC\",\"EUA\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:10.622Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "Chamada da NCA de 2026 conferida ao vivo. A mesma orientação de duas páginas foi relida integralmente por acesso direto e pelo índice. A captura do PDF tem cinco dias, dentro do ciclo. Transparência recomendada para usos substanciais, inclusive visualizações, sujeita à unidade. Autoria humana, proteção de dados sigilosos e revisão das afirmações. Não há seção única ou regra de IA própria para imagens e pareceristas neste guia a proponentes.",
+      "checkedAt": "2026-12-25T13:09:23.852Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
-          "url": "https://www.natcom.org/wp-content/uploads/2026/02/Guidance-on-AI-Use-for-Submitters.pdf",
           "owner": "National Communication Association",
+          "url": "https://www.natcom.org/wp-content/uploads/2026/02/Guidance-on-AI-Use-for-Submitters.pdf",
+          "queriedAt": "2026-12-25T13:05:02Z",
+          "section": "Guia da convenção 2026, duas páginas, itens 1 a 5. Texto integral vinculado pela chamada atual, confirmado pelo mesmo link, com captura web dentro do ciclo.",
+          "lineRanges": [
+            [
+              0,
+              58
+            ]
+          ],
+          "crawl": "5 days ago",
+          "sourceTool": "web oficial",
+          "sha256": "cb6bb270d77e267f7de86cefff00862e0cd27b065d700b827d8a7960a3f0d8be",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:10.622Z"
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
+        },
+        {
+          "owner": "National Communication Association",
+          "url": "https://www.natcom.org/call-for-submissions/",
+          "queriedAt": "2026-12-25T13:05:02Z",
+          "section": "Chamada 2026. AI Use & Academic Integrity e avaliação",
+          "lineRanges": [
+            [
+              160,
+              199
+            ]
+          ],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "sha256": "aaf0c077b630c19dd0b6b9b1bedd57dd7d97598babdaa8d277757677733b970d",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
+        },
+        {
+          "owner": "National Communication Association",
+          "url": "https://www.natcom.org/call-for-submissions/",
+          "queriedAt": "2026-12-25T13:09:23.852Z",
+          "lineRanges": [
+            [
+              150,
+              180
+            ]
+          ],
+          "section": "Chamada da convenção e vínculo para o PDF oficial",
+          "sha256": "e60a9666004d379ec6e2055aa85e77102ae7df88ef5b7ae9c17e9bb515d9efdd",
+          "sourceTool": "Chrome, texto visível, linhas desde zero",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
         }
       ],
       "changedFields": [],
@@ -6908,6 +7464,34 @@
           "checkedAt": "2026-12-24T13:03:14Z",
           "access": "content-returned",
           "request": "92x1"
+        },
+        {
+          "url": "https://www.natcom.org/call-for-submissions/",
+          "checkedAt": "2026-12-25T13:05:02Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "92x1"
+        },
+        {
+          "url": "https://www.natcom.org/wp-content/uploads/2026/02/Guidance-on-AI-Use-for-Submitters.pdf",
+          "checkedAt": "2026-12-25T13:05:02Z",
+          "access": "content-returned",
+          "crawl": "5 days ago",
+          "request": "92x0"
+        },
+        {
+          "url": "https://www.natcom.org/wp-content/uploads/2026/02/Guidance-on-AI-Use-for-Submitters.pdf",
+          "checkedAt": "2026-12-25T13:08:01Z",
+          "access": "content-returned",
+          "crawl": "5 days ago",
+          "request": "nca"
+        },
+        {
+          "url": "https://www.natcom.org/wp-content/uploads/2026/01/Review-Criteria.pdf",
+          "checkedAt": "2026-12-25T13:08:01Z",
+          "access": "content-returned",
+          "crawl": "2 weeks ago",
+          "request": "nca"
         }
       ]
     },
@@ -7324,8 +7908,8 @@
     {
       "key": "[\"Sociedade/associação\",\"AERA\",\"HUM\",\"EUA\"]",
       "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:10.937Z",
+      "reason": "O índice da AERA aponta o manual de 2021. A consulta conseguiu o código, mas o link alternativo na FAQ trouxe um manual de 2019, insuficiente para o confronto.",
+      "checkedAt": "2026-12-25T13:12:35Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
       "sources": [
@@ -7411,6 +7995,78 @@
           "checkedAt": "2026-12-24T13:03:16Z",
           "access": "freshness-unconfirmed",
           "request": "101x5"
+        },
+        {
+          "url": "https://www.aera.net/Publications",
+          "checkedAt": "2026-12-25T13:05:04Z",
+          "access": "extraction-unavailable",
+          "request": "101x3"
+        },
+        {
+          "url": "https://www.aera.net/Portals/38/docs/About_AERA/CodeOfEthics(1).pdf",
+          "checkedAt": "2026-12-25T13:05:04Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "101x0"
+        },
+        {
+          "url": "https://www.aera.net/Portals/38/AERA_Publications%20Manual_2021.pdf",
+          "checkedAt": "2026-12-25T13:05:04Z",
+          "access": "extraction-unavailable",
+          "request": "101x1"
+        },
+        {
+          "url": "https://www.aera.net/Publications/Journals/Resources-for-AERA-Journal-Peer-Reviewers",
+          "checkedAt": "2026-12-25T13:05:04Z",
+          "access": "content-returned",
+          "crawl": "2 days ago",
+          "request": "101x4"
+        },
+        {
+          "url": "https://www.aera.net/Publications",
+          "checkedAt": "2026-12-25T13:08:43Z",
+          "access": "extraction-unavailable",
+          "request": "aera"
+        },
+        {
+          "url": "https://www.aera.net/Publications/Journals/AERA-Journal-Operations-2021",
+          "checkedAt": "2026-12-25T13:09:21Z",
+          "access": "content-returned",
+          "crawl": "6 days ago",
+          "request": "aeraman"
+        },
+        {
+          "url": "https://www.aera.net/Publications/Publications-FAQs",
+          "checkedAt": "2026-12-25T13:09:21Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "aeraman"
+        },
+        {
+          "url": "https://www.aera.net/Publications",
+          "checkedAt": "2026-12-25T13:12:07Z",
+          "access": "extraction-unavailable",
+          "request": "manualclick"
+        },
+        {
+          "url": "https://www.aera.net/Portals/38/docs/About_AERA/CodeOfEthics%281%29.pdf",
+          "checkedAt": "2026-12-25T13:12:07Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "manualclick"
+        },
+        {
+          "url": "https://www.aera.net/Portals/38/AERA%20Publications%20Manual_2019.pdf",
+          "checkedAt": "2026-12-25T13:12:35Z",
+          "access": "content-returned",
+          "crawl": "4 days ago",
+          "request": "aerafaq"
+        },
+        {
+          "url": "https://www.aera.net/Publications",
+          "checkedAt": "2026-12-25T13:10:09.562Z",
+          "access": "índice confirma manual de 2021",
+          "request": "Chrome"
         }
       ]
     },
@@ -7597,8 +8253,8 @@
     {
       "key": "[\"Sociedade/associação\",\"American Sociological Association\",\"HUM\",\"EUA\"]",
       "outcome": "unresolved",
-      "reason": "A consulta inicial não retornou texto normativo legível. É preciso seguir a documentação oficial complementar para resolver a ficha. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:10.937Z",
+      "reason": "O índice da ASA vincula o código de junho de 2018. A extração do PDF recuperada pela busca tem nove meses e não assegura atualidade ou integralidade.",
+      "checkedAt": "2026-12-25T13:10:07.278Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
       "sources": [
@@ -7653,6 +8309,31 @@
           ],
           "queriedAt": "2026-12-24T13:18:42.538Z",
           "sha256": "4456090d46db60cf160a8a3c0bc44264508bbf69655b9675eb6548a72bf7eaad"
+        },
+        {
+          "url": "https://www.asanet.org/about/ethics/",
+          "checkedAt": "2026-12-25T13:05:06Z",
+          "access": "extraction-unavailable",
+          "request": "105x0"
+        },
+        {
+          "url": "https://www.asanet.org/wp-content/uploads/asa_code_of_ethics-june2018a.pdf",
+          "checkedAt": "2026-12-25T13:05:06Z",
+          "access": "extraction-unavailable",
+          "request": "105x1"
+        },
+        {
+          "url": "https://www.asanet.org/wp-content/uploads/asa_code_of_ethics-june2018a.pdf#page=4",
+          "checkedAt": "2026-12-25T13:08:40Z",
+          "access": "content-returned",
+          "crawl": "9 months ago",
+          "request": "asa"
+        },
+        {
+          "url": "https://www.asanet.org/about/ethics/",
+          "checkedAt": "2026-12-25T13:10:07.278Z",
+          "access": "índice aponta código de 2018",
+          "request": "Chrome"
         }
       ]
     },
@@ -7739,8 +8420,8 @@
     {
       "key": "[\"Sociedade/associação\",\"AAR / SBL\",\"HUM\",\"EUA\"]",
       "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:12.046Z",
+      "reason": "A cobertura e a versão corrente do conjunto de instruções da AAR e dos dois documentos da SBL não foram integralmente reconfirmadas. O índice da SBL vincula as políticas de figuras e revisão.",
+      "checkedAt": "2026-12-25T13:12:15Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
       "sources": [
@@ -7820,6 +8501,50 @@
           "checkedAt": "2026-12-24T13:03:18Z",
           "access": "unavailable",
           "request": "108x3"
+        },
+        {
+          "url": "https://papers.aarweb.org/sites/default/files/uploads/PAPERS_Submission_Instructions%202026%20_0.pdf",
+          "checkedAt": "2026-12-25T13:05:06Z",
+          "access": "content-returned",
+          "crawl": "last week",
+          "request": "108x0"
+        },
+        {
+          "url": "https://www.sbl-site.org/sbl-press/guidelines-for-book-proposals/",
+          "checkedAt": "2026-12-25T13:05:06Z",
+          "access": "extraction-unavailable",
+          "request": "108x1"
+        },
+        {
+          "url": "https://www.sbl-site.org/sbl-press/for-authors/",
+          "checkedAt": "2026-12-25T13:05:06Z",
+          "access": "extraction-unavailable",
+          "request": "108x2"
+        },
+        {
+          "url": "https://www.sbl-site.org/wp-content/uploads/2024/05/PeerReviewPolicy.pdf",
+          "checkedAt": "2026-12-25T13:08:56Z",
+          "access": "extraction-unavailable",
+          "request": "sbl"
+        },
+        {
+          "url": "https://www.sbl-site.org/wp-content/uploads/2024/05/SBL_figure_guidelines.pdf",
+          "checkedAt": "2026-12-25T13:08:56Z",
+          "access": "extraction-unavailable",
+          "request": "sbl"
+        },
+        {
+          "url": "https://www.sbl-site.org/wp-content/uploads/2024/05/PeerReviewPolicy.pdf#page=1",
+          "checkedAt": "2026-12-25T13:12:15Z",
+          "access": "content-returned",
+          "crawl": "last month",
+          "request": "sblpress"
+        },
+        {
+          "url": "https://www.sbl-site.org/sbl-press/for-authors/",
+          "checkedAt": "2026-12-25T13:10:27.739Z",
+          "access": "índice vincula os dois PDFs da SBL",
+          "request": "Chrome"
         }
       ]
     },
@@ -8616,7 +9341,7 @@
       "key": "[\"Periódico\",\"DELTA (Linguística)\",\"LLA\",\"Brasil\"]",
       "outcome": "unresolved",
       "reason": "As versões oficiais divergem sobre a declaração de uso. A PUC-SP dispensa revisão de redação nos termos do item 1. O título do item 2 exige declaração, mas o corpo prevê rejeição para geração sem revisão humana. Há vedações a simular dados e evidência fotográfica e a compartilhar manuscritos com ferramentas externas na avaliação. O SciELO exige informar qualquer uso em Materiais e Métodos e admite apoio técnico aos pareceristas sob condições. Sem data inequívoca de substituição, preservar campos e aguardar conciliação das instruções.",
-      "checkedAt": "2026-12-24T13:12:29.861Z",
+      "checkedAt": "2026-12-25T13:12:36Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
       "sources": [
@@ -8670,6 +9395,23 @@
           ],
           "queriedAt": "2026-12-24T13:12:29.861Z",
           "sha256": "eead0a2c1388a1e43784543e1739fe2607b240e2c71f1e0b2dd4d774aee7244b"
+        },
+        {
+          "owner": "DELTA / PUC-SP",
+          "url": "https://revistas.pucsp.br/delta/about/submissions",
+          "queriedAt": "2026-12-25T13:10:27.562Z",
+          "lineRanges": [
+            [
+              111,
+              207
+            ]
+          ],
+          "section": "Política de IA, itens 1 a 7 e consequências",
+          "sha256": "03bd384ce682c1382e1b33da66960413206de7b6b75e0245f8b29c1b705c67d7",
+          "sourceTool": "Chrome, texto visível, linhas desde zero",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
         }
       ],
       "changedFields": [],
@@ -8697,6 +9439,41 @@
           "checkedAt": "2026-12-24T13:03:18Z",
           "access": "freshness-unconfirmed",
           "request": "119x0"
+        },
+        {
+          "url": "https://revistas.pucsp.br/delta/about/submissions",
+          "checkedAt": "2026-12-25T13:05:07Z",
+          "access": "content-returned",
+          "crawl": "5 days ago",
+          "request": "119x0"
+        },
+        {
+          "url": "https://www.scielo.br/journal/delta/about/?ilang=pt_BR",
+          "checkedAt": "2026-12-25T13:05:07Z",
+          "access": "content-returned",
+          "crawl": "last week",
+          "request": "119x1"
+        },
+        {
+          "url": "https://revistas.pucsp.br/index.php/delta/about",
+          "checkedAt": "2026-12-25T13:05:07Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "119x2"
+        },
+        {
+          "url": "https://www.scielo.br/journal/delta/about/",
+          "checkedAt": "2026-12-25T13:12:08Z",
+          "access": "content-returned",
+          "crawl": "2 days ago",
+          "request": "delta"
+        },
+        {
+          "url": "https://www.scielo.br/journal/delta/about/?ilang=pt_BR",
+          "checkedAt": "2026-12-25T13:12:36Z",
+          "access": "content-returned",
+          "crawl": "last week",
+          "request": "deltarules"
         }
       ]
     },
@@ -9094,9 +9871,59 @@
     },
     {
       "key": "[\"Editora\",\"Taylor & Francis\",\"MUL\",\"Internacional\"]",
-      "outcome": "unchanged",
-      "checkedAt": "2026-12-19T13:23:57.289Z",
+      "outcome": "changed",
+      "checkedAt": "2026-12-25T13:12:13Z",
       "sources": [
+        {
+          "owner": "Taylor & Francis",
+          "url": "https://taylorandfrancis.com/our-policies/ai-policy/",
+          "queriedAt": "2026-12-25T13:04:58Z",
+          "section": "AI Policy. Autores, editores e pareceristas",
+          "lineRanges": [
+            [
+              177,
+              238
+            ]
+          ],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "sha256": "47c38bd5e6853a64c61ce63eb2d8205a4450a33c20e7a70aa7a057c0a881ff3c",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
+        },
+        {
+          "owner": "Taylor & Francis Author Services",
+          "url": "https://authorservices.taylorandfrancis.com/editorial-policies/using-ai-in-your-research-and-manuscript-preparations/",
+          "queriedAt": "2026-12-25T13:12:13Z",
+          "section": "Guia de autores. Declaração, tabela de usos, figuras e método",
+          "lineRanges": [
+            [
+              117,
+              167
+            ]
+          ],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "sha256": "b6e3591df748ba73250a1520306c6f11a91370529b0df5b2b007738b1f0e06ef",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
+        }
+      ],
+      "reason": "O guia operacional da editora distingue a proibição de gerar o primeiro rascunho do manuscrito da autorização específica para gerar resumos em linguagem simples sob validação. Conserva-se Permitida pela possibilidade expressa de geração nesse gênero e de tradução verificada, sem extrapolar ao corpo do artigo. Há exigências adicionais de declaração conforme o uso.",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
+      "changedFields": [
+        "loc",
+        "nota"
+      ],
+      "earlierSources": [
         {
           "url": "https://taylorandfrancis.com/our-policies/ai-policy/",
           "owner": "Taylor & Francis",
@@ -9123,15 +9950,54 @@
           ]
         }
       ],
-      "reason": "A política geral confirma a responsabilidade do autor e declaração de ferramenta, versão, motivo e uso no trabalho. Admite visualizações verificáveis, limita manipulações e separa apoio ao texto do parecer de avaliação, geração do parecer e transferência de conteúdo inédito.",
-      "scopesChecked": [
-        "author",
-        "disclosure",
-        "review",
-        "images"
-      ],
-      "confidentialityChecked": true,
-      "changedFields": []
+      "before": {
+        "nome": "Taylor & Francis",
+        "tipo": "Editora",
+        "area": "MUL",
+        "sub": "Multidisciplinar",
+        "geo": "Internacional",
+        "ano": null,
+        "gen": "Permitida",
+        "loc": "Não especifica",
+        "rev": "Condicionado",
+        "img": "Permitidas c/ declaração",
+        "verif": "P",
+        "url": "https://taylorandfrancis.com/our-policies/ai-policy/",
+        "nota": "Declarar ferramenta, versão, finalidade e uso no artigo; instruções de cada título podem limitar mais. Admite visualizações e ilustrações conceituais; veda fabricar/manipular resultados científicos, amostras e imagens diagnósticas. Pareceristas não podem analisar/resumir ou gerar pareceres com IA nem enviar manuscritos; somente aprimorar a linguagem da revisão."
+      },
+      "after": {
+        "nome": "Taylor & Francis",
+        "tipo": "Editora",
+        "area": "MUL",
+        "sub": "Multidisciplinar",
+        "geo": "Internacional",
+        "ano": null,
+        "gen": "Permitida",
+        "loc": "Múltiplos",
+        "rev": "Condicionado",
+        "img": "Permitidas c/ declaração",
+        "verif": "P",
+        "url": "https://taylorandfrancis.com/our-policies/ai-policy/",
+        "nota": "Para artigos, confira também as instruções do periódico. A IA não pode redigir a primeira versão do manuscrito ou de suas seções. Admite-se revisão de linguagem, tradução verificada e rascunho de resumo em linguagem simples validado pelo autor. Declare uso ou não uso. Se houver uso, informe ferramenta, versão, finalidade e modo de uso. Detalhe também em Métodos o uso na pesquisa e na legenda o uso em visualizações ou ilustrações conceituais. Não fabrique nem manipule resultados ou imagens experimentais. Pareceristas podem aprimorar a linguagem do próprio parecer, sem enviar material inédito à IA nem delegar análise, síntese ou redação do parecer. Para livros, solicite aprovação antecipada e declare o uso autorizado no prefácio ou na introdução."
+      },
+      "decisions": [
+        {
+          "field": "nota",
+          "reason": "O guia operacional da editora distingue a proibição de gerar o primeiro rascunho do manuscrito da autorização específica para gerar resumos em linguagem simples sob validação. Conserva-se Permitida pela possibilidade expressa de geração nesse gênero e de tradução verificada, sem extrapolar ao corpo do artigo. Há exigências adicionais de declaração conforme o uso.",
+          "sourceUrls": [
+            "https://taylorandfrancis.com/our-policies/ai-policy/",
+            "https://authorservices.taylorandfrancis.com/editorial-policies/using-ai-in-your-research-and-manuscript-preparations/"
+          ]
+        },
+        {
+          "field": "loc",
+          "reason": "O guia requer declaração geral e, conforme o uso, informação adicional em Métodos ou na legenda. Os locais são cumulativos. A orientação se aplica aos artigos.",
+          "sourceUrls": [
+            "https://taylorandfrancis.com/our-policies/ai-policy/",
+            "https://authorservices.taylorandfrancis.com/editorial-policies/using-ai-in-your-research-and-manuscript-preparations/"
+          ]
+        }
+      ]
     },
     {
       "key": "[\"Editora\",\"SAGE\",\"MUL\",\"Internacional\"]",
@@ -9823,8 +10689,8 @@
     {
       "key": "[\"Sociedade/associação\",\"SBPC\",\"MUL\",\"Brasil\"]",
       "outcome": "unresolved",
-      "reason": "A consulta inicial não retornou texto normativo legível. É preciso seguir a documentação oficial complementar para resolver a ficha. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:14.387Z",
+      "reason": "A página da 78ª RA remete ao PDF conhecido. A extração disponível é do mês anterior e não cobre todas as linhas. Não se pode renovar a conclusão de ausência.",
+      "checkedAt": "2026-12-25T13:09:49.544Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
       "sources": [
@@ -9862,6 +10728,31 @@
           "checkedAt": "2026-12-24T13:03:18Z",
           "access": "unavailable",
           "request": "138x0"
+        },
+        {
+          "url": "https://ra.sbpcnet.org.br/78RA/inscricao-e-envio-de-resumo/",
+          "checkedAt": "2026-12-25T13:05:07Z",
+          "access": "extraction-unavailable",
+          "request": "138x1"
+        },
+        {
+          "url": "https://ra.sbpcnet.org.br/78RA/wp-content/uploads/2025/12/2_Normas_de_submissao_de_trabalho_78RA.pdf",
+          "checkedAt": "2026-12-25T13:05:07Z",
+          "access": "extraction-unavailable",
+          "request": "138x0"
+        },
+        {
+          "url": "https://ra.sbpcnet.org.br/78RA/wp-content/uploads/2025/12/2_Normas_de_submissao_de_trabalho_78RA.pdf#page=1",
+          "checkedAt": "2026-12-25T13:08:39Z",
+          "access": "content-returned",
+          "crawl": "last month",
+          "request": "sbpc"
+        },
+        {
+          "url": "https://ra.sbpcnet.org.br/78RA/inscricao-e-envio-de-resumo/",
+          "checkedAt": "2026-12-25T13:09:49.544Z",
+          "access": "índice vincula as normas da 78ª RA",
+          "request": "Chrome"
         }
       ]
     },
@@ -9908,19 +10799,52 @@
     },
     {
       "key": "[\"Agência de fomento\",\"CNPq (Portaria 2.664/2026)\",\"MUL\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do DOU redireciona à página de manutenção. Foi cotejado o conteúdo de uma reprodução institucional, sem confirmar uma nova leitura da publicação certificada.",
-      "checkedAt": "2026-12-19T13:03:14.387Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "unchanged",
+      "reason": "Texto oficial da Portaria 3.004 no DOU e diretrizes do CNPq conferidos. Declaração por etapa em campo ou seção própria, validação pelos autores e limites aos avaliadores confirmados. Vedados envio de material sigiloso, submissão de documentos de terceiros por pareceristas e substituição do juízo humano. Art. 9º sobre treinamento preditivo. Não se identificou regra editorial própria para imagens sintéticas.",
+      "checkedAt": "2026-12-25T13:05:10Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
+          "owner": "CNPq / Imprensa Nacional",
           "url": "https://www.in.gov.br/web/dou/-/portaria-cnpq-n-3.004-de-16-de-novembro-de-2026-745254401",
-          "owner": "CNPq (Portaria 2.664/2026)",
+          "queriedAt": "2026-12-25T13:04:46Z",
+          "section": "DOU, 18/11/2026, edição 217-A, seção 1, p. 1. Portaria 3.004, arts. 1º a 12. Texto da Imprensa Nacional em HTML.",
+          "lineRanges": [
+            [
+              14,
+              56
+            ]
+          ],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "sha256": "7ad27083bb5a00ac9c48402c4d871a980ca03dbcc1ff53ca1f3a50ac12dc6356",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:14.387Z"
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
+        },
+        {
+          "owner": "CNPq",
+          "url": "https://www.gov.br/cnpq/pt-br/composicao/comissao-de-integridade/diretrizes",
+          "queriedAt": "2026-12-25T13:05:10Z",
+          "section": "Diretrizes de integridade, I e II, atualizadas em 13/03/2026",
+          "lineRanges": [
+            [
+              297,
+              351
+            ]
+          ],
+          "crawl": "today",
+          "sourceTool": "web oficial",
+          "sha256": "53871a066ba9ab1d7baf626d178c128cc202cb8663c5c90199fca298de080cd4",
+          "official": true,
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
         }
       ],
       "changedFields": [],
@@ -9971,6 +10895,20 @@
           "checkedAt": "2026-12-24T13:03:18Z",
           "access": "content-returned",
           "request": "140x0"
+        },
+        {
+          "url": "https://www.in.gov.br/web/dou/-/portaria-cnpq-n-3.004-de-16-de-novembro-de-2026-745254401",
+          "checkedAt": "2026-12-25T13:04:46Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "140x0"
+        },
+        {
+          "url": "https://www.gov.br/cnpq/pt-br/composicao/comissao-de-integridade/diretrizes",
+          "checkedAt": "2026-12-25T13:05:10Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "140x1"
         }
       ]
     },
@@ -10355,8 +11293,8 @@
     {
       "key": "[\"Agência de fomento\",\"FAPESP / CAPES / FAPEG\",\"MUL\",\"Brasil\"]",
       "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:15.679Z",
+      "reason": "Consultadas novamente as normas da CAPES e as referências das demais agências. A cobertura do código FAPESP e das resoluções FAPEG permanece insuficiente para o conjunto.",
+      "checkedAt": "2026-12-25T13:12:20Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
       "sources": [
@@ -10490,6 +11428,67 @@
           "checkedAt": "2026-12-24T13:04:06Z",
           "access": "content-returned",
           "request": "148p71"
+        },
+        {
+          "url": "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file",
+          "checkedAt": "2026-12-25T13:05:09Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "148x0"
+        },
+        {
+          "url": "https://fapesp.br/boaspraticas/2014/FAPESP-Codigo_de_Boas_Praticas_Cientificas.pdf",
+          "checkedAt": "2026-12-25T13:05:09Z",
+          "access": "extraction-unavailable",
+          "request": "148x1"
+        },
+        {
+          "url": "https://goias.gov.br/fapeg/fapeg/legislacao/resolucoes/rn0108-normatiza-as-operacoes-das-comissoes-cientificas-julgadoras/",
+          "checkedAt": "2026-12-25T13:05:09Z",
+          "access": "content-returned",
+          "crawl": "last week",
+          "request": "148x2"
+        },
+        {
+          "url": "https://goias.gov.br/fapeg/wp-content/uploads/sites/5/2025/03/Resolucao-Normativa-1-2024.pdf",
+          "checkedAt": "2026-12-25T13:05:09Z",
+          "access": "extraction-unavailable",
+          "request": "148x3"
+        },
+        {
+          "url": "https://goias.gov.br/fapeg/wp-content/uploads/sites/5/2026/08/Resolucao-03-2026.pdf",
+          "checkedAt": "2026-12-25T13:05:09Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "148x4"
+        },
+        {
+          "url": "https://fapesp.br/boaspraticas/codigo2014.pdf#page=23",
+          "checkedAt": "2026-12-25T13:08:46Z",
+          "access": "content-returned",
+          "crawl": "8 months ago",
+          "request": "fapesp"
+        },
+        {
+          "url": "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/%40%40display-file/file",
+          "checkedAt": "2026-12-25T13:08:47Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "capes"
+        },
+        {
+          "url": "https://goias.gov.br/fapeg/fapeg/legislacao/resolucoes/",
+          "checkedAt": "2026-12-25T13:12:16Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "fapeg2"
+        },
+        {
+          "url": "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/%40%40display-file/file",
+          "checkedAt": "2026-12-25T13:12:20Z",
+          "access": "content-returned",
+          "crawl": "today",
+          "request": "cap2"
         }
       ]
     },
@@ -12634,8 +13633,8 @@
     {
       "key": "[\"Sociedade/associação\",\"ASTM International\",\"ENG\",\"EUA\"]",
       "outcome": "unresolved",
-      "reason": "A consulta inicial não retornou texto normativo legível. É preciso seguir a documentação oficial complementar para resolver a ficha. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:18.259Z",
+      "reason": "A seção 2.10 foi localizada em extração do mês anterior. Sem confirmação da versão atual do manual, a ficha permanece em aberto.",
+      "checkedAt": "2026-12-25T13:12:11Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
       "sources": [
@@ -12661,6 +13660,26 @@
           "checkedAt": "2026-12-24T13:02:40Z",
           "access": "unavailable",
           "request": 187
+        },
+        {
+          "url": "https://www.astm.org/v3/assets/blt5eb0a2cb04534832/blt21014379cfb0023d/69666468955a7d000811ae5e/COP_Policies_and_Procedures_updated_011326.pdf",
+          "checkedAt": "2026-12-25T13:04:46Z",
+          "access": "extraction-unavailable",
+          "request": "187x0"
+        },
+        {
+          "url": "https://www.astm.org/v3/assets/blt5eb0a2cb04534832/blt21014379cfb0023d/69666468955a7d000811ae5e/COP_Policies_and_Procedures_updated_011326.pdf#page=1",
+          "checkedAt": "2026-12-25T13:08:41Z",
+          "access": "content-returned",
+          "crawl": "last month",
+          "request": "astm"
+        },
+        {
+          "url": "https://www.astm.org/v3/assets/blt5eb0a2cb04534832/blt21014379cfb0023d/69666468955a7d000811ae5e/COP_Policies_and_Procedures_updated_011326.pdf#page=1",
+          "checkedAt": "2026-12-25T13:12:11Z",
+          "access": "content-returned",
+          "crawl": "last month",
+          "request": "astm2"
         }
       ]
     },
@@ -12768,8 +13787,8 @@
     {
       "key": "[\"Periódico\",\"Nature Computational Science\",\"EXA\",\"Internacional\"]",
       "outcome": "unresolved",
-      "reason": "A consulta inicial não retornou texto normativo legível. É preciso seguir a documentação oficial complementar para resolver a ficha. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:19.360Z",
+      "reason": "O acesso à norma específica de Nature Computational Science retornou HTTP 503. Os resultados de busca não substituem a leitura da norma.",
+      "checkedAt": "2026-12-25T13:10:07.814Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
       "sources": [
@@ -12837,14 +13856,50 @@
           "url": "https://www.nature.com/natcomputsci/natcomputsci/editorial-policies/ai",
           "queriedAt": "2026-12-24T13:16:03.011Z",
           "access": "HTTP 503"
+        },
+        {
+          "url": "https://www.nature.com/natcomputsci/natcomputsci/editorial-policies/ai",
+          "checkedAt": "2026-12-25T13:04:46Z",
+          "access": "extraction-unavailable",
+          "request": "190x0"
+        },
+        {
+          "url": "https://www.nature.com/natcomputsci/natcomputsci/submission-guidelines/aip-and-formatting",
+          "checkedAt": "2026-12-25T13:05:10Z",
+          "access": "extraction-unavailable",
+          "request": "190x1"
+        },
+        {
+          "url": "https://www.nature.com/articles/s43588-026-01043-4",
+          "checkedAt": "2026-12-25T13:05:10Z",
+          "access": "extraction-unavailable",
+          "request": "190x2"
+        },
+        {
+          "url": "https://www.nature.com/natcomputsci/natcomputsci/natcomputsci/editorial-policies",
+          "checkedAt": "2026-12-25T13:09:14Z",
+          "access": "extraction-unavailable",
+          "request": "natopen"
+        },
+        {
+          "url": "https://www.nature.com/articles/s41561-026-02149-0",
+          "checkedAt": "2026-12-25T13:09:14Z",
+          "access": "extraction-unavailable",
+          "request": "natopen"
+        },
+        {
+          "url": "https://www.nature.com/natcomputsci/natcomputsci/editorial-policies/ai",
+          "checkedAt": "2026-12-25T13:10:07.814Z",
+          "access": "HTTP 503",
+          "request": "Chrome"
         }
       ]
     },
     {
       "key": "[\"Periódico\",\"Nature Geoscience\",\"EXA\",\"Internacional\"]",
       "outcome": "unresolved",
-      "reason": "A consulta inicial não retornou texto normativo legível. É preciso seguir a documentação oficial complementar para resolver a ficha. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:19.360Z",
+      "reason": "O acesso à norma específica de Nature Geoscience retornou HTTP 503. Não se inferiu adoção ou alteração a partir da política geral da editora.",
+      "checkedAt": "2026-12-25T13:10:07.741Z",
       "scopesChecked": [],
       "confidentialityChecked": false,
       "sources": [
@@ -12912,6 +13967,42 @@
           "url": "https://www.nature.com/ngeo/editorial-policies/ai",
           "queriedAt": "2026-12-24T13:16:03.011Z",
           "access": "HTTP 503"
+        },
+        {
+          "url": "https://www.nature.com/ngeo/editorial-policies/ai",
+          "checkedAt": "2026-12-25T13:04:46Z",
+          "access": "extraction-unavailable",
+          "request": "191x0"
+        },
+        {
+          "url": "https://www.nature.com/ngeo/submission-guidelines/aip-and-formatting",
+          "checkedAt": "2026-12-25T13:05:10Z",
+          "access": "extraction-unavailable",
+          "request": "191x1"
+        },
+        {
+          "url": "https://www.nature.com/articles/s41561-026-02149-0",
+          "checkedAt": "2026-12-25T13:05:10Z",
+          "access": "extraction-unavailable",
+          "request": "191x2"
+        },
+        {
+          "url": "https://www.nature.com/ngeo/editorial-policies/ai",
+          "checkedAt": "2026-12-25T13:09:14Z",
+          "access": "extraction-unavailable",
+          "request": "natopen"
+        },
+        {
+          "url": "https://www.nature.com/ngeo/editorial-policies/peer-review",
+          "checkedAt": "2026-12-25T13:09:14Z",
+          "access": "extraction-unavailable",
+          "request": "natopen"
+        },
+        {
+          "url": "https://www.nature.com/ngeo/editorial-policies/ai",
+          "checkedAt": "2026-12-25T13:10:07.741Z",
+          "access": "HTTP 503",
+          "request": "Chrome"
         }
       ]
     },
@@ -13185,22 +14276,42 @@
     },
     {
       "key": "[\"Periódico\",\"Antropolítica: Revista Contemporânea de Antropologia (UFF)\",\"HUM\",\"Brasil\"]",
-      "outcome": "unresolved",
-      "reason": "O endereço do inventário respondeu, mas os quatro eixos e o sigilo ainda não foram cotejados conjuntamente por identidade. Os campos anteriores permanecem.",
-      "checkedAt": "2026-12-19T13:03:20.076Z",
-      "scopesChecked": [],
-      "confidentialityChecked": false,
+      "outcome": "changed",
+      "reason": "Correção editorial da obrigatoriedade de declarar. A norma da UFF exige comunicar todo uso no artigo e também na submissão. A regra de avaliação preserva o sigilo das identidades. Não foi identificada cláusula de IA dirigida a pareceristas nesse escopo.",
+      "checkedAt": "2026-12-25T13:09:23.206Z",
+      "scopesChecked": [
+        "author",
+        "disclosure",
+        "review",
+        "images"
+      ],
+      "confidentialityChecked": true,
       "sources": [
         {
+          "owner": "Antropolítica / UFF",
           "url": "https://periodicos.uff.br/antropolitica/politicas",
-          "owner": "Antropolítica: Revista Contemporânea de Antropologia (UFF)",
+          "queriedAt": "2026-12-25T13:09:23.206Z",
+          "lineRanges": [
+            [
+              41,
+              45
+            ],
+            [
+              102,
+              108
+            ]
+          ],
+          "section": "Política de avaliação e política de uso de IA",
+          "sha256": "c9f6d783e82414fa8b0ba1e13ae41c919be8f45b0eb182f941cb93ed6a6ee501",
+          "sourceTool": "Chrome, texto visível, linhas desde zero",
           "official": true,
-          "access": "unavailable",
-          "section": "Acesso normativo suficiente para validar a ficha ainda não comprovado",
-          "queriedAt": "2026-12-19T13:03:20.076Z"
+          "access": "read",
+          "normalization": "Unicode NFC, linhas unidas por espaço, espaços consecutivos condensados, sem espaços nas pontas"
         }
       ],
-      "changedFields": [],
+      "changedFields": [
+        "nota"
+      ],
       "followUpAttempts": [
         {
           "url": "https://periodicos.uff.br/antropolitica/politicas",
@@ -13228,6 +14339,57 @@
           "checkedAt": "2026-12-24T13:06:51Z",
           "access": "timeout",
           "request": "Navegador, duas tentativas"
+        },
+        {
+          "url": "https://periodicos.uff.br/antropolitica/politicas",
+          "checkedAt": "2026-12-25T13:04:46Z",
+          "access": "extraction-unavailable",
+          "request": "197x0"
+        },
+        {
+          "url": "https://periodicos.uff.br/antropolitica/politicas",
+          "checkedAt": "2026-12-25T13:08:37Z",
+          "access": "extraction-unavailable",
+          "request": "uff"
+        }
+      ],
+      "before": {
+        "nome": "Antropolítica: Revista Contemporânea de Antropologia (UFF)",
+        "tipo": "Periódico",
+        "area": "HUM",
+        "sub": "Antropologia",
+        "geo": "Brasil",
+        "ano": null,
+        "gen": "Vedada",
+        "loc": "Múltiplos",
+        "rev": "Não trata",
+        "img": "Restritas",
+        "verif": "P",
+        "url": "https://periodicos.uff.br/antropolitica/politicas",
+        "nota": "Não recebe trabalhos escritos total ou parcialmente por IA. Apoio na pesquisa, transcrição, correção gramatical e edição de fotografias pode ser informado com justificativa e descrição metodológica e nos comentários à equipe editorial. A política descreve avaliação duplo-cega sem cláusula de IA para pareceristas."
+      },
+      "after": {
+        "nome": "Antropolítica: Revista Contemporânea de Antropologia (UFF)",
+        "tipo": "Periódico",
+        "area": "HUM",
+        "sub": "Antropologia",
+        "geo": "Brasil",
+        "ano": null,
+        "gen": "Vedada",
+        "loc": "Múltiplos",
+        "rev": "Não trata",
+        "img": "Restritas",
+        "verif": "P",
+        "url": "https://periodicos.uff.br/antropolitica/politicas",
+        "nota": "Antropolítica recusa trabalhos redigidos total ou parcialmente por IA. Admite, entre outros usos, transcrição de entrevistas, análise de dados, edição de fotos e apoio à revisão gramatical. Todo uso deve ser declarado no artigo, sobretudo na descrição metodológica. Na submissão, informe também a finalidade no campo “Comentários para o Editor”. A avaliação é duplo-cega, sem regra específica de IA para pareceristas na política consultada."
+      },
+      "decisions": [
+        {
+          "field": "nota",
+          "reason": "Correção editorial da obrigatoriedade de declarar. A norma da UFF exige comunicar todo uso no artigo e também na submissão. A regra de avaliação preserva o sigilo das identidades. Não foi identificada cláusula de IA dirigida a pareceristas nesse escopo.",
+          "sourceUrls": [
+            "https://periodicos.uff.br/antropolitica/politicas"
+          ]
         }
       ]
     },
@@ -15756,10 +16918,10 @@
   ],
   "summary": {
     "total": 218,
-    "unchanged": 176,
-    "changed": 13,
+    "unchanged": 178,
+    "changed": 16,
     "added": 11,
-    "unresolved": 18,
+    "unresolved": 13,
     "canClose": false
   }
 }
