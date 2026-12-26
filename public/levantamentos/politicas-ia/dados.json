@@ -2498,13 +2498,13 @@
       "sub": "Química",
       "geo": "EUA",
       "ano": null,
-      "gen": "Restrita",
+      "gen": "Permitida",
       "loc": "Múltiplos",
       "rev": "Condicionado",
       "img": "Restritas",
       "verif": "P",
       "url": "https://www.electrochem.org/publications/publish-journals",
-      "nota": "Para seus periódicos, a ECS admite revisão linguística, tradução e geração limitada de texto com revisão crítica e contribuição humana substancial. A divulgação em Métodos ou Agradecimentos é fortemente recomendada. Figuras devem derivar de dados autênticos e seu uso de IA deve ser descrito na legenda ou em Métodos. Veda fabricação ou alteração de dados primários. Pareceristas podem melhorar a apresentação de relatório próprio ou traduzi-lo, declarando o uso, sem enviar material sigiloso, analisar o manuscrito ou gerar o parecer. O texto de ética conjunto com a IOP também veda redigir o parecer por IA."
+      "nota": "A ECS admite rascunhos de texto gerados por IA com revisão crítica e contribuição intelectual humana substancial. IA não assina. Desde a submissão inicial, é obrigatório declarar uso substantivo nos Agradecimentos e atualizar a declaração nas revisões. Indicar ferramenta, modelo, versão, fornecedor, finalidade, extensão e validação, quando aplicável. Correções rotineiras sem efeito substantivo são isentas. Descrever também o uso metodológico em Métodos e o uso relevante em figuras na legenda ou em Métodos. Distinguir ilustrações explicativas de evidências. Não fabricar ou adulterar dados primários. Pareceristas só podem aprimorar a linguagem e a apresentação de parecer próprio ou traduzi-lo para inglês, com declaração e sem expor conteúdo sigiloso ou delegar a avaliação."
     },
     {
       "nome": "Edinburgh University Press",
@@ -3272,6 +3272,231 @@
       "verif": "P",
       "url": "https://revistas.usp.br/caracol/pt_BR/about/index",
       "nota": "O periódico admite uso declarado de IA na escrita, tradução, dados e elementos visuais. Informar ferramenta, versão disponível, finalidade e etapa em Métodos, Agradecimentos ou seção apropriada. Correção ortográfica mínima é isenta. É vedado atribuir autoria a IA ou usá-la como fonte bibliográfica. Pareceristas e editores não enviam material sigiloso a ferramentas públicas nem usam tais ferramentas para redigir pareceres ou decisões. Correções formais limitadas exigem sigilo, supervisão e aviso quando pertinente."
+    },
+    {
+      "nome": "Entomological Society of America (ESA)",
+      "tipo": "Sociedade/associação",
+      "area": "BIO",
+      "sub": "Biodiversidade",
+      "geo": "EUA",
+      "ano": 2025,
+      "gen": "Restrita",
+      "loc": "Múltiplos",
+      "rev": "Condicionado",
+      "img": "Restritas",
+      "verif": "P",
+      "url": "https://entsoc.org/publications/publish/policies",
+      "nota": "A sociedade rejeita autoria por IA, redação a partir do zero e figuras sem base em dados ou esboço humano. Distingue correção ortográfica e gramatical simples, isenta, de aprimoramento de estilo de um rascunho, declarado nos Agradecimentos. Código e processamento de dados entram em Métodos. Admite em princípio lapidar o próprio parecer com conferência e declaração, preservado o sigilo. Veda automatizar a análise, a síntese do parecer ou a decisão editorial."
+    },
+    {
+      "nome": "Journal of Economic Entomology",
+      "tipo": "Periódico",
+      "area": "BIO",
+      "sub": "Biodiversidade",
+      "geo": "EUA",
+      "ano": null,
+      "gen": "Restrita",
+      "loc": "Múltiplos",
+      "rev": "Condicionado",
+      "img": "Restritas",
+      "verif": "P",
+      "url": "https://academic.oup.com/JEE/pages/Policies",
+      "nota": "O periódico remete à norma da Oxford University Press e às orientações específicas da Entomological Society of America. Informe o uso substantivo também na carta de apresentação. A sociedade rejeita autoria por IA, redação a partir do zero e figuras sem base em dados ou esboço humano. Distingue correção ortográfica e gramatical simples, isenta, de aprimoramento de estilo de um rascunho, declarado nos Agradecimentos. Código e processamento de dados entram em Métodos. Admite em princípio lapidar o próprio parecer com conferência e declaração, preservado o sigilo. Veda automatizar a análise, a síntese do parecer ou a decisão editorial."
+    },
+    {
+      "nome": "Journal of Insect Science",
+      "tipo": "Periódico",
+      "area": "BIO",
+      "sub": "Biodiversidade",
+      "geo": "EUA",
+      "ano": null,
+      "gen": "Restrita",
+      "loc": "Múltiplos",
+      "rev": "Condicionado",
+      "img": "Restritas",
+      "verif": "P",
+      "url": "https://academic.oup.com/jinsectscience/pages/Policies",
+      "nota": "O periódico remete à norma da Oxford University Press e às orientações específicas da Entomological Society of America. Informe o uso substantivo também na carta de apresentação. A sociedade rejeita autoria por IA, redação a partir do zero e figuras sem base em dados ou esboço humano. Distingue correção ortográfica e gramatical simples, isenta, de aprimoramento de estilo de um rascunho, declarado nos Agradecimentos. Código e processamento de dados entram em Métodos. Admite em princípio lapidar o próprio parecer com conferência e declaração, preservado o sigilo. Veda automatizar a análise, a síntese do parecer ou a decisão editorial."
+    },
+    {
+      "nome": "University of Michigan Press",
+      "tipo": "Editora",
+      "area": "MUL",
+      "sub": "Publicação acadêmica",
+      "geo": "EUA",
+      "ano": 2025,
+      "gen": "Sem regra",
+      "loc": "Não especifica",
+      "rev": "Condicionado",
+      "img": "Não trata",
+      "verif": "P",
+      "url": "https://press.umich.edu/About/Artificial-Intelligence",
+      "nota": "As práticas de abril de 2025 exigem transparência de autores, criadores e pareceristas. A editora informa quando e como usou IA, prevê conferência humana e pede adesão expressa para licenciar livros de autores contatáveis para treinamento. Não define geração de texto autoral, local da declaração, uso de imagens ou dados nem procedimentos específicos de sigilo na avaliação."
+    },
+    {
+      "nome": "Michigan State University Press",
+      "tipo": "Editora",
+      "area": "MUL",
+      "sub": "Publicação acadêmica",
+      "geo": "EUA",
+      "ano": null,
+      "gen": "Vedada",
+      "loc": "—",
+      "rev": "Vedado",
+      "img": "Vedadas",
+      "verif": "P",
+      "url": "https://msupress.org/about/policies/",
+      "nota": "A editora veda gerar o corpo do texto, construir argumentos, contextualizar pesquisas e criar ou editar figuras com IA generativa. Admite correção gramatical e ortográfica. Autores verificam as referências. Pareceristas não podem gerar relatórios nem enviar partes da obra à IA. A diretriz não indica local de declaração ou regra específica para dados. Séries e revistas podem ter exigências adicionais."
+    },
+    {
+      "nome": "University of London Press (livros)",
+      "tipo": "Editora",
+      "area": "MUL",
+      "sub": "Publicação acadêmica de livros",
+      "geo": "Reino Unido",
+      "ano": 2026,
+      "gen": "Restrita",
+      "loc": "Múltiplos",
+      "rev": "Condicionado",
+      "img": "Restritas",
+      "verif": "P",
+      "url": "https://uolpress.co.uk/publish-with-us/artificial-intelligence-policy/",
+      "nota": "Em propostas e livros, a IA não substitui a contribuição autoral. Informar na submissão ferramenta, versão, finalidade e partes afetadas. Descrever também o uso metodológico no texto. Revisão linguística simples e formatação de referências são isentas. Não fabricar dados nem inserir material sensível. Imagens exigem exceção escrita em casos delimitados. Pareceristas podem lapidar a linguagem do próprio texto, sem carregar o manuscrito ou gerar o parecer. A avaliação editorial cabe a pessoas."
+    },
+    {
+      "nome": "Comunicação & Informação (UFG)",
+      "tipo": "Periódico",
+      "area": "SOC",
+      "sub": "Ciência da Informação",
+      "geo": "Brasil",
+      "ano": null,
+      "gen": "Permitida",
+      "loc": "Nota de rodapé",
+      "rev": "Condicionado",
+      "img": "Não trata",
+      "verif": "P",
+      "url": "https://revistas.ufg.br/ci/about",
+      "nota": "Os autores respondem pelo conteúdo e não podem atribuir autoria à IA. Toda utilização, inclusive revisão gramatical, requer nota de rodapé na primeira página com ferramenta, versão, finalidade e percentual estimado de conteúdo gerado ou alterado. Discutir limitações e vieses no uso em pesquisa. O parecerista não pode enviar nem trechos à IA generativa por razões de sigilo e privacidade. Sem regra específica de imagens nessa seção."
+    },
+    {
+      "nome": "International Journal of Plant Sciences",
+      "tipo": "Periódico",
+      "area": "BIO",
+      "sub": "Botânica",
+      "geo": "EUA",
+      "ano": null,
+      "gen": "Vedada",
+      "loc": "Métodos",
+      "rev": "Não trata",
+      "img": "Vedadas",
+      "verif": "P",
+      "url": "https://www.journals.uchicago.edu/journals/ijps/instruct",
+      "nota": "O periódico veda gerar texto, tabelas e figuras. Revisão de clareza, gramática e pontuação e criação ou edição de código para análises e figuras dispensam declaração. Na coleta de dados, inclusive análise de imagens, descrever a IA em Métodos com detalhe suficiente para reprodução. Os autores devem verificar a exatidão. A cláusula não define uso por pareceristas ou proteção de manuscritos em IA."
+    },
+    {
+      "nome": "Botanical Journal of the Linnean Society",
+      "tipo": "Periódico",
+      "area": "BIO",
+      "sub": "Botânica",
+      "geo": "Reino Unido",
+      "ano": null,
+      "gen": "Permitida",
+      "loc": "Múltiplos",
+      "rev": "Condicionado",
+      "img": "Restritas",
+      "verif": "P",
+      "url": "https://academic.oup.com/BOTLINNEAN/pages/General_Instructions",
+      "nota": "A revista exclui autoria por IA e pede declaração na carta e em Métodos ou Agradecimentos para geração de conteúdo ou imagens, código, processamento de dados ou tradução. A política geral da Oxford University Press restringe imagens que representem evidência. Seus princípios de proteção de dados e sigilo abrangem pareceristas e editores. A passagem sobre autoria não concede permissão para carregar o manuscrito."
+    },
+    {
+      "nome": "Plant Phenomics",
+      "tipo": "Periódico",
+      "area": "BIO",
+      "sub": "Botânica",
+      "geo": "Internacional",
+      "ano": null,
+      "gen": "Permitida",
+      "loc": "Múltiplos",
+      "rev": "Condicionado",
+      "img": "Restritas",
+      "verif": "P",
+      "url": "https://www.sciencedirect.com/journal/plant-phenomics/publish/guide-for-authors",
+      "nota": "O guia da revista exige supervisão humana, verificação das fontes, privacidade e declaração de ferramenta e finalidade antes das referências desde a primeira submissão. IA não assina. Checagens básicas e assistência exclusiva de acessibilidade são isentas. Ilustrações explicativas e visualizações reprodutíveis de dados requerem também declaração na legenda. Não criar ou alterar imagens de dados primários. O uso como método de pesquisa é distinto. Editores e pareceristas não carregam manuscritos inéditos, mas podem aprimorar a linguagem e a estrutura dos próprios textos ou pesquisar literatura de contexto."
+    },
+    {
+      "nome": "Meta Plants",
+      "tipo": "Periódico",
+      "area": "BIO",
+      "sub": "Botânica",
+      "geo": "Internacional",
+      "ano": null,
+      "gen": "Permitida",
+      "loc": "Múltiplos",
+      "rev": "Condicionado",
+      "img": "Restritas",
+      "verif": "P",
+      "url": "https://www.keaipublishing.com/en/journals/meta-plants/guide-for-authors/",
+      "nota": "O guia da revista exige supervisão humana, verificação das fontes, privacidade e declaração de ferramenta e finalidade antes das referências desde a primeira submissão. IA não assina. Checagens básicas e assistência exclusiva de acessibilidade são isentas. Ilustrações explicativas e visualizações reprodutíveis de dados requerem também declaração na legenda. Não criar ou alterar imagens de dados primários. O uso como método de pesquisa é distinto. Editores e pareceristas não carregam manuscritos inéditos, mas podem aprimorar a linguagem e a estrutura dos próprios textos ou pesquisar literatura de contexto."
+    },
+    {
+      "nome": "Floresta (UFPR)",
+      "tipo": "Periódico",
+      "area": "AGR",
+      "sub": "Recursos florestais",
+      "geo": "Brasil",
+      "ano": null,
+      "gen": "Permitida",
+      "loc": "Múltiplos",
+      "rev": "Condicionado",
+      "img": "Restritas",
+      "verif": "P",
+      "url": "https://revistas.ufpr.br/floresta/politicaeditorial",
+      "nota": "A revista admite apoio à escrita, tradução, programação, análise de dados e processamento de imagens. Sem autoria por IA nem falsificação. Declarar uso substantivo em seção própria com ferramenta, versão disponível, etapa, finalidade e validação humana. Descrever o método em Material e Métodos. Correção linguística simples é isenta. Pareceristas só usam apoio auxiliar autorizado e informado ao editor. Pareceres, dados e manuscritos sigilosos não vão a ferramentas externas. Julgamento e decisões são humanos."
+    },
+    {
+      "nome": "Revista IDeAS",
+      "tipo": "Periódico",
+      "area": "HUM",
+      "sub": "Sociologia/ciências sociais",
+      "geo": "Brasil",
+      "ano": null,
+      "gen": "Permitida",
+      "loc": "Múltiplos",
+      "rev": "Não trata",
+      "img": "Vedadas",
+      "verif": "P",
+      "url": "https://revistaideas.ufrrj.br/ideas/pt_BR/about/submissions",
+      "nota": "Permite apoio declarado e supervisionado à exploração de ideias, bibliografia conferida, transcrição, código, gráficos e escrita descritiva. Proíbe autoria por IA, imagens geradas e envio de dados inéditos, confidenciais ou proprietários a ferramentas externas. Informar ferramenta, versão, mês, ano e finalidade no formulário ético e descrever o uso na metodologia. Declarar também o não uso. A seção consultada é dirigida aos autores e não disciplina o uso de IA em pareceres."
+    },
+    {
+      "nome": "Clínica Veterinária",
+      "tipo": "Periódico",
+      "area": "AGR",
+      "sub": "Medicina veterinária",
+      "geo": "Brasil",
+      "ano": null,
+      "gen": "Permitida",
+      "loc": "Múltiplos",
+      "rev": "Condicionado",
+      "img": "Não trata",
+      "verif": "P",
+      "url": "https://www.revistaclinicaveterinaria.com.br/quem-somos/publique/",
+      "nota": "IA não pode assinar. Declarar redação, tradução, revisão gramatical ou geração de código e gráficos antes das referências ou na carta, com ferramenta, versão, fabricante e finalidade. Corretores convencionais são isentos. Autores respondem pelos dados e pela integridade do trabalho. Não há regra autônoma para imagens autorais nesta cláusula. Pareceristas não podem enviar texto, tabelas, dados ou imagens a IA pública ou comercial. A revista desaconselha gerar o parecer e admite detecção editorial."
+    },
+    {
+      "nome": "Journal of Experimental Botany",
+      "tipo": "Periódico",
+      "area": "BIO",
+      "sub": "Botânica",
+      "geo": "Reino Unido",
+      "ano": null,
+      "gen": "Permitida",
+      "loc": "Múltiplos",
+      "rev": "Vedado",
+      "img": "Restritas",
+      "verif": "P",
+      "url": "https://academic.oup.com/jxb/pages/editorial-policies",
+      "nota": "O periódico aplica a política da Oxford University Press e exige revisão humana. IA não pode assinar. Na primeira submissão, declarar ferramenta, versão e uso em pesquisa ou escrita na seção pertinente, como Métodos, legendas ou Agradecimentos, e atualizar nas revisões. Clareza linguística e formatação de referências são isentas. Não apresentar conteúdo gerado como dado original. Pareceristas não podem usar IA generativa para avaliar nem enviar trechos sigilosos. O periódico desaconselha fortemente até o polimento do parecer."
     }
   ],
   "areas": {
@@ -3292,7 +3517,7 @@
     ],
     [
       "Parecer não é uma tarefa única",
-      "Copernicus, RBG e ESA admitem apoio linguístico sob condições; isso não autoriza delegar a avaliação científica. JAMA e JSWE têm vedações específicas. Sigilo, ferramenta e declaração precisam ser verificados separadamente."
+      "Copernicus, RBG e Ecological Society of America admitem apoio linguístico sob condições; isso não autoriza delegar a avaliação científica. JAMA e JSWE têm vedações específicas. Sigilo, ferramenta e declaração precisam ser verificados separadamente."
     ],
     [
       "Declarar exige precisão",
@@ -3304,25 +3529,25 @@
     ],
     [
       "Brasil: descrição da base, não censo",
-      "59 de 65 periódicos brasileiros da base têm cláusula de IA (91% da amostra). As proporções descrevem a base publicada."
+      "63 de 69 periódicos brasileiros da base têm cláusula de IA (91% da amostra). A proporção descreve a base publicada."
     ],
     [
       "Cobertura e limites",
-      "A revisão parcial do ciclo de 19/12/2026 cotejou 205 de 218 fichas, incorporou 11 políticas e atualizou 16 fichas. Restam 13 em aberto. A última revisão integral corresponde a 28/11/2026."
+      "A revisão parcial de 26/12/2026 conferiu 167 de 233 fichas, incluindo 15 novas políticas e a atualização da ficha da Electrochemical Society. Restam 66 fichas em aberto. A última revisão integral corresponde ao ciclo de 28/11/2026."
     ]
   ],
   "cross": [
     [
       "Escopo da comparação",
-      "Amostra intencional de 218 identidades. A revisão parcial do ciclo de 19/12/2026 cotejou 205 de 218 fichas, incorporou 11 políticas e atualizou 16 fichas. Restam 13 em aberto. A última revisão integral corresponde a 28/11/2026."
+      "Amostra intencional de 233 entidades. A revisão parcial de 26/12/2026 conferiu 167 de 233 fichas, incluindo 15 novas políticas e a atualização da ficha da Electrochemical Society. Restam 66 fichas em aberto. A última revisão integral corresponde ao ciclo de 28/11/2026."
     ],
     [
       "Geração de texto",
-      "130 Permitida, 53 Restrita, 17 Vedada, 15 Sem regra localizada e 3 N/A. As exceções e a IA como método constam das notas."
+      "139 Permitida, 56 Restrita, 19 Vedada, 16 Sem regra localizada e 3 N/A. Consulte as notas para exceções e uso como método."
     ],
     [
       "Revisão por pares",
-      "128 registros condicionam o uso, 26 vedam e 64 não têm disposição codificada. As condições constam das notas."
+      "139 registros condicionam o uso, 28 vedam e 66 não têm disposição codificada. As condições constam das notas."
     ],
     [
       "Imagens",
@@ -3334,7 +3559,7 @@
     ],
     [
       "Brasil",
-      "59/65 periódicos com cláusula (91% da amostra). 31/65 têm disposição codificada para revisores."
+      "63/69 periódicos com cláusula (91% da amostra). 34/69 têm disposição codificada para revisores."
     ]
   ],
   "trends": {
@@ -3342,27 +3567,27 @@
       "sub": "Matemática, Probabilidade e Estatística, Ciência da Computação, Astronomia, Física, Química, Geociências (inclui geodésia, sensoriamento remoto, meteorologia, oceanografia)",
       "headline": "Escrita e revisão têm limites próprios; não basta classificar o uso como permitido",
       "trends": [
-        "**Base codificada na área.** 29 Permitida, 3 Restrita, 2 Vedada, 3 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
+        "**Base codificada na área.** 30 Permitida, 2 Restrita, 2 Vedada, 3 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
         "**Revisão.** 28 com uso condicionado, 3 com vedação e 6 sem disposição codificada. As condições constam das notas e fontes.",
-        "**Imagens.** 23 de 37 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial do ciclo de 19/12/2026.** 35 de 38 registros da área foram reconciliados. Fontes reconciliadas incluem American Chemical Society (ACS), American Physical Society (APS), American Mathematical Society."
+        "**Imagens.** 24 de 37 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
+        "**Revisão parcial do ciclo de 26/12/2026.** 28 de 38 registros da área foram reconciliados. Fontes reconciliadas incluem American Chemical Society (ACS), SIAM, American Statistical Association."
       ],
       "brasil": "4 de 5 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 35/38 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 28/38 registros da área no ciclo de 26/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "BIO": {
       "sub": "Biologia geral, Genética, Botânica, Zoologia, Ecologia, Morfologia, Fisiologia, Bioquímica, Biofísica, Farmacologia, Imunologia, Microbiologia, Parasitologia",
       "headline": "Edição linguística, integridade das imagens e revisão precisam de leitura separada",
       "trends": [
-        "**Base codificada na área.** 6 Permitida, 8 Restrita, 0 Vedada, 0 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
-        "**Revisão.** 7 com uso condicionado, 0 com vedação e 7 sem disposição codificada. As condições constam das notas e fontes.",
-        "**Imagens.** 11 de 14 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial do ciclo de 19/12/2026.** 14 de 14 registros da área foram reconciliados. Fontes reconciliadas incluem Ecological Society of America (ESA), American Society for Microbiology (ASM), EMBO Press."
+        "**Base codificada na área.** 10 Permitida, 11 Restrita, 1 Vedada, 0 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
+        "**Revisão.** 13 com uso condicionado, 1 com vedação e 8 sem disposição codificada. As condições constam das notas e fontes.",
+        "**Imagens.** 19 de 22 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
+        "**Revisão parcial do ciclo de 26/12/2026.** 16 de 22 registros da área foram reconciliados. Fontes reconciliadas incluem Ecological Society of America (ESA), American Society for Microbiology (ASM), ASBMB (JBC, MCP, JLR)."
       ],
       "brasil": "4 de 4 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 14/14 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 16/22 registros da área no ciclo de 26/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "ENG": {
       "sub": "Engenharias civil, de minas, de materiais, química, nuclear, sanitária, de produção, mecânica, elétrica, biomédica, naval, aeroespacial e de transportes",
@@ -3371,11 +3596,11 @@
         "**Base codificada na área.** 9 Permitida, 1 Restrita, 3 Vedada, 1 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
         "**Revisão.** 6 com uso condicionado, 4 com vedação e 4 sem disposição codificada. As condições constam das notas e fontes.",
         "**Imagens.** 8 de 14 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial do ciclo de 19/12/2026.** 13 de 14 registros da área foram reconciliados. Fontes reconciliadas incluem IEEE, ASME, ASCE."
+        "**Revisão parcial do ciclo de 26/12/2026.** 8 de 14 registros da área foram reconciliados. Fontes reconciliadas incluem IEEE, ASME, IET (livros)."
       ],
       "brasil": "2 de 3 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 13/14 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 8/14 registros da área no ciclo de 26/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "SAU": {
       "sub": "Medicina, Odontologia, Farmácia, Enfermagem, Nutrição, Saúde Coletiva, Fonoaudiologia, Fisioterapia e Terapia Ocupacional, Educação Física",
@@ -3384,50 +3609,50 @@
         "**Base codificada na área.** 18 Permitida, 1 Restrita, 0 Vedada, 0 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
         "**Revisão.** 11 com uso condicionado, 3 com vedação e 5 sem disposição codificada. As condições constam das notas e fontes.",
         "**Imagens.** 16 de 19 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial do ciclo de 19/12/2026.** 20 de 22 registros da área foram reconciliados. Fontes reconciliadas incluem ICMJE, WAME, NEJM."
+        "**Revisão parcial do ciclo de 26/12/2026.** 11 de 22 registros da área foram reconciliados. Fontes reconciliadas incluem ICMJE, WAME, JAMA Network (AMA)."
       ],
       "brasil": "6 de 6 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 20/22 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 11/22 registros da área no ciclo de 26/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "AGR": {
       "sub": "Agronomia, Recursos Florestais e Engenharia Florestal, Engenharia Agrícola, Zootecnia, Medicina Veterinária, Recursos Pesqueiros, Ciência e Tecnologia de Alimentos",
       "headline": "Uso como método de pesquisa não se confunde com gerar o manuscrito",
       "trends": [
-        "**Base codificada na área.** 6 Permitida, 8 Restrita, 0 Vedada, 2 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
-        "**Revisão.** 5 com uso condicionado, 2 com vedação e 9 sem disposição codificada. As condições constam das notas e fontes.",
-        "**Imagens.** 10 de 16 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial do ciclo de 19/12/2026.** 16 de 16 registros da área foram reconciliados. Fontes reconciliadas incluem ASA–CSSA–SSSA, ADSA (J. Dairy Science), ASAS (J. Animal Science)."
+        "**Base codificada na área.** 8 Permitida, 8 Restrita, 0 Vedada, 2 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
+        "**Revisão.** 7 com uso condicionado, 2 com vedação e 9 sem disposição codificada. As condições constam das notas e fontes.",
+        "**Imagens.** 11 de 18 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
+        "**Revisão parcial do ciclo de 26/12/2026.** 13 de 18 registros da área foram reconciliados. Fontes reconciliadas incluem ASA–CSSA–SSSA, ADSA (J. Dairy Science), ASAS (J. Animal Science)."
       ],
-      "brasil": "9 de 11 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
+      "brasil": "11 de 13 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 16/16 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 13/18 registros da área no ciclo de 26/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "SOC": {
       "sub": "Direito, Administração, Turismo, Economia, Arquitetura e Urbanismo, Planejamento Urbano e Regional, Demografia, Ciência da Informação, Museologia, Comunicação, Serviço Social, Desenho Industrial",
       "headline": "Sociedade, periódico e editora não têm necessariamente a mesma regra",
       "trends": [
-        "**Base codificada na área.** 8 Permitida, 5 Restrita, 4 Vedada, 1 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
-        "**Revisão.** 8 com uso condicionado, 5 com vedação e 5 sem disposição codificada. As condições constam das notas e fontes.",
-        "**Imagens.** 11 de 18 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial do ciclo de 19/12/2026.** 18 de 18 registros da área foram reconciliados. Fontes reconciliadas incluem AEA / American Economic Review, Econometric Society, Academy of Management (AOM)."
+        "**Base codificada na área.** 9 Permitida, 5 Restrita, 4 Vedada, 1 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
+        "**Revisão.** 9 com uso condicionado, 5 com vedação e 5 sem disposição codificada. As condições constam das notas e fontes.",
+        "**Imagens.** 11 de 19 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
+        "**Revisão parcial do ciclo de 26/12/2026.** 14 de 19 registros da área foram reconciliados. Fontes reconciliadas incluem AEA / American Economic Review, Academy of Management (AOM), AALS (Direito)."
       ],
-      "brasil": "9 de 9 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
+      "brasil": "10 de 10 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 18/18 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 14/19 registros da área no ciclo de 26/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "HUM": {
       "sub": "Filosofia, Sociologia, Antropologia, Arqueologia, História, Geografia, Psicologia, Educação, Ciência Política, Teologia",
       "headline": "Texto, imagens e elaboração intelectual exigem distinções explícitas",
       "trends": [
-        "**Base codificada na área.** 10 Permitida, 12 Restrita, 4 Vedada, 5 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
-        "**Revisão.** 15 com uso condicionado, 2 com vedação e 14 sem disposição codificada. As condições constam das notas e fontes.",
-        "**Imagens.** 21 de 31 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial do ciclo de 19/12/2026.** 29 de 32 registros da área foram reconciliados. Fontes reconciliadas incluem American Psychological Association, American Association of Geographers, American Historical Association."
+        "**Base codificada na área.** 11 Permitida, 12 Restrita, 4 Vedada, 5 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
+        "**Revisão.** 15 com uso condicionado, 2 com vedação e 15 sem disposição codificada. As condições constam das notas e fontes.",
+        "**Imagens.** 22 de 32 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
+        "**Revisão parcial do ciclo de 26/12/2026.** 25 de 33 registros da área foram reconciliados. Fontes reconciliadas incluem American Psychological Association, American Association of Geographers, American Historical Association."
       ],
-      "brasil": "15 de 16 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
+      "brasil": "16 de 17 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 29/32 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 25/33 registros da área no ciclo de 26/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "LLA": {
       "sub": "Linguística, Letras, Artes",
@@ -3436,34 +3661,34 @@
         "**Base codificada na área.** 11 Permitida, 2 Restrita, 2 Vedada, 1 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
         "**Revisão.** 10 com uso condicionado, 2 com vedação e 4 sem disposição codificada. As condições constam das notas e fontes.",
         "**Imagens.** 11 de 16 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial do ciclo de 19/12/2026.** 15 de 16 registros da área foram reconciliados. Fontes reconciliadas incluem Modern Language Association (MLA), Linguistic Society of America (PLSA), College Art Association (CAA)."
+        "**Revisão parcial do ciclo de 26/12/2026.** 11 de 16 registros da área foram reconciliados. Fontes reconciliadas incluem Modern Language Association (MLA), College Art Association (CAA), Rev. Brasileira de Linguística Aplicada."
       ],
       "brasil": "10 de 10 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 15/16 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 11/16 registros da área no ciclo de 26/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
     },
     "MUL": {
       "sub": "Editoras e periódicos multidisciplinares, academias, redes de indexação e entidades gerais",
       "headline": "Condições e exceções impedem tratar políticas editoriais como uma regra única",
       "trends": [
-        "**Base codificada na área.** 20 Permitida, 10 Restrita, 2 Vedada, 2 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
-        "**Revisão.** 23 com uso condicionado, 4 com vedação e 7 sem disposição codificada. As condições constam das notas e fontes.",
-        "**Imagens.** 28 de 34 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
-        "**Revisão parcial do ciclo de 19/12/2026.** 45 de 48 registros da área foram reconciliados. Fontes reconciliadas incluem COPE, CSE, EASE."
+        "**Base codificada na área.** 20 Permitida, 11 Restrita, 3 Vedada, 3 Sem regra e 0 N/A. Organismos transversais e agências de fomento ficam fora da comparação.",
+        "**Revisão.** 25 com uso condicionado, 5 com vedação e 7 sem disposição codificada. As condições constam das notas e fontes.",
+        "**Imagens.** 30 de 37 registros comparáveis têm regra codificada. Ilustrações conceituais e dados experimentais têm exigências distintas.",
+        "**Revisão parcial do ciclo de 26/12/2026.** 41 de 51 registros da área foram reconciliados. Fontes reconciliadas incluem COPE, CSE, EASE."
       ],
       "brasil": "0 de 1 periódicos brasileiros da área têm regra na base. Consulte o histórico para o resultado por ficha.",
       "pratica": "Verificar as instruções vigentes do título, o tipo de contribuição e o papel exercido (autor, parecerista ou editor). Separar escrita assistida de método científico e registrar ferramenta, versão, finalidade e verificação humana.",
-      "confianca": "Cobertura: 45/48 registros da área no ciclo de 19/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
+      "confianca": "Cobertura: 41/51 registros da área no ciclo de 26/12. Consulte no histórico as datas reais e fontes por registro. A e NL descrevem apenas o corpus consultado."
     }
   },
   "brasil": [
-    "**Amostra brasileira.** 59 de 65 periódicos brasileiros da base têm cláusula de IA (91% da amostra). Entre as fichas com cláusula, 29 permitem, 24 restringem e 6 vedam gerar texto.",
-    "**Inclusões de 19/12.** A Ciência Animal Brasileira (UFG) exige declaração em Material e métodos, numa seção própria e nas figuras geradas. A PRACS (UNIFAP) pede formulário com ferramenta, comandos e finalidade. A Pesquisa Agropecuária Brasileira exige declaração na carta e em Materiais e Métodos.",
+    "**Amostra brasileira.** 63 de 69 periódicos brasileiros da base têm cláusula de IA (91% da amostra). Entre os que têm cláusula, 33 permitem, 24 restringem e 6 vedam gerar texto.",
+    "**Inclusões de 26/12.** Comunicação & Informação (UFG) pede nota de rodapé com o percentual estimado de conteúdo gerado ou alterado. Floresta exige descrever a validação humana. A Revista IDeAS pede declaração mesmo sem uso. Clínica Veterinária admite a declaração antes das referências ou na carta.",
     "**Revisores.** A RBG, Gestão & Produção e RBLA admitem algum apoio à linguagem do próprio parecer. As instruções da RAE vedam assistência por IA na avaliação e o envio do próprio parecer para edição. Consulte a regra de cada título.",
     "**Declaração:** a Scientia Agricola exige Métodos para o uso e declaração antes das referências; a seção de formato do manuscrito exige essa declaração mesmo sem uso. A descrição anterior foi corrigida. Na Educação & Sociedade, o uso auxiliar é mencionado ao final, sem título obrigatório de seção. Antropolítica exige informar todo uso no artigo e também nos comentários ao editor na submissão.",
     "**SciELO:** o guia preliminar de 14/09/2023 orienta transparência no Resumo e em Métodos ou equivalente. Adoção e exceções devem ser confirmadas nas instruções do periódico; o guia não prova regra idêntica em toda a rede.",
     "**CNPq e CAPES.** Na pesquisa apoiada pelo CNPq, a Portaria nº 3.004/2026 detalha a declaração e veda enviar documentos de terceiros a IA generativa na avaliação. A Portaria CAPES nº 494/2026, vigente desde 14/12, obriga declarar o uso de IA em trabalhos acadêmicos, propostas e relatórios abrangidos. Veda a avaliadores enviar documentos a sistemas fora da infraestrutura da agência ou usar IA para redigir o parecer ou fundamentar a decisão. Consulte as duas normas e o edital aplicável. FAPESP e FAPEG têm escopos próprios.",
-    "**Cobertura.** A revisão parcial do ciclo de 19/12 cotejou 63 de 65 periódicos brasileiros. O histórico registra as datas reais das consultas."
+    "**Cobertura.** O ciclo de 26/12 conferiu 50 de 69 periódicos brasileiros. As datas de consulta constam do histórico."
   ],
   "checks": [
     "**Destino e papel:** ler as regras do periódico/evento para o tipo de artigo e para seu papel. A política geral da editora não prova, sozinha, a regra operacional de todo título.",
@@ -3647,12 +3872,12 @@
       "Levantamento intencional compilado em 14–16/10/2026, com referência inicial em 16/10. A última revisão integral corresponde ao ciclo de 28/11/2026. Cada consulta conserva seu instante real no histórico."
     ],
     [
-      "Revisão parcial do ciclo de 19/12/2026",
-      "A revisão parcial do ciclo de 19/12/2026 cotejou 205 de 218 fichas, incorporou 11 políticas e atualizou 16 fichas. Restam 13 em aberto. A última revisão integral corresponde a 28/11/2026. Em 25/12, corrigimos a orientação sobre a declaração obrigatória em Antropolítica e os locais de declaração na Taylor & Francis e nos três títulos de sensoriamento remoto. A data da consulta não indica quando as normas foram adotadas."
+      "Revisão parcial do ciclo de 26/12/2026",
+      "A revisão parcial de 26/12/2026 conferiu 167 de 233 fichas, incluindo 15 novas políticas e a atualização da ficha da Electrochemical Society. Restam 66 fichas em aberto. A última revisão integral corresponde ao ciclo de 28/11/2026. A Electrochemical Society exige declaração nos Agradecimentos para uso substantivo desde a primeira submissão. Mantivemos as fichas pendentes sem alteração. As datas de consulta não indicam quando as normas foram adotadas."
     ],
     [
       "Amostra",
-      "O inventário preserva 207 identidades anteriores e acrescenta 11. Reúne 218 identidades e 65 periódicos brasileiros. A prospecção em português e inglês abrangeu sociedades, editoras e periódicos."
+      "Preservamos 218 identidades e acrescentamos 15. A base reúne 233 identidades, incluindo 69 periódicos brasileiros. Buscas em português e inglês abrangeram sociedades, editoras e periódicos."
     ],
     [
       "Codificação",
@@ -3690,15 +3915,15 @@
   "meta": {
     "referencia": "2026-11-28",
     "revisao": {
-      "data": "2026-12-19",
+      "data": "2026-12-26",
       "status": "parcial",
-      "inventory": 218,
-      "verified": 205,
-      "changed": 16,
-      "added": 11,
-      "unresolved": 13,
-      "finishedAt": "2026-12-25T13:15:13.283142+00:00",
-      "history": "levantamentos/politicas-ia/revisao-2026-12-19.json"
+      "inventory": 233,
+      "verified": 167,
+      "changed": 1,
+      "added": 15,
+      "unresolved": 66,
+      "finishedAt": "2026-12-26T13:27:47Z",
+      "history": "levantamentos/politicas-ia/revisao-2026-12-26.json"
     }
   }
 }
