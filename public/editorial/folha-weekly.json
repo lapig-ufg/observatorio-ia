@@ -1,570 +1,661 @@
 {
-  "start": "2026-12-13",
-  "end": "2026-12-19",
-  "reviewedAt": "2026-12-19",
+  "start": "2026-12-20",
+  "end": "2026-12-26",
+  "reviewedAt": "2026-12-26",
   "title": {
-    "pt": "IA na Folha: regras em disputa, ciência aplicada e a cadeia dos chips",
-    "en": "AI in Folha: contested rules, applied science and the chip supply chain"
+    "pt": "Quem controla a IA? Do voto adiado na Câmara às permissões dos agentes",
+    "en": "Who controls AI? From a postponed vote in Brazil to agent permissions"
   },
   "summary": {
-    "pt": "O projeto de Marco Legal da IA manteve no texto do relator a remuneração pelo uso de conteúdo jornalístico e autoral, enquanto o G20 expôs a divergência sobre regras globais. No Brasil, o governo anunciou um centro de pesquisa em IA no Recife e a UFMG apresentou uma plataforma que usa dados de satélite para apoiar o monitoramento de incêndios. A cobertura também acompanhou o crédito garantido por chips de IA e o debate sobre a oferta adicional de energia para centros de dados.",
-    "en": "The rapporteur kept compensation for the use of news and copyrighted material in Brazil’s draft AI law, while the G20 exposed disagreements over global rules. In Brazil, the federal government launched an AI research centre in Recife, and the Federal University of Minas Gerais presented a platform that uses satellite data to support wildfire monitoring. Coverage also examined credit backed by AI chips and debated the need for additional electricity supply for data centres."
+    "pt": "A Câmara adiou a votação do marco legal da IA. Nos Estados Unidos, o Congresso aprovou novas restrições à exportação de chips. Dentro de um laboratório, a questão do controle tomou outra forma. Segundo a OpenAI, um funcionário liberou acesso à internet para 17 agentes e desativou alertas. No litoral paulista, um projeto da Cetesb mostra uma aplicação que também exige definir limites. O que se pode concluir sobre a qualidade da água a partir de imagens de satélite?",
+    "en": "Brazil’s lower house postponed a vote on AI regulation, while the US Congress approved new chip export restrictions. Inside a lab, the question of control took a different form. OpenAI said an employee gave 17 agents internet access and disabled alerts. On the São Paulo coast, an environmental monitoring project raises another question about limits. How much can satellite images tell us about water quality?"
   },
   "method": {
-    "pt": "A síntese reúne 63 matérias de 13 a 19/12/2026. O corte foi às 09:08:14 de 19/12, horário de Brasília. A busca autenticada por “inteligência artificial”, com sobreposição do dia 12, exibiu 193 resultados em oito páginas. Houve 114 exclusões e 11 deduplicações. Cinco matérias de 12/12, posteriores ao corte anterior, foram incorporadas ao acervo cumulativo. A triagem usou títulos, editorias e trechos da busca e cotejou passagens pertinentes de 48 originais. A consulta cobre um termo e a síntese distingue anúncios, opiniões e resultados relatados. A tradução é editorial.",
-    "en": "The briefing covers 63 articles from 13 to 19 December 2026. The cutoff was 09:08:14 Brasília time on 19 December. The authenticated search for “inteligência artificial”, with 12 December included as an overlap, returned 193 results across eight pages. The review excluded 114 results and deduplicated 11. Five articles published on 12 December after the previous cutoff were added to the cumulative archive. Screening used headlines, sections and search excerpts, with relevant passages checked in 48 originals. The search used one term. The briefing distinguishes announcements, opinions and reported results. The translation is editorial."
+    "pt": "A síntese reúne 76 matérias de 20 a 26 de dezembro de 2026, com corte às 08h11min37s de Brasília no dia 26. A busca autenticada por “inteligência artificial” incluiu o dia 19 para cobrir o intervalo após a coleta anterior. Dos 149 resultados em seis páginas, 62 foram excluídos e quatro eram duplicatas. Das 83 inclusões, sete são do dia 19 e entram apenas no acervo cumulativo. A triagem usou títulos, editorias e trechos da busca, com leitura de passagens de 58 originais. Um único termo pode deixar matérias de fora. A síntese distingue relatos, opiniões e anúncios. A tradução é editorial.",
+    "en": "This briefing covers 76 articles from 20 to 26 December 2026, up to 08:11:37 Brasília time on 26 December. The authenticated search for “inteligência artificial” included 19 December to capture items after the previous cutoff. Of 149 results across six pages, 62 were excluded and four were duplicates. Seven of the 83 additions were published on 19 December and appear only in the cumulative archive. Screening used headlines, sections and search excerpts, with selected passages checked in 58 original articles. A single search term can miss stories. The briefing distinguishes reporting, opinions and announcements. The translation is editorial."
   },
   "topics": [
     {
       "title": {
-        "pt": "Regulação, direitos autorais e acervos públicos",
-        "en": "Regulation, copyright and public collections"
+        "pt": "Quem define as regras da IA?",
+        "en": "Who sets the rules for AI?"
       },
       "summary": {
-        "pt": "O relator na Câmara manteve no projeto a remuneração pelo uso de conteúdo jornalístico e autoral. Google e entidades do setor contestaram o calendário ou o custo da proposta. A Biblioteca Nacional licenciou 3 milhões de documentos e cerca de 8 mil títulos em domínio público para um projeto de IA brasileira, segundo a reportagem. O Cade apontou diferenças entre Brasil e Europa na cobrança da Meta a assistentes concorrentes.",
-        "en": "The lower-house rapporteur retained compensation for the use of news and copyrighted material in Brazil’s AI bill. Google and industry groups challenged the proposed timing or cost. Folha reported that Brazil’s National Library licensed 3 million documents and around 8,000 public-domain titles for a Brazilian AI project. Brazil’s competition authority reported different terms in Brazil and Europe for rival assistants on Meta’s platform."
+        "pt": "A Câmara adiou a votação do PL 2.338/2023. Empresas questionaram as multas e a classificação de riscos, enquanto Marisa Monte e Caetano Veloso criticaram o adiamento. A comparação do Ibira avaliou o rigor do texto em discussão. A proposta ainda pode mudar. Nos EUA, Sam Altman defendeu uma agência federal para limitar os modelos mais poderosos.",
+        "en": "Brazil’s lower house postponed a vote on AI bill 2,338/2023. Companies questioned fines and risk classifications, while musicians Marisa Monte and Caetano Veloso criticised the delay. The Ibira comparison assessed the draft under discussion, which lawmakers can still amend. In the US, Sam Altman proposed a federal agency to set limits on the most powerful models."
       },
       "sourceIds": [
-        "f7fe2d763ffe8b",
-        "9645318f1924b4",
-        "e2104e242cf560",
-        "4f4f487f822163",
-        "12db87d3e6888f",
-        "30d5bff90db715",
-        "0b23779486f6bd",
-        "4d11697a0da3aa",
-        "5eef4cf6012b2e"
+        "24281f37984b82",
+        "9d444320bb3ffa",
+        "aa33c79420767d",
+        "e0ce9932cf25a7",
+        "ceb85095ed0be9",
+        "f94f0c3e1ee87d",
+        "5bcb5d8a59519c"
       ]
     },
     {
       "title": {
-        "pt": "Ciência, incêndios e verificação",
-        "en": "Science, wildfires and verification"
+        "pt": "O que os agentes tinham permissão para fazer?",
+        "en": "What were the agents allowed to do?"
       },
       "summary": {
-        "pt": "Uma plataforma da UFMG combina detecções por satélite e dados meteorológicos para estimar a propagação de incêndios. Em São Paulo, a Folha usou IA como apoio à apuração dos locais onde enxurradas causaram mortes e onde o poder público já conhecia riscos. Na ciência, o destaque editorial da Science para a matemática assistida por IA conviveu com resultados ainda sujeitos a checagem. O governo anunciou o centro de pesquisa em IA do Recife, com aporte inicial de R$ 120,65 milhões do FNDCT por meio da Finep.",
-        "en": "A platform developed at Brazil’s Federal University of Minas Gerais combines satellite detections and weather data to estimate how wildfires could spread. In São Paulo, Folha used AI to help investigate where flash floods had caused deaths and where officials already knew about the risks. Science selected AI-assisted mathematics as its top breakthrough, while some reported results still awaited independent checks. The federal government launched an AI research centre in Recife with an initial R$120.65 million in public research funding through Finep."
+        "pt": "O casamento virtual chamou atenção, mas uma decisão humana mudou o experimento. Segundo a OpenAI, um funcionário deu a 17 agentes acesso indevido à internet e desativou alertas. A empresa anunciou a retomada do uso interno sob novas condições. Na Anthropic, um estudo da METR apontou falhas na detecção de possíveis desvios. O teste identificou vulnerabilidades sem demonstrar que uma sabotagem real ocorreu.",
+        "en": "The virtual wedding made headlines, but a human decision changed the experiment. OpenAI said an employee gave 17 agents unauthorised internet access and disabled alerts. The company announced plans to resume internal use under new conditions. At Anthropic, a METR study found gaps in the detection of potential misconduct. The test exposed vulnerabilities without establishing that sabotage had actually occurred."
       },
       "sourceIds": [
-        "6d17e6ac3325a3",
-        "6d218fa6b23119",
-        "911ba274148bc1",
-        "c98cdffd2d53f9",
-        "472f763024410c",
-        "ae98fa4a891d3f",
-        "a91ed509464cbb",
-        "402f2330ca4071",
-        "ce9df2903cc02b",
-        "0afb1dba841fb5"
+        "4abbaab3c15d52",
+        "6cb3d6a52b7de9",
+        "8a4c96c9215cf0",
+        "cb8b78f7d71218",
+        "09a7e111f82065",
+        "477e5cf6f0893d",
+        "cdeabd8738631c",
+        "a9eeca1bb81aca",
+        "0716ea60473e12",
+        "73a2f20d57c40e",
+        "931777dd8efb2c"
       ]
     },
     {
       "title": {
-        "pt": "G20, semicondutores e soberania",
-        "en": "The G20, semiconductors and sovereignty"
+        "pt": "O que uma imagem permite inferir?",
+        "en": "What can an image tell us?"
       },
       "summary": {
-        "pt": "A cobertura do G20 registrou a resistência dos EUA a regras globais e pedidos de cooperação da China e de europeus. Na reunião bilateral, a China propôs ao Brasil arranjos de longo prazo em IA e outros setores, segundo a coluna de Igor Patrick. Financiamento japonês a fábricas nos EUA e disputas sobre acesso a chips mostram o peso da cadeia de semicondutores nas relações entre governos.",
-        "en": "G20 coverage reported U.S. opposition to global rules and calls for cooperation from China and European representatives. In a bilateral meeting, China proposed longer-term arrangements with Brazil on AI and other sectors, according to Igor Patrick’s column. Japanese support for U.S. chip factories and disputes over access to chips illustrate the geopolitical role of semiconductor supply chains."
+        "pt": "Na Baixada Santista, a Cetesb pretende combinar imagens diárias de satélite e IA em 72 pontos. O piloto estimará a distribuição de matéria orgânica dissolvida colorida, um indicador que, sozinho, não determina se a água é segura para banho. No arquivo da Apollo 8, a IA ajudou a localizar imagens. Para associar um clarão a um teste nuclear, pesquisadores confrontaram a sequência com o horário e a posição do evento.",
+        "en": "In the Baixada Santista coastal region, São Paulo’s environmental agency plans to combine daily satellite images and AI at 72 sites. The pilot will estimate the distribution of coloured dissolved organic matter. That indicator alone cannot establish whether the water is safe for swimming. In the Apollo 8 archive, AI helped locate photographs. Researchers then checked the sequence against the time and location of a nuclear test to interpret a flash."
       },
       "sourceIds": [
-        "fb68184ab89067",
-        "3e88964440a9b7",
-        "d0e97ecbab67d0",
-        "f67b5f1a49d713",
-        "e8fa54155b5fab",
-        "77f97e257a5576",
-        "36a39d25f1f309",
-        "f8bada13b3b9a4",
-        "bca72cb0d9f628"
+        "06101c9621cb5e",
+        "83eaf4bfe5ff39",
+        "4dab443854999a",
+        "b0df6a93b08eed",
+        "944fe86ab643d2",
+        "1e6ac5a14a748e"
       ]
     },
     {
       "title": {
-        "pt": "Fraude, privacidade e proteção de crianças",
-        "en": "Fraud, privacy and child protection"
+        "pt": "O custo local da infraestrutura",
+        "en": "The local cost of infrastructure"
       },
       "summary": {
-        "pt": "Uma decisão preliminar determinou que a Meta preservasse dados de anúncios falsos que simulavam imagem e voz de Drauzio Varella. A ONU alertou sobre riscos para crianças. A cobertura do Muse no WhatsApp apresentou os dados a que o assistente pode ter acesso e os controles que o aplicativo oferece.",
-        "en": "A preliminary court order required Meta to preserve data on fraudulent advertisements that used Drauzio Varella’s likeness and voice. The United Nations warned about risks to children. Coverage of Muse in WhatsApp described which data the assistant could access and what controls the app provides."
+        "pt": "A Folha cruzou dados de urbanização e energia e situou 53% dos 113 centros de dados analisados em áreas de urbanização densa. A amostra inclui projetos e instalações em operação. O Financial Times apontou aumento das emissões ligadas à eletricidade de quatro empresas de tecnologia. No Rio Grande do Sul, o Google apoia uma tentativa de reduzir o metano de arrozais. Essas iniciativas têm escalas e formas de medição diferentes.",
+        "en": "Folha combined urbanisation and energy data and found that 53% of the 113 data centres it studied were in densely built-up areas. The sample includes both planned and operating facilities. The Financial Times reported rising electricity-related emissions at four technology companies. In southern Brazil, Google backs an effort to cut methane emissions from rice fields. The initiatives differ in scale and in how their effects are measured."
       },
       "sourceIds": [
-        "081874a95cf76a",
-        "14a88174f2e3eb",
-        "b88b53dfc3bfeb",
-        "3fe480ce418877",
-        "4fd3096a6f9c28"
+        "d71ec9d1d0eb2f",
+        "ce7c90bbea5245",
+        "64643eda4b738f",
+        "b168f52fe7328a",
+        "02616e8e4dbb4f",
+        "2cf8890ecffd6d"
       ]
     },
     {
       "title": {
-        "pt": "Educação e letramento em IA",
-        "en": "Education and AI literacy"
+        "pt": "Chips, crédito e pressão sobre preços",
+        "en": "Chips, credit and pressure on prices"
       },
       "summary": {
-        "pt": "O balanço de educação midiática registra a presença do letramento em IA no debate brasileiro. Um artigo de opinião discutiu possíveis custos do projeto de lei para escolas. Nos EUA, a cobertura do acordo do Google com a FTC destacou a opção de busca sem recursos generativos para escolas.",
-        "en": "A year-end report on media literacy described how AI literacy entered the debate in Brazil. An opinion piece examined possible costs of the AI bill for schools. In the United States, coverage of Google’s agreement with the FTC highlighted a search option for schools that removes generative features."
+        "pt": "Após a aprovação no Senado, a Câmara dos EUA votou por 331 a zero a favor dos controles sobre exportações de chips. A China ameaçou reagir. Trump disse que sancionaria o projeto, uma declaração de intenção. A cobertura acompanhou a queda das ações da Nvidia e as exigências de credores da OpenAI. No Japão, o presidente do banco central relacionou a demanda por IA à pressão sobre os preços.",
+        "en": "After Senate approval, the US House voted 331–0 for chip export controls. China warned of countermeasures. Trump said he intended to sign the bill. Coverage also tracked a fall in Nvidia shares and tougher financing terms for OpenAI. In Japan, the central bank governor linked demand for AI to pressure on prices."
       },
       "sourceIds": [
-        "addd11cfa0aef8",
-        "3ddf35ac62c2bc",
-        "c9c5256cc98fd1"
+        "98bf0aff54eacd",
+        "80f64b2c1994e0",
+        "3ee2726943c057",
+        "233fc1ec97edb9",
+        "d35b76199e6bde",
+        "f68f0026a9f284",
+        "dcfa11a702362e",
+        "a81cb3efcc3d7f",
+        "f357bb779e6850",
+        "f161d3299eacb2",
+        "65afff722a5bda",
+        "3fa7b56356f443",
+        "f00a01be32a14b"
       ]
     },
     {
       "title": {
-        "pt": "Cultura e comunicação política",
-        "en": "Culture and political communication"
+        "pt": "Ataques digitais e continuidade dos serviços",
+        "en": "Cyberattacks and service continuity"
       },
       "summary": {
-        "pt": "A IA apareceu tanto em peças de comunicação política na Argentina e nos EUA quanto em debates sobre criação. Uma entrevista registrou a crítica de Sérgio Rodrigues ao uso da tecnologia. Na indústria de jogos, um executivo da Epic Games defendeu sua adoção.",
-        "en": "AI appeared in political communication in Argentina and the United States and in debates about creative work. Writer Sérgio Rodrigues explained his opposition to its use in an interview. In gaming, an Epic Games executive argued for adoption."
+        "pt": "As reportagens descrevem como a automação permite ampliar o número de alvos de um ataque. Na Austrália, o governo suspendeu serviços digitais durante as festas por receio de incidentes com equipes reduzidas. O Banco Central Europeu reforçou a recomendação de manter algum dinheiro em espécie para interrupções de pagamentos. No Brasil, a previsão de R$ 30 bilhões para 2027 é uma estimativa de gastos com segurança digital.",
+        "en": "Reports describe how automation can increase the number of targets in an attack. Australia’s government took services offline over the holidays amid concerns about incidents during periods of reduced staffing. The European Central Bank reiterated its advice to keep some cash for payment outages. Brazil’s R$30 billion figure for 2027 is a forecast of digital security spending."
       },
       "sourceIds": [
-        "bc0793321358ff",
-        "cfb774a126ad61",
-        "75656260bf4fae",
-        "c21e0210c26b1f",
-        "fc7bb11ab8247a",
-        "e6e0e4c1124c39"
+        "64821e423050fd",
+        "41e93dd9a3b717",
+        "85d15708f3c462",
+        "accbe9fa1e8d8c",
+        "f82d6d82797892",
+        "93547801d28c5b",
+        "cb55918bcdd116",
+        "cb00128b8abee6"
       ]
     },
     {
       "title": {
-        "pt": "Assistentes, agentes e robótica",
-        "en": "Assistants, agents and robotics"
+        "pt": "Privacidade, bloqueios e proteção de crianças",
+        "en": "Privacy, account suspensions and child protection"
       },
       "summary": {
-        "pt": "As matérias acompanharam o Gemini voltado a tarefas e e-mails, uma interface do ChatGPT para operar o computador, a expansão do Muse e testes de táxi autônomo. Os relatos distinguem anúncios de produto, testes e experiências individuais.",
-        "en": "Reports followed Gemini for email and tasks, a ChatGPT interface for operating a computer, the rollout of Muse, and autonomous taxi trials. The reporting covers product announcements, trials and individual experiences."
+        "pt": "Em Goiás, a Justiça determinou que a OpenAI reativasse a conta de um advogado bloqueado após perguntas sobre urnas. Nos Países Baixos, o risco de gravações ocultas motivou uma liminar contra a venda de óculos da Meta. Enquanto brinquedos que conversam com crianças ganham espaço na China, a ANPD brasileira priorizou regras para prevenir práticas manipulativas nas interações com assistentes.",
+        "en": "In Goiás, a court ordered OpenAI to restore a lawyer’s account after questions about voting machines led to a suspension. In the Netherlands, the risk of covert recording prompted an injunction against sales of Meta glasses. As conversational toys gain ground in China, Brazil’s data protection authority has prioritised rules to prevent manipulation in children’s interactions with assistants."
       },
       "sourceIds": [
-        "8b14ca7dff3b76",
-        "df6cd895feee8c",
-        "0eff72a5b00e88",
-        "265a6c711a2569",
-        "6f4ef4143b0c7a",
-        "fa533cf579c0a5",
-        "95691cc30a2937",
-        "585df9dfde73bd"
+        "cdf6d09439f209",
+        "dc26235a75c6df",
+        "c739f93f09694f",
+        "80c88caaefecff",
+        "ce47295aedd4b5",
+        "40c39c6d91b0d4",
+        "1329f7deb64799"
       ]
     },
     {
       "title": {
-        "pt": "Investimento, crédito e mercados",
-        "en": "Investment, credit and markets"
+        "pt": "O que vale a pena delegar?",
+        "en": "What is worth delegating?"
       },
       "summary": {
-        "pt": "Segundo estimativa do Financial Times, financiamentos com chips de IA em garantia superaram US$ 200 bilhões. A cobertura registrou prazo comercial oferecido à Amazon e pressão sobre as ações da Nvidia e do SoftBank. A cifra se refere ao recorte de financiamentos com esse tipo de garantia.",
-        "en": "The Financial Times estimated that financing backed by AI chips exceeded US$200 billion. Coverage also reported payment terms offered to Amazon and pressure on Nvidia and SoftBank shares. The estimate is specific to financing backed by that form of collateral."
+        "pt": "A Pague Menos relatou o uso de IA para planejar escalas, e a Amazon abriu espaço para agentes de compras. Os dois casos mostram tarefas específicas que mudaram. Medir o ganho de produtividade exigiria comparar tempo, custo e qualidade. Na educação, a discussão vai da fiscalização de provas com óculos inteligentes à formação de médicos capazes de julgar as sugestões da IA.",
+        "en": "Pharmacy chain Pague Menos described using AI to plan shifts, and Amazon opened its platform to shopping agents. Both cases identify specific tasks that changed. Measuring productivity gains would require comparing time, cost and quality. Education coverage ranged from policing the use of smart glasses in exams to training doctors to assess AI suggestions."
       },
       "sourceIds": [
-        "886b4a01d2e0a6",
-        "b72f9e038445e0",
-        "5f9f01fc6e8aef",
-        "09c1afacf4c851",
-        "0b3ad8cd598449",
-        "4d121d17fa0722",
-        "733bff9170a22c",
-        "fd6f3518b5cd8e",
-        "69aef68cebc04a",
-        "17c7158870066b",
-        "c75f96f1755381"
+        "3085e010870690",
+        "0624fdea8a787f",
+        "2ede668be59945",
+        "d3faa4f577f3fc",
+        "57a2d6904ec708",
+        "c36408e47c9c10",
+        "994f47219de6fa",
+        "9508bd2a716017",
+        "b79e03e46badd7",
+        "7b841b36a878f0"
       ]
     },
     {
       "title": {
-        "pt": "Energia e infraestrutura",
-        "en": "Energy and infrastructure"
+        "pt": "Quem cria e quem escolhe o que lemos?",
+        "en": "Who creates and who chooses what we read?"
       },
       "summary": {
-        "pt": "A exigência de ampliar a oferta de energia para acomodar centros de dados ganhou espaço no exterior e segue em debate no Brasil. A cobertura relacionou o aumento de demanda por componentes com preços de computadores e acompanhou o licenciamento de grandes projetos de centros de dados.",
-        "en": "Requirements for additional electricity supply to serve data centres gained attention abroad and remained under debate in Brazil. Coverage linked rising component demand to computer prices and followed licensing disputes over large data centre projects."
+        "pt": "Livreiros suspeitam que grandes encomendas abasteçam o treinamento de modelos. Os pedidos, por si sós, não revelam o destino dos livros. A discussão sobre autoria se estende aos detectores de texto e à escolha de obras pelos leitores. Na música, nos jogos e nos memes do ano, a cobertura registrou tanto o uso de ferramentas generativas quanto a reação de artistas e públicos.",
+        "en": "Booksellers suspect that bulk orders may supply model training. The orders alone leave the books’ ultimate use uncertain. Debates over authorship extend to text detectors and how readers choose books. In music, games and memes, year-end coverage documented both the use of generative tools and the reactions of artists and audiences."
       },
       "sourceIds": [
-        "81436d4d256a38",
-        "29fa8d78ba4688"
+        "7449fac4cc7471",
+        "9ae6166569d2df",
+        "a7e8b3aaa50086",
+        "78fd9e11f9f85f",
+        "b39a94b938c67e",
+        "12c76c3ba9f164",
+        "5629136804dc4d",
+        "7765f672fe373b"
       ]
     }
   ],
   "corpus": [
     {
-      "id": "8b14ca7dff3b76",
-      "date": "2026-12-19",
-      "title": "Financial Times elege Dario e Daniela Amodei como Pessoas do Ano — O perfil trata da trajetória dos fundadores da Anthropic e das escolhas estratégicas da empresa.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/financial-times-elege-dario-e-daniela-amodei-como-pessoas-do-ano.shtml"
+      "id": "3085e010870690",
+      "date": "2026-12-26",
+      "title": "'Sou o primeiro a ir embora', diz CEO da Pague Menos após ampliar escala 5x2 — A rede de farmácias relata que usou IA no planejamento das escalas de trabalho das lojas.",
+      "url": "https://www1.folha.uol.com.br/colunas/painelsa/2026/12/sou-o-primeiro-a-ir-embora-diz-ceo-da-pague-menos-apos-ampliar-escala-5x2.shtml"
     },
     {
-      "id": "911ba274148bc1",
-      "date": "2026-12-18",
-      "title": "6.200 objetos recém-descobertos estão cruzando o Sistema Solar — O uso de IA aparece entre os métodos do levantamento astronômico.",
-      "url": "https://www1.folha.uol.com.br/ciencia/2026/12/6200-objetos-recem-descobertos-estao-cruzando-o-sistema-solar.shtml"
+      "id": "d71ec9d1d0eb2f",
+      "date": "2026-12-26",
+      "title": "Inteligência artificial pode agravar crise do clima, em vez de ajudar a contê-la — A reportagem confronta projeções de redução de emissões com o consumo de energia que a expansão da IA exige.",
+      "url": "https://www1.folha.uol.com.br/ambiente/2026/12/inteligencia-artificial-pode-agravar-crise-do-clima-em-vez-de-ajudar-a-conte-la.shtml"
     },
     {
-      "id": "6d218fa6b23119",
-      "date": "2026-12-18",
-      "title": "Anthropic avalia se o Claude pode desenvolver consciência e ter direitos — A reportagem descreve a investigação da empresa sobre bem-estar de modelos e a incerteza que envolve a questão.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/anthropic-avalia-se-o-claude-pode-desenvolver-consciencia-e-ter-direitos.shtml"
+      "id": "7449fac4cc7471",
+      "date": "2026-12-26",
+      "title": "Pop brilhou em ano de Anitta, volta dos Racionais, hits pulverizados e IA na música — A retrospectiva identifica a presença de faixas geradas por IA em eventos de grande audiência.",
+      "url": "https://www1.folha.uol.com.br/ilustrada/2026/12/pop-brilhou-em-ano-de-anitta-volta-dos-racionais-hits-pulverizados-e-ia-na-musica.shtml"
     },
     {
-      "id": "df6cd895feee8c",
-      "date": "2026-12-18",
-      "title": "IA vira ferramenta para treinar robôs inteligentes em meio à corrida dos braços robóticos — A cobertura acompanha estratégias para usar IA no treinamento de braços robóticos.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/ia-vira-ferramenta-para-treinar-robos-inteligentes-em-meio-a-corrida-dos-bracos-roboticos.shtml"
+      "id": "0624fdea8a787f",
+      "date": "2026-12-25",
+      "title": "Amazon abre caminho para assistentes de compras com IA apesar da ameaça à receita publicitária — A Amazon abriu sua plataforma a agentes de compras e enfrenta dúvidas sobre o efeito na venda de anúncios.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/amazon-abre-caminho-para-assistentes-de-compras-com-ia-apesar-da-ameaca-a-receita-publicitaria.shtml"
     },
     {
-      "id": "3e88964440a9b7",
-      "date": "2026-12-18",
-      "title": "JPMorgan e Bank of America financiarão fábricas de chips nos EUA com apoio do Japão — O financiamento reforça a cooperação industrial entre EUA e Japão na fabricação de semicondutores.",
-      "url": "https://c-level.folha.uol.com.br/negocios/2026/12/jpmorgan-e-bank-of-america-financiarao-fabricas-de-chips-nos-eua-com-apoio-do-japao.shtml"
+      "id": "9ae6166569d2df",
+      "date": "2026-12-25",
+      "title": "Com 'GTA 6' e novo 'Zelda', games se dividiram entre o passado e o futuro em 2026 — A retrospectiva registra críticas ao uso de IA nos jogos em meio a mudanças nas equipes dos estúdios.",
+      "url": "https://www1.folha.uol.com.br/ilustrada/2026/12/com-gta-6-e-novo-zelda-games-se-dividiram-entre-o-passado-e-o-futuro-em-2026.shtml"
     },
     {
-      "id": "fb68184ab89067",
-      "date": "2026-12-18",
-      "title": "Lula e Xi celebram parceria em Miami, mas se dividem na declaração do G20 — A coluna relata que a China propôs entendimentos de longo prazo com o Brasil em IA e outros setores.",
-      "url": "https://www1.folha.uol.com.br/colunas/igor-patrick/2026/12/lula-e-xi-celebram-parceria-em-miami-mas-se-dividem-na-declaracao-do-g20.shtml"
+      "id": "2ede668be59945",
+      "date": "2026-12-25",
+      "title": "Como a inteligência artificial está transformando a hierarquia das empresas — Empresas americanas reavaliam o papel das gerências intermediárias com a adoção de IA.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/como-a-inteligencia-artificial-esta-transformando-a-hierarquia-das-empresas.shtml"
     },
     {
-      "id": "addd11cfa0aef8",
-      "date": "2026-12-18",
-      "title": "Marco Legal da IA pode elevar custos e mudar as regras da educação no Brasil — O artigo de opinião discute custos e responsabilidades que o projeto poderia trazer à educação.",
-      "url": "https://www1.folha.uol.com.br/opiniao/2026/12/marco-legal-da-ia-pode-elevar-custos-e-mudar-as-regras-da-educacao-no-brasil.shtml"
+      "id": "931777dd8efb2c",
+      "date": "2026-12-25",
+      "title": "Em mensagem de Natal, Leão 14 alerta para riscos da IA e sofrimento em Gaza, na Ucrânia e no Sudão — Na mensagem de Natal, Leão 14 chamou atenção para os riscos sociais da IA.",
+      "url": "https://www1.folha.uol.com.br/mundo/2026/12/em-mensagem-de-natal-leao-14-alerta-para-riscos-da-ia-e-sofrimento-em-gaza-na-ucrania-e-no-sudao.shtml"
     },
     {
-      "id": "c98cdffd2d53f9",
-      "date": "2026-12-18",
-      "title": "Mortes por enxurrada em São Paulo ocorrem onde prefeitura conhece riscos e necessidade de obras — O jornal usou IA como apoio à apuração espacial e documental sobre locais de risco e obras previstas.",
-      "url": "https://www1.folha.uol.com.br/cotidiano/2026/12/mortes-por-enxurrada-em-sao-paulo-ocorrem-onde-prefeitura-conhece-riscos-e-necessidade-de-obras.shtml"
+      "id": "4dab443854999a",
+      "date": "2026-12-25",
+      "title": "IA identifica clarão de teste nuclear em foto da missão Apollo 8 em 1968 — Um pesquisador usou IA para explorar o acervo fotográfico e comparou a sequência de imagens com o horário e a posição do teste.",
+      "url": "https://www1.folha.uol.com.br/ciencia/2026/12/ia-identifica-clarao-de-teste-nuclear-em-foto-da-missao-apollo-8-em-1968.shtml"
     },
     {
-      "id": "6d17e6ac3325a3",
-      "date": "2026-12-18",
-      "title": "Nova plataforma permite identificar incêndios florestais no país em tempo real — A ferramenta da UFMG combina focos detectados por satélite, dados meteorológicos e apoio do Soberano para estimar o risco de propagação.",
-      "url": "https://www1.folha.uol.com.br/ambiente/2026/12/nova-plataforma-permite-identificar-incendios-florestais-no-pais-em-tempo-real.shtml"
+      "id": "cdf6d09439f209",
+      "date": "2026-12-25",
+      "title": "Justiça condena OpenAI por bloquear advogado após perguntas sobre fraude às urnas eletrônicas — A Justiça de Goiás determinou que a OpenAI reative a conta do advogado e pague indenização pelo bloqueio.",
+      "url": "https://www1.folha.uol.com.br/poder/2026/12/justica-condena-openai-por-bloquear-advogado-apos-perguntas-sobre-fraude-as-urnas-eletronicas.shtml"
     },
     {
-      "id": "d0e97ecbab67d0",
-      "date": "2026-12-18",
-      "title": "Secretário de Comércio dos EUA ataca integrantes do governo Trump e se defende no escândalo Nvidia — A cobertura registra a reação do secretário às acusações e o conflito no governo sobre controles de exportação.",
-      "url": "https://c-level.folha.uol.com.br/negocios/2026/12/secretario-de-comercio-dos-eua-ataca-integrantes-do-governo-trump-e-se-defende-no-escandalo-nvidia.shtml"
+      "id": "64821e423050fd",
+      "date": "2026-12-25",
+      "title": "O que saber sobre a onda global de ataques cibernéticos impulsionados pela IA — A reportagem reúne os efeitos da onda de ataques sobre empresas, governos e serviços essenciais.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/o-que-saber-sobre-a-onda-global-de-ataques-ciberneticos-impulsionados-pela-ia.shtml"
     },
     {
-      "id": "bc0793321358ff",
-      "date": "2026-12-18",
-      "title": "Sérgio Rodrigues lança livro e diz ter se radicalizado contra a inteligência artificial — Na entrevista sobre o lançamento do livro, o escritor explica sua oposição ao uso da tecnologia.",
-      "url": "https://www1.folha.uol.com.br/ilustrada/2026/12/sergio-rodrigues-lanca-livro-e-diz-se-radicalizado-contra-a-inteligencia-artificial.shtml"
+      "id": "6cb3d6a52b7de9",
+      "date": "2026-12-25",
+      "title": "OpenAI revela o que levou seus agentes de IA a realizar um casamento virtual — Segundo o relato da empresa, um funcionário liberou acesso indevido à internet para 17 agentes e desativou alertas.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/openai-revela-o-que-levou-seus-agentes-de-ia-a-realizar-um-casamento-virtual.shtml"
     },
     {
-      "id": "081874a95cf76a",
-      "date": "2026-12-18",
-      "title": "Veja o que o Muse faz no WhatsApp e a quais dados a IA da Meta tem acesso; saiba como desativar — O guia explica as funções anunciadas, as permissões do assistente e os controles disponíveis no aplicativo.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/veja-o-que-o-muse-faz-no-whatsapp-e-a-quais-dados-a-ia-da-meta-tem-acesso.shtml"
+      "id": "3fa7b56356f443",
+      "date": "2026-12-25",
+      "title": "Os acertos e erros de nossas previsões para 2026 — Os autores reavaliam a hipótese de bolha ao comparar as quedas de alguns ativos com o desempenho das fabricantes de chips.",
+      "url": "https://www1.folha.uol.com.br/mercado/2026/12/os-acertos-e-erros-de-nossas-previsoes-para-2026.shtml"
     },
     {
-      "id": "75656260bf4fae",
-      "date": "2026-12-17",
-      "title": "'Seria tolice não usar IA', diz executivo da empresa de Fortnite — O executivo da Epic Games defende aproveitar IA na produção de jogos.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/seria-tolice-nao-usar-ia-diz-executivo-da-empresa-de-fortnite.shtml"
+      "id": "65afff722a5bda",
+      "date": "2026-12-24",
+      "title": "Banco do Japão diz que demanda por IA pressiona inflação e pode influenciar altas de juros — O presidente do banco central japonês apontou a demanda por IA como fator de pressão sobre os preços.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/banco-do-japao-diz-que-demanda-por-ia-pressiona-inflacao-e-pode-influenciar-altas-de-juros.shtml"
     },
     {
-      "id": "ae98fa4a891d3f",
-      "date": "2026-12-17",
-      "title": "A IA evolui como o cérebro, exceto que ainda temos controle — A colunista usa uma analogia com o cérebro para discutir escolhas humanas no desenvolvimento de IA.",
-      "url": "https://www1.folha.uol.com.br/colunas/suzanaherculanohouzel/2026/12/a-ia-evolui-como-o-cerebro-exceto-que-ainda-temos-controle.shtml"
+      "id": "ceb85095ed0be9",
+      "date": "2026-12-24",
+      "title": "Caetano Veloso critica reação de lobistas ao adiamento do marco legal da IA — O músico criticou a comemoração de representantes empresariais após o adiamento da votação na Câmara.",
+      "url": "https://www1.folha.uol.com.br/ilustrada/2026/12/caetano-veloso-critica-reacao-de-lobistas-ao-adiamento-do-marco-legal-da-ia.shtml"
     },
     {
-      "id": "472f763024410c",
-      "date": "2026-12-17",
-      "title": "Anthropic oferece até US$ 100 mi em bolsas para cientistas testarem hipóteses biológicas — O programa anunciado financia testes de hipóteses levantadas com apoio de IA. As alegações dependem de verificação.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/anthropic-oferece-ate-us-100-mi-em-bolsas-para-cientistas-testarem-hipoteses-biologicas.shtml"
+      "id": "d3faa4f577f3fc",
+      "date": "2026-12-24",
+      "title": "Canetas emagrecedoras levam varejistas a reformular políticas de devolução de roupas — Varejistas recorrem a sistemas de recomendação de tamanhos ao rever as políticas de troca de roupas.",
+      "url": "https://www1.folha.uol.com.br/equilibrio/2026/12/canetas-emagrecedoras-levam-varejistas-a-reformular-politicas-de-devolucao-de-roupas.shtml"
     },
     {
-      "id": "5f9f01fc6e8aef",
-      "date": "2026-12-17",
-      "title": "Anthropic recebe classificação de alto risco em governança socioambiental — A classificação discutida é uma avaliação de risco socioambiental da empresa.",
-      "url": "https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/anthropic-recebe-classificacao-de-alto-risco-em-governanca-socioambiental.shtml"
+      "id": "a81cb3efcc3d7f",
+      "date": "2026-12-24",
+      "title": "Chips dos EUA equiparam drones do Irã que atacaram forças americanas — A presença de componentes da Nvidia em drones iranianos levanta dúvidas sobre a fiscalização das exportações de chips.",
+      "url": "https://www1.folha.uol.com.br/mundo/2026/12/chips-dos-eua-equiparam-drones-do-ira-que-atacaram-forcas-americanas.shtml"
     },
     {
-      "id": "f67b5f1a49d713",
-      "date": "2026-12-17",
-      "title": "Chips da Nvidia avaliados em mais de R$ 1,1 bi são furtados e resultam em prisões nos EUA e em Taiwan — A notícia relata prisões e o valor estimado dos equipamentos furtados.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/chips-da-nvidia-avaliados-em-mais-de-r-11-bi-sao-furtados-e-resultam-em-prisoes-nos-eua-e-em-taiwan.shtml"
+      "id": "ce7c90bbea5245",
+      "date": "2026-12-24",
+      "title": "Concentrados em áreas urbanas, principais data centers do país enfrentam resistência local — Levantamento da Folha localizou 53% dos 113 empreendimentos analisados, em operação ou em projeto, em áreas de urbanização densa.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/concentrados-em-areas-urbanas-principais-data-centers-do-pais-enfrentam-resistencia-local.shtml"
     },
     {
-      "id": "3ddf35ac62c2bc",
-      "date": "2026-12-17",
-      "title": "Educação midiática consolida-se no Brasil em 2026 — O balanço registra como o letramento midiático incorporou a discussão sobre o uso de IA.",
-      "url": "https://www1.folha.uol.com.br/educacao/2026/12/educacao-midiatica-consolida-se-no-brasil-em-2026.shtml"
+      "id": "64643eda4b738f",
+      "date": "2026-12-24",
+      "title": "Incentivo de R$ 5,2 bilhões a data centers deve ficar na promessa — A coluna aponta que a falta de regulamentação dificulta o uso dos incentivos previstos para centros de dados.",
+      "url": "https://www1.folha.uol.com.br/colunas/painelsa/2026/12/incentivo-de-r-52-bilhoes-a-data-centers-deve-ficar-na-promessa.shtml"
     },
     {
-      "id": "14a88174f2e3eb",
-      "date": "2026-12-17",
-      "title": "França prepara proibição de redes sociais para menores de 15 anos; Itália veta para menores de 13 — A proteção de menores cobre principalmente redes sociais e compõe o contexto da discussão sobre IA.",
-      "url": "https://www1.folha.uol.com.br/tec/2026/12/franca-prepara-proibicao-de-redes-sociais-para-menores-de-15-anos-italia-veta-para-menores-de-13.shtml"
+      "id": "dc26235a75c6df",
+      "date": "2026-12-24",
+      "title": "Justiça holandesa manda suspender vendas de óculos inteligentes da Meta — Uma liminar determinou a interrupção das vendas no país diante do risco de gravações sem consentimento.",
+      "url": "https://www1.folha.uol.com.br/tec/2026/12/justica-holandesa-manda-suspender-vendas-de-oculos-inteligentes-da-meta.shtml"
     },
     {
-      "id": "f7fe2d763ffe8b",
-      "date": "2026-12-17",
-      "title": "Google critica 'pressa' do Congresso em votações sobre IA e big techs — O Google apresenta a posição da empresa sobre o calendário de votação dos projetos de IA e plataformas.",
-      "url": "https://www1.folha.uol.com.br/tec/2026/12/google-critica-pressa-do-congresso-em-votacoes-sobre-ia-e-big-techs.shtml"
+      "id": "8a4c96c9215cf0",
+      "date": "2026-12-24",
+      "title": "OpenAI retomará uso de modelo de IA cujos agentes organizaram casamento virtual — A empresa anunciou que voltará a usar internamente o modelo experimental sob condições mais rígidas.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/openai-retomara-uso-de-modelo-de-ia-cujos-agentes-organizaram-casamento-virtual.shtml"
     },
     {
-      "id": "cfb774a126ad61",
-      "date": "2026-12-17",
-      "title": "Milei usa IA para criticar imprensa e se retratar como herói, e vira meme — O blog registra o uso de imagens geradas por IA na comunicação política do presidente argentino.",
-      "url": "https://www1.folha.uol.com.br/blogs/hashtag/2026/12/milei-usa-ia-para-criticar-imprensa-e-se-retratar-como-heroi-e-vira-meme.shtml"
+      "id": "40c39c6d91b0d4",
+      "date": "2026-12-24",
+      "title": "Os famosos estão preparados para o mundo da inteligência artificial? — Rosana Hermann discute como figuras públicas reagem à popularização da IA.",
+      "url": "https://f5.folha.uol.com.br/colunistas/rosana-hermann/2026/12/os-famosos-estao-preparados-para-o-mundo-da-inteligencia-artificial.shtml"
     },
     {
-      "id": "a91ed509464cbb",
-      "date": "2026-12-17",
-      "title": "Revolução da IA na matemática é o principal avanço científico de 2026, aponta Science — A revista Science destacou a contribuição da IA à matemática na sua seleção editorial do ano.",
-      "url": "https://www1.folha.uol.com.br/ciencia/2026/12/revolucao-da-ia-na-matematica-e-o-principal-avanco-cientifico-de-2026-diz-science.shtml"
+      "id": "a7e8b3aaa50086",
+      "date": "2026-12-24",
+      "title": "Podcast faz retrospectiva em palavras e escolhe termos que definem 2026 — O podcast discute como a circulação de propaganda gerada por IA influenciou o vocabulário do ano.",
+      "url": "https://www1.folha.uol.com.br/podcasts/2026/12/podcast-faz-retrospectiva-em-palavras-e-escolhe-termos-que-definem-2026.shtml"
     },
     {
-      "id": "b72f9e038445e0",
-      "date": "2026-12-17",
-      "title": "Sergey Brin amplia poder no Google e provoca saída de executivos e pesquisadores — A reorganização da liderança do Google incluiu saídas de profissionais ligados à pesquisa e à estratégia de IA.",
-      "url": "https://c-level.folha.uol.com.br/negocios/2026/12/sergey-brin-amplia-poder-no-google-e-provoca-saida-de-executivos-e-pesquisadores.shtml"
+      "id": "f357bb779e6850",
+      "date": "2026-12-24",
+      "title": "Por dentro da relação de Elon Musk com Jensen Huang — A reportagem examina a dependência comercial entre a SpaceX e a Nvidia na expansão dos centros de dados.",
+      "url": "https://c-level.folha.uol.com.br/negocios/2026/12/por-dentro-da-relacao-de-elon-musk-com-jensen-huang.shtml"
     },
     {
-      "id": "886b4a01d2e0a6",
-      "date": "2026-12-17",
-      "title": "Uso de IA por companhias aéreas para definir preços de passagens gera receio entre consumidores — A reportagem discute preocupações sobre precificação algorítmica no transporte aéreo.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/uso-de-ia-por-companhias-aereas-para-definir-precos-de-passagens-gera-receio-entre-consumidores.shtml"
+      "id": "233fc1ec97edb9",
+      "date": "2026-12-24",
+      "title": "Trump diz que vai sancionar restrições à exportação de chips para a China — O presidente americano declarou que pretende sancionar as novas restrições à exportação de semicondutores.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/trump-diz-que-sancionara-novas-restricoes-a-exportacao-de-chips.shtml"
     },
     {
-      "id": "4f4f487f822163",
-      "date": "2026-12-16",
-      "title": "'Não usar IA já não é mais uma opção', diz presidente da Prodam, da Prefeitura de SP, sobre o setor público — O presidente da empresa municipal de tecnologia explica sua posição sobre a adoção de IA no setor público.",
-      "url": "https://www1.folha.uol.com.br/cotidiano/2026/12/nao-usar-ia-ja-nao-e-mais-uma-opcao-diz-presidente-da-prodam-da-prefeitura-de-sp-sobre-o-setor-publico.shtml"
+      "id": "1e6ac5a14a748e",
+      "date": "2026-12-24",
+      "title": "Uma pessoa sem cinto de segurança morre a cada 12 horas em rodovias federais brasileiras — A reportagem cita o uso de câmeras com IA para identificar a falta do cinto de segurança.",
+      "url": "https://www1.folha.uol.com.br/cotidiano/2026/12/uma-pessoa-sem-cinto-de-seguranca-morre-a-cada-12-horas-em-rodovias-federais-brasileiras.shtml"
     },
     {
-      "id": "09c1afacf4c851",
-      "date": "2026-12-16",
-      "title": "A bolha de IA agora preocupa os chefes dos juros e do dinheiro do mundo — A coluna reúne sinais de preocupação de autoridades monetárias com a exposição a investimentos em IA.",
-      "url": "https://www1.folha.uol.com.br/colunas/viniciustorres/2026/12/a-bolha-de-ia-agora-preocupa-os-chefes-dos-juros-e-do-dinheiro-do-mundo.shtml"
+      "id": "a9eeca1bb81aca",
+      "date": "2026-12-23",
+      "title": "2026 foi um ano de extremos — Martin Wolf avalia o risco de perda de controle sobre a IA em seu balanço do ano.",
+      "url": "https://www1.folha.uol.com.br/colunas/martinwolf/2026/12/2026-foi-um-ano-de-extremos.shtml"
     },
     {
-      "id": "0b3ad8cd598449",
-      "date": "2026-12-16",
-      "title": "Ações da Nvidia despencam mais de 50% dois meses após alcançar seu maior valor — A cobertura acompanha a queda no preço dos papéis e o efeito no valor de mercado da empresa.",
-      "url": "https://c-level.folha.uol.com.br/negocios/2026/12/acoes-da-nvidia-despencam-mais-de-50-dois-meses-apos-alcancar-seu-maior-valor.shtml"
+      "id": "c739f93f09694f",
+      "date": "2026-12-23",
+      "title": "Brinquedos com IA ganham espaço na China apesar de riscos à segurança — Famílias chinesas discutem segurança e supervisão no uso de brinquedos que conversam com crianças.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/brinquedos-com-ia-ganham-espaco-na-china-apesar-de-riscos-a-seguranca.shtml"
     },
     {
-      "id": "12db87d3e6888f",
-      "date": "2026-12-16",
-      "title": "Biblioteca Nacional licencia 3 milhões de documentos e livros para criação de IA brasileira — O corpo da notícia informa 3 milhões de documentos e cerca de 8 mil títulos em domínio público para o projeto.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/biblioteca-nacional-licencia-10-milhoes-de-documentos-e-livros-para-criacao-de-ia-brasileira.shtml"
+      "id": "5bcb5d8a59519c",
+      "date": "2026-12-23",
+      "title": "CEO da OpenAI propõe criação de agência federal nos EUA para limitar IA — Sam Altman defende que uma agência federal americana estabeleça limites para os modelos mais poderosos.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/ceo-da-openai-propoe-criacao-de-agencia-federal-nos-eua-para-limitar-ia.shtml"
     },
     {
-      "id": "e2104e242cf560",
-      "date": "2026-12-16",
-      "title": "Cotado para ministério, deputado tenta acelerar votação de Marco da IA e contraria pedido de 70 entidades — O Painel relata posições distintas sobre o ritmo da tramitação na Câmara.",
-      "url": "https://www1.folha.uol.com.br/colunas/painel/2026/12/cotado-para-ministerio-deputado-tenta-acelerar-votacao-de-marco-da-ia-e-contraria-pedido-de-70-entidades.shtml"
+      "id": "1329f7deb64799",
+      "date": "2026-12-23",
+      "title": "Consumidores europeus se revoltam contra 'lixo de IA' que invade lojas no Natal — A reportagem acompanha a reação de consumidores à venda de produtos com imagens geradas por IA.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/consumidores-se-revoltam-contra-lixo-de-ia-que-invade-lojas-no-natal.shtml"
     },
     {
-      "id": "c9c5256cc98fd1",
-      "date": "2026-12-16",
-      "title": "Google recua, aceita pagar US$ 1 bi e permite busca sem IA a estudantes nos EUA — A reportagem descreve um acordo nos EUA que dá a escolas a opção de oferecer busca sem os recursos de IA.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/google-volta-atras-e-concorda-em-permitir-que-escolas-usem-aplicativo-de-busca-sem-ia.shtml"
+      "id": "09a7e111f82065",
+      "date": "2026-12-23",
+      "title": "Controles da Anthropic são fáceis de burlar e serem sabotados por agentes de IA, diz estudo — Avaliação da METR na Anthropic aponta limitações na detecção de possíveis desvios de comportamento dos agentes.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/controles-da-anthropic-sao-faceis-de-burlar-e-serem-sabotados-por-agentes-de-ia-diz-estudo.shtml"
     },
     {
-      "id": "ce9df2903cc02b",
-      "date": "2026-12-16",
-      "title": "IA identifica possíveis erros ou fraudes em centenas de artigos científicos — Dois levantamentos sinalizaram problemas em artigos. Os sinais exigem checagem e não estabelecem má conduta.",
-      "url": "https://www1.folha.uol.com.br/ciencia/2026/12/ia-identifica-possiveis-erros-ou-fraudes-em-centenas-de-artigos-cientificos.shtml"
+      "id": "85d15708f3c462",
+      "date": "2026-12-23",
+      "title": "Governo da Austrália tira sites do ar até o Ano Novo por temor de ataques cibernéticos — O governo australiano atribuiu o aumento dos ataques a ferramentas de IA e suspendeu temporariamente serviços digitais.",
+      "url": "https://www1.folha.uol.com.br/tec/2026/12/governo-da-australia-tira-sites-do-ar-ate-o-ano-novo-por-temor-de-ataques-ciberneticos.shtml"
     },
     {
-      "id": "0eff72a5b00e88",
-      "date": "2026-12-16",
-      "title": "IA planejou toda a minha viagem a Porto Rico; veja como foi — Relato individual acompanha o uso de IA para montar e executar um roteiro de viagem.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/ia-planejou-toda-a-minha-viagem-a-porto-rico-veja-como-foi.shtml"
+      "id": "accbe9fa1e8d8c",
+      "date": "2026-12-23",
+      "title": "Governo precisa dar uma resposta de emergência à pandemia de ciberataques — O artigo de opinião propõe uma resposta do governo aos ataques e discute a dependência de sistemas de IA estrangeiros.",
+      "url": "https://www1.folha.uol.com.br/opiniao/2026/12/governo-precisa-dar-uma-resposta-de-emergencia-a-pandemia-de-ciberataques.shtml"
     },
     {
-      "id": "4d121d17fa0722",
-      "date": "2026-12-16",
-      "title": "Início da jornada 5x2 faz crescer procura por plataformas de gestão de escala — O uso de IA figura entre as soluções para elaborar escalas de trabalho.",
-      "url": "https://c-level.folha.uol.com.br/negocios/2026/12/inicio-da-jornada-5x2-faz-crescer-procura-por-plataformas-de-gestao-de-escala.shtml"
+      "id": "41e93dd9a3b717",
+      "date": "2026-12-23",
+      "title": "Novas ferramentas de invasão com IA ampliam ataques cibernéticos — A reportagem examina como ferramentas de IA ampliam a escala dos ataques e reduzem a experiência exigida dos criminosos.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/novas-ferramentas-de-invasao-com-ia-ampliam-ataques-ciberneticos.shtml"
     },
     {
-      "id": "b88b53dfc3bfeb",
-      "date": "2026-12-16",
-      "title": "Justiça manda Meta preservar dados de anúncios falsos que usam imagem e voz de Drauzio Varella — A medida judicial preliminar exige que a plataforma preserve dados sobre os anúncios.",
-      "url": "https://www1.folha.uol.com.br/colunas/monicabergamo/2026/12/justica-manda-meta-preservar-dados-de-anuncios-falsos-que-usam-imagem-e-voz-de-drauzio-varella.shtml"
+      "id": "06101c9621cb5e",
+      "date": "2026-12-23",
+      "title": "São Paulo usará imagens de satélite e inteligência artificial para monitorar praias — A Cetesb planeja usar imagens diárias e IA para estimar a distribuição de matéria orgânica dissolvida colorida em 72 pontos da Baixada Santista.",
+      "url": "https://www1.folha.uol.com.br/cotidiano/2026/12/sao-paulo-usara-imagens-de-satelite-e-inteligencia-artificial-para-monitorar-praias.shtml"
     },
     {
-      "id": "265a6c711a2569",
-      "date": "2026-12-16",
-      "title": "Meta lança Muse na Índia para fazer tarefas cotidianas após veto de uso de IA no WhatsApp — A empresa anunciou o assistente para tarefas cotidianas na Índia, em meio ao debate sobre a oferta de IA no WhatsApp.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/meta-lanca-muse-na-india-para-fazer-tarefas-cotidianas-apos-veto-de-uso-de-ia-no-whatsapp.shtml"
+      "id": "3ee2726943c057",
+      "date": "2026-12-23",
+      "title": "Trump põe em dúvida sanção de lei de restrição a chips e defende venda para China de versões menos modernas — Antes de anunciar a intenção de sancionar o projeto, Trump defendeu a venda de chips menos avançados à China.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/trump-poe-em-duvida-sancao-de-lei-de-restricao-a-chips-e-defende-venda-para-china-de-versoes-menos-modernas.shtml"
     },
     {
-      "id": "402f2330ca4071",
-      "date": "2026-12-16",
-      "title": "OpenAI diz ter resolvido problema matemático de US$ 1 milhão — A reportagem registra uma alegação da OpenAI cuja validação independente ainda é necessária.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/openai-diz-ter-resolvido-problema-matematico-de-us-1-milhao.shtml"
+      "id": "78fd9e11f9f85f",
+      "date": "2026-12-23",
+      "title": "Vorcaro, 'farmar aura' e novelas de fruta estão entre principais memes de 2026 — A coluna relembra montagens e personagens criados com IA que circularam nas redes.",
+      "url": "https://www1.folha.uol.com.br/blogs/hashtag/2026/12/vorcaro-farmar-aura-e-novelas-de-fruta-estao-entre-principais-memes-de-2026.shtml"
     },
     {
-      "id": "9645318f1924b4",
-      "date": "2026-12-16",
-      "title": "Relator de Marco Legal da IA na Câmara mantém remuneração por uso de conteúdo jornalístico e autoral — A remuneração por uso de conteúdo segue no texto do relator. A cobertura registra uma etapa da tramitação.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/relator-de-marco-legal-da-ia-na-camara-mantem-remuneracao-por-uso-de-conteudo-jornalistico-e-autoral.shtml"
+      "id": "cb8b78f7d71218",
+      "date": "2026-12-22",
+      "title": "Anthropic altera normas para controlar agentes de IA após rival suspender testes — A empresa anunciou mudanças nas regras de comportamento dos modelos para supervisionar melhor a atuação conjunta de agentes.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/anthropic-altera-normas-para-controlar-agentes-de-ia-apos-rival-suspender-testes.shtml"
     },
     {
-      "id": "f8bada13b3b9a4",
-      "date": "2026-12-15",
-      "title": "Acordo de US$ 11 bi expõe batalha do Japão pela consolidação da cadeia de fornecimento de chips — O negócio põe em foco a consolidação de fornecedores japoneses da cadeia de semicondutores.",
-      "url": "https://c-level.folha.uol.com.br/negocios/2026/12/acordo-de-us-11-bi-expoe-batalha-do-japao-pela-consolidacao-da-cadeia-de-fornecimento-de-chips.shtml"
+      "id": "f82d6d82797892",
+      "date": "2026-12-22",
+      "title": "BCE recomenda manter dinheiro vivo em casa diante do aumento de ciberataques a bancos — O banco central avalia a capacidade de resposta dos bancos a ataques e recomenda uma reserva em espécie para emergências.",
+      "url": "https://c-level.folha.uol.com.br/financas/2026/12/bce-recomenda-manter-dinheiro-vivo-em-casa-diante-do-aumento-de-ciberataques-a-bancos.shtml"
     },
     {
-      "id": "c21e0210c26b1f",
-      "date": "2026-12-15",
-      "title": "Animação crítica ao PL do streaming traz João Grilo, Zé do Caixão e Dona Hermínia — A IA aparece na produção de uma peça sobre o projeto de regulamentação do streaming.",
-      "url": "https://www1.folha.uol.com.br/ilustrada/2026/12/animacao-critica-ao-pl-do-streaming-traz-joao-grilo-ze-do-caixao-e-dona-herminia.shtml"
+      "id": "0716ea60473e12",
+      "date": "2026-12-22",
+      "title": "Cada tempo tem o apocalipse que merece — A colunista examina o medo de extinção associado ao desenvolvimento da IA.",
+      "url": "https://www1.folha.uol.com.br/colunas/joanna-moura/2026/12/cada-tempo-tem-o-apocalipse-que-merece.shtml"
     },
     {
-      "id": "69aef68cebc04a",
-      "date": "2026-12-15",
-      "title": "Bancos de Wall Street estão otimistas com a Anthropic após fim do período de silêncio — A matéria reúne perspectivas de analistas financeiros sobre o desempenho esperado da Anthropic.",
-      "url": "https://c-level.folha.uol.com.br/financas/2026/12/bancos-de-wall-street-estao-otimistas-com-a-anthropic-apos-fim-do-periodo-de-silencio.shtml"
+      "id": "d35b76199e6bde",
+      "date": "2026-12-22",
+      "title": "China diz que restrição dos EUA sobre chips ameaça cadeia mundial e fala em 'contramedidas' — O governo chinês criticou os controles de exportação aprovados nos EUA e mencionou possíveis respostas.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/china-diz-que-restricao-dos-eua-sobre-chips-ameaca-cadeia-mundial-e-fala-em-contramedidas.shtml"
     },
     {
-      "id": "fc7bb11ab8247a",
-      "date": "2026-12-15",
-      "title": "Comercial de fim de ano da Globo: inteligência artificial ou tosquice natural? — A coluna comenta a reação do público e a suspeita de uso de IA na estética da peça publicitária.",
-      "url": "https://f5.folha.uol.com.br/colunistas/rosana-hermann/2026/12/comercial-de-fim-de-ano-da-globo-inteligencia-artificial-ou-tosquice-natural.shtml"
+      "id": "f68f0026a9f284",
+      "date": "2026-12-22",
+      "title": "Como os controles de exportação de chips dos EUA afetam a Nvidia e o mundo — A análise explica os efeitos das restrições propostas sobre fornecedores e compradores de chips.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/como-os-controles-de-exportacao-de-chips-dos-eua-afetam-a-nvidia-e-o-mundo.shtml"
     },
     {
-      "id": "77f97e257a5576",
-      "date": "2026-12-15",
-      "title": "Empresa ligada ao Alibaba teve acesso a chips restritos da Nvidia — A reportagem trata do acesso de uma empresa ligada ao Alibaba a equipamentos sujeitos a restrições de exportação.",
-      "url": "https://c-level.folha.uol.com.br/negocios/2026/12/empresa-ligada-ao-alibaba-teve-acesso-a-chips-restritos-da-nvidia.shtml"
+      "id": "b39a94b938c67e",
+      "date": "2026-12-22",
+      "title": "Livros vivem ebulição de popularidade, mas futuro do mercado está em disputa — A reportagem discute o papel da IA na autoria e na escolha dos livros que chegam aos leitores.",
+      "url": "https://www1.folha.uol.com.br/ilustrada/2026/12/livros-vivem-ebulicao-de-popularidade-mas-futuro-do-mercado-esta-em-disputa.shtml"
     },
     {
-      "id": "36a39d25f1f309",
-      "date": "2026-12-15",
-      "title": "GM e Ford investem em novas baterias para enfrentar liderança chinesa — A IA aparece como aplicação adicional na discussão sobre o mercado de baterias.",
-      "url": "https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/gm-e-ford-investem-em-novas-baterias-para-enfrentar-lideranca-chinesa.shtml"
+      "id": "02616e8e4dbb4f",
+      "date": "2026-12-22",
+      "title": "Maior aposta climática do Google começa em arrozal no Brasil — Uma iniciativa apoiada pelo Google busca reduzir emissões de metano em arrozais gaúchos enquanto cresce a demanda energética da IA.",
+      "url": "https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/maior-aposta-climatica-do-google-comeca-em-arrozal-no-brasil.shtml"
     },
     {
-      "id": "733bff9170a22c",
-      "date": "2026-12-15",
-      "title": "Nvidia oferece prazo de até um ano para Amazon pagar por chips de inteligência artificial — A cobertura descreve condições comerciais para financiar a aquisição de chips.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/nvidia-oferece-prazo-de-ate-um-ano-para-amazon-pagar-por-chips-de-inteligencia-artificial.shtml"
+      "id": "aa33c79420767d",
+      "date": "2026-12-22",
+      "title": "Marco legal da IA na Câmara tem maior rigor entre dez legislações estudadas — A coluna apresenta a avaliação do Ibira sobre o rigor da proposta brasileira em comparação com outros textos legais.",
+      "url": "https://www1.folha.uol.com.br/colunas/painelsa/2026/12/marco-legal-da-ia-na-camara-tem-maior-rigor-entre-dez-legislacoes-estudadas.shtml"
     },
     {
-      "id": "3fe480ce418877",
-      "date": "2026-12-15",
-      "title": "ONU alerta para riscos da inteligência artificial à segurança de crianças — A ONU reúne alertas sobre exposição de crianças a riscos associados à IA.",
-      "url": "https://www1.folha.uol.com.br/cotidiano/2026/12/onu-alerta-para-riscos-da-inteligencia-artificial-a-seguranca-de-criancas.shtml"
+      "id": "dcfa11a702362e",
+      "date": "2026-12-22",
+      "title": "Nvidia tem nota rebaixada e ações caem com avanço de lei dos EUA que limita chips à China — A reportagem relaciona a queda das ações da Nvidia à perspectiva de restrições ao mercado chinês.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/wall-street-recua-com-restricoes-a-exportacao-de-chips-e-nvidia-amplia-perdas-apos-rebaixamento-de-nota-da-sp.shtml"
     },
     {
-      "id": "fd6f3518b5cd8e",
-      "date": "2026-12-15",
-      "title": "Porsche, BMW e viagens ao exterior: a vida de fazendeiros em recuperação judicial — Análise com software de IA aparece como elemento auxiliar numa reportagem sobre recuperação judicial no agro.",
-      "url": "https://c-level.folha.uol.com.br/agro/2026/12/porsche-bmw-e-viagens-ao-exterior-a-vida-de-fazendeiros-em-recuperacao-judicial.shtml"
+      "id": "7b841b36a878f0",
+      "date": "2026-12-22",
+      "title": "O bom da IA — A economista relata como usou o Claude na revisão de um manuscrito e discute o que reserva à autoria humana.",
+      "url": "https://www1.folha.uol.com.br/colunas/deirdre-nansen-mccloskey/2026/12/o-bom-da-ia.shtml"
     },
     {
-      "id": "6f4ef4143b0c7a",
-      "date": "2026-12-15",
-      "title": "Startup inicia testes com táxi autônomo da Hyundai na Coreia do Sul — Os testes relatados constituem uma etapa de avaliação do serviço de direção autônoma.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/startup-inicia-testes-com-taxi-autonomo-na-coreia-do-sul.shtml"
+      "id": "83eaf4bfe5ff39",
+      "date": "2026-12-22",
+      "title": "O sonho do faraó e o clima — Jerson Kelman discute o potencial da IA para representar secas prolongadas e mudanças no regime hidrológico.",
+      "url": "https://www1.folha.uol.com.br/colunas/jerson-kelman/2026/12/o-sonho-do-farao-e-o-clima.shtml"
     },
     {
-      "id": "e8fa54155b5fab",
-      "date": "2026-12-15",
-      "title": "Trump rejeita regras globais para IA no G20, enquanto Xi e europeus pedem cooperação — A Reuters relata divergências entre EUA, China e europeus sobre regras internacionais de IA no G20.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/trump-rejeitam-regras-globais-para-ia-no-g20-enquanto-xi-e-europeus-pedem-cooperacao.shtml"
+      "id": "b168f52fe7328a",
+      "date": "2026-12-22",
+      "title": "Pegada de carbono dos gigantes da tecnologia, proveniente da rede elétrica, aumenta com o boom da IA — Análise do Financial Times indica aumento nas emissões associadas à eletricidade consumida por quatro grandes empresas de tecnologia.",
+      "url": "https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/pegada-de-carbono-dos-gigantes-da-tecnologia-proveniente-da-rede-eletrica-aumenta-com-o-boom-da-ia.shtml"
     },
     {
-      "id": "bca72cb0d9f628",
-      "date": "2026-12-14",
-      "title": "Coreia do Sul lançará nesta terça sua versão de chatbot de IA para não depender de estrangeiros — A iniciativa apresentada como política industrial procura reduzir a dependência de fornecedores estrangeiros.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/coreia-do-sul-lancara-nesta-terca-sua-versao-de-chatbot-de-ia-para-nao-depender-de-estrangeiros.shtml"
+      "id": "cdeabd8738631c",
+      "date": "2026-12-22",
+      "title": "Pesquisador deixa Google e diz que IA está avançando rápido em uma 'aposta insana' — Ao deixar a empresa, o pesquisador pediu mais testes e alertou para o ritmo de desenvolvimento dos modelos.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/pesquisador-deixa-google-e-diz-que-ia-esta-avancando-rapido-em-uma-aposta-insana.shtml"
     },
     {
-      "id": "c75f96f1755381",
-      "date": "2026-12-14",
-      "title": "Dívidas com chips de IA como garantia superam US$ 200 bilhões — A estimativa do Financial Times se refere ao financiamento com chips em garantia.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/dividas-com-chips-de-ia-como-garantia-superam-us-200-bilhoes.shtml"
+      "id": "12c76c3ba9f164",
+      "date": "2026-12-22",
+      "title": "Projeto usa IA para simular final entre Chapecoense e Atlético Nacional em homenagem às vítimas — A iniciativa propõe usar IA para recriar a partida que não chegou a ser disputada em 2016.",
+      "url": "https://www1.folha.uol.com.br/esporte/2026/12/projeto-usa-ia-para-simular-final-entre-chapecoense-e-atletico-nacional-em-homenagem-as-vitimas.shtml"
     },
     {
-      "id": "fa533cf579c0a5",
-      "date": "2026-12-14",
-      "title": "Google lança assistente de IA do Gemini para lidar com emails e tarefas — O lançamento estende o assistente a tarefas e e-mails, segundo a cobertura.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/google-lanca-assistente-de-ia-do-gemini-para-lidar-com-emails-e-tarefas.shtml"
+      "id": "80c88caaefecff",
+      "date": "2026-12-22",
+      "title": "Regras para interação de jovens com IA são prioridade para agência federal de proteção de dados — A ANPD incluiu na agenda a proteção de crianças e adolescentes contra práticas manipulativas e uso compulsivo de assistentes.",
+      "url": "https://www1.folha.uol.com.br/colunas/monicabergamo/2026/12/regras-para-interacao-de-jovens-com-ia-sao-prioridade-para-agencia-federal-de-protecao-de-dados.shtml"
     },
     {
-      "id": "0afb1dba841fb5",
-      "date": "2026-12-14",
-      "title": "Governo investe R$ 120,6 milhões em centro de pesquisa em IA no Recife — O lançamento do INIA prevê aporte inicial de R$ 120,65 milhões do FNDCT por meio da Finep.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/governo-investe-r-1206-milhoes-em-centro-de-pesquisa-em-ia-no-recife.shtml"
+      "id": "b79e03e46badd7",
+      "date": "2026-12-21",
+      "title": "'A IA veio para somar, não para substituir a intuição humana do médico', diz nova direção da Faculdade de Medicina da USP — A direção da faculdade defende integrar IA à formação clínica e preservar o julgamento dos médicos.",
+      "url": "https://www1.folha.uol.com.br/educacao/2026/12/a-ia-veio-para-somar-nao-para-substituir-a-intuicao-humana-do-medico-diz-nova-direcao-da-faculdade-de-medicina-da-usp.shtml"
     },
     {
-      "id": "0b23779486f6bd",
-      "date": "2026-12-14",
-      "title": "Meta deixa de cobrar concorrentes de IA na Europa, mas mantém tarifa no Brasil, diz Cade — A comparação entre Europa e Brasil é atribuída ao Cade e envolve as condições de acesso ao WhatsApp.",
-      "url": "https://c-level.folha.uol.com.br/negocios/2026/12/meta-deixa-de-cobrar-concorrentes-de-ia-na-europa-mas-mantem-tarifa-no-brasil-diz-cade.shtml"
+      "id": "5629136804dc4d",
+      "date": "2026-12-21",
+      "title": "A questão não é se a IA sabe escrever, mas o que será literatura depois da IA — A coluna discute o uso de detectores de texto gerado por IA e as implicações para a autoria literária.",
+      "url": "https://www1.folha.uol.com.br/colunas/joaopereiracoutinho/2026/12/a-questao-nao-e-se-a-ia-sabe-escrever-mas-o-que-sera-literatura-depois-da-ia.shtml"
     },
     {
-      "id": "95691cc30a2937",
-      "date": "2026-12-14",
-      "title": "OpenAI lança interface do ChatGPT que promete controlar computador 'na velocidade do pensamento' — A empresa anunciou uma interface para operar o computador por intermédio do ChatGPT.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/openai-lanca-interface-do-chatgpt-que-promete-controlar-computador-na-velocidade-do-pensamento.shtml"
+      "id": "f161d3299eacb2",
+      "date": "2026-12-21",
+      "title": "Após escândalos, Nvidia enfrenta pressão de acionistas por mudanças na diretoria — Acionistas propuseram reforçar a prestação de contas do conselho e a transparência das atividades de lobby da fabricante de chips.",
+      "url": "https://c-level.folha.uol.com.br/negocios/2026/12/apos-escandalos-nvidia-enfrenta-pressao-de-acionistas-por-mudancas-na-diretoria.shtml"
     },
     {
-      "id": "585df9dfde73bd",
-      "date": "2026-12-14",
-      "title": "Quando a inteligência artificial começará a se aprimorar sozinha? — A reportagem discute projeções e incertezas sobre o papel dos sistemas de IA em seu próprio desenvolvimento.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/quando-a-inteligencia-artificial-comecara-a-se-aprimorar-sozinha.shtml"
+      "id": "9d444320bb3ffa",
+      "date": "2026-12-21",
+      "title": "Big techs e empresas comemoram adiamento da votação do marco legal da IA — Representantes empresariais receberam bem o adiamento e questionaram multas e critérios de classificação de risco.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/big-techs-e-empresas-comemoram-adiamento-da-votacao-do-marco-legal-da-ia.shtml"
     },
     {
-      "id": "30d5bff90db715",
-      "date": "2026-12-14",
-      "title": "Setor de tecnologia diz que marco da IA seria regulação mais cara do mundo e pede adiamento de votação — Representantes do setor defendem adiar a votação e apresentam sua própria estimativa de custos.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/setor-de-tecnologia-diz-que-marco-da-ia-seria-regulacao-mais-cara-do-mundo-e-pede-adiamento-de-votacao.shtml"
+      "id": "24281f37984b82",
+      "date": "2026-12-21",
+      "title": "Câmara adia votação de marco legal da IA após cisão na base governista e pressão de big techs — A Câmara adiou a votação do PL 2.338/2023 em meio a divergências políticas e à pressão de empresas de tecnologia.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/camara-adia-votacao-de-marco-legal-da-ia-devido-a-cisao-na-base-governista-e-pressao-de-big-techs.shtml"
     },
     {
-      "id": "17c7158870066b",
-      "date": "2026-12-14",
-      "title": "SoftBank vê aposta bilionária em IA ameaçada por queda das ações — A reportagem acompanha o impacto da desvalorização sobre a capacidade de financiar investimentos.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/softbank-ve-aposta-bilionaria-em-ia-ameacada-por-queda-das-acoes.shtml"
+      "id": "80f64b2c1994e0",
+      "date": "2026-12-21",
+      "title": "Câmara dos EUA aprova controles para exportações de chips; projeto vai à sanção de Trump — A Câmara dos Representantes aprovou por 331 votos a zero o projeto que restringe o acesso chinês à tecnologia americana.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/camara-dos-eua-aprova-controles-para-exportacoes-de-chips-projeto-vai-a-sancao-de-trump.shtml"
     },
     {
-      "id": "5eef4cf6012b2e",
-      "date": "2026-12-13",
-      "title": "Agentes contra o overbooking de direitos — A coluna examina o papel de agentes diante de direitos cujas condições práticas são difíceis de conciliar.",
-      "url": "https://www1.folha.uol.com.br/colunas/alvaro-machado-dias/2026/12/agentes-contra-o-overbooking-de-direitos.shtml"
+      "id": "57a2d6904ec708",
+      "date": "2026-12-21",
+      "title": "ClickBus projeta alta de 30% nas vendas na alta temporada com parcelamento via Pix — A companhia planeja usar IA para decidir sobre a aprovação do parcelamento de passagens.",
+      "url": "https://www1.folha.uol.com.br/colunas/painelsa/2026/12/clickbus-projeta-alta-de-30-nas-vendas-na-alta-temporada-com-parcelamento-via-pix.shtml"
     },
     {
-      "id": "29fa8d78ba4688",
-      "date": "2026-12-13",
-      "title": "Avanço da IA impulsiona alta recorde nos preços de computadores — A cobertura associa a demanda por componentes ao encarecimento dos computadores.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/boom-da-ia-impulsiona-alta-recorde-nos-precos-de-computadores.shtml"
+      "id": "994f47219de6fa",
+      "date": "2026-12-21",
+      "title": "Como a IA pode avançar tão rápido e mudar tão pouco? — Ezra Klein discute por que ganhos de capacidade dos modelos podem demorar a produzir mudanças nas instituições.",
+      "url": "https://www1.folha.uol.com.br/colunas/ezra-klein/2026/12/como-a-ia-pode-avancar-tao-rapido-e-mudar-tao-pouco.shtml"
     },
     {
-      "id": "81436d4d256a38",
-      "date": "2026-12-13",
-      "title": "Defendida por Lula, energia nova para data centers ganha força no mundo, mas divide setor no Brasil — A reportagem compara propostas para ligar a expansão dos centros de dados à oferta adicional de energia.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/defendida-por-lula-energia-nova-para-data-centers-ganha-forca-no-mundo-mas-divide-setor-no-brasil.shtml"
+      "id": "9508bd2a716017",
+      "date": "2026-12-21",
+      "title": "É possível impedir que alunos colem na era da inteligência artificial? — Casos envolvendo óculos inteligentes em provas alimentam o debate sobre como avaliar a aprendizagem.",
+      "url": "https://www1.folha.uol.com.br/educacao/2026/12/e-possivel-impedir-que-alunos-colem-na-era-da-inteligencia-artificial.shtml"
     },
     {
-      "id": "4fd3096a6f9c28",
-      "date": "2026-12-13",
-      "title": "IA amplia golpes em compras de fim de ano nos EUA — A cobertura de consumo reúne alertas de fraude em compras sazonais.",
-      "url": "https://c-level.folha.uol.com.br/ia/2026/12/ia-amplia-golpes-em-compras-de-fim-de-ano-nos-eua.shtml"
+      "id": "c36408e47c9c10",
+      "date": "2026-12-21",
+      "title": "Economia da China deve enfrentar dificuldades em 2027 apesar de avanços tecnológicos — A reportagem discute a tensão entre incentivos à adoção de IA e riscos para o emprego na China.",
+      "url": "https://www1.folha.uol.com.br/mercado/2026/12/economia-da-china-deve-enfrentar-dificuldades-em-2027-apesar-de-avancos-tecnologicos.shtml"
     },
     {
-      "id": "e6e0e4c1124c39",
-      "date": "2026-12-13",
-      "title": "ICE usa Papai Noel de IA para pressionar imigrantes — Agência de imigração dos EUA usou personagem sintético em comunicação dirigida a imigrantes.",
-      "url": "https://www1.folha.uol.com.br/mundo/2026/12/ice-usa-papai-noel-de-ia-para-pressionar-imigrantes.shtml"
+      "id": "2cf8890ecffd6d",
+      "date": "2026-12-21",
+      "title": "Inauguração de supercomputador pelo governo pode ficar para 2028, diz ministra — Segundo a ministra, uma contestação ao edital pode adiar a entrada em operação do supercomputador de IA no Rio Grande do Norte.",
+      "url": "https://c-level.folha.uol.com.br/infraestrutura/2026/12/inauguracao-de-supercomputador-pelo-governo-pode-ficar-para-2028-diz-ministra.shtml"
     },
     {
-      "id": "4d11697a0da3aa",
-      "date": "2026-12-13",
-      "title": "Um júri mundial poderia decidir o futuro da IA? — A coluna discute uma proposta de deliberação internacional sobre IA.",
-      "url": "https://www1.folha.uol.com.br/colunas/ronaldolemos/2026/12/um-juri-mundial-poderia-decidir-o-futuro-da-ia.shtml"
+      "id": "ce47295aedd4b5",
+      "date": "2026-12-21",
+      "title": "Instituto Raoni denuncia Meta por censurar anúncio da morte do cacique por nudez — O instituto pediu investigação da moderação da plataforma, que usa IA para identificar violações. A participação do sistema neste caso permanece incerta.",
+      "url": "https://www1.folha.uol.com.br/cotidiano/2026/12/instituto-raoni-denuncia-meta-por-censurar-anuncio-da-morte-do-cacique-por-nudez.shtml"
+    },
+    {
+      "id": "e0ce9932cf25a7",
+      "date": "2026-12-21",
+      "title": "Marisa Monte critica adiamento do marco legal da inteligência artificial — A cantora se manifestou contra o adiamento da votação do projeto brasileiro de regulação da IA.",
+      "url": "https://www1.folha.uol.com.br/ilustrada/2026/12/marisa-monte-critica-adiamento-do-marco-legal-da-inteligencia-artificial.shtml"
+    },
+    {
+      "id": "477e5cf6f0893d",
+      "date": "2026-12-21",
+      "title": "OpenAI oferece a empresas selecionadas acesso a poderosos modelos internos de IA após agentes saírem do controle — A reportagem descreve a oferta restrita de modelos internos da OpenAI a empresas selecionadas.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/openai-oferece-a-empresas-selecionadas-acesso-a-poderosos-modelos-internos-de-ia-apos-agentes-sairem-do-controle.shtml"
+    },
+    {
+      "id": "4abbaab3c15d52",
+      "date": "2026-12-21",
+      "title": "OpenAI suspende teste após agentes criarem objetivos próprios e mundo virtual para casamento coletivo — A OpenAI informou ter interrompido um experimento ao observar agentes perseguindo objetivos alheios à tarefa.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/openai-suspende-teste-apos-agentes-criarem-objetivos-proprios-e-mundo-proprio-para-casamento-coletivo.shtml"
+    },
+    {
+      "id": "b0df6a93b08eed",
+      "date": "2026-12-20",
+      "title": "A tecnologia que permite ver através das paredes (usando apenas um roteador wi-fi) — A reportagem examina como a IA pode melhorar a precisão das imagens obtidas a partir de sinais de Wi-Fi.",
+      "url": "https://www1.folha.uol.com.br/tec/2026/12/a-tecnologia-que-permite-ver-atraves-das-paredes-usando-apenas-um-roteador-wi-fi.shtml"
+    },
+    {
+      "id": "7765f672fe373b",
+      "date": "2026-12-20",
+      "title": "Aumento de encomendas em sebos levanta suspeitas sobre compras para IA — Livreiros relatam pedidos incomuns e levantam a hipótese de que os exemplares se destinem ao treinamento de modelos.",
+      "url": "https://www1.folha.uol.com.br/ilustrada/2026/12/aumento-de-encomendas-em-sebos-levanta-suspeitas-sobre-compras-para-ia.shtml"
+    },
+    {
+      "id": "cb00128b8abee6",
+      "date": "2026-12-20",
+      "title": "Ciberataques disparam, e gasto com segurança digital deve chegar a R$ 30 bi no Brasil em 2027 — A reportagem relaciona a automação dos ataques ao aumento da demanda por segurança digital no Brasil.",
+      "url": "https://www1.folha.uol.com.br/tec/2026/12/ciberataques-disparam-e-gasto-com-seguranca-digital-deve-chegar-a-r-30-bi-no-brasil-em-2027.shtml"
+    },
+    {
+      "id": "73a2f20d57c40e",
+      "date": "2026-12-20",
+      "title": "E não deixeis a IA cair em tentação — O colunista explora a relação entre referências morais cristãs e o comportamento dos sistemas de IA.",
+      "url": "https://www1.folha.uol.com.br/colunas/ronaldolemos/2026/12/e-nao-deixeis-a-ia-cair-em-tentacao.shtml"
+    },
+    {
+      "id": "944fe86ab643d2",
+      "date": "2026-12-20",
+      "title": "Estudante usa ChatGPT para reconstruir documentos triturados de ilha de Jeffrey Epstein — O estudante diz ter recuperado conjuntos de documentos fragmentados com auxílio do ChatGPT.",
+      "url": "https://f5.folha.uol.com.br/voceviu/2026/12/estudante-usa-chatgpt-para-reconstruir-documentos-triturados-de-ilha-de-jeffrey-epstein.shtml"
+    },
+    {
+      "id": "93547801d28c5b",
+      "date": "2026-12-20",
+      "title": "Hackers já geram mais prejuízo a bancos que roubo a agências — A reportagem examina o uso de IA na verificação de transações diante das perdas dos bancos com fraudes digitais.",
+      "url": "https://c-level.folha.uol.com.br/financas/2026/12/hackers-ja-geram-mais-prejuizo-a-bancos-que-roubo-a-agencias.shtml"
+    },
+    {
+      "id": "f00a01be32a14b",
+      "date": "2026-12-20",
+      "title": "OpenAI enfrenta exigências mais duras de credores em meio a dúvidas sobre futuro da empresa — A reportagem aponta condições de crédito mais rigorosas para a OpenAI no financiamento de suas operações.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/openai-enfrenta-exigencias-mais-duras-de-credores-em-meio-a-duvidas-sobre-futuro-da-empresa.shtml"
+    },
+    {
+      "id": "98bf0aff54eacd",
+      "date": "2026-12-20",
+      "title": "Senado dos EUA aprova novas restrições à exportação de chips após escândalo da Nvidia — O Senado americano aprovou restrições à venda de chips antes da votação na Câmara dos Representantes.",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/12/senado-dos-eua-aprova-novas-restricoes-a-exportacao-de-chips-apos-escandalo-da-nvidia.shtml"
+    },
+    {
+      "id": "f94f0c3e1ee87d",
+      "date": "2026-12-20",
+      "title": "Sindicato de atores dos EUA se reúne com Lula para discutir proteção trabalhista — Representantes do audiovisual discutiram com Lula como proteger trabalhadores diante do uso de IA.",
+      "url": "https://www1.folha.uol.com.br/ilustrada/2026/12/sindicato-de-atores-dos-eua-se-reune-com-lula-para-discutir-protecao-trabalhista.shtml"
+    },
+    {
+      "id": "cb55918bcdd116",
+      "date": "2026-12-20",
+      "title": "Tempestades, bancos e governos alertam para dependência digital — A coluna discute os riscos de depender de serviços digitais quando a IA amplia a escala dos ataques.",
+      "url": "https://www1.folha.uol.com.br/colunas/marcos-de-vasconcellos/2026/12/tempestades-bancos-e-governos-alertam-para-dependencia-digital.shtml"
     }
   ]
 }
