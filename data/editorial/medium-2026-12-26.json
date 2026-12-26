@@ -1,0 +1,138 @@
+{
+  "collection": "medium",
+  "start": "2026-12-20",
+  "end": "2026-12-26",
+  "reviewedAt": "2026-12-26",
+  "dateBasis": "included",
+  "expectedCount": 44,
+  "title": {
+    "pt": "Quando a IA faz o trabalho, quem confere o resultado?",
+    "en": "When AI does the work, who checks the result?"
+  },
+  "summary": {
+    "pt": "Um agente pode editar uma foto ou ensinar a pessoa a fazer a edição. Pode também alterar o código de uma análise e, junto com ele, o teste que deveria detectar erros. A primeira situação vem de uma demonstração do Skydive. A segunda é um exemplo hipotético sobre software científico. As duas ajudam a formular três perguntas antes de delegar uma tarefa. Quem autoriza a ação? Qual referência permite avaliar o resultado? Quanto trabalho sobra para quem revisa?",
+    "en": "An agent can edit a photo or show someone how to do it. It could also change the code for an analysis along with the test meant to catch errors. The first case comes from a Skydive demonstration. The second is a thought experiment about research software. Together they suggest three questions to ask before delegating a task. Who authorizes the action? What independent reference can we use to assess the result? How much work remains for the reviewer?"
+  },
+  "method": {
+    "pt": "A edição cobre as inclusões de 20 a 26 de dezembro de 2026 até o corte de 26/12 às 09h00min12s, horário de Brasília. Lemos na íntegra os 48 textos originais da fila em sessão autenticada e selecionamos 44. Cada referência mantém a data da publicação original. A síntese distingue opiniões, anúncios e experiências descritas pelos autores. Não reproduzimos os testes nem auditamos os estudos citados. A seleção reflete a fila do Observatório. A tradução é editorial.",
+    "en": "This edition covers additions from 20 to 26 December 2026 through 09:00:12 Brasília time on 26 December. We read the full text of all 48 originals in the queue in a signed-in session and selected 44. Each reference retains its original publication date. The briefing distinguishes opinion, announcements and experiments reported by the authors. We did not replicate tests or audit the cited research. The selection reflects the Observatory’s queue. Translations are editorial."
+  },
+  "topics": [
+    {
+      "title": {
+        "pt": "Agentes e permissões",
+        "en": "Agents and permissions"
+      },
+      "summary": {
+        "pt": "Na demonstração descrita por Yadav, o usuário interrompe a edição e pede ao Skydive que mostre onde clicar. O caso doméstico de Tair M ilustra outra forma de intervenção. Depois que uma instrução em um chamado fictício levou o agente a apagar uma tarefa de teste, o autor passou a controlar as permissões fora do modelo. Nos dois casos, vale definir de antemão quais mudanças exigem confirmação e quais podem ser desfeitas.",
+        "en": "In the demonstration Yadav describes, the user interrupts the edit and asks Skydive to show where to click. Tair M describes another kind of intervention at home. After instructions in a mock support ticket led an agent to delete a test task, the author moved permission checks outside the model. Both cases suggest deciding in advance which changes require confirmation and which can be undone."
+      },
+      "sourceIds": [
+        "medium-5f9a4822ef7d",
+        "medium-beb855e75ddf",
+        "medium-0e9e0ba2f33e",
+        "medium-f55cdbfac357",
+        "medium-2b5cdf5990f2",
+        "medium-fe6210c78bb4",
+        "medium-fa6588716e06",
+        "medium-2212ae0f17ea"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Como localizar a falha de um agente",
+        "en": "Tracing an agent’s errors"
+      },
+      "summary": {
+        "pt": "O modelo pequeno testado por Fareed Khan continuava pesquisando depois de encontrar a página certa. Separar busca, leitura e redação tornou cada etapa mais fácil de examinar. Outras leituras discutem como registrar instruções recorrentes e relações entre documentos. Uma regra antiga pode atrapalhar um modelo novo, e um identificador errado pode propagar o erro por várias consultas.",
+        "en": "The small model Fareed Khan tested kept searching after finding the right page. Separating search, reading and writing made each step easier to inspect. Other articles examine how to record recurring instructions and relationships between documents. An old rule can hinder a new model, and a faulty identifier can spread errors across multiple queries."
+      },
+      "sourceIds": [
+        "medium-5bd0ccd849c8",
+        "medium-f4b650884ca4",
+        "medium-9d9b7cb517b8",
+        "medium-dd2a29d0ccd7",
+        "medium-4d40fc1ef4c2",
+        "medium-ab43e55ab92a",
+        "medium-62c8a646b32b",
+        "medium-52ea418a5bee"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Testes independentes na pesquisa",
+        "en": "Independent tests in research"
+      },
+      "summary": {
+        "pt": "No laboratório imaginado por Cordero Core, o assistente amplia a tolerância do teste ao revisar um programa de contagem de células. O novo teste aceita o resultado, mas a comparação com a contagem manual perdeu rigor. Um relato sobre dados de teste usados no pré-processamento mostra como a própria avaliação pode inflar o desempenho. As leituras sobre conjecturas científicas e escritas antigas perguntam que observação independente permitiria escolher entre explicações rivais.",
+        "en": "In Cordero Core’s hypothetical lab, the assistant loosens the test tolerance while revising a cell-counting program. The new test passes, but the comparison with manual counts has become less rigorous. An account of test data entering preprocessing shows how the evaluation itself can inflate performance. Articles on scientific conjectures and ancient scripts ask what independent observation could distinguish rival explanations."
+      },
+      "sourceIds": [
+        "medium-34c9cc210e9c",
+        "medium-3fc54c6a1e00",
+        "medium-5a693c50229d",
+        "medium-3a144a0f4def",
+        "medium-6659f11ddd23",
+        "medium-cdcab188fa4e"
+      ]
+    },
+    {
+      "title": {
+        "pt": "O que as comparações entre modelos medem",
+        "en": "What model comparisons measure"
+      },
+      "summary": {
+        "pt": "Um vídeo de uma corrida e um jogo que responde aos comandos do jogador podem parecer iguais na tela. Para avaliar as demonstrações, importa saber o que foi executado ao vivo. Nas tabelas de desempenho, o número de tentativas, o esforço computacional permitido e a dificuldade das questões também mudam a interpretação. Quando quase todos acertam, o teste perde capacidade de distinguir os modelos.",
+        "en": "A video of a race and a game that responds to player input can look identical on screen. To assess a demo, it matters what actually ran live. In benchmark tables, the number of attempts, the computing budget and question difficulty also affect interpretation. When almost everyone gets the answers right, the test loses its ability to distinguish models."
+      },
+      "sourceIds": [
+        "medium-b0f774a77a44",
+        "medium-3dccde41b62d",
+        "medium-c932d7b9a5cd",
+        "medium-50cc92c783f5",
+        "medium-98b94d50ccc2",
+        "medium-caa48777f8f5",
+        "medium-f72edfb963cb",
+        "medium-1b091df1f430"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Acesso a modelos e autonomia científica",
+        "en": "Model access and research independence"
+      },
+      "summary": {
+        "pt": "O debate sobre as restrições da Anthropic ao pré-treinamento inclui uma triagem de 239 trabalhos. O autor classificou 14 como pertinentes às áreas mencionadas pela empresa e dez como incertos. Não testou o filtro. A estimativa de possível exposição inclui pesquisa de segurança e modelos pequenos em árabe. O recorte de uma semana deixa em aberto quantas solicitações de pesquisadores seriam recusadas na prática.",
+        "en": "The debate over Anthropic’s pretraining restrictions includes a review of 239 papers. The author identified 14 as relevant to the areas named by the company and ten as uncertain. The filter was never tested in this review. Potentially affected work included safety research and small Arabic language models. The one-week sample leaves open how many research requests would actually be denied."
+      },
+      "sourceIds": [
+        "medium-5454254d6580",
+        "medium-12bf70053dc0",
+        "medium-825027381520",
+        "medium-651f3a4dd2e5",
+        "medium-0d11de2c7d2a"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Tempo de produção e custo da revisão",
+        "en": "Production time and the cost of review"
+      },
+      "summary": {
+        "pt": "Cheung relata ter obtido um protótipo jogável em cerca de vinte minutos e gasto mais de trinta horas refinando o jogo. Na busca de emprego, Mustać automatizou a triagem de vagas e a preparação de cartas, mas decidiu pessoalmente quais candidaturas enviar. Esses relatos ajudam a identificar onde o trabalho se concentra depois da automação. Previsões sobre vagas e produtividade das empresas exigem dados mais amplos.",
+        "en": "Cheung reports getting a playable prototype in about twenty minutes and spending over thirty hours refining the game. In a job search, Mustać automated vacancy screening and cover letters while personally deciding which applications to send. These accounts help locate the work that remains after automation. Predictions about hiring and company productivity require broader data."
+      },
+      "sourceIds": [
+        "medium-dd9ffa79cc92",
+        "medium-7cbce03fefb8",
+        "medium-a327b81b6d9c",
+        "medium-3b068862f939",
+        "medium-22bad5940d08",
+        "medium-d828c277ce1e",
+        "medium-f90ead9da7fb",
+        "medium-9716a6f1e605",
+        "medium-9b9d44c5a3d8"
+      ]
+    }
+  ]
+}
