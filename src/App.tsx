@@ -108,6 +108,7 @@ const featuredHistory = [
     "summary": "A edição examina as salvaguardas da Anthropic para pesquisa de pré-treinamento e suas implicações para a replicação e o escrutínio independente.",
     "links": [
       { "label": "Ler o comunicado (em inglês)", "href": "https://www.anthropic.com/news/expanding-safeguards-ai-research" },
+      { "label": "Ler a Constituição do Claude (em inglês)", "href": "https://www.anthropic.com/constitution" },
       { "label": "Ver a avaliação da METR (em inglês)", "href": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" },
       { "label": "Ver a ficha no acervo", "href": "https://lapig-ufg.github.io/observatorio-ia/?item=documento-anthropic-salvaguardas-pesquisa-ia-20261218#item" }
     ],

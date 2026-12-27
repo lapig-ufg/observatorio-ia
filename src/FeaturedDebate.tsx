@@ -393,6 +393,7 @@ const fieldGuideEditions = {
 
 const anthropicLinks = {
   announcement: "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+  constitution: "https://www.anthropic.com/constitution",
   metr: "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
   lambert: "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
   evaluation: "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
@@ -411,7 +412,11 @@ const anthropicEditions = {
     explore: "Riscos, acesso e escrutínio",
     first: "A empresa prevê bloqueios visíveis para essas tarefas a partir do próximo Claude Opus e relata mudanças no treinamento dos modelos públicos para desacelerar ganhos de capacidade nessa área. Os modelos internos de pesquisa ficam isentos. O alcance das salvaguardas no uso real ainda precisa ser medido.",
     second: "Uma avaliação independente pode medir a redução da assistência considerada de alto risco, a frequência de bloqueios de tarefas legítimas e as condições de acesso para verificar e publicar os resultados.",
-    quick: [{ kind: "document", label: "Ler o comunicado da Anthropic (em inglês)", href: anthropicLinks.announcement }],
+    quick: [
+      { kind: "document", label: "Ler o comunicado da Anthropic (em inglês)", href: anthropicLinks.announcement },
+      { kind: "document", label: "Ler a Constituição do Claude (em inglês)", href: anthropicLinks.constitution },
+    ],
+    note: "A Constituição descreve como a Anthropic espera que o Claude responda à supervisão humana. Como testar essas expectativas de forma independente?",
     cards: [
       { meta: "Evidência", title: "O que se mediu dentro do laboratório", description: "Em novembro, a METR estimou que, desde outubro de 2025, o ritmo de melhora das pontuações da Anthropic em um índice de testes foi 1,9 vez o anterior, com intervalo de confiança de 95% de 1,5 a 2,8 vezes. O resultado é específico daquele índice e não mede o efeito das salvaguardas de dezembro.", links: [{ kind: "document", label: "Ler o relatório da METR (em inglês)", href: anthropicLinks.metr }] },
       { meta: "Acesso", title: "Quem pode replicar e contestar", description: "A Anthropic reconhece que os bloqueios podem atingir trabalho legítimo. Nathan Lambert argumenta que concentrar o acesso aos meios de avaliar esses sistemas enfraquece o escrutínio externo.", links: [{ kind: "document", label: "Ler Nathan Lambert (em inglês)", href: anthropicLinks.lambert }] },
@@ -429,7 +434,11 @@ const anthropicEditions = {
     explore: "Risk, access and scrutiny",
     first: "The company plans visible blocks on these tasks starting with its next Claude Opus model. It also reports changes to public-model training to slow capability gains in this area. Internal research models are exempt. The effects of the safeguards in practice still need to be measured.",
     second: "Independent evaluation can measure how much high-risk assistance is reduced, how often legitimate tasks are blocked, and whether outside researchers have the access needed to verify and publish the results.",
-    quick: [{ kind: "document", label: "Read Anthropic’s announcement", href: anthropicLinks.announcement }],
+    quick: [
+      { kind: "document", label: "Read Anthropic’s announcement", href: anthropicLinks.announcement },
+      { kind: "document", label: "Read Claude’s constitution", href: anthropicLinks.constitution },
+    ],
+    note: "The constitution describes how Anthropic expects Claude to respond to human oversight. How can independent researchers test those expectations?",
     cards: [
       { meta: "Evidence", title: "What was measured inside the lab", description: "In November, METR estimated that since October 2025 Anthropic’s scores on a benchmark index had improved at 1.9 times their previous rate, with a 95% confidence interval of 1.5 to 2.8 times. The finding concerns that index and does not measure the effect of the December safeguards.", links: [{ kind: "document", label: "Read METR’s report", href: anthropicLinks.metr }] },
       { meta: "Access", title: "Who can replicate and challenge the results", description: "Anthropic acknowledges that the blocks can affect legitimate work. Nathan Lambert argues that concentrating the means to evaluate these systems weakens external scrutiny.", links: [{ kind: "document", label: "Read Nathan Lambert’s analysis", href: anthropicLinks.lambert }] },

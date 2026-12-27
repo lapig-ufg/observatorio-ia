@@ -53,6 +53,14 @@ test("os destaques mudam à meia-noite pelo horário de Brasília", async ({ moc
   assert.equal(isPastFeaturedEdition("guia-llms-20261220", "anthropic"), true);
   assert.equal(isPastFeaturedEdition("retrospectiva-ia-20261206", "productivity"), true);
 
+  mock.timers.setTime(anthropicLaunch.getTime());
+  for (const [language, label] of [["pt", "Ler a Constituição do Claude (em inglês)"], ["en", "Read Claude’s constitution"]]) {
+    const markup = renderToStaticMarkup(createElement(FeaturedDebate, { language, weeklyBadge: true }));
+    assert.ok(markup.includes('href="https://www.anthropic.com/news/expanding-safeguards-ai-research"'));
+    assert.equal(markup.split('href="https://www.anthropic.com/constitution"').length, 2);
+    assert.ok(markup.includes(label));
+  }
+
   mock.timers.setTime(productivityLaunch.getTime());
   for (const [language, title, period, alt, prefix] of [
     ["pt", "Quem ganha mais produtividade com a IA?", "3 a 9 jan 2027", "Dois profissionais de gerações diferentes", "/observatorio-ia/?item="],
