@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, ChartNoAxesCombined, FileText, Headphones, Presentation, TableProperties, Network } from "lucide-react";
+import { ArrowUpRight, ChartNoAxesCombined, CirclePlay, FileText, Headphones, Presentation, TableProperties, Network } from "lucide-react";
 import { trackEvent } from "./analytics";
 import { assetUrl } from "./catalog";
 import { radarDateWindow } from "./radarPeriod";
 
 type Language = "pt" | "en";
-type MaterialKind = "audio" | "presentation" | "document" | "survey" | "lesson" | "panorama";
+type MaterialKind = "audio" | "video" | "presentation" | "document" | "survey" | "lesson" | "panorama";
 
 const courseLinks = {
   overview: "https://lapig-ufg.github.io/observatorio-ia/do-chat-ao-agente/",
@@ -394,6 +394,7 @@ const fieldGuideEditions = {
 const anthropicLinks = {
   announcement: "https://www.anthropic.com/news/expanding-safeguards-ai-research",
   constitution: "https://www.anthropic.com/constitution",
+  aiAm: "https://www.youtube.com/watch?v=iPmKODJXwbY",
   metr: "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
   lambert: "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
   evaluation: "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
@@ -415,6 +416,7 @@ const anthropicEditions = {
     quick: [
       { kind: "document", label: "Ler o comunicado da Anthropic (em inglês)", href: anthropicLinks.announcement },
       { kind: "document", label: "Ler a Constituição do Claude (em inglês)", href: anthropicLinks.constitution },
+      { kind: "video", label: "Assistir ao AI:AM sobre o papel do Claude na pesquisa da Anthropic (em inglês)", href: anthropicLinks.aiAm },
     ],
     note: "A Constituição descreve como a Anthropic espera que o Claude responda à supervisão humana. Como testar essas expectativas de forma independente?",
     cards: [
@@ -437,6 +439,7 @@ const anthropicEditions = {
     quick: [
       { kind: "document", label: "Read Anthropic’s announcement", href: anthropicLinks.announcement },
       { kind: "document", label: "Read Claude’s constitution", href: anthropicLinks.constitution },
+      { kind: "video", label: "Watch AI:AM on Claude’s role in Anthropic’s research", href: anthropicLinks.aiAm },
     ],
     note: "The constitution describes how Anthropic expects Claude to respond to human oversight. How can independent researchers test those expectations?",
     cards: [
@@ -613,6 +616,7 @@ export function featuredPeriod(language: Language) {
 }
 
 function MaterialIcon({ kind }: { kind: MaterialKind }) {
+  if (kind === "video") return <CirclePlay size={15} aria-hidden="true" />;
   if (kind === "panorama") return <ChartNoAxesCombined size={15} aria-hidden="true" />;
   if (kind === "audio") return <Headphones size={15} aria-hidden="true" />;
   if (kind === "presentation") return <Presentation size={15} aria-hidden="true" />;
@@ -660,7 +664,7 @@ export function FeaturedDebate({ language, weeklyBadge = false }: { language: La
         {"author" in edition && <p className="featured-debate-byline"><strong>{edition.author}</strong> · {edition.affiliation}</p>}
         <p>{edition.lead}</p>
         <div className="featured-quick-links">
-          {edition.quick.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noreferrer" onClick={() => trackMaterial(link.kind, link.label, link.href)}><MaterialIcon kind={link.kind} /> {link.label}</a>)}
+          {edition.quick.map((link) => <a key={link.href} data-material={link.kind} href={link.href} target="_blank" rel="noreferrer" onClick={() => trackMaterial(link.kind, link.label, link.href)}><MaterialIcon kind={link.kind} /> {link.label}</a>)}
         </div>
         {"note" in edition && <small className="featured-material-note">{edition.note}</small>}
       </div>

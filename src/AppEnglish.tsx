@@ -163,6 +163,7 @@ const featuredHistoryEnglish = [
     "links": [
       { "label": "Read the announcement", "href": "https://www.anthropic.com/news/expanding-safeguards-ai-research" },
       { "label": "Read Claude’s constitution", "href": "https://www.anthropic.com/constitution" },
+      { "label": "Watch the AI:AM episode", "href": "https://www.youtube.com/watch?v=iPmKODJXwbY" },
       { "label": "See METR’s assessment", "href": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" },
       { "label": "See the English catalog entry", "href": "https://lapig-ufg.github.io/observatorio-ia/en/?item=documento-anthropic-salvaguardas-pesquisa-ia-20261218#item" }
     ],

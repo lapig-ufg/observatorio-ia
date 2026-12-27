@@ -59,6 +59,11 @@ test("os destaques mudam à meia-noite pelo horário de Brasília", async ({ moc
     assert.ok(markup.includes('href="https://www.anthropic.com/news/expanding-safeguards-ai-research"'));
     assert.equal(markup.split('href="https://www.anthropic.com/constitution"').length, 2);
     assert.ok(markup.includes(label));
+    const episode = 'href="https://www.youtube.com/watch?v=iPmKODJXwbY"';
+    assert.equal(markup.split(episode).length, 2);
+    assert.ok(markup.includes(language === "pt" ? "Assistir ao AI:AM" : "Watch AI:AM"));
+    const archive = fs.readFileSync(language === "pt" ? "src/App.tsx" : "src/AppEnglish.tsx", "utf8");
+    assert.ok(archive.includes('"href": "https://www.youtube.com/watch?v=iPmKODJXwbY"'));
   }
 
   mock.timers.setTime(productivityLaunch.getTime());
