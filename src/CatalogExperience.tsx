@@ -11,6 +11,18 @@ const labels = {
   en: { medium: "AI readings", documento: "General documents", "link-video": "Links and videos", audio: "Audio", entrevista: "Interviews", paper: "Scientific research", apresentacao: "Presentations", noticia: "News" },
 };
 const icons = { medium: Sparkles, documento: FileText, "link-video": Link2, audio: Headphones, entrevista: Video, paper: BookOpen, apresentacao: Presentation, noticia: FileText };
+const relatedCatalogItems = new Map([
+  ["video-6M6NGnJP1WA", {
+    id: "documento-goodfire-neural-networks-are-already-clean",
+    pt: "Ler o ensaio da Goodfire",
+    en: "Read the Goodfire essay",
+  }],
+  ["documento-goodfire-neural-networks-are-already-clean", {
+    id: "video-6M6NGnJP1WA",
+    pt: "Ver o vídeo da IBM sobre interpretabilidade",
+    en: "See the IBM video on interpretability",
+  }],
+]);
 
 export function CatalogFormatIcon({ type, size = 20 }: { type: ArticleType; size?: number }) {
   const Icon = icons[type];
@@ -118,6 +130,7 @@ export function CatalogCard({ article, position = "catalog", english = false, ex
   const byline = [...new Set([author, article.source].filter(Boolean))].join(" · ");
   const action = article.type === "medium" ? (english ? "Read publication" : "Ler publicação") : article.type === "audio" ? (english ? "Listen" : "Ouvir áudio") : article.type === "entrevista" || thumbnail ? (english ? "Watch video" : "Assistir vídeo") : article.type === "apresentacao" ? (english ? "View presentation" : "Ver apresentação") : english ? "Read source" : "Acessar fonte";
   const showCneDocuments = expanded && article.id === "documento-cne-cp-parecer-15-2026";
+  const relatedItem = expanded ? relatedCatalogItems.get(article.id) : undefined;
   const primaryUrl = article.originalUrl || (article.type !== "medium" ? article.institutionalPdfUrl : "");
   return <article className={`article-card compact-card type-${article.type}${expanded ? " expanded-card" : ""}`}>
     {!expanded && layout === "cards" && <div className={`cover-frame${cover && !failed ? " has-image" : " category-cover"}`}>
@@ -152,6 +165,7 @@ export function CatalogCard({ article, position = "catalog", english = false, ex
             </a>
           )}
           {expanded && article.type !== "medium" && article.institutionalPdfUrl && article.originalUrl && article.institutionalPdfUrl !== article.originalUrl && <a className="secondary-action" href={article.institutionalPdfUrl} target="_blank" rel="noreferrer">{showCneDocuments ? (english ? "One-page summary (PDF)" : "Síntese de uma página (PDF)") : english ? "Institutional PDF" : "PDF institucional"} <ArrowUpRight size={16} aria-hidden="true" /></a>}
+          {relatedItem && <a className="secondary-action" href={`?item=${relatedItem.id}#item`}>{english ? relatedItem.en : relatedItem.pt}</a>}
         </div>
       </div>
     </div>
