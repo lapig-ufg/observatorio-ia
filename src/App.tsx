@@ -565,7 +565,7 @@ export function App() {
       }} />
 
       <div id="page-content" tabIndex={-1}>
-      {item ? <ArticleDetail article={articles.find((article) => article.id === item)} loading={!catalog && !error} onClose={closeDetail} /> : page === "ecosystem" ? <EcosystemPage initiatives={combineInitiatives(initiatives, ecosystemFeaturedInitiatives)} /> : page === "daily-news" ? <DailyNewsPage /> : page === "readings" ? <MediumReadingsPage articles={articles} loading={!catalog && !error} error={error} detailHref={detailHref} onOpen={openDetail} /> : page === "panorama" ? <PanoramaPage /> : page === "survey" ? <PoliticasIAPage /> : page === "survey-ia" ? <IAPropriaPage /> : page === "about" ? <AboutPage articles={articles} loaded={!!catalog} /> : page === "catalog" ? <div id="acervo" className="pt-acervo-page">
+      {item ? <ArticleDetail articles={articles} article={articles.find((article) => article.id === item)} loading={!catalog && !error} onClose={closeDetail} /> : page === "ecosystem" ? <EcosystemPage initiatives={combineInitiatives(initiatives, ecosystemFeaturedInitiatives)} /> : page === "daily-news" ? <DailyNewsPage /> : page === "readings" ? <MediumReadingsPage articles={articles} loading={!catalog && !error} error={error} detailHref={detailHref} onOpen={openDetail} /> : page === "panorama" ? <PanoramaPage /> : page === "survey" ? <PoliticasIAPage /> : page === "survey-ia" ? <IAPropriaPage /> : page === "about" ? <AboutPage articles={articles} loaded={!!catalog} /> : page === "catalog" ? <div id="acervo" className="pt-acervo-page">
       <div className="pt-internal-heading">
         <p className="eyebrow">Materiais selecionados</p>
         <h1 id="acervo-title">Acervo</h1>

@@ -4,6 +4,8 @@ import { assetUrl, type Article, type ArticleType } from "./catalog";
 import { trackEvent } from "./analytics";
 import { articlePreview, catalogLocationValues, readCatalogLocation, videoThumbnail } from "./catalogExperienceState";
 import { readingTopic } from "./readingTopics";
+import { isPresentationSource, presentationId } from "./interpretability";
+import { PresentationReferences } from "./PresentationReferences";
 import { formatPublicDate } from "./dateLabels";
 
 const labels = {
@@ -165,6 +167,17 @@ export function CatalogCard({ article, position = "catalog", english = false, ex
             </a>
           )}
           {expanded && article.type !== "medium" && article.institutionalPdfUrl && article.originalUrl && article.institutionalPdfUrl !== article.originalUrl && <a className="secondary-action" href={article.institutionalPdfUrl} target="_blank" rel="noreferrer">{showCneDocuments ? (english ? "One-page summary (PDF)" : "Síntese de uma página (PDF)") : english ? "Institutional PDF" : "PDF institucional"} <ArrowUpRight size={16} aria-hidden="true" /></a>}
+          {expanded && article.id === presentationId && <button type="button" className="secondary-action ref-jump" onClick={() => {
+            const title = document.getElementById("references-title");
+            title?.focus({ preventScroll: true });
+            title?.scrollIntoView({ block: "start" });
+          }}>
+            {english ? "Explore the 11 references" : "Explorar as 11 referências"}
+          </button>}
+          {expanded && isPresentationSource(article.id) && <a className="secondary-action" href={`?item=${presentationId}#item`}>
+            <Presentation size={17} aria-hidden="true" />
+            {english ? "Presentation on neural network interpretability" : "Apresentação sobre interpretabilidade de redes neurais"}
+          </a>}
           {relatedItem && <a className="secondary-action" href={`?item=${relatedItem.id}#item`}>{english ? relatedItem.en : relatedItem.pt}</a>}
         </div>
       </div>
@@ -172,7 +185,7 @@ export function CatalogCard({ article, position = "catalog", english = false, ex
   </article>;
 }
 
-export function ArticleDetail({ article, loading, english = false, onClose }: { article?: Article; loading: boolean; english?: boolean; onClose: () => void }) {
+export function ArticleDetail({ article, articles, loading, english = false, onClose }: { article?: Article; articles: Article[]; loading: boolean; english?: boolean; onClose: () => void }) {
   const [copied, setCopied] = useState("");
   useEffect(() => {
     if (article) {
@@ -184,6 +197,7 @@ export function ArticleDetail({ article, loading, english = false, onClose }: { 
     <div className="detail-toolbar"><button onClick={onClose}>← {english ? "Back to collection" : "Voltar ao acervo"}</button><button onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); setCopied(english ? "Link copied" : "Link copiado"); } catch { setCopied(english ? "Copy the URL from your address bar" : "Copie o endereço na barra do navegador"); } }}>{english ? "Copy link" : "Copiar link"}</button></div>
     <p role="status">{copied}</p>
     {article ? <CatalogCard article={article} english={english} expanded /> : <p role="status">{loading ? (english ? "Loading item…" : "Carregando ficha…") : (english ? "Item not found in the published collection." : "Item não encontrado no acervo publicado.")}</p>}
+    {article?.id === presentationId && <PresentationReferences articles={articles} english={english} />}
   </section>;
 }
 

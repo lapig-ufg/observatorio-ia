@@ -1,0 +1,53 @@
+.article-actions .ref-jump { min-height: 44px; background: white; font-size: 14px; cursor: pointer; }
+.article-actions .ref-jump:hover { background: var(--navy-100); }
+#references-title { scroll-margin-top: 110px; }
+.ref-atlas { max-width: 900px; margin: 32px auto 0; color: var(--green-900); }
+.ref-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.ref-heading h2 { margin: 0; font: bold clamp(1.5rem, 3vw, 2.05rem)/1.12 Georgia, serif; }
+.ref-atlas p { line-height: 1.55; color: #455e54; }
+.ref-atlas button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font: inherit; font-weight: 700; cursor: pointer; }
+.ref-heading button { background: none; color: inherit; border: 0; font-size: .88rem; }
+.ref-map {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-rows: 30% 40% 30%; height: 280px; place-items: center; border-radius: 18px;
+  background: radial-gradient(ellipse at center, #245f51, transparent 65%), #0d322c;
+}
+.ref-map svg { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; fill: none; stroke-linecap: round; }
+.ref-lab-0 { --light: #ffb997; --dark: #963e26; }
+.ref-lab-1 { --light: #8adec2; --dark: #13604f; }
+.ref-lab-2 { --light: #ffd675; --dark: #80560b; }
+.ref-lab-3 { --light: #b9caff; --dark: #404f8d; }
+.ref-map path { stroke: var(--light);  }
+.ref-branch { stroke-width: 1.6; opacity: .6; }
+.ref-signal { stroke-width: 6; stroke-dasharray: 2 100; }
+.ref-map button { padding: 8px 14px; border-radius: 32px; font-size: 1rem; line-height: 1.15; max-width: 94%; }
+.ref-map strong { background: var(--light, #f8f5e9); color: #102d26; min-width: 26px; padding: 4px; border-radius: 22px; font-size: .9rem; }
+.ref-map .ref-center { grid-row: 2; grid-column: 1 / -1; background: #11372e; color: white; border: 2px solid white; }
+.ref-node { background: #102e2a; border: 2px solid var(--light); color: var(--light); }
+.ref-node:is(:hover, :focus-visible, [aria-pressed=true]) { background: var(--light); color: #102e2a; }
+.ref-node:is(:hover, :focus-visible, [aria-pressed=true]) strong { background: #102e2a; color: white; }
+.ref-center:is(:hover, :focus-visible, [aria-pressed=true]) { background: white; color: #123d31; }
+.ref-map button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+.ref-status { font-size: .9rem; font-weight: 700; }
+.ref-list { margin: 0; padding: 0; list-style: none; background: white; border-radius: 14px; border: 1px solid var(--line); }
+.ref-list li+li { border-top: 1px solid var(--line); }
+.ref-list a { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; padding: 17px 20px; gap: 18px; color: var(--green-900); text-decoration: none; font-size: 1.08rem; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; }
+.ref-list a:is(:hover,:focus-visible) { background: #f1f7f4; text-decoration: underline; text-underline-offset: 3px; }
+.ref-list small { display: block; color: var(--dark); font-size: .84rem; margin-bottom: 4px; }
+.ref-number { font: bold 1rem monospace; color: var(--dark); border-bottom: 3px solid var(--light); padding: 5px 0; }
+@keyframes ref-flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -102; } }
+@media (prefers-reduced-motion: no-preference) {
+  .ref-signal { animation: ref-flow 2.9s ease-in-out infinite; }
+  .ref-map[data-paused=true] .ref-signal { animation-play-state: paused; }
+  .ref-map g { transition: opacity .24s; }
+  .ref-map button, .ref-list svg { transition: transform .22s, color .22s, background .22s; }
+  .ref-map button:is(:hover,:focus-visible) { transform: scale(1.045); }
+  .ref-list a:is(:hover,:focus-visible) svg { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ref-heading button, .ref-signal { display: none; }
+}
+@media (max-width: 560px) {
+  .ref-map button { font-size: .87rem; padding: 7px; gap: 4px; }
+  .ref-list a { padding: 14px 10px; gap: 10px; font-size: 1rem; }
+}
