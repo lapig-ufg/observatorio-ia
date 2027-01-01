@@ -358,7 +358,7 @@
 /* O subtítulo da marca nunca abaixo de 10 px (estava em 8 px no celular). */
 @media (max-width: 1023px) { .pt-topbar .brand-name strong:last-child { font-size: 10px; letter-spacing: 0; } }
 
-/* Cinco portas na abertura: no celular a quinta ocupa a linha inteira; no tablet, 3 + 2 sem buraco. */
+/* O último atalho ocupa o espaço disponível em grades incompletas. */
 @media (max-width: 639px) {
   .pt-task-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
@@ -379,8 +379,8 @@
   .pt-sitemap h2 a, .footer .footer-links .github-footer-link { display: inline-flex; align-items: center; min-height: 44px; }
   .pt-sitemap a { min-height: 44px; display: flex; align-items: center; padding-block: 0; }
 }
-/* No celular, o título mais longo das portas ("Levantamentos") cabe sem passar por baixo da seta. */
-@media (max-width: 639px) {
+/* Nos cartões estreitos, o título usa a largura inteira abaixo do ícone. */
+@media (max-width: 760px), (min-width: 1320px) {
   .pt-task-grid > a { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto auto; row-gap: 6px; padding: 12px 14px; }
   .pt-task-grid .pt-section-icon { grid-column: 1; grid-row: 1; }
   .pt-task-grid .pt-section-arrow { grid-column: 2; grid-row: 1; }
@@ -416,3 +416,13 @@ html body .pt-site-shell .pt-about-heading h1 { margin-bottom: 0; }
 @media (max-width: 600px) {
   html body .pt-site-shell :is(.pt-internal-heading, .readings-hero, .daily-news-hero, .pt-panorama-intro, .pt-about-heading) { padding-top: 28px; padding-bottom: 24px; }
 }
+
+/* Seis atalhos principais, com acesso direto às aulas. */
+@media (min-width:1024px) {
+  .pt-task-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (min-width:1320px) {
+  .pt-task-grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
+}
+.pt-task-grid > a[href$="/por-dentro-da-ia/"] { background:#e4f4eb; border-color:#7aaa93; }
+.pt-home-page .pt-interpretability-link { display:block; width:fit-content; color:#ceefbc; font-weight:650; line-height:1.45; margin:16px 0; text-decoration:underline; text-underline-offset:4px; }

@@ -578,3 +578,41 @@
 @media (max-width: 760px) {
   .class-card.is-tempcnn .class-guide-access { width: 100%; }
 }
+
+.classes-home :is(h2,section)[id] {scroll-margin-top:110px}
+.classes-home .classes-hero {padding:clamp(24px,3vw,44px) 0 26px}
+.classes-home .classes-hero h1 {font-size:clamp(2.55rem,5vw,4.45rem);margin:12px 0}
+.classes-home .classes-hero .lead {margin:0}
+.class-index {display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px}
+.class-index a {font-size:.96rem;font-weight:680;color:#14644d;text-decoration:underline;text-underline-offset:5px}
+.class-focus {background:#103f35;color:#fff;display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:32px;padding:clamp(22px,3.3vw,46px);border-radius:22px}
+.class-focus h2,.classes-path > h2 {font:700 clamp(1.8rem,3vw,2.7rem)/1.08 Georgia,serif;letter-spacing:-.035em}
+.class-focus h2 {color:white;margin:12px 0 16px}
+.class-focus p:not(.mini-label) {color:#d8ede6;line-height:1.55;margin:0}
+.class-focus .mini-label {color:#a3e6ca}
+.class-focus .open-focus {display:inline-block;background:#fff6e8;color:#11392f;padding:12px 17px;border-radius:10px;font-weight:750;margin:21px 0 10px;line-height:1.35}
+.class-focus small {display:block;color:#ccded5}
+.class-focus figure {margin:0;display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:center}
+.class-focus svg {width:100%;overflow:visible}
+.class-focus figcaption {display:grid;gap:12px;min-width:0}
+.class-focus label {font-size:1.14rem;line-height:1.25;font-weight:700}
+.class-focus input {width:100%;min-width:0;accent-color:#ffad78;cursor:pointer}
+.class-focus figcaption span {font-size:.9rem;line-height:1.45;color:#d5e9df}
+.classes-home .classes-path {padding:36px 0 48px;border:none}
+.classes-path > h2 {margin:14px 0 22px}
+.classes-path .classes-cards + h2 {margin-top:44px}
+.classes-path .classes-cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+.classes-cards .class-card.is-guide {display:flex;flex-direction:column;align-items:stretch;grid-column:auto}
+.classes-cards .class-guide-access,.classes-cards .is-tempcnn .class-guide-access {width:100%;margin-top:auto;text-align:left;align-items:start;justify-items:start}
+.classes-cards .is-tempcnn img {max-height:132px;object-fit:cover}
+.classes-home :is(input,a):focus-visible {outline:3px solid #cf761a;outline-offset:5px}
+@media(max-width:940px) {
+ .class-focus {grid-template-columns:1fr 1fr}
+ .class-focus figure {grid-template-columns:1fr;text-align:center}
+ .class-focus svg {max-height:190px}
+}
+@media(max-width:760px) {
+ .classes-path .classes-cards,.class-focus {grid-template-columns:1fr}
+ .class-focus figure {border-top:1px solid #427467;padding-top:22px}
+ .class-focus figcaption {margin:auto;max-width:350px}
+}

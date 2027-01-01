@@ -1,8 +1,43 @@
+import { useState } from "react";
 import { HalloweenKicker } from "./halloween";
 import { LessonHeader } from "./lesson-header";
 
 const OBSERVATORY_URL = "/observatorio-ia/#experiencias-interativas";
 const CONSERVATION_GUIDE_URL = "https://barroso2501.github.io/guia-llm-conservacao/#ap";
+
+function InterpretabilityFeature() {
+  const [weight, setWeight] = useState(40);
+  const points = [[42, 164], [170, 164], [170, 36], [42, 36]];
+  return (
+    <section className="class-focus" id="interpretabilidade" aria-labelledby="interpret-title">
+      <div>
+        <p className="mini-label">Aula em foco · Interpretabilidade</p>
+        <h2 id="interpret-title">Como uma rede chega à resposta?</h2>
+        <p>Investigue um alerta de fraude, mude um sinal interno e descubra por que pesos diferentes podem produzir a mesma resposta.</p>
+        <a className="open-focus" href="interpretabilidade/">Explorar a aula e os materiais →</a>
+        <small>41 slides · 6 experimentos · 20 referências</small>
+      </div>
+      <figure>
+        <svg viewBox="0 0 212 200" aria-label="Quatro vetores formam um quadrado. O ponto central é a média ponderada." role="img">
+          <path d="M42 164H170V36H42Z M42 164L170 36M42 36L170 164" stroke="#83b7a6" fill="none" />
+          {points.map(([x,y],i) => {
+            const value = i % 2 ? 50 - weight : weight;
+            return <g key={i}>
+              <circle cx={x} cy={y} r={Math.sqrt(value)*3.2} fill={i%2 ? "#91dcc0" : "#ffad78"} />
+              <text x={x} y={y>100 ? 198 : 10} textAnchor="middle" fill="white" fontSize="11">{"ABCD"[i]} {value}%</text>
+            </g>;
+          })}
+          <circle cx="106" cy="100" r="5" fill="white" />
+        </svg>
+        <figcaption>
+          <label htmlFor="weight">Por que o centro não se move?</label>
+          <input id="weight" type="range" min="0" max="50" value={weight} onChange={e=>setWeight(+e.target.value)} aria-valuetext={`A e C com ${weight}% cada. B e D com ${50-weight}% cada.`} />
+          <span>Mova o controle. Os vértices opostos mantêm pesos iguais.</span>
+        </figcaption>
+      </figure>
+    </section>
+  );
+}
 
 export function ClassesHome() {
   return (
@@ -13,30 +48,20 @@ export function ClassesHome() {
         <section className="classes-hero">
           <div className="classes-hero-copy">
             <p className="eyebrow">ENSINO · AULAS E LABORATÓRIOS · LAPIG / UFG</p>
-            <h1>
-              Por dentro da IA
-              <br />
-              <em>Aulas interativas e prática guiada.</em>
-            </h1>
-            <p className="lead">
-              Explore três aulas interativas, uma prática de Observação da Terra e um guia para usar modelos de
-              linguagem em conservação e análise espacial.
-            </p>
+            <h1>Por dentro da IA</h1>
+            <p className="lead">Aulas interativas e prática guiada. Escolha o que quer investigar.</p>
+            <nav className="class-index" aria-label="Percursos de ensino">
+              <a href="#interpretabilidade">Interpretabilidade</a>
+              <a href="#fundamentos">Fundamentos</a>
+              <a href="#terra">Observação da Terra</a>
+              <a href="#pratica">Guias e cursos</a>
+            </nav>
           </div>
         </section>
-
+        <InterpretabilityFeature />
         <section className="classes-path" aria-labelledby="classes-path-title">
-          <div className="classes-path-head">
-            <div>
-              <p className="mini-label">ensino e prática</p>
-              <h2 id="classes-path-title">Escolha o assunto que quer abrir.</h2>
-            </div>
-            <p>
-              Abra qualquer percurso de forma independente. As aulas e a prova prática têm laboratórios no navegador.
-              O guia de campo traz exemplos de trabalho analítico em conservação.
-            </p>
-          </div>
-
+          <p className="mini-label" id="classes-path-title">ensino e prática</p>
+          <h2 id="fundamentos">Fundamentos</h2>
           <div className="classes-cards">
             <a className="class-card is-neural" href="redes-neurais/">
               <div className="class-card-top">
@@ -93,6 +118,9 @@ export function ClassesHome() {
               <span className="class-cta">Abrir aula 2 <i>→</i></span>
             </a>
 
+          </div>
+          <h2 id="terra">Observação da Terra</h2>
+          <div className="classes-cards">
             <a className="class-card is-earth" href="prova-observacao-da-terra/">
               <div className="class-card-top">
                 <span className="class-number">03</span>
@@ -119,9 +147,9 @@ export function ClassesHome() {
               <span className="class-cta">Abrir prova prática <i>→</i></span>
             </a>
 
-            <a className="class-card is-guide is-tempcnn" href="tempcnn/">
+            <a className="class-card is-tempcnn" href="tempcnn/">
               <div>
-                <span className="class-badge">Aula interativa · LAPIG/UFG</span>
+                <div className="class-card-top"><span className="class-number">04</span><span className="class-badge">Aula interativa · LAPIG/UFG</span></div>
                 <h3>TempCNN</h3>
                 <p className="class-subtitle">Como distinguir lavoura e integração lavoura-pecuária?</p>
                 <p className="class-description">
@@ -136,6 +164,9 @@ export function ClassesHome() {
               </div>
             </a>
 
+          </div>
+          <h2 id="pratica">Guias e cursos</h2>
+          <div className="classes-cards">
             <a
               className="class-card is-guide"
               href={CONSERVATION_GUIDE_URL}
@@ -161,18 +192,13 @@ export function ClassesHome() {
                 <span>Português e inglês</span>
               </div>
             </a>
-          </div>
-        </section>
-
-        <section className="classes-how">
-          <div>
-            <p className="mini-label">como usar</p>
-            <h2>Leia, mexa, execute.</h2>
-          </div>
-          <div className="classes-how-grid">
-            <div><span>1</span><b>Escolha um percurso</b><p>Cada cartão abre a aula, a prática ou o guia correspondente.</p></div>
-            <div><span>2</span><b>Execute o playground</b><p>Nos laboratórios, você pode editar pesos, testar buscas, ajustar limiares e observar o resultado no navegador.</p></div>
-            <div><span>3</span><b>Siga no seu ritmo</b><p>Cada laboratório guia o passo a passo e mostra imediatamente o efeito das suas escolhas.</p></div>
+            <a className="class-card is-agent" href="/observatorio-ia/do-chat-ao-agente/">
+              <div><span className="class-badge">Curso prático</span></div>
+              <h3>Do chat ao agente</h3>
+              <p className="class-subtitle">Da conversa ao trabalho com arquivos</p>
+              <p className="class-description">Aprenda a delimitar o que o agente pode fazer e a conferir o resultado antes de aceitar uma alteração.</p>
+              <span className="class-cta">Abrir curso <i>→</i></span>
+            </a>
           </div>
         </section>
 

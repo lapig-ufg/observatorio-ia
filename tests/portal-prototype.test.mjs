@@ -11,20 +11,21 @@ const { portalNavigation, featuredPortalSections, portalMetricLabel, combineInit
 const { catalogDate, newestFirst } = await moduleFrom("catalogOrdering");
 const { videoThumbnail } = await moduleFrom("catalogExperienceState");
 
-test("featured sections follow the navigation, target pages and accept a fifth section", () => {
+test("featured sections follow the navigation, target pages and accept another section", () => {
   const sections = featuredPortalSections();
-  assert.deepEqual(sections.map(section => section.title), ["Panorama da IA", "Levantamentos", "Acervo", "IA na imprensa", "IA na UFG"]);
-  assert.deepEqual(sections.map(section => section.href), ["#panorama", "#levantamentos/politicas-ia", "#acervo", "#ia-como-noticia-diaria", "#ecossistema-ufg"]);
+  assert.deepEqual(sections.map(section => section.title), ["Panorama da IA", "Levantamentos", "Acervo", "Por dentro da IA", "IA na imprensa", "IA na UFG"]);
+  assert.deepEqual(sections.map(section => section.href), ["#panorama", "#levantamentos/politicas-ia", "#acervo", "por-dentro-da-ia/", "#ia-como-noticia-diaria", "#ecossistema-ufg"]);
   for (const section of sections) {
-    assert.notEqual(portalPage(section.href), "home");
+    if (section.href.startsWith("#")) assert.notEqual(portalPage(section.href), "home");
+    else assert.equal(section.href, "por-dentro-da-ia/");
     assert.ok(section.description && section.icon && section.event);
     assert.ok(portalNavigation.some(entry => entry.href === section.href || entry.links?.some(link => link.href === section.href)));
   }
   assert.equal(sections[0].metric, undefined);
   const next = { id: "nova", label: "Nova seção", href: "#nova", event: "nav_new", featured: { title: "Nova seção", description: "Uma nova porta do portal.", icon: "acervo", href: "#nova", event: "nav_new" } };
   const extended = [...portalNavigation, next];
-  assert.equal(featuredPortalSections(extended).length, 6);
-  assert.equal(featuredPortalSections(extended)[5], next.featured);
+  assert.equal(featuredPortalSections(extended).length, 7);
+  assert.equal(featuredPortalSections(extended)[6], next.featured);
   assert.equal(portalNavigation.length, 7);
 });
 
@@ -58,7 +59,7 @@ test("PT menu and sitemap share seven sections with explicit product routes", ()
   assert.deepEqual(portalNavigation[0].links.map(link => link.href), ["#panorama", "#panorama/guia", "#panorama/gratuitos"]);
   assert.deepEqual(portalNavigation[1].links.map(link => link.href), ["#levantamentos/politicas-ia", "#levantamentos/ia-propria"]);
   assert.deepEqual(portalNavigation[2].links.map(link => link.href), ["#acervo", "#leituras-em-ia"]);
-  assert.deepEqual(portalNavigation[3].links.map(link => link.href), ["por-dentro-da-ia/", "por-dentro-da-ia/prova-observacao-da-terra/", "do-chat-ao-agente/"]);
+  assert.deepEqual(portalNavigation[3].links.map(link => link.href), ["por-dentro-da-ia/", "por-dentro-da-ia/interpretabilidade/", "por-dentro-da-ia/prova-observacao-da-terra/", "do-chat-ao-agente/"]);
   assert.deepEqual(portalNavigation[4].links.map(link => link.href), ["#em-destaque", "#ia-como-noticia-diaria"]);
   for (const section of portalNavigation) for (const link of section.links || []) assert.ok(link.description && link.event);
   const source = fs.readFileSync("src/PortalNavigation.tsx", "utf8");

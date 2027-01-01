@@ -11,14 +11,15 @@ async function page(path) {
 
 const plain = (html) => html.replace(/<!--.*?-->/g, "").replace(/<[^>]+>/g, "");
 
-test("serves the hub with three classes, the Earth observation exam, and the attributed external field guide", async () => {
+test("serves the grouped teaching hub, the interpretability lab, and the attributed external field guide", async () => {
   const response = await page("../dist/index.html");
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /^text\/html/);
   const html = await response.text();
   const text = plain(html);
   assert.match(html, /<html lang="pt-BR">/);
-  assert.equal((html.match(/class="class-card /g) || []).length, 5);
+  assert.equal((html.match(/class="class-card /g) || []).length, 6);
+  for (const path of ["interpretabilidade/", "#fundamentos", "#terra", "#pratica", "/observatorio-ia/do-chat-ao-agente/"]) assert.ok(html.includes('href="' + path + '"'), path);
   assert.ok(html.includes('href="tempcnn/"'));
   assert.ok(html.includes('href="redes-neurais/"'));
   assert.ok(html.includes('href="transformers/"'));
@@ -134,4 +135,24 @@ test("serves the Neural Network class with its chapter map and first lesson", as
   }
   assert.doesNotMatch(sources[0], /WorkedExample/);
   assert.match(sources[0], /ForwardUntilN/);
+});
+
+test("interpretability includes six activities, the teaching files, notes and the same 20 sources in both guides", async () => {
+  const read = name => readFile(new URL("../dist/interpretabilidade/" + name, import.meta.url));
+  const guide = (await read("index.html")).toString();
+  const pages = JSON.parse((await read("slides.js")).toString().trim().slice("const pages=".length, -1));
+  assert.equal(pages.length, 41);
+  const links = new Set(pages.flatMap(page => page.links.map(link => link[1])));
+  assert.equal(links.size, 20);
+  for (const lang of ["pt","en"]) {
+    const article = guide.split('<article lang="' + lang + '"')[1].split("</article>")[0];
+    for (const url of links) assert.ok(article.includes(url), url);
+    for (const slide of [2,5,19,34,35,37]) assert.ok(article.includes("aula.html?slide="+slide+"#experimento"));
+  }
+  for (const slide of pages) {
+    assert.ok(slide.notes.includes("Sources"));
+    assert.equal((await read(slide.img)).toString("ascii",8,12),"WEBP");
+  }
+  assert.equal((await read("interpretabilidade.pptx")).toString("ascii",0,2),"PK");
+  assert.equal((await read("ontologia-notebook.pdf")).toString("ascii",0,4),"%PDF");
 });
