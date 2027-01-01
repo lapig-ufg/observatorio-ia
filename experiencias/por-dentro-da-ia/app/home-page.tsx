@@ -16,6 +16,7 @@ function InterpretabilityFeature() {
         <p>Investigue um alerta de fraude, mude um sinal interno e descubra por que pesos diferentes podem produzir a mesma resposta.</p>
         <a className="open-focus" href="interpretabilidade/">Explorar a aula e os materiais →</a>
         <small>41 slides · 6 experimentos · 20 referências</small>
+        <a style={{color:"#a9efdb", display:"inline-block", marginTop:12}} lang="en" href="interpretabilidade/?lang=en">Open the lesson in English →</a>
       </div>
       <figure>
         <svg viewBox="0 0 212 200" aria-label="Quatro vetores formam um quadrado. O ponto central é a média ponderada." role="img">

@@ -47,7 +47,7 @@ test("language URLs retain the collection search, filters and detail ID on every
   }
 });
 
-test("English navigation translates all five entries and preserves each event and product destination", () => {
+test("English navigation translates all sections and preserves each event and product destination", () => {
   const english = localizedPortalNavigation(true);
   assert.deepEqual(english.map(section => section.label), ["Panorama", "Research", "Collection", "Teaching", "News", "AI at UFG", "About"]);
   assert.deepEqual(english[0].links.map(link => link.label), ["Timeline", "Which model to use", "Free AI tools"]);
@@ -60,7 +60,10 @@ test("English navigation translates all five entries and preserves each event an
     if (section.href) assert.equal(section.href, localizedHash(portalNavigation[i].href, "en"));
     for (const [j, link] of (section.links || []).entries()) {
       const original = portalNavigation[i].links[j];
-      assert.equal(link.href, localizedHash(original.href, "en"));
+      const target = original.event === "open_interpretability_lesson"
+        ? "por-dentro-da-ia/interpretabilidade/?lang=en"
+        : localizedHash(original.href, "en");
+      assert.equal(link.href, target);
       assert.equal(link.event, original.event);
       assert.ok(link.description);
     }

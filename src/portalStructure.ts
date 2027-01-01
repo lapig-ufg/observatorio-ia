@@ -22,9 +22,9 @@ export const portalNavigation = [
     { label: "Todo o acervo", href: "#acervo", description: "Busque e filtre os materiais selecionados.", event: "nav_catalog" },
     { label: "Leituras em IA", href: "#leituras-em-ia", description: "Leia ensaios e artigos organizados por tema.", event: "nav_ai_readings" },
   ] },
-  { english: { label: "Teaching", featured: { title: "Inside AI", description: "Explore neural networks, interpretability and Earth observation. Lessons in Portuguese." }, links: [
+  { english: { label: "Teaching", featured: { title: "Inside AI", description: "Explore interpretability in English and Portuguese, plus other lessons in Portuguese." }, links: [
     { label: "Inside AI (interactive classes, in Portuguese)", href: "por-dentro-da-ia/", description: "Interactive classes on neural networks, Transformers and Earth observation labs (in Portuguese)." },
-    { label: "Interpreting neural networks", href: "por-dentro-da-ia/interpretabilidade/", description: "A bilingual reading guide, 20 sources and six experiments in Portuguese." },
+    { label: "Interpreting neural networks", href: "por-dentro-da-ia/interpretabilidade/?lang=en", description: "41 slides with speaker notes, six activities and 20 sources in English." },
     { label: "Hands-on exam · AI in Earth Observation (PT)", href: "por-dentro-da-ia/prova-observacao-da-terra/", description: "Browser labs with a neural network, sentence embeddings and AlphaEarth in the Cerrado (in Portuguese)." },
     { label: "From chat to agent (hands-on course, in Portuguese)", href: "do-chat-ao-agente/", description: "Learn to let AI work on your own files, safely and checking the result (in Portuguese)." },
   ] }, id: "ensino", label: "Ensino", featured: { title: "Por dentro da IA", description: "Aulas e experimentos sobre redes neurais, interpretabilidade e Observação da Terra.", icon: "ensino", href: "por-dentro-da-ia/", event: "open_interactive_inference" }, links: [

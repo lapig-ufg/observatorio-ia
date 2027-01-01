@@ -147,7 +147,11 @@ test("interpretability includes six activities, the teaching files, notes and th
   for (const lang of ["pt","en"]) {
     const article = guide.split('<article lang="' + lang + '"')[1].split("</article>")[0];
     for (const url of links) assert.ok(article.includes(url), url);
-    for (const slide of [2,5,19,34,35,37]) assert.ok(article.includes("aula.html?slide="+slide+"#experimento"));
+    const prefix = lang === "en" ? "en/" : "";
+    for (const slide of [2,5,19,34,35,37]) assert.ok(article.includes('href="' + prefix + 'aula.html?slide=' + slide + '#experimento"'));
+    assert.ok(article.includes('href="' + prefix + 'aula.html"'));
+    assert.ok(article.includes('src="' + prefix + 'slides/screen-01.webp"'));
+    assert.ok(article.includes('href="' + (lang === "en" ? "en/interpretability" : "interpretabilidade") + '.pptx"'));
   }
   for (const slide of pages) {
     assert.ok(slide.notes.includes("Sources"));
@@ -155,4 +159,23 @@ test("interpretability includes six activities, the teaching files, notes and th
   }
   assert.equal((await read("interpretabilidade.pptx")).toString("ascii",0,2),"PK");
   assert.equal((await read("ontologia-notebook.pdf")).toString("ascii",0,4),"%PDF");
+});
+
+test("English slides and notes preserve the 20 originals and all 41 positions", async () => {
+  const read = name => readFile(new URL("../dist/interpretabilidade/" + name, import.meta.url));
+  const slides = async prefix => JSON.parse((await read(prefix + "slides.js")).toString().trim().slice("const pages=".length, -1));
+  const pt = await slides("");
+  const en = await slides("en/");
+  assert.equal(en.length, 41);
+  assert.match((await read("en/aula.html")).toString(), /html lang="en"/);
+  assert.equal((await read("en/interpretability.pptx")).toString("ascii", 0, 2), "PK");
+  for (const [i, page] of en.entries()) {
+    assert.notEqual(page.title, pt[i].title);
+    assert.notEqual(page.notes[1], pt[i].notes[1]);
+    assert.equal(page.notes.length, pt[i].notes.length);
+    assert.ok(page.notes.includes("Sources"));
+    assert.deepEqual(page.links.map(x => x[1]), pt[i].links.map(x => x[1]));
+    assert.deepEqual(page.notes.join(" ").match(/https?:\/\/\S+/g), pt[i].notes.join(" ").match(/https?:\/\/\S+/g));
+    assert.equal((await read("en/" + page.img)).toString("ascii", 8, 12), "WEBP");
+  }
 });
