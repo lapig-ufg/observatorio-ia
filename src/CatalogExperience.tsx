@@ -4,7 +4,7 @@ import { assetUrl, type Article, type ArticleType } from "./catalog";
 import { trackEvent } from "./analytics";
 import { articlePreview, catalogLocationValues, readCatalogLocation, videoThumbnail } from "./catalogExperienceState";
 import { readingTopic } from "./readingTopics";
-import { isPresentationSource, presentationId } from "./interpretability";
+import { isLessonSource, isPresentationSource, presentationId } from "./interpretability";
 import { PresentationReferences } from "./PresentationReferences";
 import { formatPublicDate } from "./dateLabels";
 
@@ -178,6 +178,12 @@ export function CatalogCard({ article, position = "catalog", english = false, ex
             <Presentation size={17} aria-hidden="true" />
             {english ? "Presentation on neural network interpretability" : "Apresentação sobre interpretabilidade de redes neurais"}
           </a>}
+          {expanded && (article.id === presentationId || isLessonSource(article.id)) && (
+            <a className="secondary-action lesson-return" href={assetUrl("por-dentro-da-ia/interpretabilidade/" + (english ? "?lang=en" : "") + (article.id === presentationId ? "" : "#ref-" + article.id))}>
+              <BookOpen size={17} aria-hidden="true" />
+              {english ? "Inside AI · Lesson and 20 sources" : "Por dentro da IA · Aula e 20 fontes"}
+            </a>
+          )}
           {relatedItem && <a className="secondary-action" href={`?item=${relatedItem.id}#item`}>{english ? relatedItem.en : relatedItem.pt}</a>}
         </div>
       </div>

@@ -25,3 +25,7 @@ article>p,article>h2:not(:first-of-type),ol{max-width:780px;margin-left:auto;mar
 li{margin:12px 0;font-size:16px}
 @media(max-width:870px){.opening{grid-template-columns:1fr;gap:25px}.cover{max-width:500px}.labs{grid-template-columns:1fr 1fr}}
 @media(max-width:570px){.labs{grid-template-columns:1fr}body{font-size:16px}nav a:first-child{font-size:18px}}
+
+.bibliography li {padding:10px 6px;border-bottom:1px solid #d1ded7}
+.bibliography li:target {background:#ffedce;outline:2px solid #b96627;border-radius:6px}
+.entry {display:block;width:fit-content;font-size:.94rem;font-weight:680;margin-top:4px}

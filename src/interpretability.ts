@@ -18,3 +18,18 @@ export const references: { id: string; lab: Lab }[] = [
 ];
 
 export const isPresentationSource = (id: string) => references.some(ref => ref.id === id);
+
+// A edição de Ensino amplia as 11 fontes do PPTX original, sem alterar seu mapa.
+export const lessonSources = [
+  ...references.map(ref => ref.id),
+  "paper-premack-woodruff-1978",
+  "paper-anthropic-circuit-tracing",
+  "documento-nanda-pragmatic-interpretability",
+  "documento-deepmind-sae-probing",
+  "paper-icml-kantamneni-2025",
+  "apresentacao-boyd-vandenberghe-convex-sets",
+  "paper-attention-is-all-you-need",
+  "paper-arxiv-2005-09561",
+  "paper-boden-creativity-ai-1998",
+];
+export const isLessonSource = (id: string) => lessonSources.includes(id);
