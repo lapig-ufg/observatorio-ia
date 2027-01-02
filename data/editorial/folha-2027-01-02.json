@@ -1,0 +1,205 @@
+{
+  "collection": "folha",
+  "start": "2026-12-27",
+  "end": "2027-01-02",
+  "reviewedAt": "2027-01-02",
+  "expectedCount": 64,
+  "title": {
+    "pt": "Quando a IA falha, quem precisa avisar?",
+    "en": "When AI fails, who has to report it?"
+  },
+  "summary": {
+    "pt": "A Folha abriu o ano com uma pergunta que ganhou prazo. Segundo o Financial Times, desenvolvedores de modelos de fronteira em Nova York e Illinois terão até 72 horas para comunicar falhas graves às autoridades estaduais. Duas reportagens da semana ajudam a entender por que importa distinguir o que aconteceu. O Google confirmou que um invasor copiou código de dois modelos em um ambiente de testes. Já no assistente de saúde da Amazon, pesquisadores apontaram um possível risco de exposição de dados e a empresa contestou a interpretação. Os relatos têm graus diferentes de confirmação e não permitem concluir se os casos se enquadram nas novas leis.",
+    "en": "The new year brought a deadline. According to the Financial Times, frontier model developers in New York and Illinois will have up to 72 hours to report serious failures to state regulators. Two stories illustrate why the facts of each case matter. Google confirmed that an intruder copied code for two models from a testing environment. Researchers testing Amazon’s health assistant identified a potential risk of data exposure, and the company disputed their interpretation. The evidence differs in each case. The reports do not establish whether either incident falls under the new laws."
+  },
+  "method": {
+    "pt": "De 27 de dezembro de 2026 a 2 de janeiro de 2027, até 7h01min57s de Brasília. A busca da Folha por “inteligência artificial” incluiu também 26 de dezembro para recuperar publicações posteriores ao corte anterior. Revimos 108 resultados em cinco páginas e consultamos trechos de 91 originais. Após 35 exclusões e quatro duplicatas, incluímos 69 textos no acervo. Os cinco de 26 de dezembro ficaram fora desta síntese. Os 64 restantes, publicados até 1º de janeiro, foram agrupados em dez assuntos. A seleção retrata a cobertura do jornal, com reportagens, opiniões e previsões. Não verificamos de forma independente as alegações das fontes.",
+    "en": "December 27, 2026 through January 2, 2027, at 7:01:57 a.m. Brasília time. We searched Folha for “inteligência artificial” and included December 26 to capture articles published after the previous cutoff. We reviewed 108 results across five pages and consulted passages from 91 original pieces. We excluded 35 items and removed four duplicates, adding 69 articles to the archive. Five dated December 26 fall outside this briefing. The remaining 64, published through January 1, are grouped into ten topics. The selection reflects the newspaper’s reporting, opinions and forecasts. We did not independently verify the sources’ claims."
+  },
+  "topics": [
+    {
+      "title": {
+        "pt": "Do aviso de incidentes ao uso de dinheiro público",
+        "en": "From incident reports to public spending"
+      },
+      "summary": {
+        "pt": "Nova York e Illinois definiram deveres para empresas que desenvolvem modelos avançados. Na China, a cobertura descreve um projeto de lei geral ainda em discussão. No Brasil, uma decisão do Senado já tem efeito administrativo. Os senadores podem usar parte da cota parlamentar para contratar serviços de IA e computação em nuvem.",
+        "en": "New York and Illinois set obligations for advanced model developers. Coverage of China described a broad AI bill still under discussion. In Brazil, a Senate decision has an immediate administrative effect. Senators may use part of their parliamentary allowance to pay for AI and cloud services."
+      },
+      "sourceIds": [
+        "8d2df9935b6851",
+        "149767ba7030d0",
+        "6d7fdb34af282c",
+        "8591f134e0e615",
+        "bcfc49bc79275c"
+      ]
+    },
+    {
+      "title": {
+        "pt": "O que ficou exposto no ataque ao Google",
+        "en": "What the Google breach exposed"
+      },
+      "summary": {
+        "pt": "O Google informou que o invasor obteve cópias de código de dois modelos Gemini. Na Holanda, três bancos limitaram serviços digitais diante de ameaças. A cobertura situa essas restrições em uma onda mais ampla de ataques, mas não identifica o papel da IA em cada incidente bancário.",
+        "en": "Google reported that the intruder obtained copies of code for two Gemini models. In the Netherlands, three banks restricted digital services in response to threats. The reporting places those restrictions within a broader wave of attacks but does not establish what role AI played in each banking incident."
+      },
+      "sourceIds": [
+        "828443d627329d",
+        "d3b84183664675",
+        "d1142e3bc62bc6",
+        "59fb93f7bfcc35",
+        "65d1cd8a284246",
+        "53ae42b6544703"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Três tipos de evidência em saúde",
+        "en": "Three kinds of evidence in health care"
+      },
+      "summary": {
+        "pt": "Em uma pesquisa brasileira, 15% dos entrevistados que consultaram IA sobre saúde disseram ter tomado medicamentos por conta própria seguindo uma sugestão da ferramenta. Esse relato de comportamento difere do teste de segurança contestado pela Amazon e do estudo sobre microbiota intestinal, cuja aplicação no rastreamento de câncer ainda depende de validação clínica.",
+        "en": "In a Brazilian survey, 15% of respondents who had asked AI about health said they had taken medication on their own following its advice. That self-reported behavior differs from the security test disputed by Amazon and from research on gut bacteria whose use in cancer screening still requires clinical validation."
+      },
+      "sourceIds": [
+        "4507e80deadad6",
+        "c1b6936b6fdb68",
+        "be4ae8c3f982f8"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Emprego agregado e perdas em setores específicos",
+        "en": "Economy-wide forecasts and job losses in individual sectors"
+      },
+      "summary": {
+        "pt": "Economistas ouvidos pelo Financial Times preveem poucas perdas líquidas de empregos nas grandes economias em 2027. O desemprego entre bancários suíços mostra como o quadro pode variar por setor. A reportagem aponta a reestruturação após o colapso do Credit Suisse e a adoção de IA, sem separar o peso de cada fator.",
+        "en": "Economists surveyed by the Financial Times expect little net job loss in large economies in 2027. Unemployment among Swiss bank workers shows how conditions can vary by sector. The report cites both restructuring after the collapse of Credit Suisse and the adoption of AI without isolating their relative effects."
+      },
+      "sourceIds": [
+        "bbef590d1b45c1",
+        "07ad0a2a8fac63",
+        "c87551a794102e",
+        "00c361e43fb3a0",
+        "ca4b87b630680c",
+        "8bef5058de98cd",
+        "7cb690bdaa12b5"
+      ]
+    },
+    {
+      "title": {
+        "pt": "O custo local dos grandes investimentos",
+        "en": "The local cost of big investments"
+      },
+      "summary": {
+        "pt": "Analistas projetam US$ 1,2 trilhão em investimentos de capital de cinco gigantes de tecnologia em 2027. A infraestrutura de IA explica parte da expansão prevista. Nas cidades onde as empresas querem instalar centros de dados, a resistência levou algumas delas a oferecer benefícios comunitários e até pagamentos a famílias.",
+        "en": "Analysts forecast $1.2 trillion in capital spending at five technology companies in 2027. AI infrastructure accounts for part of that expected expansion. In towns where developers want to build data centers, opposition has prompted some companies to offer community benefits and even direct payments to households."
+      },
+      "sourceIds": [
+        "5b1ec7601d0857",
+        "1aaa0d3c31480f",
+        "9722aa75197739",
+        "0b13b148c9ebd0",
+        "e38ca6ced1ac5d",
+        "040b6052775d21",
+        "4360c92b14e363",
+        "d29bf3053e6ad6",
+        "fb75d6006d524c",
+        "fd8299cee91de2"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Chips entre regras de exportação e diplomacia",
+        "en": "Chips, export controls and diplomacy"
+      },
+      "summary": {
+        "pt": "O Congresso dos EUA aprovou novas restrições para tecnologias usadas na fabricação de chips. A reportagem de 1º de janeiro descreve a posição de Trump e a reação chinesa. Em Singapura, a cobertura distingue as acusações financeiras contra a Megaspeed da investigação sobre um possível desvio de chips.",
+        "en": "The US Congress approved new controls on chipmaking technology. The January 1 report describes Trump’s position and China’s response. In Singapore, the coverage distinguishes financial charges against Megaspeed from an investigation into possible chip diversion."
+      },
+      "sourceIds": [
+        "31886870a00f47",
+        "1aed82ea1c12d8",
+        "0003970a692977",
+        "0219b47e91bbfb",
+        "bbb3622f6ee7c4"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Aprender a usar e aprender a conferir",
+        "en": "Learning to use AI and to check its work"
+      },
+      "summary": {
+        "pt": "A coluna sobre o Piauí trata do letramento digital e da ética no ensino médio. A reportagem sobre a linguagem Lean, criada por Leonardo de Moura, mostra outro sentido de conferir uma resposta. Ao formalizar uma demonstração, pesquisadores podem verificar se cada passo segue as regras matemáticas.",
+        "en": "A column on public schools in Piauí discusses digital literacy and ethics in secondary education. A report on Lean, a language created by Leonardo de Moura, illustrates a different way to check an answer. Formalizing a proof lets researchers verify whether each step follows mathematical rules."
+      },
+      "sourceIds": [
+        "835b8dabe6ac76",
+        "4208c0a9d11e97"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Quem decide como a IA entra em uma obra?",
+        "en": "Who decides how AI enters creative work?"
+      },
+      "summary": {
+        "pt": "A Netflix alterou uma cena após críticas, e estúdios de jogos defenderam o uso de ferramentas generativas. Na literatura e na música, a discussão alcança também a distribuição das obras e os direitos de quem as cria.",
+        "en": "Netflix changed a scene following criticism, and game studios defended their use of generative tools. In publishing and music, the debate also extends to distribution and creators’ rights."
+      },
+      "sourceIds": [
+        "546a96545c72a2",
+        "3b1ab549df34ae",
+        "500c843f2a65a1",
+        "aeb84703249565",
+        "25aa72640ac5b1",
+        "c569ca9cd95000",
+        "61d154ff728c63",
+        "9cef3d1a2a1c81"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Imagens que circulam sem o original ao lado",
+        "en": "Images that circulate without the original"
+      },
+      "summary": {
+        "pt": "Fernanda Lima mostrou a foto de praia antes e depois da edição. Quem busca um produto na Amazon ou assiste a um vídeo de promoção política raramente dispõe da mesma comparação. As reportagens exploram como imagens sintéticas interferem na avaliação de credibilidade.",
+        "en": "Fernanda Lima showed a beach photo before and after editing. Shoppers on Amazon and viewers of political videos rarely have that comparison at hand. The reports explore how synthetic images affect judgments of credibility."
+      },
+      "sourceIds": [
+        "5ec13aa030d14a",
+        "89987d48869b94",
+        "22dac4527f918a",
+        "5f39f974acb8df",
+        "b014a5dddecfa2",
+        "e27c277af3b0a0",
+        "1402673e912ca6",
+        "f8fb028747a26e"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Prever o resultado é entender o processo?",
+        "en": "Does predicting an outcome mean understanding it?"
+      },
+      "summary": {
+        "pt": "Álvaro Machado Dias separa a precisão de uma previsão da capacidade de explicá-la. Martha Gabriel e Ronaldo Lemos discutem o que pode acontecer se a IA acelerar o próprio desenvolvimento. As colunas apresentam hipóteses sobre autonomia e supervisão. A data de uma eventual superinteligência continua em aberto.",
+        "en": "Álvaro Machado Dias distinguishes an accurate prediction from an explanation. Martha Gabriel and Ronaldo Lemos explore what might happen if AI accelerates its own development. The columns offer hypotheses about autonomy and oversight. Whether and when superintelligence might emerge remains an open question."
+      },
+      "sourceIds": [
+        "32f38e791c83d4",
+        "1eca65ee1765e9",
+        "3273f6a94235c2",
+        "e1b81f81ee6e89",
+        "9bf5083c4ee05f",
+        "a44b2049988567",
+        "69d9229a4f2eab",
+        "583676ae5ef659",
+        "e8007b67db11c5",
+        "0f6f5e60f854c4"
+      ]
+    }
+  ]
+}
