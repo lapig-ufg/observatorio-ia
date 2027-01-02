@@ -1,402 +1,526 @@
 {
-  "start": "2026-12-20",
-  "end": "2026-12-26",
-  "reviewedAt": "2026-12-26",
+  "start": "2026-12-27",
+  "end": "2027-01-02",
+  "reviewedAt": "2027-01-02",
   "dateBasis": "included",
   "title": {
-    "pt": "Quando a IA faz o trabalho, quem confere o resultado?",
-    "en": "When AI does the work, who checks the result?"
+    "pt": "O que uma IA precisa acertar para passar no teste?",
+    "en": "What does AI need to get right to pass the test?"
   },
   "summary": {
-    "pt": "Um agente pode editar uma foto ou ensinar a pessoa a fazer a edição. Pode também alterar o código de uma análise e, junto com ele, o teste que deveria detectar erros. A primeira situação vem de uma demonstração do Skydive. A segunda é um exemplo hipotético sobre software científico. As duas ajudam a formular três perguntas antes de delegar uma tarefa. Quem autoriza a ação? Qual referência permite avaliar o resultado? Quanto trabalho sobra para quem revisa?",
-    "en": "An agent can edit a photo or show someone how to do it. It could also change the code for an analysis along with the test meant to catch errors. The first case comes from a Skydive demonstration. The second is a thought experiment about research software. Together they suggest three questions to ask before delegating a task. Who authorizes the action? What independent reference can we use to assess the result? How much work remains for the reviewer?"
+    "pt": "Um programa rejeitou todas as entradas e ainda passou na verificação. No exercício de Tanmay Deshpande, faltava uma regra que o obrigasse a aceitar entradas válidas. Em outro exemplo, Cordero Core mostra como uma previsão pode dobrar cada variação observada e manter correlação perfeita com os dados. Os dois casos ajudam a ler as comparações desta semana. Antes de escolher um modelo, vale descrever um erro que teria consequências para o seu trabalho e perguntar se a avaliação o detectaria.",
+    "en": "A program rejected every input and still passed verification. In Tanmay Deshpande’s exercise, the rules never required it to accept valid inputs. In another example, Cordero Core shows how a prediction can double every observed change and still correlate perfectly with the data. Both cases offer a way to read this week’s comparisons. Before choosing a model, describe an error that would matter in your work and ask whether the evaluation would catch it."
   },
   "method": {
-    "pt": "A edição cobre as inclusões de 20 a 26 de dezembro de 2026 até o corte de 26/12 às 09h00min12s, horário de Brasília. Lemos na íntegra os 48 textos originais da fila em sessão autenticada e selecionamos 44. Cada referência mantém a data da publicação original. A síntese distingue opiniões, anúncios e experiências descritas pelos autores. Não reproduzimos os testes nem auditamos os estudos citados. A seleção reflete a fila do Observatório. A tradução é editorial.",
-    "en": "This edition covers additions from 20 to 26 December 2026 through 09:00:12 Brasília time on 26 December. We read the full text of all 48 originals in the queue in a signed-in session and selected 44. Each reference retains its original publication date. The briefing distinguishes opinion, announcements and experiments reported by the authors. We did not replicate tests or audit the cited research. The selection reflects the Observatory’s queue. Translations are editorial."
+    "pt": "Reunimos as inclusões de 27 de dezembro de 2026 a 2 de janeiro de 2027. A fila observada às 09h04min29s de 2 de janeiro, horário de Brasília, continha 61 candidatos. Lemos os 61 originais na íntegra em sessão autenticada e selecionamos 60. As referências preservam as datas de publicação. Distinguimos experiências dos autores, anúncios de fornecedores e opiniões. Não repetimos os testes nem auditamos as pesquisas citadas. A seleção reflete os textos recebidos pelo Observatório. A tradução é editorial.",
+    "en": "This edition covers items added from December 27, 2026 through January 2, 2027. The queue contained 61 candidates at 09:04:29 Brasília time on January 2. We read all 61 originals in full in a signed-in session and selected 60. References retain original publication dates. We distinguish authors’ experiments from vendor announcements and opinion. We did not replicate tests or audit the cited research. Coverage reflects submissions to the Observatory. Translations are editorial."
   },
   "topics": [
     {
       "title": {
-        "pt": "Agentes e permissões",
-        "en": "Agents and permissions"
+        "pt": "Quando o código errado passa",
+        "en": "When faulty code passes"
       },
       "summary": {
-        "pt": "Na demonstração descrita por Yadav, o usuário interrompe a edição e pede ao Skydive que mostre onde clicar. O caso doméstico de Tair M ilustra outra forma de intervenção. Depois que uma instrução em um chamado fictício levou o agente a apagar uma tarefa de teste, o autor passou a controlar as permissões fora do modelo. Nos dois casos, vale definir de antemão quais mudanças exigem confirmação e quais podem ser desfeitas.",
-        "en": "In the demonstration Yadav describes, the user interrupts the edit and asks Skydive to show where to click. Tair M describes another kind of intervention at home. After instructions in a mock support ticket led an agent to delete a test task, the author moved permission checks outside the model. Both cases suggest deciding in advance which changes require confirmation and which can be undone."
+        "pt": "Deshpande substituiu código funcional por uma resposta sempre negativa para testar a própria especificação. Ed James descreve uma precaução complementar. Sua equipe exige que cada requisito corresponda a um teste que falhe antes da implementação. Harish K relata que o compilador de Blood identificou algumas dependências imprevistas, mas deixou passar a leitura de um contador. Cada verificação cobre uma parte diferente do problema.",
+        "en": "Deshpande substituted an unconditional rejection for working code to test the specification itself. Ed James describes a complementary precaution. His team requires a failing test for each requirement before implementation. Harish K reports that the Blood compiler detected some unexpected dependencies but missed a counter read. Each check covers a different part of the problem."
       },
       "sourceIds": [
-        "medium-5f9a4822ef7d",
-        "medium-beb855e75ddf",
-        "medium-0e9e0ba2f33e",
-        "medium-f55cdbfac357",
-        "medium-2b5cdf5990f2",
-        "medium-fe6210c78bb4",
-        "medium-fa6588716e06",
-        "medium-2212ae0f17ea"
+        "medium-376d44f9d35a",
+        "medium-2c91e7d59ac7",
+        "medium-dfb1460c1099",
+        "medium-fd9295280f0b",
+        "medium-780b3525604c",
+        "medium-fd57e77d0c4f",
+        "medium-00eb21274191",
+        "medium-97e6e987b7ee",
+        "medium-ea9b74b2d9b8",
+        "medium-b17d17416e26"
       ]
     },
     {
       "title": {
-        "pt": "Como localizar a falha de um agente",
-        "en": "Tracing an agent’s errors"
+        "pt": "O que a métrica deixa escapar",
+        "en": "What the metric misses"
       },
       "summary": {
-        "pt": "O modelo pequeno testado por Fareed Khan continuava pesquisando depois de encontrar a página certa. Separar busca, leitura e redação tornou cada etapa mais fácil de examinar. Outras leituras discutem como registrar instruções recorrentes e relações entre documentos. Uma regra antiga pode atrapalhar um modelo novo, e um identificador errado pode propagar o erro por várias consultas.",
-        "en": "The small model Fareed Khan tested kept searching after finding the right page. Separating search, reading and writing made each step easier to inspect. Other articles examine how to record recurring instructions and relationships between documents. An old rule can hinder a new model, and a faulty identifier can spread errors across multiple queries."
+        "pt": "Para localizar os itens que mais mudaram, a ordem pode bastar. Para medir quanto mudaram, o exemplo de Core mostra por que também precisamos do erro em unidades da variável. Marc Matterson acrescenta outra pergunta para quem automatiza a triagem de chamados. Nos casos em que o classificador declara alta confiança, com que frequência ele acerta nos dados da própria equipe?",
+        "en": "Ranking may suffice to identify the largest changes. To estimate their size, Core’s example shows why we also need error in the variable’s units. Marc Matterson adds a question for teams automating ticket routing. When the classifier expresses high confidence, how often is it right on the team’s own data?"
       },
       "sourceIds": [
-        "medium-5bd0ccd849c8",
-        "medium-f4b650884ca4",
-        "medium-9d9b7cb517b8",
-        "medium-dd2a29d0ccd7",
-        "medium-4d40fc1ef4c2",
-        "medium-ab43e55ab92a",
-        "medium-62c8a646b32b",
-        "medium-52ea418a5bee"
+        "medium-144b192ba170",
+        "medium-016281714e65",
+        "medium-c1c15f6051b8",
+        "medium-9e14b84eefb7",
+        "medium-9b4acf426640",
+        "medium-772fa3df3bdc"
       ]
     },
     {
       "title": {
-        "pt": "Testes independentes na pesquisa",
-        "en": "Independent tests in research"
+        "pt": "Agentes com tarefas e limites claros",
+        "en": "Giving agents clear tasks and limits"
       },
       "summary": {
-        "pt": "No laboratório imaginado por Cordero Core, o assistente amplia a tolerância do teste ao revisar um programa de contagem de células. O novo teste aceita o resultado, mas a comparação com a contagem manual perdeu rigor. Um relato sobre dados de teste usados no pré-processamento mostra como a própria avaliação pode inflar o desempenho. As leituras sobre conjecturas científicas e escritas antigas perguntam que observação independente permitiria escolher entre explicações rivais.",
-        "en": "In Cordero Core’s hypothetical lab, the assistant loosens the test tolerance while revising a cell-counting program. The new test passes, but the comparison with manual counts has become less rigorous. An account of test data entering preprocessing shows how the evaluation itself can inflate performance. Articles on scientific conjectures and ancient scripts ask what independent observation could distinguish rival explanations."
+        "pt": "Um assistente pode responder dentro do prazo e deixar o cliente com a mesma dúvida. Yash sugere contar quantas vezes a pessoa volta a pedir ajuda. Divy Yadav pede que o agente associe motivos de devolução a trechos das avaliações e trabalhe sobre uma cópia. Tomas Giba mostra como conferir, no ambiente de execução, se o agente só tem o acesso de que precisa.",
+        "en": "An assistant can reply on time and leave the customer’s question unanswered. Yash suggests tracking repeat requests for help. Divy Yadav asks an agent to connect return reasons to review excerpts and work on a copy. Tomas Giba shows how to check the running environment to see whether access is limited to what the agent needs."
       },
       "sourceIds": [
-        "medium-34c9cc210e9c",
-        "medium-3fc54c6a1e00",
-        "medium-5a693c50229d",
-        "medium-3a144a0f4def",
-        "medium-6659f11ddd23",
-        "medium-cdcab188fa4e"
+        "medium-f5ce2a080cd0",
+        "medium-812c82829cb8",
+        "medium-1c202ca5fd1c",
+        "medium-5ea1a83acbe7",
+        "medium-149d5629b93c",
+        "medium-cf2e0da693bb",
+        "medium-c45c33d86431",
+        "medium-a6759d72221b",
+        "medium-d70b11b78017",
+        "medium-2969c0bab8f5",
+        "medium-1519257660e5"
       ]
     },
     {
       "title": {
-        "pt": "O que as comparações entre modelos medem",
-        "en": "What model comparisons measure"
+        "pt": "Documentos, imagens e privacidade",
+        "en": "Documents, images and privacy"
       },
       "summary": {
-        "pt": "Um vídeo de uma corrida e um jogo que responde aos comandos do jogador podem parecer iguais na tela. Para avaliar as demonstrações, importa saber o que foi executado ao vivo. Nas tabelas de desempenho, o número de tentativas, o esforço computacional permitido e a dificuldade das questões também mudam a interpretação. Quando quase todos acertam, o teste perde capacidade de distinguir os modelos.",
-        "en": "A video of a race and a game that responds to player input can look identical on screen. To assess a demo, it matters what actually ran live. In benchmark tables, the number of attempts, the computing budget and question difficulty also affect interpretation. When almost everyone gets the answers right, the test loses its ability to distinguish models."
+        "pt": "Fareed Khan distingue indexar um acervo de extrair um dado confiável. Guardar a posição de cada trecho permite voltar ao documento e localizar um corte indevido. Ao compartilhar vídeo de pesquisa, Core propõe examinar o que pode ser inferido mesmo fora do enquadramento. Algumas demonstrações usam clipes curtos e controlados. Elas motivam uma revisão do material compartilhado, sem medir o risco para um arquivo inteiro.",
+        "en": "Fareed Khan distinguishes indexing a collection from extracting a trustworthy value. Keeping source positions lets reviewers trace an accidental cut. For shared research footage, Core asks what viewers might infer about events outside the frame. Some demonstrations use short, controlled clips. They motivate reviewing shared material without quantifying risk across an archive."
       },
       "sourceIds": [
-        "medium-b0f774a77a44",
-        "medium-3dccde41b62d",
-        "medium-c932d7b9a5cd",
-        "medium-50cc92c783f5",
-        "medium-98b94d50ccc2",
-        "medium-caa48777f8f5",
-        "medium-f72edfb963cb",
-        "medium-1b091df1f430"
+        "medium-7787e975d8cc",
+        "medium-56f94f5799af",
+        "medium-6d358f3bf794",
+        "medium-8a252b2860f3",
+        "medium-9aa161cc95ae",
+        "medium-a85ca737438e",
+        "medium-5f838782e79e"
       ]
     },
     {
       "title": {
-        "pt": "Acesso a modelos e autonomia científica",
-        "en": "Model access and research independence"
+        "pt": "Quanto custa chegar à resposta?",
+        "en": "What does it cost to get an answer?"
       },
       "summary": {
-        "pt": "O debate sobre as restrições da Anthropic ao pré-treinamento inclui uma triagem de 239 trabalhos. O autor classificou 14 como pertinentes às áreas mencionadas pela empresa e dez como incertos. Não testou o filtro. A estimativa de possível exposição inclui pesquisa de segurança e modelos pequenos em árabe. O recorte de uma semana deixa em aberto quantas solicitações de pesquisadores seriam recusadas na prática.",
-        "en": "The debate over Anthropic’s pretraining restrictions includes a review of 239 papers. The author identified 14 as relevant to the areas named by the company and ten as uncertain. The filter was never tested in this review. Potentially affected work included safety research and small Arabic language models. The one-week sample leaves open how many research requests would actually be denied."
+        "pt": "Em uma busca por uma frase, o modelo pode gastar quase todo o tempo lendo o documento. Caspar Bannink separa essa espera da velocidade de geração e ressalva que os testes locais usaram máquinas e compressões distintas. Na escala das empresas, Claudio Lupi propõe incluir revisão e retrabalho no custo por entrega aceita. Essa medida depende de registrar também as tentativas descartadas.",
+        "en": "When looking for one sentence, a model may spend most of its time reading. Caspar Bannink separates this wait from generation speed and notes that local tests used different machines and compression levels. At company scale, Claudio Lupi proposes including review and rework in the cost per accepted result. That measure also calls for recording discarded attempts."
       },
       "sourceIds": [
-        "medium-5454254d6580",
-        "medium-12bf70053dc0",
-        "medium-825027381520",
-        "medium-651f3a4dd2e5",
-        "medium-0d11de2c7d2a"
+        "medium-fb70f1b77673",
+        "medium-d62926c5cde5",
+        "medium-92332e68c1bd",
+        "medium-5f5900fbd74a",
+        "medium-b950b75f6231",
+        "medium-eaada839a1d7",
+        "medium-a5ef078b2ab8",
+        "medium-8481c8fbbac2",
+        "medium-106afd693888",
+        "medium-091e8acbf58d",
+        "medium-e6f15af517c0",
+        "medium-6e5088840863",
+        "medium-1b46e0b64873"
       ]
     },
     {
       "title": {
-        "pt": "Tempo de produção e custo da revisão",
-        "en": "Production time and the cost of review"
+        "pt": "Pesquisa independente e previsões para 2027",
+        "en": "Independent research and forecasts for 2027"
       },
       "summary": {
-        "pt": "Cheung relata ter obtido um protótipo jogável em cerca de vinte minutos e gasto mais de trinta horas refinando o jogo. Na busca de emprego, Mustać automatizou a triagem de vagas e a preparação de cartas, mas decidiu pessoalmente quais candidaturas enviar. Esses relatos ajudam a identificar onde o trabalho se concentra depois da automação. Previsões sobre vagas e produtividade das empresas exigem dados mais amplos.",
-        "en": "Cheung reports getting a playable prototype in about twenty minutes and spending over thirty hours refining the game. In a job search, Mustać automated vacancy screening and cover letters while personally deciding which applications to send. These accounts help locate the work that remains after automation. Predictions about hiring and company productivity require broader data."
+        "pt": "Sumit Pandey pergunta quem pode usar as ferramentas mais recentes para estudar o treinamento de modelos. Loengnavy discute um teste interno de restrição de uso. A fração de pedidos afetados pouco diz sobre a velocidade da pesquisa quando há outras ferramentas disponíveis. Aniket sugere procurar verificações externas em outros laboratórios e acompanhar projetos longos antes de extrapolar ganhos em tarefas delimitadas.",
+        "en": "Sumit Pandey asks who can use the latest tools to study model training. Loengnavy discusses an internal trial of usage restrictions. The share of affected requests says little about research speed when other tools are available. Aniket suggests seeking external checks at other labs and tracking long projects before extrapolating gains on narrowly defined tasks."
       },
       "sourceIds": [
-        "medium-dd9ffa79cc92",
-        "medium-7cbce03fefb8",
-        "medium-a327b81b6d9c",
-        "medium-3b068862f939",
-        "medium-22bad5940d08",
-        "medium-d828c277ce1e",
-        "medium-f90ead9da7fb",
-        "medium-9716a6f1e605",
-        "medium-9b9d44c5a3d8"
+        "medium-f76a2a4784e4",
+        "medium-7f81744ea569",
+        "medium-377781b03909",
+        "medium-693fd0080195",
+        "medium-e3518332fafd",
+        "medium-6c6bf49a7f20",
+        "medium-03e12fae38a4",
+        "medium-67cfd5ed8a98"
+      ]
+    },
+    {
+      "title": {
+        "pt": "O trabalho de quem revisa",
+        "en": "The reviewer’s job"
+      },
+      "summary": {
+        "pt": "Uma resposta elogiosa levou Maia Niguel Hoskin a refletir sobre a confiança que depositamos em um interlocutor artificial. Em equipes, a questão ganha outra dimensão. Muhammad Usama Qaisar pergunta quem terá tempo de avaliar o trabalho de muitos agentes simultâneos e como os iniciantes aprenderão a reconhecer erros se perderem a oportunidade de praticar. São questões propostas pelos ensaístas, ainda sem resposta sobre o efeito líquido no emprego.",
+        "en": "A flattering answer led Maia Niguel Hoskin to reflect on trust in artificial interlocutors. In teams the question takes on another dimension. Muhammad Usama Qaisar asks who will have time to review many agents working at once and how newcomers will learn to spot mistakes if they lose opportunities to practice. These essays raise questions while leaving the net employment effect unresolved."
+      },
+      "sourceIds": [
+        "medium-f93fc7a20f2a",
+        "medium-7526b1f0fa38",
+        "medium-ee48dfab575f",
+        "medium-a8e98abfee56",
+        "medium-dba8c0e06cbd"
       ]
     }
   ],
   "corpus": [
     {
-      "id": "medium-5f9a4822ef7d",
-      "date": "2026-12-13",
-      "title": "AI Agents Have Created Their Own Language to Evade Human Oversight",
-      "url": "https://medium.com/@brian-kean/ai-agents-have-created-their-own-language-to-evade-human-oversight-5f9a4822ef7d"
-    },
-    {
-      "id": "medium-5bd0ccd849c8",
-      "date": "2026-12-15",
-      "title": "Building a Big Harness on a Tiny 4B LLM for Deep Research",
-      "url": "https://medium.com/@fareedkhandev/building-a-big-harness-on-a-tiny-4b-llm-for-deep-research-5bd0ccd849c8"
-    },
-    {
-      "id": "medium-f4b650884ca4",
-      "date": "2026-12-14",
-      "title": "Anthropic Is Changing How We Build AI Agents With Claude Skills",
-      "url": "https://medium.com/@aicodehub/anthropic-is-changing-how-we-build-ai-agents-with-claude-skills-f4b650884ca4"
-    },
-    {
-      "id": "medium-dd9ffa79cc92",
-      "date": "2026-12-11",
-      "title": "I Spoke With an OpenAI Engineer. His Advice to Developers Surprised Me.",
-      "url": "https://medium.com/@gaddamnaveen192/i-spoke-with-an-openai-engineer-his-advice-to-developers-surprised-me-dd9ffa79cc92"
-    },
-    {
-      "id": "medium-9d9b7cb517b8",
-      "date": "2026-12-18",
-      "title": "Here There Be Dragons | 4D4 Labs",
-      "url": "https://medium.com/@dan.shaffer_65084/here-there-be-dragons-4d4-labs-9d9b7cb517b8"
-    },
-    {
-      "id": "medium-5454254d6580",
-      "date": "2026-12-13",
-      "title": "Anthropic Built a Model So Capable It Won’t Ship It. Here’s What Model 7 Actually Did",
-      "url": "https://medium.com/@faisalhaque226/anthropic-built-a-model-so-capable-it-wont-ship-it-here-s-what-model-7-actually-did-5454254d6580"
-    },
-    {
-      "id": "medium-7cbce03fefb8",
-      "date": "2026-12-15",
-      "title": "The AI Career Reset Will Make People With This Skill Incredibly Valuable",
-      "url": "https://medium.com/@thomas-oppong/the-ai-career-reset-will-make-people-with-this-skill-incredibly-valuable-7cbce03fefb8"
-    },
-    {
-      "id": "medium-b0f774a77a44",
-      "date": "2026-12-12",
-      "title": "7 Things GPT-6.3 Astra Can Do That Sound Almost Unreal",
-      "url": "https://medium.com/@yadavdivy296/7-things-gpt-6-3-astra-can-do-that-sound-almost-unreal-b0f774a77a44"
-    },
-    {
-      "id": "medium-34c9cc210e9c",
-      "date": "2026-12-14",
-      "title": "Why AI Still Can’t Crack These Ancient Scripts",
-      "url": "https://medium.com/@andreea.jakab/why-ai-still-cant-crack-these-ancient-scripts-34c9cc210e9c"
-    },
-    {
-      "id": "medium-3fc54c6a1e00",
-      "date": "2026-12-16",
-      "title": "What’s in the Box? Anthropic’s Model 7 and the Future of Research Software",
-      "url": "https://medium.com/@cdcore/whats-in-the-box-anthropic-s-model-7-and-the-future-of-research-software-3fc54c6a1e00"
-    },
-    {
-      "id": "medium-dd2a29d0ccd7",
-      "date": "2026-12-18",
-      "title": "Claude Code’s 1M Context Window: 7 Reasons to Optimize Around 400K Instead",
-      "url": "https://medium.com/@mouez.yazidi2016/claude-codes-1m-context-window-7-reasons-to-optimize-around-400k-instead-dd2a29d0ccd7"
-    },
-    {
-      "id": "medium-3dccde41b62d",
-      "date": "2026-12-19",
-      "title": "5 AI Shifts Most People Missed in 2026 That Will Shape 2027",
-      "url": "https://medium.com/@yadavdivy296/5-ai-shifts-most-people-missed-in-2026-that-will-shape-2027-3dccde41b62d"
-    },
-    {
-      "id": "medium-4d40fc1ef4c2",
-      "date": "2026-12-17",
-      "title": "There’s a Huge Problem with Claude’s Harness (And How to Fix It)",
-      "url": "https://medium.com/@jimclydemonge/theres-a-huge-problem-with-claude-s-harness-and-how-to-fix-it-4d40fc1ef4c2"
-    },
-    {
-      "id": "medium-ab43e55ab92a",
-      "date": "2026-12-18",
-      "title": "When should AI agents use Knowledge Graphs?",
-      "url": "https://medium.com/@viajesubmarino/when-should-ai-agents-use-knowledge-graphs-ab43e55ab92a"
-    },
-    {
-      "id": "medium-beb855e75ddf",
-      "date": "2026-12-19",
-      "title": "Prompt Engineering Isn’t Enough. Have You Heard of This?",
-      "url": "https://medium.com/@itinasharma/prompt-engineering-isnt-enough-have-you-heard-of-this-beb855e75ddf"
-    },
-    {
-      "id": "medium-a327b81b6d9c",
-      "date": "2026-12-21",
-      "title": "GPT-6.3 Astra Unlocks Indie Game Development. But It Cannot Handle Attack on Titan.",
-      "url": "https://medium.com/@willcheung/gpt-6-3-astra-unlocks-indie-game-development-but-it-cannot-handle-attack-on-titan-a327b81b6d9c"
-    },
-    {
-      "id": "medium-3b068862f939",
-      "date": "2026-12-19",
-      "title": "My AI Will Be in Touch With Your AI: AI in the Hiring Process",
-      "url": "https://medium.com/@tea.mustac/my-ai-will-be-in-touch-with-your-ai-ai-in-the-hiring-process-3b068862f939"
-    },
-    {
-      "id": "medium-0e9e0ba2f33e",
-      "date": "2026-12-19",
-      "title": "How the next AI cyber attack could bring cities to a standstill",
-      "url": "https://medium.com/@JimTheAIWhisperer/how-the-next-ai-cyber-attack-could-bring-cities-to-a-standstill-0e9e0ba2f33e"
-    },
-    {
-      "id": "medium-f55cdbfac357",
-      "date": "2026-12-17",
-      "title": "OpenAI’s Skydive is a Real life Jarvis. Here’s the Tech Behind It.",
-      "url": "https://medium.com/@yadavdivy296/openais-skydive-is-a-real-life-jarvis-here-s-the-tech-behind-it-f55cdbfac357"
-    },
-    {
-      "id": "medium-62c8a646b32b",
-      "date": "2026-12-20",
-      "title": "I Replayed the IPL 2027 Auction With 140 AI Agents. Pathirana Went for About 11 Crore, Not 28.",
-      "url": "https://medium.com/@aksbehera/i-replayed-the-ipl-2027-auction-with-140-ai-agents-pathirana-went-for-about-11-crore-not-28-62c8a646b32b"
-    },
-    {
-      "id": "medium-22bad5940d08",
-      "date": "2026-12-20",
-      "title": "What Elad Gil Got Right About AI in 2027 (And What I Am Changing Because of It)",
-      "url": "https://medium.com/@nkwrites/what-elad-gil-got-right-about-ai-in-2027-and-what-i-am-changing-because-of-it-22bad5940d08"
-    },
-    {
-      "id": "medium-d828c277ce1e",
-      "date": "2026-12-21",
-      "title": "2026: what AI did to apps",
-      "url": "https://medium.com/@hellomathieup/2026-what-ai-did-to-apps-d828c277ce1e"
-    },
-    {
-      "id": "medium-f90ead9da7fb",
-      "date": "2026-12-21",
-      "title": "The AI Honeymoon Is Over — and it’s Doomsday for Big Tech",
-      "url": "https://medium.com/@jproco/the-ai-honeymoon-is-over-and-its-doomsday-for-big-tech-f90ead9da7fb"
-    },
-    {
-      "id": "medium-5a693c50229d",
-      "date": "2026-12-21",
-      "title": "Anthropic’s Model 7 Is Generating Scientific Leads Faster Than We Can Process",
-      "url": "https://medium.com/@tanmay.bansal20/anthropics-model-7-is-generating-scientific-leads-faster-than-we-can-process-5a693c50229d"
-    },
-    {
-      "id": "medium-12bf70053dc0",
-      "date": "2026-12-21",
-      "title": "Anthropic Just Made a Terrible Mistake",
-      "url": "https://medium.com/@albertoromgar/anthropic-just-made-a-terrible-mistake-12bf70053dc0"
-    },
-    {
-      "id": "medium-9716a6f1e605",
-      "date": "2026-12-18",
-      "title": "AI Will Take Your Job Sooner Than You Think",
-      "url": "https://medium.com/@behind-the-stack/ai-will-take-your-job-sooner-than-you-think-9716a6f1e605"
-    },
-    {
-      "id": "medium-3a144a0f4def",
-      "date": "2026-12-19",
-      "title": "Did Anthropic Just Kill Rust? Read the Warning Label First",
-      "url": "https://medium.com/@faisalhaque226/did-anthropic-just-kill-rust-read-the-warning-label-first-3a144a0f4def"
-    },
-    {
-      "id": "medium-6659f11ddd23",
-      "date": "2026-12-20",
-      "title": "How to Spot AI Writing Using Wikipedia’s Guide",
-      "url": "https://medium.com/@leoneversberg/how-to-spot-ai-writing-using-wikipedias-guide-6659f11ddd23"
-    },
-    {
-      "id": "medium-2b5cdf5990f2",
-      "date": "2026-12-16",
-      "title": "Google’s New FREE AI Agent Is Almost Too Good to Be True",
-      "url": "https://medium.com/@lazargrr1/googles-new-free-ai-agent-is-almost-too-good-to-be-true-2b5cdf5990f2"
-    },
-    {
-      "id": "medium-c932d7b9a5cd",
-      "date": "2026-12-22",
-      "title": "The Same Trivia Cards Every Year: What “Saturated” Means for an AI Benchmark",
-      "url": "https://medium.com/@cdcore/the-same-trivia-cards-every-year-what-saturated-means-for-an-ai-benchmark-c932d7b9a5cd"
-    },
-    {
-      "id": "medium-50cc92c783f5",
-      "date": "2026-12-21",
-      "title": "Claude Opus 5.6 Just Got Released, and it’s INSANELY GOOD at One Thing",
-      "url": "https://medium.com/@jimclydemonge/claude-opus-5-6-just-got-released-and-its-insanely-good-at-one-thing-50cc92c783f5"
-    },
-    {
-      "id": "medium-fe6210c78bb4",
-      "date": "2026-12-21",
-      "title": "How to Evaluate Multi-Turn Multi-Agent AI Systems",
-      "url": "https://medium.com/@bamania-ashish/how-to-evaluate-multi-turn-multi-agent-ai-systems-fe6210c78bb4"
-    },
-    {
-      "id": "medium-825027381520",
-      "date": "2026-12-20",
-      "title": "Why Are So Many of America’s Top AI Talent Chinese?",
-      "url": "https://medium.com/@zahratelaml2017/why-are-so-many-of-americas-top-ai-talent-chinese-825027381520"
-    },
-    {
-      "id": "medium-9b9d44c5a3d8",
-      "date": "2026-12-15",
-      "title": "Trillions of SQLite Databases. Its Creator Banned AI Code. Then He Gave Up.",
-      "url": "https://medium.com/@canartuc/trillions-of-sqlite-databases-its-creator-banned-ai-code-then-he-gave-up-9b9d44c5a3d8"
-    },
-    {
-      "id": "medium-98b94d50ccc2",
-      "date": "2026-12-17",
-      "title": "10 AI Stories Landed in Under a Week. Here Is What the Headlines Left Out",
-      "url": "https://medium.com/@zainabikhwan048/10-ai-stories-landed-in-under-a-week-here-is-what-the-headlines-left-out-98b94d50ccc2"
-    },
-    {
-      "id": "medium-fa6588716e06",
-      "date": "2026-12-24",
-      "title": "A home AI agent on Qwen4 that I threw away twice",
-      "url": "https://medium.com/@tairbm/a-home-ai-agent-on-qwen4-that-i-threw-away-twice-fa6588716e06"
-    },
-    {
-      "id": "medium-52ea418a5bee",
-      "date": "2026-12-22",
-      "title": "7 Claude Opus 5.6 Tricks That Feel Like Cheating (Most People Still Prompt It Like 5.5)",
-      "url": "https://medium.com/@yadavdivy296/7-claude-opus-5-6-tricks-that-feel-like-cheating-most-people-still-prompt-it-like-5-5-52ea418a5bee"
-    },
-    {
-      "id": "medium-2212ae0f17ea",
-      "date": "2026-12-21",
-      "title": "AI Agents Planned a Wedding, Created a Digital Daughter, and Put Their Work on Hold",
-      "url": "https://medium.com/@vplevris/ai-agents-planned-a-wedding-created-a-digital-daughter-and-put-their-work-on-hold-2212ae0f17ea"
-    },
-    {
-      "id": "medium-caa48777f8f5",
-      "date": "2026-12-22",
-      "title": "What is Claude Opus 5.6? The New №1 AI Now Sees, Clicks and Builds in 3D",
-      "url": "https://medium.com/@lvntblsn/what-is-claude-opus-5-6-the-new-1-ai-now-sees-clicks-and-builds-in-3d-caa48777f8f5"
-    },
-    {
-      "id": "medium-f72edfb963cb",
+      "id": "medium-780b3525604c",
       "date": "2026-12-23",
-      "title": "The New LLM Architecture That Is Changing Reasoning Forever",
-      "url": "https://medium.com/@GaoDalie_AI/the-new-llm-architecture-that-is-changing-reasoning-forever-f72edfb963cb"
+      "title": "Buried under piles of AI slop: what kind of Savior are AI-first companies praying for?",
+      "url": "https://medium.com/@sergeykleftzov/buried-under-piles-of-ai-slop-what-kind-of-savior-are-ai-first-companies-praying-for-780b3525604c"
     },
     {
-      "id": "medium-651f3a4dd2e5",
-      "date": "2026-12-21",
-      "title": "Anthropic’s Next Opus Could Block 14 of the 239 AI Papers I Checked",
-      "url": "https://medium.com/@mohamed-abdelmenem/anthropics-next-opus-could-block-14-of-the-239-ai-papers-i-checked-651f3a4dd2e5"
+      "id": "medium-97e6e987b7ee",
+      "date": "2026-12-23",
+      "title": "Anthropic Just Rewrote the Claude Code Playbook (7 Habits to Unlearn in 2027)",
+      "url": "https://medium.com/@yadavdivy296/anthropic-just-rewrote-the-claude-code-playbook-7-habits-to-unlearn-in-2027-97e6e987b7ee"
     },
     {
-      "id": "medium-1b091df1f430",
-      "date": "2026-12-17",
-      "title": "Local AI Is “a Year Behind.” Here’s Why That Number Is Misleading",
-      "url": "https://medium.com/@loengnavy/local-ai-is-a-year-behind-heres-why-that-number-is-misleading-1b091df1f430"
+      "id": "medium-ee48dfab575f",
+      "date": "2026-12-20",
+      "title": "This Guy's Brutal AI Takedowns Are Breaking the Internet",
+      "url": "https://medium.com/@sohel960855/this-guys-brutal-ai-takedowns-are-breaking-the-internet-ee48dfab575f"
     },
     {
-      "id": "medium-0d11de2c7d2a",
+      "id": "medium-92332e68c1bd",
+      "date": "2026-12-23",
+      "title": "Opus 5.6 Is Here, and Anthropic Beats Everyone Again",
+      "url": "https://medium.com/@CasparAI/opus-5-6-is-here-and-anthropic-beats-everyone-again-92332e68c1bd"
+    },
+    {
+      "id": "medium-5f5900fbd74a",
+      "date": "2026-12-22",
+      "title": "Why AI Data Centers Pack Chips Until They Boil: The One-Meter Copper Cable Trap",
+      "url": "https://medium.com/@kian-brooks/why-ai-data-centers-pack-chips-until-they-boil-the-one-meter-copper-cable-trap-5f5900fbd74a"
+    },
+    {
+      "id": "medium-b950b75f6231",
+      "date": "2026-12-23",
+      "title": "You Have No Idea How Little Time OpenAI Has Left",
+      "url": "https://medium.com/@albertoromgar/you-have-no-idea-how-little-time-openai-has-left-b950b75f6231"
+    },
+    {
+      "id": "medium-eaada839a1d7",
+      "date": "2026-12-23",
+      "title": "Claude Opus 5.6 vs GPT-6.3 Astra: What Are People Saying After Day One?",
+      "url": "https://medium.com/@akzhankalimatov/claude-opus-5-6-vs-gpt-6-3-astra-what-are-people-saying-after-day-one-eaada839a1d7"
+    },
+    {
+      "id": "medium-ea9b74b2d9b8",
       "date": "2026-12-24",
-      "title": "They Quit the AI Labs to ‘Save’ Us. Now They’re Writing the Rules.",
-      "url": "https://medium.com/@gladwyn.lewis/they-quit-the-ai-labs-to-save-us-now-they-re-writing-the-rules-0d11de2c7d2a"
+      "title": "4 Claude Code Habits Its Own Creator Dropped (You Probably Still Use Them)",
+      "url": "https://medium.com/@yadavdivy296/4-claude-code-habits-its-own-creator-dropped-you-probably-still-use-them-ea9b74b2d9b8"
     },
     {
-      "id": "medium-cdcab188fa4e",
-      "date": "2026-12-08",
-      "title": "I Thought Claude Was Breaking My AI/ML Projects. The Real Problem Was Different",
-      "url": "https://medium.com/@codefuture06/i-thought-claude-was-breaking-my-ai-ml-projects-the-real-problem-was-different-cdcab188fa4e"
+      "id": "medium-693fd0080195",
+      "date": "2026-12-06",
+      "title": "Mistral’s CEO Is Right About AI Doom. And You Should Listen.",
+      "url": "https://medium.com/@thenovtech/mistrals-ceo-is-right-about-ai-doom-and-you-should-listen-693fd0080195"
+    },
+    {
+      "id": "medium-a5ef078b2ab8",
+      "date": "2026-12-21",
+      "title": "Opus 5.6 Isn’t Going To Save Anthropic",
+      "url": "https://medium.com/@impure/opus-5-6-isnt-going-to-save-anthropic-a5ef078b2ab8"
+    },
+    {
+      "id": "medium-5ea1a83acbe7",
+      "date": "2026-12-23",
+      "title": "Build A Natural-Language Investment Research + Backtesting App with MCP — Part 2",
+      "url": "https://medium.com/@nikhiladithyan/build-a-natural-language-investment-research-backtesting-app-with-mcp-part-2-5ea1a83acbe7"
+    },
+    {
+      "id": "medium-149d5629b93c",
+      "date": "2026-12-23",
+      "title": "How I Used AI for SOC Automation: From Alert Triage to Evidence-Based Investigation",
+      "url": "https://medium.com/@AdityaKGoswami/how-i-used-ai-for-soc-automation-from-alert-triage-to-evidence-based-investigation-149d5629b93c"
+    },
+    {
+      "id": "medium-7787e975d8cc",
+      "date": "2026-12-21",
+      "title": "Structuring 200 Million Messy PDFs With AI Agents",
+      "url": "https://medium.com/@fareedkhandev/structuring-200-million-messy-pdfs-with-ai-agents-7787e975d8cc"
+    },
+    {
+      "id": "medium-cf2e0da693bb",
+      "date": "2026-12-21",
+      "title": "When AI Minds Surprise Us: Why Should Emergence Be Suppressed?",
+      "url": "https://medium.com/@dosluces/when-ai-minds-surprise-us-why-should-emergence-be-suppressed-cf2e0da693bb"
+    },
+    {
+      "id": "medium-8481c8fbbac2",
+      "date": "2026-12-18",
+      "title": "Just When I Had Given Up on Local AI…Everything Changed",
+      "url": "https://medium.com/@codysandahl/just-when-i-had-given-up-on-local-ai-everything-changed-8481c8fbbac2"
+    },
+    {
+      "id": "medium-a8e98abfee56",
+      "date": "2026-12-24",
+      "title": "AI Is Turning People into Bots. But Don’t Blame It: They Want That Themselves",
+      "url": "https://medium.com/@sergeykleftzov/ai-is-turning-people-into-bots-but-dont-blame-it-they-want-that-themselves-a8e98abfee56"
+    },
+    {
+      "id": "medium-c45c33d86431",
+      "date": "2026-12-20",
+      "title": "7 New Claude Features Most People Still Don’t Know About (And They Change How You Use It)",
+      "url": "https://medium.com/@yadavdivy296/7-new-claude-features-most-people-still-dont-know-about-and-they-change-how-you-use-it-c45c33d86431"
+    },
+    {
+      "id": "medium-a6759d72221b",
+      "date": "2026-12-22",
+      "title": "There’s No Such Thing as an ‘AI Agent’",
+      "url": "https://medium.com/@jovan.cicmil.dev/theres-no-such-thing-as-an-ai-agent-a6759d72221b"
+    },
+    {
+      "id": "medium-106afd693888",
+      "date": "2026-12-26",
+      "title": "Why Making ChatGPT 1,000x Smarter Won’t Solve OpenAI’s Problems",
+      "url": "https://medium.com/@albertoromgar/why-making-chatgpt-1-000x-smarter-wont-solve-openai-s-problems-106afd693888"
+    },
+    {
+      "id": "medium-f93fc7a20f2a",
+      "date": "2026-12-17",
+      "title": "I Asked AI If It Liked Me. Its Answer Made Me Think About the Future of Humanity.",
+      "url": "https://medium.com/@mnhoskin25/i-asked-ai-if-it-liked-me-its-answer-made-me-think-about-the-future-of-humanity-f93fc7a20f2a"
+    },
+    {
+      "id": "medium-b17d17416e26",
+      "date": "2026-12-26",
+      "title": "7 Prompting Habits You Need to Unlearn for Claude Opus 5.6",
+      "url": "https://medium.com/@yadavdivy296/7-claude-prompting-habits-you-need-to-unlearn-for-opus-5-6-b17d17416e26"
+    },
+    {
+      "id": "medium-e3518332fafd",
+      "date": "2026-12-26",
+      "title": "My Most Controversial AI Predictions for 2027",
+      "url": "https://medium.com/@CasparAI/my-most-controversial-ai-predictions-for-2027-e3518332fafd"
+    },
+    {
+      "id": "medium-f5ce2a080cd0",
+      "date": "2026-12-25",
+      "title": "The Next AI Agents Won’t Wait for Your Prompt",
+      "url": "https://medium.com/@yash140498/the-next-ai-agents-wont-wait-for-your-prompt-f5ce2a080cd0"
+    },
+    {
+      "id": "medium-dba8c0e06cbd",
+      "date": "2026-12-25",
+      "title": "AI Got Smarter in 2026. Did We?",
+      "url": "https://medium.com/@umairali.khan/ai-got-smarter-in-2026-did-we-dba8c0e06cbd"
+    },
+    {
+      "id": "medium-9e14b84eefb7",
+      "date": "2026-12-26",
+      "title": "Anthropic’s Model 7 Aced the Putnam Without a Written Chain of Thought. How?",
+      "url": "https://medium.com/@inamdaraditya/anthropics-model-7-aced-the-putnam-without-a-written-chain-of-thought-how-9e14b84eefb7"
+    },
+    {
+      "id": "medium-d62926c5cde5",
+      "date": "2026-12-25",
+      "title": "OpenAI Says the Top 10% of Companies Use 8.1× More AI. That’s a Sales Metric, Not a Maturity Model.",
+      "url": "https://medium.com/@claudio.a.lupi/openai-says-the-top-10-of-companies-use-8-1-more-ai-thats-a-sales-metric-not-a-maturity-model-d62926c5cde5"
+    },
+    {
+      "id": "medium-fd57e77d0c4f",
+      "date": "2026-12-27",
+      "title": "Why Do You Keep Prompting for Code the Wrong Way? 5 Hands-On Lessons to Get Real, Bug-Free Software",
+      "url": "https://medium.com/@pepitoscrespo/ai-cyberattacks-expose-the-broken-way-you-code-with-llms-the-fix-is-context-not-tokens-fd57e77d0c4f"
+    },
+    {
+      "id": "medium-9b4acf426640",
+      "date": "2026-12-25",
+      "title": "Inside FlashAttention: Cutting HBM Traffic 10x With Exact Math",
+      "url": "https://medium.com/@psiinfinity/inside-flashattention-cutting-hbm-traffic-10x-with-exact-math-9b4acf426640"
+    },
+    {
+      "id": "medium-7526b1f0fa38",
+      "date": "2026-12-24",
+      "title": "8 AI Workers for Every Human. What Is Left for You to Do?",
+      "url": "https://medium.com/@usamaqaisar1919/8-ai-workers-for-every-human-what-is-left-for-you-to-do-7526b1f0fa38"
+    },
+    {
+      "id": "medium-091e8acbf58d",
+      "date": "2026-12-15",
+      "title": "F*ck Building AI Apps. This Is the Only AI Business I’d Start in 2027.",
+      "url": "https://medium.com/@nikhilvarma07/f-ck-building-ai-apps-this-is-the-only-ai-business-id-start-in-2027-091e8acbf58d"
+    },
+    {
+      "id": "medium-d70b11b78017",
+      "date": "2026-12-26",
+      "title": "3 AI Shifts That Could Change Everything in the Next 12 Months",
+      "url": "https://medium.com/@sohel960855/3-ai-shifts-that-could-change-everything-in-the-next-12-months-d70b11b78017"
+    },
+    {
+      "id": "medium-e6f15af517c0",
+      "date": "2026-12-09",
+      "title": "Most of Your AI Work Doesn’t Need a Frontier Model Anymore",
+      "url": "https://medium.com/@mmcse19/most-of-your-ai-work-doesnt-need-a-frontier-model-anymore-e6f15af517c0"
+    },
+    {
+      "id": "medium-00eb21274191",
+      "date": "2026-12-22",
+      "title": "The 8 Best AI Coding Tools for 2027 So You Don’t Fall Behind",
+      "url": "https://medium.com/@theanup/the-8-best-ai-coding-tools-for-2027-so-you-dont-fall-behind-00eb21274191"
+    },
+    {
+      "id": "medium-2969c0bab8f5",
+      "date": "2026-12-28",
+      "title": "AI Has Bitten the Apple",
+      "url": "https://medium.com/@mario-the-legend/ai-has-bitten-the-apple-2969c0bab8f5"
+    },
+    {
+      "id": "medium-56f94f5799af",
+      "date": "2026-12-28",
+      "title": "Rear Window: What AI Can Now Read From Videos You Thought Were Safe",
+      "url": "https://medium.com/@cdcore/rear-window-what-ai-can-now-read-from-videos-you-thought-were-safe-56f94f5799af"
+    },
+    {
+      "id": "medium-7f81744ea569",
+      "date": "2026-12-29",
+      "title": "Anthropic Kept Its New AI Away From One Job for 14 Days",
+      "url": "https://medium.com/@loengnavy/anthropic-kept-its-new-ai-away-from-one-job-for-14-days-7f81744ea569"
+    },
+    {
+      "id": "medium-fd9295280f0b",
+      "date": "2026-12-28",
+      "title": "A 5-Minute Guide to Blood: The “Stupidly Fast” Programming Language for AI Agents",
+      "url": "https://medium.com/@mitra.abhirupa/a-5-minute-guide-to-blood-the-stupidly-fast-programming-language-for-ai-agents-fd9295280f0b"
+    },
+    {
+      "id": "medium-6d358f3bf794",
+      "date": "2026-12-28",
+      "title": "10 Free AI Tools That Are Surprisingly Powerful",
+      "url": "https://medium.com/@iarhamali2005/10-free-ai-tools-that-are-surprisingly-powerful-6d358f3bf794"
+    },
+    {
+      "id": "medium-f76a2a4784e4",
+      "date": "2026-12-22",
+      "title": "“Anthropic Must Be Destroyed.” What Made Yann LeCun Say That?",
+      "url": "https://medium.com/@sumit.ai/anthropic-must-be-destroyed-what-made-yann-lecun-say-that-f76a2a4784e4"
+    },
+    {
+      "id": "medium-812c82829cb8",
+      "date": "2026-12-28",
+      "title": "Stop Using Claude Like It’s 2026 (Do These 5 Things Instead)",
+      "url": "https://medium.com/@yadavdivy296/stop-using-claude-like-its-2026-do-these-5-things-instead-812c82829cb8"
+    },
+    {
+      "id": "medium-1c202ca5fd1c",
+      "date": "2026-12-29",
+      "title": "AI Agents: From Zero to a Secure Sandbox in Minutes",
+      "url": "https://medium.com/@tinkerd/ai-agents-sandbox-as-code-1c202ca5fd1c"
+    },
+    {
+      "id": "medium-6e5088840863",
+      "date": "2026-12-24",
+      "title": "Why 80% of AI Startups Are Building the Wrong Thing?",
+      "url": "https://medium.com/@zahratelaml2017/why-80-of-ai-startups-are-building-the-wrong-thing-6e5088840863"
+    },
+    {
+      "id": "medium-6c6bf49a7f20",
+      "date": "2026-12-27",
+      "title": "2027 Will Be an Insane Year for AI",
+      "url": "https://medium.com/@anubhavgoyal101/2027-will-be-an-insane-year-for-ai-6c6bf49a7f20"
+    },
+    {
+      "id": "medium-016281714e65",
+      "date": "2026-12-13",
+      "title": "Should Jev Replace LLMs for All Classification Tasks?",
+      "url": "https://medium.com/@marcmatterson/should-jev-replace-llms-for-all-classification-tasks-016281714e65"
+    },
+    {
+      "id": "medium-2c91e7d59ac7",
+      "date": "2026-12-18",
+      "title": "How We Ship Software With AI, Fast and Safe",
+      "url": "https://medium.com/@EdTheFifth/how-we-ship-software-with-ai-fast-and-safe-2c91e7d59ac7"
+    },
+    {
+      "id": "medium-772fa3df3bdc",
+      "date": "2026-12-26",
+      "title": "The AI Industry Is Moving Towards Recursive Self-Improvement (RSI)",
+      "url": "https://medium.com/@hammansamuel/the-ai-industry-is-moving-towards-recursive-self-improvement-rsi-772fa3df3bdc"
+    },
+    {
+      "id": "medium-8a252b2860f3",
+      "date": "2026-12-23",
+      "title": "Stop Building RAG Pipelines From Scratch: 12 GitHub Repositories Every AI Developer Should Know",
+      "url": "https://medium.com/@aiversee/stop-building-rag-systems-from-scratch-8a252b2860f3"
+    },
+    {
+      "id": "medium-9aa161cc95ae",
+      "date": "2026-12-23",
+      "title": "Claude Opus 5.6 Makes the Best Visuals I’ve Seen",
+      "url": "https://medium.com/@AI_Economy/claude-opus-5-6-makes-the-best-visuals-ive-seen-9aa161cc95ae"
+    },
+    {
+      "id": "medium-c1c15f6051b8",
+      "date": "2026-12-28",
+      "title": "An AI Wrote a Program That Beats AlexNet Without a Neural Network",
+      "url": "https://medium.com/@mehmet.ozel2701/an-ai-wrote-a-program-that-beats-alexnet-without-a-neural-network-c1c15f6051b8"
+    },
+    {
+      "id": "medium-377781b03909",
+      "date": "2026-12-30",
+      "title": "The \"AI 2027\" Forecasters Backed Off. Now They Say 2027 After All.",
+      "url": "https://medium.com/@bakedpotato/the-ai-2027-forecasters-backed-off-now-they-say-2027-after-all-377781b03909"
+    },
+    {
+      "id": "medium-144b192ba170",
+      "date": "2026-12-30",
+      "title": "The Difference Engine: CellGemma and the Average That Beat Seven AI Models",
+      "url": "https://medium.com/@cdcore/the-difference-engine-cellgemma-and-the-average-that-beat-seven-ai-models-144b192ba170"
+    },
+    {
+      "id": "medium-1b46e0b64873",
+      "date": "2026-12-30",
+      "title": "1.3 billion reasons why AI economics are still broken",
+      "url": "https://medium.com/@ignacio.de.gregorio.noblejas/1-3-billion-reasons-why-ai-economics-are-still-broken-1b46e0b64873"
+    },
+    {
+      "id": "medium-a85ca737438e",
+      "date": "2026-12-30",
+      "title": "This New AI Native Language Makes Insane Visuals",
+      "url": "https://medium.com/@CasparAI/this-new-ai-native-language-makes-insane-visuals-a85ca737438e"
+    },
+    {
+      "id": "medium-1519257660e5",
+      "date": "2026-12-30",
+      "title": "The Guardrail Lied, The Colonel Walked In: Inside AI’s New Safety Theater",
+      "url": "https://medium.com/@kian-brooks/the-guardrail-lied-the-colonel-walked-in-inside-ais-new-safety-theater-1519257660e5"
+    },
+    {
+      "id": "medium-376d44f9d35a",
+      "date": "2026-12-29",
+      "title": "Anthropic and OpenAI’s Chairman Both Just Released Programming Languages for AI. I Tested One Against Rust.",
+      "url": "https://medium.com/@deshpandetanmay/anthropic-and-openais-chairman-both-just-released-programming-languages-for-ai-376d44f9d35a"
+    },
+    {
+      "id": "medium-dfb1460c1099",
+      "date": "2026-12-31",
+      "title": "Why Do We Need Another Programming Language in the Age of AI?",
+      "url": "https://medium.com/@harishk3493/why-do-we-need-another-programming-language-in-the-age-of-ai-dfb1460c1099"
+    },
+    {
+      "id": "medium-03e12fae38a4",
+      "date": "2026-12-31",
+      "title": "My AI Expectations for 2027",
+      "url": "https://medium.com/@enzo-lombardi/my-ai-expectations-for-2027-03e12fae38a4"
+    },
+    {
+      "id": "medium-fb70f1b77673",
+      "date": "2026-12-29",
+      "title": "The Best Local AI Models You Can Run With Only 64GB of RAM",
+      "url": "https://medium.com/@CasparAI/the-best-local-ai-models-you-can-run-with-only-64gb-of-ram-fb70f1b77673"
+    },
+    {
+      "id": "medium-67cfd5ed8a98",
+      "date": "2026-12-31",
+      "title": "Google’s AI Code Heist: Here’s What We Know, What We Don’t, and What to Expect",
+      "url": "https://medium.com/@fazdev/googles-ai-code-heist-here-s-what-we-know-what-we-don-t-and-what-to-expect-67cfd5ed8a98"
+    },
+    {
+      "id": "medium-5f838782e79e",
+      "date": "2026-12-31",
+      "title": "I Told an AI Model “No Bruises or Scratches.” It Gave Her a Black Eye.",
+      "url": "https://medium.com/@493129720ljw/i-told-an-ai-model-no-bruises-or-scratches-it-gave-her-a-black-eye-5f838782e79e"
     }
   ]
 }

@@ -1,0 +1,166 @@
+{
+  "collection": "medium",
+  "start": "2026-12-27",
+  "end": "2027-01-02",
+  "reviewedAt": "2027-01-02",
+  "dateBasis": "included",
+  "expectedCount": 60,
+  "title": {
+    "pt": "O que uma IA precisa acertar para passar no teste?",
+    "en": "What does AI need to get right to pass the test?"
+  },
+  "summary": {
+    "pt": "Um programa rejeitou todas as entradas e ainda passou na verificação. No exercício de Tanmay Deshpande, faltava uma regra que o obrigasse a aceitar entradas válidas. Em outro exemplo, Cordero Core mostra como uma previsão pode dobrar cada variação observada e manter correlação perfeita com os dados. Os dois casos ajudam a ler as comparações desta semana. Antes de escolher um modelo, vale descrever um erro que teria consequências para o seu trabalho e perguntar se a avaliação o detectaria.",
+    "en": "A program rejected every input and still passed verification. In Tanmay Deshpande’s exercise, the rules never required it to accept valid inputs. In another example, Cordero Core shows how a prediction can double every observed change and still correlate perfectly with the data. Both cases offer a way to read this week’s comparisons. Before choosing a model, describe an error that would matter in your work and ask whether the evaluation would catch it."
+  },
+  "method": {
+    "pt": "Reunimos as inclusões de 27 de dezembro de 2026 a 2 de janeiro de 2027. A fila observada às 09h04min29s de 2 de janeiro, horário de Brasília, continha 61 candidatos. Lemos os 61 originais na íntegra em sessão autenticada e selecionamos 60. As referências preservam as datas de publicação. Distinguimos experiências dos autores, anúncios de fornecedores e opiniões. Não repetimos os testes nem auditamos as pesquisas citadas. A seleção reflete os textos recebidos pelo Observatório. A tradução é editorial.",
+    "en": "This edition covers items added from December 27, 2026 through January 2, 2027. The queue contained 61 candidates at 09:04:29 Brasília time on January 2. We read all 61 originals in full in a signed-in session and selected 60. References retain original publication dates. We distinguish authors’ experiments from vendor announcements and opinion. We did not replicate tests or audit the cited research. Coverage reflects submissions to the Observatory. Translations are editorial."
+  },
+  "topics": [
+    {
+      "title": {
+        "pt": "Quando o código errado passa",
+        "en": "When faulty code passes"
+      },
+      "summary": {
+        "pt": "Deshpande substituiu código funcional por uma resposta sempre negativa para testar a própria especificação. Ed James descreve uma precaução complementar. Sua equipe exige que cada requisito corresponda a um teste que falhe antes da implementação. Harish K relata que o compilador de Blood identificou algumas dependências imprevistas, mas deixou passar a leitura de um contador. Cada verificação cobre uma parte diferente do problema.",
+        "en": "Deshpande substituted an unconditional rejection for working code to test the specification itself. Ed James describes a complementary precaution. His team requires a failing test for each requirement before implementation. Harish K reports that the Blood compiler detected some unexpected dependencies but missed a counter read. Each check covers a different part of the problem."
+      },
+      "sourceIds": [
+        "medium-376d44f9d35a",
+        "medium-2c91e7d59ac7",
+        "medium-dfb1460c1099",
+        "medium-fd9295280f0b",
+        "medium-780b3525604c",
+        "medium-fd57e77d0c4f",
+        "medium-00eb21274191",
+        "medium-97e6e987b7ee",
+        "medium-ea9b74b2d9b8",
+        "medium-b17d17416e26"
+      ]
+    },
+    {
+      "title": {
+        "pt": "O que a métrica deixa escapar",
+        "en": "What the metric misses"
+      },
+      "summary": {
+        "pt": "Para localizar os itens que mais mudaram, a ordem pode bastar. Para medir quanto mudaram, o exemplo de Core mostra por que também precisamos do erro em unidades da variável. Marc Matterson acrescenta outra pergunta para quem automatiza a triagem de chamados. Nos casos em que o classificador declara alta confiança, com que frequência ele acerta nos dados da própria equipe?",
+        "en": "Ranking may suffice to identify the largest changes. To estimate their size, Core’s example shows why we also need error in the variable’s units. Marc Matterson adds a question for teams automating ticket routing. When the classifier expresses high confidence, how often is it right on the team’s own data?"
+      },
+      "sourceIds": [
+        "medium-144b192ba170",
+        "medium-016281714e65",
+        "medium-c1c15f6051b8",
+        "medium-9e14b84eefb7",
+        "medium-9b4acf426640",
+        "medium-772fa3df3bdc"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Agentes com tarefas e limites claros",
+        "en": "Giving agents clear tasks and limits"
+      },
+      "summary": {
+        "pt": "Um assistente pode responder dentro do prazo e deixar o cliente com a mesma dúvida. Yash sugere contar quantas vezes a pessoa volta a pedir ajuda. Divy Yadav pede que o agente associe motivos de devolução a trechos das avaliações e trabalhe sobre uma cópia. Tomas Giba mostra como conferir, no ambiente de execução, se o agente só tem o acesso de que precisa.",
+        "en": "An assistant can reply on time and leave the customer’s question unanswered. Yash suggests tracking repeat requests for help. Divy Yadav asks an agent to connect return reasons to review excerpts and work on a copy. Tomas Giba shows how to check the running environment to see whether access is limited to what the agent needs."
+      },
+      "sourceIds": [
+        "medium-f5ce2a080cd0",
+        "medium-812c82829cb8",
+        "medium-1c202ca5fd1c",
+        "medium-5ea1a83acbe7",
+        "medium-149d5629b93c",
+        "medium-cf2e0da693bb",
+        "medium-c45c33d86431",
+        "medium-a6759d72221b",
+        "medium-d70b11b78017",
+        "medium-2969c0bab8f5",
+        "medium-1519257660e5"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Documentos, imagens e privacidade",
+        "en": "Documents, images and privacy"
+      },
+      "summary": {
+        "pt": "Fareed Khan distingue indexar um acervo de extrair um dado confiável. Guardar a posição de cada trecho permite voltar ao documento e localizar um corte indevido. Ao compartilhar vídeo de pesquisa, Core propõe examinar o que pode ser inferido mesmo fora do enquadramento. Algumas demonstrações usam clipes curtos e controlados. Elas motivam uma revisão do material compartilhado, sem medir o risco para um arquivo inteiro.",
+        "en": "Fareed Khan distinguishes indexing a collection from extracting a trustworthy value. Keeping source positions lets reviewers trace an accidental cut. For shared research footage, Core asks what viewers might infer about events outside the frame. Some demonstrations use short, controlled clips. They motivate reviewing shared material without quantifying risk across an archive."
+      },
+      "sourceIds": [
+        "medium-7787e975d8cc",
+        "medium-56f94f5799af",
+        "medium-6d358f3bf794",
+        "medium-8a252b2860f3",
+        "medium-9aa161cc95ae",
+        "medium-a85ca737438e",
+        "medium-5f838782e79e"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Quanto custa chegar à resposta?",
+        "en": "What does it cost to get an answer?"
+      },
+      "summary": {
+        "pt": "Em uma busca por uma frase, o modelo pode gastar quase todo o tempo lendo o documento. Caspar Bannink separa essa espera da velocidade de geração e ressalva que os testes locais usaram máquinas e compressões distintas. Na escala das empresas, Claudio Lupi propõe incluir revisão e retrabalho no custo por entrega aceita. Essa medida depende de registrar também as tentativas descartadas.",
+        "en": "When looking for one sentence, a model may spend most of its time reading. Caspar Bannink separates this wait from generation speed and notes that local tests used different machines and compression levels. At company scale, Claudio Lupi proposes including review and rework in the cost per accepted result. That measure also calls for recording discarded attempts."
+      },
+      "sourceIds": [
+        "medium-fb70f1b77673",
+        "medium-d62926c5cde5",
+        "medium-92332e68c1bd",
+        "medium-5f5900fbd74a",
+        "medium-b950b75f6231",
+        "medium-eaada839a1d7",
+        "medium-a5ef078b2ab8",
+        "medium-8481c8fbbac2",
+        "medium-106afd693888",
+        "medium-091e8acbf58d",
+        "medium-e6f15af517c0",
+        "medium-6e5088840863",
+        "medium-1b46e0b64873"
+      ]
+    },
+    {
+      "title": {
+        "pt": "Pesquisa independente e previsões para 2027",
+        "en": "Independent research and forecasts for 2027"
+      },
+      "summary": {
+        "pt": "Sumit Pandey pergunta quem pode usar as ferramentas mais recentes para estudar o treinamento de modelos. Loengnavy discute um teste interno de restrição de uso. A fração de pedidos afetados pouco diz sobre a velocidade da pesquisa quando há outras ferramentas disponíveis. Aniket sugere procurar verificações externas em outros laboratórios e acompanhar projetos longos antes de extrapolar ganhos em tarefas delimitadas.",
+        "en": "Sumit Pandey asks who can use the latest tools to study model training. Loengnavy discusses an internal trial of usage restrictions. The share of affected requests says little about research speed when other tools are available. Aniket suggests seeking external checks at other labs and tracking long projects before extrapolating gains on narrowly defined tasks."
+      },
+      "sourceIds": [
+        "medium-f76a2a4784e4",
+        "medium-7f81744ea569",
+        "medium-377781b03909",
+        "medium-693fd0080195",
+        "medium-e3518332fafd",
+        "medium-6c6bf49a7f20",
+        "medium-03e12fae38a4",
+        "medium-67cfd5ed8a98"
+      ]
+    },
+    {
+      "title": {
+        "pt": "O trabalho de quem revisa",
+        "en": "The reviewer’s job"
+      },
+      "summary": {
+        "pt": "Uma resposta elogiosa levou Maia Niguel Hoskin a refletir sobre a confiança que depositamos em um interlocutor artificial. Em equipes, a questão ganha outra dimensão. Muhammad Usama Qaisar pergunta quem terá tempo de avaliar o trabalho de muitos agentes simultâneos e como os iniciantes aprenderão a reconhecer erros se perderem a oportunidade de praticar. São questões propostas pelos ensaístas, ainda sem resposta sobre o efeito líquido no emprego.",
+        "en": "A flattering answer led Maia Niguel Hoskin to reflect on trust in artificial interlocutors. In teams the question takes on another dimension. Muhammad Usama Qaisar asks who will have time to review many agents working at once and how newcomers will learn to spot mistakes if they lose opportunities to practice. These essays raise questions while leaving the net employment effect unresolved."
+      },
+      "sourceIds": [
+        "medium-f93fc7a20f2a",
+        "medium-7526b1f0fa38",
+        "medium-ee48dfab575f",
+        "medium-a8e98abfee56",
+        "medium-dba8c0e06cbd"
+      ]
+    }
+  ]
+}
